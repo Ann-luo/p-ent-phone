@@ -196,7 +196,7 @@ async function pbackup() {
       try { await flushSaves(); }
       catch (e) { flushWarn = '（最新保存未完成，备份可能不是最新）'; }
     }
-    var data = { v: 2, ls: {}, idb: {}, t: Date.now() };
+    var data = { v: 3, ls: {}, idb: {}, t: Date.now() };
     var _pref = ['pent_', 'bles_', 'agent_', 'rooms_'];
     PStore.ls.keys().forEach(function (k) {
       // AI 小手机密码不进备份（它自己设的，换机后重新设），避免明文/混淆串外流
@@ -224,6 +224,7 @@ async function pbackup() {
         }
       }
     }
+    if (typeof phard !== 'undefined') phard.stampBackup(data);
     var secrets = _pbackupSecrets(data);
     if (secrets.length && !confirm(
       '⚠️ 这份备份包含敏感信息：' + secrets.join('、') + '\n\n' +
@@ -297,9 +298,15 @@ function _prestoreSanitize(v, depth) {
   }
   throw new Error('数据含不支持的类型');
 }
-async function _prestoreApply(data) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('无效备份文件');
-  if (data.v !== undefined && data.v !== 1 && data.v !== 2) throw new Error('不支持的备份版本：' + data.v);
+function _pbackupPrepare(data) {
+  // 迁移+校验（不写数据）：导入与恢复演练共用，校验不过整份拒绝。
+  var migNotes = [], fromVersion = data && data.v;
+  if (typeof phard !== 'undefined') {
+    var mig = phard.migrateBackup(data);
+    data = mig.data; migNotes = mig.notes; fromVersion = mig.fromVersion;
+  } else if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error('无效备份文件');
+  }
   var lsIn = (data.ls && typeof data.ls === 'object' && !Array.isArray(data.ls)) ? data.ls : null;
   var idbIn = (data.idb && typeof data.idb === 'object' && !Array.isArray(data.idb)) ? data.idb : null;
   if (!lsIn && !idbIn) throw new Error('无效备份文件');
@@ -340,11 +347,17 @@ async function _prestoreApply(data) {
   }
   if (totalBytes > 64 * 1024 * 1024) throw new Error('备份内容过大（上限 64MB）');
   if (!lsEntries.length && !idbEntries.length) throw new Error('备份里没有可导入的数据');
-
+  return { data: data, lsEntries: lsEntries, idbEntries: idbEntries, skipped: skipped,
+           totalBytes: totalBytes, migNotes: migNotes, fromVersion: fromVersion };
+}
+async function _prestoreApply(rawData) {
+  var prep = _pbackupPrepare(rawData);
+  var data = prep.data, lsEntries = prep.lsEntries, idbEntries = prep.idbEntries, skipped = prep.skipped;
   var secrets = _pbackupSecrets(data);
   var msg = '导入将覆盖当前数据（相册/文件/音乐不受影响）：\n' +
     '· 设置 ' + lsEntries.length + ' 项、数据 ' + idbEntries.length + ' 项' +
     (skipped ? '\n· 跳过 ' + skipped + ' 项（不在白名单/未打包）' : '') +
+    (prep.migNotes.length ? '\n· 版本迁移：' + prep.migNotes.join('；') : '') +
     (secrets.length ? '\n· ⚠️ 含敏感信息：' + secrets.join('、') + '，请确认文件来源可信' : '') +
     '\n\n确定继续？';
   if (!confirm(msg)) return { cancelled: true };
@@ -381,6 +394,60 @@ async function _prestoreApply(data) {
     throw new Error('导入写入失败，已回滚到导入前：' + ((e && e.message) || e));
   }
   return { ls: lsEntries.length, idb: idbEntries.length, skipped: skipped };
+}
+// 恢复演练自检：导出→序列化往返→迁移校验→内存模拟恢复，全程不写真实数据。
+async function pbackupDrill() {
+  var lines = [];
+  try {
+    pnotify({ title: '🧪 恢复演练中…', icon: '💾' });
+    if (typeof flushSaves === 'function') { try { await flushSaves(); } catch (e) {} }
+    var data = { v: 3, ls: {}, idb: {}, t: Date.now() };
+    var _pref = ['pent_', 'bles_', 'agent_', 'rooms_'];
+    PStore.ls.keys().forEach(function (k) {
+      if (k.indexOf('pent_aiphone_lock_') === 0) return;
+      if (_pref.some(function (x) { return k.indexOf(x) === 0; }) && k !== 'pent_wp' && k !== 'pent_ls_wp') {
+        var v = PStore.ls.getRaw(k);
+        if (v !== null) data.ls[k] = v;
+      }
+    });
+    var all = await PStore.idb.all();
+    all.forEach(function (row) {
+      if (!row || !row.key) return;
+      if (row.key === 'pent_photos' || row.key === 'pent_files' || row.key === 'pent_music') {
+        data.idb[row.key] = { _skip: true, count: Array.isArray(row.value) ? row.value.length : 0 };
+      } else if (row.key.indexOf('pent_revphone_') === 0 && row.value && row.value.lock) {
+        var cp = Object.assign({}, row.value);
+        cp.lock = Object.assign({}, cp.lock); delete cp.lock.pin; delete cp.lock.hint;
+        data.idb[row.key] = cp;
+      } else data.idb[row.key] = row.value;
+    });
+    if (typeof phard !== 'undefined') phard.stampBackup(data);
+    lines.push('① 导出收集：设置 ' + data.counts.ls + ' 项、数据 ' + data.counts.idb + ' 项');
+    var json = JSON.stringify(data);
+    lines.push('② 序列化：' + (json.length / 1024).toFixed(0) + ' KB，校验和 ' + data.checksum);
+    var parsed = JSON.parse(json);
+    var prep = _pbackupPrepare(parsed);
+    lines.push('③ 迁移校验：备份 v' + prep.fromVersion + ' → v' + prep.data.v +
+      (prep.migNotes.length ? '（' + prep.migNotes.join('；') + '）' : '（无需迁移）'));
+    // 内存模拟恢复：写进假存储再读回比对条数，不碰真实数据
+    var fakeLs = {}, fakeIdb = {};
+    prep.lsEntries.forEach(function (en) { fakeLs[en[0]] = en[1]; });
+    prep.idbEntries.forEach(function (en) { fakeIdb[en[0]] = en[1]; });
+    var okLs = Object.keys(fakeLs).length === prep.lsEntries.length;
+    var okIdb = Object.keys(fakeIdb).length === prep.idbEntries.length;
+    lines.push('④ 模拟恢复：设置 ' + prep.lsEntries.length + ' 项' + (okLs ? ' ✓' : ' ✗') +
+      '、数据 ' + prep.idbEntries.length + ' 项' + (okIdb ? ' ✓' : ' ✗') +
+      (prep.skipped ? '，跳过 ' + prep.skipped + ' 项（相册/文件/音乐未打包，恢复不动它们）' : ''));
+    lines.push('⑤ 失败回滚：导入写入失败会整份回滚到导入前（已有机制，演练未触发）');
+    var pass = okLs && okIdb;
+    alert((pass ? '✅ 恢复演练通过\n\n' : '⚠️ 恢复演练有异常\n\n') + lines.join('\n') +
+      '\n\n演练全程只读，不会改动你的数据。真换机时：导出备份 → 新机导入即可。');
+    return { pass: pass, lines: lines };
+  } catch (e) {
+    alert('❌ 恢复演练失败：' + ((e && e.message) || e) + '\n\n' + lines.join('\n') +
+      '\n\n先别清数据/卸载，导出一份备份再排查。');
+    return { pass: false, lines: lines, error: String((e && e.message) || e) };
+  }
 }
 function prestore() {
   if (_prestoreBusy) { pnotify({ title: '⏳ 正在导入，请稍候', icon: '📥' }); return; }

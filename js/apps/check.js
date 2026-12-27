@@ -124,6 +124,8 @@ async function pchkCollect(aid, rid) {
     try { counts.push('文件 ' + _pchkArr(await idbGet('pent_files')).length + ' 个'); } catch (e) {}
     try { counts.push('音乐 ' + _pchkArr(await idbGet('pent_music')).length + ' 首'); } catch (e) {}
     if (counts.length) d += '\n全机计数（只数数量）：' + counts.join('、') + '。';
+    // 查手机限长：收集内容封顶，防上下文滚雪球烧 token
+    if (typeof phard !== 'undefined') d = phard.compressText(d, 6000);
     return d;
   } catch (e) { return '数据收集出错：' + (e.message || '未知错误'); }
 }

@@ -382,12 +382,37 @@ function _pfetch(url, init, timeoutMs, externalSignal) {
 }
 // 所有能发言的地方都走这里：统一注入真实时间+本地真实天气（opts.noContext 可关）
 function pchatCompletionFull(messages, opts, callbacks) {
-  var ready = (typeof pcontextReady === 'function' && !(opts && opts.noContext))
+  opts = opts || {};
+  // 上下文压缩 + Token 硬预算：所有能发言的地方统一走这里，一处拦截全覆盖。
+  var msgs0 = messages;
+  if (typeof phard !== 'undefined' && !opts.noCompress) {
+    try { msgs0 = phard.compressMessages(messages); } catch (e) { msgs0 = messages; }
+  }
+  if (typeof phard !== 'undefined' && !opts.bypassBudget) {
+    var estIn = 0;
+    try { estIn = phard.msgsTokens(msgs0); } catch (e2) {}
+    var blocked = null;
+    try { blocked = phard.budgetCheck(estIn); } catch (e3) {}
+    if (blocked) {
+      var berr = new Error('💰 ' + blocked.reason + '，已停止本次 API 调用');
+      berr.code = 'BUDGET_EXCEEDED';
+      if (typeof showToast === 'function') showToast(berr.message);
+      if (callbacks && callbacks.onError) callbacks.onError(berr);
+      return Promise.reject(berr);
+    }
+    try { phard.budgetRecord(estIn); } catch (e4) {}
+  }
+  var ready = (typeof pcontextReady === 'function' && !opts.noContext)
     ? pcontextReady() : Promise.resolve();
   return ready.then(function () {
-    var msgs = (typeof pinjectContext === 'function' && !(opts && opts.noContext))
-      ? pinjectContext(messages) : messages;
+    var msgs = (typeof pinjectContext === 'function' && !opts.noContext)
+      ? pinjectContext(msgs0) : msgs0;
     return _pchatCompletionFullInner(msgs, opts, callbacks);
+  }).then(function (r) {
+    if (typeof phard !== 'undefined' && r && r.text) {
+      try { phard.budgetAddOutput(r.text); } catch (e5) {}
+    }
+    return r;
   });
 }
 function _pchatCompletionFullInner(messages, opts, callbacks) {

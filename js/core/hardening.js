@@ -1,0 +1,224 @@
+// ===== 工程兜底：Token 硬预算 + 上下文压缩 + 备份版本迁移 =====
+// 纯逻辑尽量无 DOM 依赖，tests/smoke.js 可在 Node 里直接加载验证。
+(function (global) {
+  'use strict';
+  var APP_VERSION = '3.4.9';
+  var BACKUP_SCHEMA = 3;
+
+  function lsGet(key) {
+    try {
+      if (typeof PStore !== 'undefined' && PStore.ls && PStore.ls.getJSON) return PStore.ls.getJSON(key, null);
+    } catch (e) {}
+    try {
+      if (typeof localStorage !== 'undefined') {
+        var raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      }
+    } catch (e2) {}
+    return null;
+  }
+  function lsSet(key, val) {
+    try {
+      if (typeof PStore !== 'undefined' && PStore.ls && PStore.ls.setJSON) { PStore.ls.setJSON(key, val); return true; }
+    } catch (e) {}
+    try {
+      if (typeof localStorage !== 'undefined') { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    } catch (e2) {}
+    return false;
+  }
+
+  // ── Token 硬预算 ──────────────────────────────────────────────
+  // cfg: {dailyCalls, monthlyCalls, dailyTokens, monthlyTokens, ctxChars}
+  // 0 = 不限（默认不限，用户在设置里设了就是硬上限，超限直接拦调用）。
+  function budgetCfg() {
+    var c = lsGet('pent_budget_cfg') || {};
+    function n(v, d) { v = parseInt(v, 10); return isFinite(v) && v >= 0 ? v : d; }
+    return {
+      dailyCalls: n(c.dailyCalls, 0),
+      monthlyCalls: n(c.monthlyCalls, 0),
+      dailyTokens: n(c.dailyTokens, 0),
+      monthlyTokens: n(c.monthlyTokens, 0),
+      ctxChars: Math.max(4000, n(c.ctxChars, 24000) || 24000)
+    };
+  }
+  function setBudgetCfg(patch) {
+    var c = Object.assign(budgetCfg(), patch || {});
+    lsSet('pent_budget_cfg', c);
+    return c;
+  }
+  function dayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function usage(now) {
+    var u = lsGet('pent_budget_usage') || {};
+    var dk = dayKey(now), mk = dk.slice(0, 7);
+    if (u.day !== dk) { u.day = dk; u.dayCalls = 0; u.dayTokens = 0; }
+    if (u.month !== mk) { u.month = mk; u.monthCalls = 0; u.monthTokens = 0; }
+    u.dayCalls = u.dayCalls || 0; u.dayTokens = u.dayTokens || 0;
+    u.monthCalls = u.monthCalls || 0; u.monthTokens = u.monthTokens || 0;
+    return u;
+  }
+  // 粗估 token：中文约 1 字 1 token、英文约 4 字 1 token，取 chars/2 偏保守
+  function estTokens(text) {
+    var s = typeof text === 'string' ? text : JSON.stringify(text || '');
+    return Math.ceil(s.length / 2);
+  }
+  function msgsTokens(messages) {
+    var t = 0;
+    (messages || []).forEach(function (m) {
+      t += estTokens(typeof m.content === 'string' ? m.content : JSON.stringify(m.content || ''));
+    });
+    return t;
+  }
+  // 返回 null=放行；{reason}=超限拦截。estIn 为本次预估输入 token。
+  function budgetCheck(estIn, now) {
+    var c = budgetCfg(), u = usage(now);
+    if (c.dailyCalls && u.dayCalls >= c.dailyCalls)
+      return { reason: '今日调用已达硬上限 ' + c.dailyCalls + ' 次（设置 → Token 预算可改）' };
+    if (c.monthlyCalls && u.monthCalls >= c.monthlyCalls)
+      return { reason: '本月调用已达硬上限 ' + c.monthlyCalls + ' 次（设置 → Token 预算可改）' };
+    if (c.dailyTokens && u.dayTokens + (estIn || 0) > c.dailyTokens)
+      return { reason: '今日 Token 预算将超限（已用约 ' + u.dayTokens + ' / ' + c.dailyTokens + '）' };
+    if (c.monthlyTokens && u.monthTokens + (estIn || 0) > c.monthlyTokens)
+      return { reason: '本月 Token 预算将超限（已用约 ' + u.monthTokens + ' / ' + c.monthlyTokens + '）' };
+    return null;
+  }
+  function budgetRecord(tokens, now) {
+    var u = usage(now);
+    u.dayCalls++; u.monthCalls++;
+    u.dayTokens += Math.max(0, tokens | 0);
+    u.monthTokens += Math.max(0, tokens | 0);
+    lsSet('pent_budget_usage', u);
+    return u;
+  }
+  function budgetAddOutput(text, now) {
+    var u = usage(now);
+    var t = estTokens(text || '');
+    u.dayTokens += t; u.monthTokens += t;
+    lsSet('pent_budget_usage', u);
+    return u;
+  }
+
+  // ── 上下文压缩 ────────────────────────────────────────────────
+  // 超过 cap 字符：保留 system + 最近消息，中间抽取式摘要成一条 system 备注；
+  // 单条超长消息保留头尾。永不改原数组。
+  function compressText(s, cap) {
+    s = String(s || '');
+    if (s.length <= cap) return s;
+    var head = Math.floor(cap * 0.6), tail = cap - head - 40;
+    return s.slice(0, head) + '\n…[中间省略 ' + (s.length - head - tail) + ' 字，已压缩]…\n' + s.slice(s.length - tail);
+  }
+  function msgText(m) { return typeof m.content === 'string' ? m.content : JSON.stringify(m.content || ''); }
+  function compressMessages(messages, cap) {
+    cap = cap || budgetCfg().ctxChars;
+    var msgs = (messages || []).slice();
+    var total = msgs.reduce(function (a, m) { return a + msgText(m).length; }, 0);
+    if (total <= cap) return msgs;
+    var systems = msgs.filter(function (m) { return m.role === 'system'; });
+    var rest = msgs.filter(function (m) { return m.role !== 'system'; });
+    var sysLen = systems.reduce(function (a, m) { return a + msgText(m).length; }, 0);
+    // 单条超长（查手机/记忆提炼的拼装 prompt）：头尾保留
+    if (rest.length <= 2) {
+      return systems.concat(rest.map(function (m) {
+        var t = msgText(m);
+        if (t.length <= cap - sysLen) return m;
+        return Object.assign({}, m, { content: compressText(t, Math.max(2000, cap - sysLen)) });
+      }));
+    }
+    var keepBudget = Math.max(3000, Math.floor((cap - sysLen) * 0.65));
+    var keep = [], kept = 0;
+    for (var i = rest.length - 1; i >= 0; i--) {
+      var len = msgText(rest[i]).length;
+      if (kept + len > keepBudget && keep.length >= 4) break;
+      keep.unshift(rest[i]); kept += len;
+    }
+    var dropped = rest.slice(0, rest.length - keep.length);
+    if (!dropped.length) return msgs;
+    var digestBudget = Math.max(800, cap - sysLen - kept - 120);
+    var lines = [], used = 0;
+    for (var j = 0; j < dropped.length && used < digestBudget; j++) {
+      var t2 = msgText(dropped[j]).replace(/\s+/g, ' ').trim();
+      if (!t2) continue;
+      var line = (dropped[j].role === 'user' ? '她：' : '我：') + t2.slice(0, 80);
+      lines.push(line); used += line.length + 1;
+    }
+    var note = {
+      role: 'system',
+      content: '【上下文压缩】更早的 ' + dropped.length + ' 条对话已摘要如下（细节以记忆宫殿为准，不要编造没写的事）：\n' + lines.join('\n')
+    };
+    return systems.concat([note], keep);
+  }
+
+  // ── 备份版本迁移 + 校验和 ─────────────────────────────────────
+  function checksum(str) {
+    var h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (var i = 0; i < str.length; i++) {
+      h1 = Math.imul(h1 ^ str.charCodeAt(i), 0x01000193) >>> 0;
+      h2 = (Math.imul(h2, 31) + str.charCodeAt(i)) >>> 0;
+    }
+    return h1.toString(16) + '-' + h2.toString(16) + '-' + str.length;
+  }
+  function backupChecksum(data) {
+    return checksum(JSON.stringify({ ls: data.ls || {}, idb: data.idb || {} }));
+  }
+  // 旧版备份 → 当前 schema。返回 {data, notes}；不支持的版本抛错。
+  function migrateBackup(input) {
+    if (!input || typeof input !== 'object' || Array.isArray(input)) throw new Error('无效备份文件');
+    var data = JSON.parse(JSON.stringify(input));
+    var notes = [];
+    var v = data.v === undefined ? 1 : data.v;
+    if (v !== 1 && v !== 2 && v !== 3) throw new Error('不支持的备份版本：' + v + '（请升级 App 后再导入）');
+    if (!data.ls || typeof data.ls !== 'object' || Array.isArray(data.ls)) data.ls = {};
+    if (!data.idb || typeof data.idb !== 'object' || Array.isArray(data.idb)) data.idb = {};
+    if (v === 1) notes.push('v1 旧备份已迁移到 v' + BACKUP_SCHEMA);
+    if (v === 2) notes.push('v2 备份已迁移到 v' + BACKUP_SCHEMA);
+    // 迁移清洗：AI 小手机密码任何版本都不许随备份进来
+    Object.keys(data.ls).forEach(function (k) {
+      if (k.indexOf('pent_aiphone_lock_') === 0) { delete data.ls[k]; notes.push('已剥离 AI 小手机密码键'); }
+    });
+    Object.keys(data.idb).forEach(function (k) {
+      var val = data.idb[k];
+      if (k.indexOf('pent_revphone_') === 0 && val && typeof val === 'object' && val.lock) {
+        if (val.lock.pin || val.lock.hint) notes.push('已剥离 AI 小手机 lock.pin/hint');
+        delete val.lock.pin; delete val.lock.hint;
+      }
+    });
+    if (data.checksum && data.checksum !== backupChecksum(data))
+      throw new Error('备份校验和不匹配，文件可能损坏或被改过，已拒绝导入');
+    data.v = BACKUP_SCHEMA;
+    data.schema = BACKUP_SCHEMA;
+    data.app = data.app || 'p-ent-phone';
+    return { data: data, notes: notes, fromVersion: v };
+  }
+  function stampBackup(data) {
+    data.v = BACKUP_SCHEMA;
+    data.schema = BACKUP_SCHEMA;
+    data.app = 'p-ent-phone';
+    data.appVersion = APP_VERSION;
+    data.t = data.t || Date.now();
+    data.counts = {
+      ls: Object.keys(data.ls || {}).length,
+      idb: Object.keys(data.idb || {}).length
+    };
+    data.checksum = backupChecksum(data);
+    return data;
+  }
+
+  global.phard = {
+    APP_VERSION: APP_VERSION,
+    BACKUP_SCHEMA: BACKUP_SCHEMA,
+    budgetCfg: budgetCfg, setBudgetCfg: setBudgetCfg,
+    usage: usage, estTokens: estTokens, msgsTokens: msgsTokens,
+    budgetCheck: budgetCheck, budgetRecord: budgetRecord, budgetAddOutput: budgetAddOutput,
+    compressText: compressText, compressMessages: compressMessages,
+    checksum: checksum, backupChecksum: backupChecksum,
+    migrateBackup: migrateBackup, stampBackup: stampBackup
+  };
+  // 设置页内联 handler 用
+  global.phardSetBudget = function (key, val) {
+    var patch = {}; patch[key] = parseInt(val, 10) || 0;
+    setBudgetCfg(patch);
+    if (typeof showToast === 'function') showToast('💰 Token 预算已保存（0=不限）');
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

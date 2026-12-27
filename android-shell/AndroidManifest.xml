@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.annluo.pentphone"
-    android:versionCode="38"
-    android:versionName="3.4.8">
+    android:versionCode="39"
+    android:versionName="3.4.9">
 
     <!-- Explicit SDK levels are required: without them Android treats the
          app as a legacy (targetSdk < 4) app and silently grants implied

@@ -807,6 +807,8 @@ async function pmemMaybeExtract(conv, msgs, opts) {
       var recent = slice.map(function (m) {
         return ((m.role === 'user') ? '她' : '我') + '：' + _pmemStr(m.text, 500);
       }).join('\n');
+      // 提炼限长：100 条长文也不把 prompt 撑爆（硬预算之外再加一道）
+      if (typeof phard !== 'undefined') recent = phard.compressText(recent, 12000);
       var parsed = null;
       try {
         var text = await pchatCompletion(
