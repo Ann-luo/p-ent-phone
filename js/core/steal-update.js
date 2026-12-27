@@ -188,8 +188,9 @@
   }
 
   // ── 版本更新提示 ───────────────────────────────────────────────
-  var VERSION = '3.4.7';
+  var VERSION = '3.4.8';
   var CHANGELOG = {
+    '3.4.8': ['🔎 修「检查更新」按了没反应：手动检查全程弹窗反馈（检查中/已是最新版/有新版/失败原因），不再只发会被设置页盖住的 toast。'],
     '3.4.7': ['🧹 三轮自检优化：修重装失败报错、离线回复漏剥主题标记、密码误判（正文偶然四位数字不再算它告诉你）、时光胶囊不静默丢未打开的/日期校验、小金库防重复买、双人棋盘按话题隔离、壁纸导入校验收紧、备份导出提醒含偷图/胶囊信件、查更新加超时。帮助页同步（权限四项）。'],
     '3.4.6': ['🎨 AI 小手机五主题微缩放：月夜星尘/抹茶奶盖/像素王宫/雾蓝海盐/樱桃汽水，它自己选主题（桌面按钮或聊天里换），你进去跟着它的主题看，不影响你的主桌面。',
       '🖼️ 你可以手动给它的小手机换壁纸（锁屏+桌面），它自己不从相册挑；主题/壁纸/内容按话题隔离并进全量备份，密码仍不导出。'],
@@ -366,11 +367,20 @@
     try { started = b.n.downloadUpdate(b.token, asset.browser_download_url, tag); } catch (e) {}
     if (!started) onNativeUpdate('error', 0, '更新没能启动（地址不合法或正在下载）。可去 GitHub Releases 手动自取。');
   }
+  var _checking = false;
   async function checkOnline(manual) {
     var c = updateCfg();
     if (!c.online && !manual) return null;
     if (!manual && Date.now() - (c.lastCheck || 0) < 24 * 3600000) return null;
-    if (manual && typeof showToast === 'function') showToast('🔎 正在查 GitHub Release…');
+    if (_checking) {
+      if (manual) showModal('🔎 正在检查更新', '<div>已经在查 GitHub Release 了，稍等一下…</div>');
+      return null;
+    }
+    _checking = true;
+    // 手动检查必须有可见反馈：toast 在 .phone 内 z-index 60，会被设置页
+    // .pent-app(z-index 77777) 整页盖住，看起来像按了没反应。故手动走弹窗。
+    if (manual) showModal('🔎 正在检查更新',
+      '<div>正在查 GitHub Release 最新版…（当前 v' + VERSION + '）</div>');
     try {
       var _ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var _timer = _ctrl ? setTimeout(function () { _ctrl.abort(); }, 10000) : null;
@@ -380,11 +390,13 @@
           { headers: { 'Accept': 'application/vnd.github+json' },
             signal: _ctrl ? _ctrl.signal : undefined });
       } finally { if (_timer) clearTimeout(_timer); }
-      if (!r.ok) throw new Error('http ' + r.status);
+      if (!r.ok) throw new Error('GitHub 返回 HTTP ' + r.status +
+        (r.status === 404 ? '（还没发 Release）' : r.status === 403 ? '（GitHub 限流，稍后再试）' : ''));
       setUpdateCfg({ lastCheck: Date.now() }); // 查通了才记，失败不吞掉明天自动查
       var j = await r.json();
       var tag = String(j.tag_name || '').replace(/^v/i, '');
-      if (tag && cmpVer(tag, VERSION) > 0) {
+      if (!tag) throw new Error('GitHub Release 没带版本号');
+      if (cmpVer(tag, VERSION) > 0) {
         var asset = pickApkAsset(j.assets);
         var sizeTxt = asset && asset.size
           ? '（' + esc(asset.name) + '，约 ' + (asset.size / 1048576).toFixed(1) + ' MB）' : '';
@@ -402,12 +414,17 @@
         }
         return { update: true, tag: tag, asset: asset };
       }
-      if (manual && typeof showToast === 'function') showToast('✅ 已是最新版 v' + VERSION);
+      if (manual) showModal('✅ 已是最新版',
+        '<div>当前 v' + VERSION + '，GitHub Release 最新也是 v' + esc(tag) + '，不用更新。</div>');
       return { update: false, tag: tag };
     } catch (e) {
-      if (manual && typeof showToast === 'function') showToast('⚠️ 查新版失败，网络或 GitHub 不通');
-      return null;
-    }
+      var reason = (e && e.name === 'AbortError') ? '查 GitHub 超时（10 秒），网络太慢或被墙'
+        : (e && e.message) ? e.message : '网络不通';
+      if (manual) showModal('⚠️ 检查更新失败',
+        '<div>' + esc(reason) + '。</div>' +
+        '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">确认网络/代理能通 GitHub 后再点一次；也可以去 GitHub 搜 p-ent-phone 在 Releases 手动自取。</div>');
+      return { update: false, error: reason };
+    } finally { _checking = false; }
   }
   // 开机：先弹更新日志（本地），联网查版仅开关开启时、延迟查不抢首屏
   setTimeout(function () { bootWhenUnlocked(0); }, 1200);

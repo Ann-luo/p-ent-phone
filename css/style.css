@@ -2847,7 +2847,7 @@ body[data-ptheme="dark"] #pdtwtime,body[data-ptheme="dark"] .pdt-hero-date b{col
 body[data-ptheme="dark"] .pdt-hero-pill{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
 body[data-ptheme="dark"] #pdtdots .pdt-dot.on{color:#f3e9cf!important}
 .pent-nb{top:calc(env(safe-area-inset-top,0px) + 12px)}
-.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;z-index:100002!important}
 .pent-calc-g button{aspect-ratio:1;min-height:56px}
 .pent-dial-g button{aspect-ratio:1;min-height:64px}
 .pent-app .pa-body{scrollbar-width:thin;scrollbar-color:#d8cfba transparent}
