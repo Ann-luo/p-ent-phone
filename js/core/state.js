@@ -389,6 +389,16 @@ const ACHIEVEMENT_DEFS = [
   { id: 'piggy_buy', icon: '🐷', name: '小金库', desc: '它攒够钱买下购物清单送你' },
   { id: 'duo_win', icon: '🎲', name: '双人游戏', desc: '在小屋双人游戏里赢它一次' },
   { id: 'rev_story', icon: '🎭', name: '反查剧情', desc: '被它反查手机并做出选择' },
+  { id: 'moment_banter', icon: '🔥', name: '评论区开战', desc: '在朋友圈触发一次评论区互怼' },
+  { id: 'group_drama', icon: '🍉', name: '修罗场常客', desc: '在群聊修罗场开吵一轮' },
+  { id: 'draw_guess', icon: '🎨', name: '灵魂画手', desc: '你画我猜猜对一次' },
+  { id: 'flight_win', icon: '🛩️', name: '飞行员', desc: '飞行棋赢它一次' },
+  { id: 'pet_first', icon: '🐾', name: '铲屎官', desc: '领养并照顾一次宠物' },
+  { id: 'song_first', icon: '🎵', name: '专属单曲', desc: '让它为你写一首歌' },
+  { id: 'avatar_draw', icon: '🎨', name: '灵魂画师', desc: '让它画一张头像' },
+  { id: 'festival_surprise', icon: '🎉', name: '节日限定', desc: '触发一次节日或生日惊喜' },
+  { id: 'call_first', icon: '📞', name: '电话粥', desc: '和它模拟通话一次' },
+  { id: 'diary_peek', icon: '📔', name: '偷看日记', desc: '偷看它的日记碎碎念' },
 ];
 
 // Scheduled messages

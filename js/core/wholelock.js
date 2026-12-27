@@ -178,8 +178,15 @@
     if (t) setTimeout(function () { openTarget(t); }, 60);
   }
   function openTarget(t) {
-    try { if (typeof plsUnlock === 'function') plsUnlock(); } catch (e) {}
-    setTimeout(function () { try { popenApp(t); } catch (e) {} }, 450);
+    // 锁顺序：整 App 锁 → 桌面锁（点击解锁）→ 聊天锁/AI 小手机锁。
+    // 不许在这里替用户点掉桌面锁（旧版 plsUnlock 直达 = 绕过一层，
+    // 还和桌面锁恢复上个 App 的定时器打架）。桌面锁还锁着就排队，
+    // 等用户点开桌面锁后由 plsUnlock 打开目标；聊天锁仍由 popenApp 触发。
+    if (typeof _plsLocked !== 'undefined' && _plsLocked) {
+      window._pPendingAfterDesktop = t;
+      return;
+    }
+    setTimeout(function () { try { popenApp(t); } catch (e) {} }, 60);
   }
 
   window.pwlLockNow = function () {

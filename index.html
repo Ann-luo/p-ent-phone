@@ -123,6 +123,9 @@
 <script src="js/core/aiphone.js"></script>
 <script src="js/core/steal-update.js"></script>
 <script src="js/core/life-extras.js"></script>
+<script src="js/core/play-batch1.js"></script>
+<script src="js/core/play-batch2.js"></script>
+<script src="js/core/groupchat.js"></script>
 <script src="js/core/enhance.js"></script>
 <script src="js/core/wholelock.js"></script>
 <script src="js/dock.js"></script>
@@ -435,6 +438,7 @@
       <!-- Time -->
       <div class="ls-time" id="lsTime">12:00</div>
       <div class="ls-date" id="lsDate">7月24日 周四</div>
+      <div id="lsMotto" style="margin-top:10px;font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.45);padding:0 24px;text-align:center;line-height:1.6"></div>
 
       <!-- Tap hint (before unlock attempt) -->
       <div class="ls-tap-hint" id="lsTapHint" onclick="showLockInput()">
@@ -479,6 +483,14 @@
     <div class="pm-item" onclick="enterVoiceMode()">
       <span class="pm-icon">🎤</span>
       <span>语音消息（按住说话）</span>
+    </div>
+    <div class="pm-item" onclick="hidePlusMenu();pcallStart('voice')">
+      <span class="pm-icon">📞</span>
+      <span>语音通话</span>
+    </div>
+    <div class="pm-item" onclick="hidePlusMenu();pcallStart('video')">
+      <span class="pm-icon">📹</span>
+      <span>视频通话</span>
     </div>
     <div class="pm-item" onclick="showScheduledMsgEditor()">
       <span class="pm-icon">⏰</span>
@@ -978,6 +990,9 @@
 <div class="pent-app" id="paMessages"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">短信</span></div><div class="pa-body" id="paMessagesB"></div></div>
 <div class="pent-app" id="paMaps"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">地图</span></div><div class="pa-body" id="paMapsB"></div></div>
 <div class="pent-app" id="paCottage"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">小屋</span></div><div class="pa-body" id="paCottageB"></div></div>
+<div class="pent-app" id="paPet"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">宠物</span></div><div class="pa-body" id="paPetB"></div></div>
+<div class="pent-app" id="paGroup"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">群聊</span></div><div class="pa-body" id="paGroupB"></div></div>
+<div class="pent-app" id="paSurprise"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">惊喜</span></div><div class="pa-body" id="paSurpriseB"></div></div>
 <div class="pent-app" id="paMemory"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">记忆宫殿</span></div><div class="pa-body" id="paMemoryB"></div></div>
 
 <div class="pnavbar" id="pnavbar"><button onclick="pcloseApp()" title="返回">▷</button><button onclick="_pgoHome()" title="桌面">○</button><button onclick="pshowNC()" title="通知">▢</button></div>

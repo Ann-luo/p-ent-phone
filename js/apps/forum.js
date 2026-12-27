@@ -671,7 +671,7 @@ async function pfAIReplyText(post, agent, opts) {
   var rid = pfAgentRoomId(agent.id); // 回复者本人的话题
   var life = await pforumLifeContext(agent.id, rid, post.title + ' ' + post.content);
   var ctx = '帖子标题：' + post.title + '\n帖子内容：' + post.content
-    + '\n已有回复：' + ((post.replies || []).slice(-8).map(function (r, i) {
+    + '\n已有回复：' + (ptail(post.replies || [], pctx('forumReplies')).map(function (r, i) {
         return '#' + ((post.replies.length - Math.min(8, post.replies.length)) + i + 1)
           + '楼 ' + r.authorName + '：' + r.content;
       }).join(' | ') || '无');

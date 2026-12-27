@@ -461,7 +461,7 @@ async function doWriteDiary() {
     var agent = getCurrentAgent();
     var agentName = agent.name || 'AI助手';
     // Gather recent context
-    var recentMsgs = messages.slice(-40).filter(function(m) {
+    var recentMsgs = ptail(messages, pctx('diaryGen')).filter(function(m) {
       return m && m.type !== 'gift_sent' && m.type !== 'gift_received' && !m._pending && !m.offline && !m.excludeFromContext;
     });
     var chatContext = recentMsgs.map(function(m) {

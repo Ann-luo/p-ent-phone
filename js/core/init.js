@@ -247,6 +247,12 @@ try {
       var app = document.getElementById('app');
       if (!app || !app.classList.contains('pent-show')) return;
       if (typeof phealChatPage === 'function') phealChatPage();
+      // 回前台时若本就跟随最新但滚动被浏览器归零，复钉底部；翻历史中不打扰
+      var page = document.getElementById('pageChat');
+      var box = document.getElementById('messages');
+      if (page && page.classList.contains('active') && box && box.clientHeight &&
+          typeof pmsgWindowState === 'function' && pmsgWindowState().follow &&
+          typeof _winPinBottom === 'function') _winPinBottom(box);
     } catch (e) {}
   }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) _healIfPhoneShown(); });

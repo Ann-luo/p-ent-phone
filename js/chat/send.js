@@ -317,7 +317,7 @@ function sendMsg(text) {
     var displayText = aiMsg.text;
     var sepIdx = displayText.indexOf('|||');
     if (sepIdx !== -1) displayText = displayText.substring(0, sepIdx);
-    displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '');
+    displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').replace(/\[CALL:(voice|video)\]/gi, '').replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '');
     updateBubbleText(aiMsgId, displayText);
     scrollChatToBottom();
   }, callOpts).then(function(fullReply) {
@@ -395,6 +395,16 @@ function sendMsg(text) {
       return;
     }
 
+    if (typeof window.pcallParseReply === 'function') {
+      if (!offline && !callOpts.aborted && here) fullText = window.pcallParseReply(fullText, topic).cleanText;
+      else fullText = fullText.replace(/\[CALL:(voice|video)\]/gi, '').trim();
+    }
+    // AI 主动记：标记剥离不进气泡；离线/中止只剥不记，切话题也记回原话题
+    if (typeof window.pmemParseReply === 'function') {
+      fullText = window.pmemParseReply(fullText, topic, { execute: !offline && !callOpts.aborted, hint: here, userText: msgText }).cleanText;
+    } else {
+      fullText = fullText.replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '').trim();
+    }
     var _mcfg = (typeof pmultiCfg === 'function') ? pmultiCfg() : { on: true, max: 5, pace: 'natural' };
     var parts = psplitReplyParts(fullText, _mcfg);
     if (!parts.length) parts = [fullText];

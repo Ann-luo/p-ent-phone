@@ -79,7 +79,7 @@
       if (!_speakInit) { _speakInit = true; _lastSpokenId = m.id; return; }
       if (!m || m.id === _lastSpokenId) return;
       _lastSpokenId = m.id;
-      if (m.role !== 'user' && m.text && cfg().ttsOn) window.penhSpeak(m.text);
+      if (m.role !== 'user' && m.text && !document.hidden && cfg().ttsOn) window.penhSpeak(m.text); // 后台不朗读、不白解析配置
     } catch (e) {}
   }, 1500);
 
@@ -344,6 +344,7 @@
     h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🎮 游戏对战') : '<div style="font-weight:700;margin:12px 0 8px">🎮 游戏对战</div>';
     h += sw('gameCloud', c.gameCloud, '云端 AI 对战（总开关）',
       '开：五子棋/猜拳/猜数字由 AI 模型陪玩对战，⚠️ 会消耗一点 API；关：本地算法，没网也能玩。对战结果会记进长期记忆。');
+    if (typeof pmemVecSettingsHTML === 'function') h += pmemVecSettingsHTML();
     h += window.penhNotifySettingsHTML();
     h += window.penhAppLockSettingsHTML();
     if (typeof window.pwlSettingsHTML === 'function') h += window.pwlSettingsHTML();
@@ -436,7 +437,8 @@
     window.pnotify._penhHooked = true;
   }
   window.addEventListener('load', hookPnotify);
-  setInterval(hookPnotify, 3000);
+  var _hookNotifyIv = setInterval(function () { hookPnotify();
+    if (window.pnotify && window.pnotify._penhHooked) clearInterval(_hookNotifyIv); }, 3000); // 挂上就停轮询
 
   // ── AI 应用锁：AI 来锁，不是人锁 ─────────────────────────────
   // 每话题独立：用户决定是否给 AI 锁应用权限 + 勾选哪些应用 AI 可以锁；

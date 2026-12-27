@@ -26,7 +26,9 @@ var PLazy = (function () {
     pgame_rps: [['js/games/rps.js', 'pgamerps']],
     pgame_bj: [['js/games/blackjack.js', 'pgamebj']],
     pgame_snake: [['js/games/snake.js', 'pgamesnake']],
-    pgame_minesweeper: [['js/games/minesweeper.js', 'pgameminesweeper']]
+    pgame_minesweeper: [['js/games/minesweeper.js', 'pgameminesweeper']],
+    pgame_drawguess: [['js/games/drawguess.js', 'pgameDrawGuess']],
+    pgame_flight: [['js/games/flight.js', 'pgameFlight']]
   };
   var loaded = {}, loading = {};
   var intentGen = 0;   // 打开意图代次：快速连点多个 App 时，只有最后一次意图能打开

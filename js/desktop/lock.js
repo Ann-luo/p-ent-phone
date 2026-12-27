@@ -139,7 +139,9 @@ function showLockInput() {
   }
 }
 
+function _lsUpperLocked() { return !!((window.pwlIsLocked && window.pwlIsLocked()) || (typeof _plsLocked !== 'undefined' && _plsLocked)); }
 function verifyPin() {
+  if (_lsUpperLocked()) return; // 上层锁（整机/桌面）没过，不许先解聊天锁
   _lsMigrate();
   var cd = _lsCooldownLeft();
   if (cd > 0) {
@@ -171,6 +173,7 @@ function verifyPin() {
 }
 
 function verifyLockAnswer() {
+  if (_lsUpperLocked()) return;
   _lsMigrate();
   var cd = _lsCooldownLeft();
   if (cd > 0) {
@@ -202,7 +205,8 @@ function unlockScreen() {
       && typeof _pdt !== 'undefined') {
     _pdt.classList.remove('show');
     var appEl = _lsEl('app'); if (appEl) appEl.classList.add('pent-show');
-    if (typeof phealChatPage === 'function') phealChatPage();
+    if (typeof phealChatPage === 'function') phealChatPage('chat');
+    if (typeof renderPageChat === 'function') renderPageChat(); // 解锁进聊天默认最新
   }
   var ls = _lsEl('lockScreen');
   if (!ls) { startLockTimer(); return; }
@@ -261,7 +265,10 @@ function startLockTimer() {
   var mins = lockConfig.autoLockMinutes || 5;
   if (mins <= 0) return; // Never auto-lock
   lockTimer = setTimeout(function() {
-    lockNow();
+    // 只在聊天 App 打开着时自动锁；人在桌面/别的 App 时只预上锁标记，
+    // 下次点进聊天再过锁，不把聊天锁屏弹到别的 App 上面打架。
+    if (typeof _pcurApp !== 'undefined' && _pcurApp === 'phone') lockNow();
+    else if (lockConfig.enabled && _lsConfigured()) { lockActive = true; var ls = _lsEl('lockScreen'); if (ls) { ls.style.display = 'flex'; ls.classList.add('active'); } }
   }, mins * 60000);
 }
 
@@ -371,6 +378,7 @@ function clearLockWallpaper() {
 }
 
 function forgotLockPassword() {
+  if (_lsUpperLocked()) return;
   _lsMigrate();
   var cd = _lsCooldownLeft();
   if (cd > 0) { showToast('🔐 试错太多次，' + cd + ' 秒后再试'); return; }

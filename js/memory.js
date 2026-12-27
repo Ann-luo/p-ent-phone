@@ -9,6 +9,7 @@
 // 辅助状态（提取游标/损坏隔离）用 pent_mem4_ 前缀，避免被当成记忆列表扫描。
 var PMEM_EXTRACT_EVERY = 100;
 var PMEM_CAP = 5000; // 软上限：每话题最多 5000 条，按价值截断（必须记优先）
+var PMEM_TEXT_MAX = 500; // 每条记忆正文硬上限 500 字（2-4 句沉浸细节足够，防单条撑爆）
 // 宫殿存 localStorage（约 5MB 硬顶，多话题共享），条数之外再加字节预算：
 // 单话题序列化超 200 万字符时按价值瘦身截断，防配额爆掉整表写不进去。
 // 落盘时省略默认值字段（读回 normalize 补齐），典型一条约省三成体积。
@@ -153,7 +154,7 @@ function _pmemEvidence(v) {
   var out = [];
   v.slice(0, 5).forEach(function (e) {
     if (!e) return;
-    var text = _pmemStr(typeof e === 'string' ? e : e.text, 160).trim();
+    var text = _pmemStr(typeof e === 'string' ? e : e.text, 240).trim();
     if (!text) return;
     out.push({ text: text, source: _pmemStr(e.source, 40) || '',
       at: _pmemTime(e.at, 0) || 0 });
@@ -164,8 +165,8 @@ function _pmemEvidence(v) {
 function pmemNormalize(ev, now) {
   if (!ev || typeof ev !== 'object') return null;
   now = now || Date.now();
-  var text = _pmemStr(ev.text, 300).trim();
-  if (!text && ev.key != null && ev.value != null) text = _pmemStr(ev.key + '：' + ev.value, 300).trim();
+  var text = _pmemStr(ev.text, PMEM_TEXT_MAX).trim();
+  if (!text && ev.key != null && ev.value != null) text = _pmemStr(ev.key + '：' + ev.value, PMEM_TEXT_MAX).trim();
   if (!text) return null;
   var tc = pmemNormTier(ev);
   var source = _pmemStr(ev.source, 40) || 'chat';
@@ -181,12 +182,12 @@ function pmemNormalize(ev, now) {
     : (ev.intensity != null ? _pmemNum(ev.intensity, inferred.intensity, 0, 1) : inferred.intensity);
   var evidence = _pmemEvidence(ev.evidence);
   if (!evidence.length && ev.evidenceText) {
-    var et = _pmemStr(ev.evidenceText, 160).trim();
+    var et = _pmemStr(ev.evidenceText, 240).trim();
     if (et) evidence = [{ text: et, source: source, at: time }];
   }
   var revisions = [];
   if (Array.isArray(ev.revisions)) ev.revisions.slice(-3).forEach(function (r) {
-    if (r && r.text) revisions.push({ text: _pmemStr(r.text, 300),
+    if (r && r.text) revisions.push({ text: _pmemStr(r.text, PMEM_TEXT_MAX),
       at: _pmemTime(r.at, time, now), source: _pmemStr(r.source, 40) });
   });
   return {
@@ -462,7 +463,7 @@ function _pmemAddToList(list, evRaw, now) {
   }), now);
   if (!incoming) return null;
   if (!incoming.evidence.length && evRaw.evidenceText) {
-    incoming.evidence = [{ text: _pmemStr(evRaw.evidenceText, 160), source: incoming.source, at: now }];
+    incoming.evidence = [{ text: _pmemStr(evRaw.evidenceText, 240), source: incoming.source, at: now }];
   }
   var best = null, bestSim = 0, correctTarget = null, correctSim = 0;
   var inSet = _pmemTokenSet(incoming.text + ' ' + incoming.tags.join(' '));
@@ -547,6 +548,235 @@ function pmemConsolidateUI() {
   }
 }
 
+// ── 可选向量检索（默认关，用户自填 embedding API）──────────────────
+// 思路参考事件化记忆的混合召回，独立实现：本地打分（关键词/重要度/
+// 情感/衰减）始终是底座；开了向量且填了 API 时，再把语义相似度混进来
+// 排序，没填/失败/超时一律降级本地，不阻塞聊天。向量只存本机
+// （int8 量化+base64，按话题隔离），记忆原文只发给用户自己填的接口。
+var PMEM_VEC_KEY = 'pent_memvec_cfg';
+var PMEM_VEC_CANDIDATES = 120;   // 每话题最多给多少条建向量（按本地分挑）
+var PMEM_VEC_BATCH = 48;         // 一次最多补多少条，防一次烧太多
+var _pmemVecSimCache = {};       // conv -> {qh, sims:{id:sim}, at}
+var _pmemVecInflight = {};
+function pmemVecCfg() {
+  var c = null;
+  try { c = JSON.parse(localStorage.getItem(PMEM_VEC_KEY) || 'null'); } catch (e) {}
+  c = (c && typeof c === 'object') ? c : {};
+  return { on: !!c.on, base: _pmemStr(c.base, 300).trim(), key: _pmemStr(c.key, 300).trim(),
+    model: _pmemStr(c.model, 120).trim() || 'text-embedding-3-small' };
+}
+function pmemVecSaveCfg(patch) {
+  var c = pmemVecCfg(); for (var k in patch) c[k] = patch[k];
+  try { localStorage.setItem(PMEM_VEC_KEY, JSON.stringify(c)); } catch (e) {}
+  _pmemVecSimCache = {};
+  return c;
+}
+function pmemVecReady() { var c = pmemVecCfg(); return !!(c.on && c.base && c.key && /^https:\/\//i.test(c.base)); }
+function pmemVecCosine(a, b) {
+  if (!a || !b || a.length !== b.length || !a.length) return 0;
+  var dot = 0, na = 0, nb = 0;
+  for (var i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+  if (!na || !nb) return 0;
+  return dot / (Math.sqrt(na) * Math.sqrt(nb));
+}
+// int8 量化存本机：一千多维向量压到约 2KB/条，相似度误差可忽略。
+function pmemVecQuantize(v) {
+  var max = 0, i;
+  for (i = 0; i < v.length; i++) max = Math.max(max, Math.abs(v[i]));
+  if (!max) max = 1;
+  var bin = '';
+  for (i = 0; i < v.length; i++) {
+    var q = Math.max(-127, Math.min(127, Math.round(v[i] / max * 127)));
+    bin += String.fromCharCode(q & 0xff);
+  }
+  var b64 = (typeof btoa === 'function') ? btoa(bin)
+    : (typeof Buffer !== 'undefined' ? Buffer.from(bin, 'binary').toString('base64') : '');
+  return { s: Math.round(max * 1e6) / 1e6, b: b64 };
+}
+function pmemVecDequantize(q) {
+  if (!q || !q.b || !q.s) return null;
+  var bin;
+  try {
+    bin = (typeof atob === 'function') ? atob(q.b)
+      : (typeof Buffer !== 'undefined' ? Buffer.from(q.b, 'base64').toString('binary') : '');
+  } catch (e) { return null; }
+  if (!bin) return null;
+  var out = new Array(bin.length);
+  for (var i = 0; i < bin.length; i++) {
+    var code = bin.charCodeAt(i); if (code > 127) code -= 256;
+    out[i] = code / 127 * q.s;
+  }
+  return out;
+}
+function _pmemVecStoreKey(conv) { return 'pent_memvec_' + conv; }
+function _pmemVecLoadStore(conv) {
+  try {
+    var s = JSON.parse(localStorage.getItem(_pmemVecStoreKey(conv)) || 'null');
+    if (s && typeof s === 'object' && s.items && typeof s.items === 'object') return s;
+  } catch (e) {}
+  return { model: '', dim: 0, items: {} };
+}
+function _pmemVecSaveStore(conv, store) {
+  try { localStorage.setItem(_pmemVecStoreKey(conv), JSON.stringify(store)); return true; }
+  catch (e) { return false; }
+}
+async function _pmemVecEmbed(texts) {
+  var c = pmemVecCfg();
+  if (!pmemVecReady() || !texts.length) return null;
+  var est = Math.ceil(texts.join('').length / 2) + 10;
+  try { if (typeof phard !== 'undefined' && phard.budgetCheck && phard.budgetCheck(est)) return null; } catch (e) {}
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 8000) : null;
+  try {
+    var resp = await fetch(c.base.replace(/\/+$/, '') + '/embeddings', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + c.key },
+      body: JSON.stringify({ model: c.model, input: texts }),
+      signal: ctrl ? ctrl.signal : undefined
+    });
+    if (!resp.ok) return null;
+    var data = await resp.json();
+    var rows = (data && Array.isArray(data.data)) ? data.data.slice() : [];
+    rows.sort(function (a, b) { return (a.index || 0) - (b.index || 0); });
+    var vecs = rows.map(function (r) {
+      return (r && Array.isArray(r.embedding) && r.embedding.length >= 8 &&
+        r.embedding.every(function (x) { return isFinite(x); })) ? r.embedding : null;
+    });
+    if (vecs.length !== texts.length || vecs.some(function (v) { return !v; })) return null;
+    try { if (typeof phard !== 'undefined' && phard.budgetRecord) phard.budgetRecord(est); } catch (e) {}
+    return vecs;
+  } catch (e) { return null; }
+  finally { if (timer) clearTimeout(timer); }
+}
+// 预热：给候选记忆补向量 + 算当前问题与各条的语义相似度，存进内存缓存
+// 供同步的 pmemRecall 混合排序。失败静默降级，绝不抛错阻塞聊天。
+async function pmemVecWarm(conv, query) {
+  conv = conv || pmemCurrentConv();
+  query = String(query || '').trim().slice(0, 500);
+  if (!pmemVecReady() || !query) return false;
+  var qh = _pmemHash(query);
+  var hit = _pmemVecSimCache[conv];
+  if (hit && hit.qh === qh && Date.now() - hit.at < 600000) return true;
+  if (_pmemVecInflight[conv]) return _pmemVecInflight[conv];
+  var job = (async function () {
+    try {
+      var list = pmemLoad(conv);
+      if (!list.length) return false;
+      var now = Date.now(), q = pmemTokens(query);
+      var cand = list.map(function (ev) { return { ev: ev, s: pmemScore(ev, q, now) }; })
+        .sort(function (a, b) { return b.s - a.s; }).slice(0, PMEM_VEC_CANDIDATES);
+      var cfg = pmemVecCfg();
+      var store = _pmemVecLoadStore(conv);
+      if (store.model !== cfg.model) store = { model: cfg.model, dim: 0, items: {} };
+      var missing = cand.filter(function (x) {
+        var it = store.items[x.ev.id];
+        return !it || it.h !== _pmemHash(x.ev.text);
+      }).slice(0, PMEM_VEC_BATCH);
+      if (missing.length) {
+        var vecs = await _pmemVecEmbed(missing.map(function (x) {
+          return (x.ev.text + ' ' + (x.ev.tags || []).join(' ')).slice(0, 500);
+        }));
+        if (vecs) {
+          missing.forEach(function (x, i) {
+            store.items[x.ev.id] = { h: _pmemHash(x.ev.text), q: pmemVecQuantize(vecs[i]) };
+            store.dim = vecs[i].length;
+          });
+          // 只留候选范围内的，防向量库无限涨
+          var keep = {}; cand.forEach(function (x) { keep[x.ev.id] = 1; });
+          Object.keys(store.items).forEach(function (id) { if (!keep[id]) delete store.items[id]; });
+          _pmemVecSaveStore(conv, store);
+        }
+      }
+      var qv = await _pmemVecEmbed([query]);
+      if (!qv) return false;
+      var sims = {};
+      cand.forEach(function (x) {
+        var it = store.items[x.ev.id];
+        if (!it || it.h !== _pmemHash(x.ev.text)) return;
+        var v = pmemVecDequantize(it.q);
+        if (v && v.length === qv[0].length) sims[x.ev.id] = pmemVecCosine(qv[0], v);
+      });
+      if (!Object.keys(sims).length) return false;
+      _pmemVecSimCache[conv] = { qh: qh, sims: sims, at: Date.now() };
+      return true;
+    } catch (e) { return false; }
+    finally { delete _pmemVecInflight[conv]; }
+  })();
+  _pmemVecInflight[conv] = job;
+  return job;
+}
+function _pmemVecSimsFor(conv, query) {
+  if (!pmemVecReady()) return null;
+  var hit = _pmemVecSimCache[conv];
+  if (hit && hit.qh === _pmemHash(String(query || '').trim().slice(0, 500)) &&
+      Date.now() - hit.at < 600000) return hit.sims;
+  // 没缓存就后台预热（下次生效），本次先本地打分
+  try { pmemVecWarm(conv, query); } catch (e) {}
+  return null;
+}
+// 混合分：本地 .6 + 语义 .4（相似度先归一到 0..1，低于 .2 当不相关）
+function pmemVecHybrid(localScore, sim) {
+  if (sim == null || !isFinite(sim)) return localScore;
+  var norm = Math.max(0, Math.min(1, (sim - 0.2) / 0.6));
+  return localScore * 0.6 + norm * 0.4;
+}
+function pmemVecSettingsHTML() {
+  var c = pmemVecCfg();
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  var inp = function (id, val, ph, type) {
+    return '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph) +
+      '" autocapitalize="off" autocorrect="off" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:13.5px;box-sizing:border-box;margin-bottom:7px">';
+  };
+  var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🧭 记忆向量检索（可选）')
+    : '<div style="font-weight:700;margin:12px 0 8px">🧭 记忆向量检索（可选）</div>';
+  h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
+    '<input type="checkbox" ' + (c.on ? 'checked' : '') + ' onchange="pmemVecToggle(this.checked)" style="width:20px;height:20px;margin-top:2px">' +
+    '<span><b>语义找记忆</b><br><span style="font-size:12.5px;opacity:.78">默认关。关着/没填 API 时用本地打分（关键词+重要度+情感+衰减，免费）。' +
+    '开了并填好下面的 embedding 接口后，找记忆会多一层语义理解（说法不同也能想起来），⚠️ 按你的渠道计费：每条消息约 1 次小调用，' +
+    '新记忆分批建向量；Token 硬预算同样管得住。记忆原文只发给你自己填的接口，向量只存本机。</span></span></label>';
+  h += inp('pmemVecBase', c.base, 'Embedding API Base URL（https），如 https://api.openai.com/v1');
+  h += inp('pmemVecKey', c.key, 'Embedding API Key', 'password');
+  h += inp('pmemVecModel', c.model, 'Embedding 模型，如 text-embedding-3-small');
+  h += '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="pent-btn" style="flex:1" onclick="pmemVecSaveUI()">💾 保存向量设置</button>' +
+    '<button class="pent-btn" style="flex:1" onclick="pmemVecTestUI()">🧪 测试接口</button>' +
+    '<button class="pent-btn" style="flex:1" onclick="pmemVecClearUI()">🧹 清向量缓存</button></div>';
+  return h;
+}
+function pmemVecToggle(on) {
+  pmemVecSaveCfg({ on: !!on });
+  if (typeof showToast === 'function') showToast(on
+    ? (pmemVecReady() ? '🧭 向量检索已开，找记忆多一层语义（按渠道计费）' : '🧭 已开，但还没填好 https 接口/Key，先用本地打分')
+    : '🧭 向量检索已关，回到本地打分（免费）');
+}
+function pmemVecSaveUI() {
+  function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+  pmemVecSaveCfg({ base: v('pmemVecBase'), key: v('pmemVecKey'), model: v('pmemVecModel') || 'text-embedding-3-small' });
+  if (typeof showToast === 'function') showToast(pmemVecReady() || !pmemVecCfg().on
+    ? '💾 向量设置已保存' : '⚠️ 接口地址要 https 开头且填 Key，不然还是本地打分');
+}
+async function pmemVecTestUI() {
+  pmemVecSaveUI();
+  if (!pmemVecCfg().on) pmemVecSaveCfg({ on: true });
+  if (typeof showToast === 'function') showToast('🧪 正在测 embedding 接口…');
+  var vecs = await _pmemVecEmbed(['你好，这是一条测试']);
+  if (typeof showToast === 'function') showToast(vecs
+    ? '✅ 接口通了，向量 ' + vecs[0].length + ' 维，语义找记忆可用'
+    : '❌ 没通：查地址/Key/模型名/余额，先继续本地打分不影响聊天');
+}
+function pmemVecClearUI() {
+  var n = 0;
+  try {
+    var keys = [];
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k && k.indexOf('pent_memvec_') === 0 && k !== PMEM_VEC_KEY) keys.push(k);
+    }
+    keys.forEach(function (k) { localStorage.removeItem(k); n++; });
+  } catch (e) {}
+  _pmemVecSimCache = {};
+  if (typeof showToast === 'function') showToast('🧹 已清 ' + n + ' 个话题的向量缓存，记忆本身没动');
+}
+
 // ── 召回：加权打分，统计只在真正发送时计 ───────────────────────────
 // 权重：相关性 .45 / 重要度 .18 / 鲜活度 .15 / 情感强度 .08 /
 //       召回强化 .07（对数封顶）/ 置信度 .04 / 必须记 .03
@@ -606,16 +836,18 @@ function pmemRecall(conv, query, limit, opts) {
   var list = pmemLoad(conv);
   if (!list.length) return [];
   var now = opts.now || Date.now(), q = pmemTokens(query);
+  var vecSims = opts.vecSims || _pmemVecSimsFor(conv, query);
   var scored = list.map(function (ev) {
     var p = pmemScoreParts(ev, q, now);
-    return { ev: ev, s: p.total, relevance: p.relevance };
+    var sim = vecSims ? vecSims[ev.id] : null;
+    return { ev: ev, s: pmemVecHybrid(p.total, sim), relevance: p.relevance, vecSim: sim };
   }).sort(function (a, b) { return b.s - a.s; });
   var picked = [], coreUsed = 0;
   var _excl = opts.excludeIds || null;
   scored.forEach(function (x) {
     if (_excl && _excl.indexOf(x.ev.id) >= 0) return; // 已由核心档案注入，不重复
     if (picked.length >= (limit || 6)) return;
-    if (q.length && x.relevance <= 0) {
+    if (q.length && x.relevance <= 0 && !(x.vecSim != null && x.vecSim >= 0.35)) {
       // 与当前话题无关的一般不注入；只有核心事实（必须记+高重要度）可少量带上。
       if (!(x.ev.tier === 'must' && (x.ev.importance || 0) >= 9 && coreUsed < 2)) return;
       coreUsed++;
@@ -669,10 +901,21 @@ function pmemRememberCommand(conv, userText) {
   return pmemAdd(conv, {
     text: what, importance: 8, tier: 'must', category: 'explicit',
     source: 'explicit', confidence: 0.95, corrects: corrects,
-    evidenceText: String(userText).trim().slice(0, 160)
+    evidenceText: String(userText).trim().slice(0, 240)
   }) ? 1 : 0;
 }
 
+// 用户自定义必须记关键词/规则（设置→AI 主动记），提炼时一并遵守
+function _pmemCustomMustPrompt() {
+  try {
+    var c = JSON.parse(localStorage.getItem('pent_automem_cfg') || 'null') || {};
+    var out = '';
+    var kws = String(c.keywords || '').split(/[,，、;；\s]+/).filter(function (x) { return x.trim().length >= 2; }).slice(0, 30);
+    if (kws.length) out += '对方自定义必须记：出现「' + kws.join('、') + '」相关内容必须记（tier=must）。';
+    if (String(c.rules || '').trim()) out += '对方自定义记事规则：' + String(c.rules).trim().slice(0, 500);
+    return out;
+  } catch (e) { return ''; }
+}
 // ── 提炼：游标按来源区分（主聊天/短信互不吞块）───────────────────
 // 角色性格（房间=角色）：提炼「看情况」那档时按性格决定留不留。
 function pmemPersonaOf(conv) {
@@ -693,19 +936,20 @@ function pmemExtractPrompt(conv, recent, source) {
     (existing ? '你已经记下的事（不要重复记；如果新对话推翻了其中某条，如搬家/换工作/改名/不再喜欢，' +
       '把新事实记下来并标 "corrects":true）：\n' + existing + '\n' : '') +
     '分两档提炼，只返回纯 JSON 数组（没有值得记的就返回 []），每条格式：' +
-    '{"text":"一句话，第三人称写她/我们","tier":"must或optional","category":"类别",' +
+    '{"text":"2-4句、约100-320字（每条上限500字），第一人称像你自己在心里记的：把过程、转折和感受都记下来，不要只剩结论，如「今天对方先吃了草莓，觉得不好吃，又去吃了芒果；我看得出对方是真不喜欢那个味道，也把这点小挑剔记下了。」称呼按对话里对方自己的说法/设定来，不确定就用对方名字或「对方」，别写死性别；沉浸自然，不要条目式报告腔","tier":"must或optional","category":"类别",' +
     '"importance":1到10,"emotion":"情绪词或空","emotionValence":-1到1的效价（负面为负）,' +
     '"emotionIntensity":0到1的情感强度,"confidence":0到1的置信度,' +
-    '"evidence":"对话里的原话片段（20字内）","tags":["标签"]}\n' +
+    '"evidence":"对话里的原话片段（40字内）","tags":["标签"]}\n' +
     '【必须提炼 tier=must，importance 7-10，最多 8 条】出现就必须记：' +
-    'identity 身份（她是谁、年龄学校工作住哪、家人宠物）；' +
+    'identity 身份（对方是谁、年龄学校工作住哪、家人宠物）；' +
     'preference 偏好与禁忌（喜欢/讨厌/过敏/雷区/习惯）；' +
     'event 重要事件（考试、旅行、生病、纪念日、人生节点）；' +
     'promise 承诺约定（答应过的事、计划、截止日期）；' +
-    'relationship 关系变化（你们关系进展、称呼变化、吵架和好）。\n' +
+    'relationship 关系变化（你们关系进展、称呼变化、吵架和好）；生日/纪念日/重要日期、情绪明显转折（突然开心低落生气）也必须记（category 用 event/emotion，tier=must）。' +
+    _pmemCustomMustPrompt() + '\n' +
     '【看情况提炼 tier=optional，importance 3-6，最多 4 条】' +
     'daily 日常琐事、emotion 一时情绪、meme 梗与玩笑——' +
-    '只有按你的性格会在意、以后聊天接得上的才留，拿不准就不记，宁缺毋滥。\n' +
+    '只有按你的性格会在意、以后聊天接得上的才留，拿不准就不记，宁缺毋滥。记什么、怎么记都按你的人设和口吻来，像你自己偷偷记在心里的2-4句小片段，前因、过程、感受都留一点。\n' +
     '不要寒暄、不要编造对话里没有的。\n\n对话：\n' + recent;
 }
 // 来源判定：显式 opts.source 优先；兼容现有调用——主聊天消息带 id/time，
@@ -805,10 +1049,10 @@ async function pmemMaybeExtract(conv, msgs, opts) {
       if (msgs.length - base < PMEM_EXTRACT_EVERY) break;
       var slice = msgs.slice(base, base + PMEM_EXTRACT_EVERY);
       var recent = slice.map(function (m) {
-        return ((m.role === 'user') ? '她' : '我') + '：' + _pmemStr(m.text, 500);
+        return ((m.role === 'user') ? '对方' : '我') + '：' + _pmemStr(m.text, 500);
       }).join('\n');
       // 提炼限长：100 条长文也不把 prompt 撑爆（硬预算之外再加一道）
-      if (typeof phard !== 'undefined') recent = phard.compressText(recent, 12000);
+      if (typeof phard !== 'undefined') recent = phard.compressText(recent, pctx('extractChars'));
       var parsed = null;
       try {
         var text = await pchatCompletion(
@@ -872,6 +1116,47 @@ async function pmemMaybeExtract(conv, msgs, opts) {
 // under the room). Memory key = pent_mem3_<房间>::<话题>, isolated per topic.
 var _pmemConvSel = '';
 var _pmemQ = '', _pmemFilterCat = '', _pmemFilterSrc = '', _pmemSort = 'time';
+var PMEM_PAGE_SIZE = 30; // 宫殿分页：一次只渲染 30 条，点「加载更多」再展开（防几千条卡死）
+var _pmemView = 'list', _pmemFilterDate = '', _pmemCalMonth = '', _pmemShown = PMEM_PAGE_SIZE;
+function pmemDateKey(ts) {
+  if (!ts) return '';
+  var d = new Date(ts);
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+function _pmemMonthKeyOf(dateKey) { return String(dateKey || '').slice(0, 7); }
+function pmemCalendarCounts(list) {
+  var counts = {};
+  (list || []).forEach(function (e) { var k = pmemDateKey(e && e.time); if (k) counts[k] = (counts[k] || 0) + 1; });
+  return counts;
+}
+function _pmemCalendarHTML(all) {
+  var base = /^\d{4}-(0[1-9]|1[0-2])$/.test(_pmemCalMonth) ? _pmemCalMonth : _pmemMonthKeyOf(_pmemFilterDate || pmemDateKey(Date.now()));
+  _pmemCalMonth = base;
+  var y = +base.slice(0, 4), mo = +base.slice(5, 7);
+  var counts = pmemCalendarCounts(all);
+  var firstDow = new Date(y, mo - 1, 1).getDay();
+  var days = new Date(y, mo, 0).getDate();
+  var h = '<div style="border:1px solid var(--line,rgba(128,128,128,.25));border-radius:14px;padding:10px;margin-bottom:12px">' +
+    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
+    '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'calMonth\',\'-1\')">‹</button>' +
+    '<span style="flex:1;text-align:center;font-weight:700">📅 ' + y + '年' + mo + '月</span>' +
+    '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'calMonth\',\'1\')">›</button>' +
+    (_pmemFilterDate ? '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'date\',\'\')">看全部日期</button>' : '') + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:var(--ink-soft)">' +
+    ['日','一','二','三','四','五','六'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+    '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px">';
+  for (var i = 0; i < firstDow; i++) h += '<span></span>';
+  for (var d = 1; d <= days; d++) {
+    var key = y + '-' + ('0' + mo).slice(-2) + '-' + ('0' + d).slice(-2);
+    var n = counts[key] || 0, sel = _pmemFilterDate === key;
+    h += '<button onclick="pmemUISet(\'date\',\'' + key + '\')" style="border:1px solid ' +
+      (sel ? 'var(--accent,#7a9e7e)' : 'transparent') + ';background:' +
+      (sel ? 'var(--accent,#7a9e7e)' : (n ? 'rgba(122,158,126,.16)' : 'transparent')) +
+      ';color:' + (sel ? '#fff' : 'inherit') + ';border-radius:9px;padding:5px 0 3px;cursor:pointer;font-size:12px;line-height:1.15">' +
+      d + (n ? '<br><span style="font-size:10px;opacity:.85">' + n + '条</span>' : '<br><span style="font-size:10px;opacity:0">·</span>') + '</button>';
+  }
+  return h + '</div><div style="font-size:11px;color:var(--ink-soft);margin-top:7px">点日期只看那天记下的记忆；数字是当天条数。</div></div>';
+}
 function pmemConversations() {
   var out = [], seen = {};
   var ags = (typeof agents !== 'undefined' && Array.isArray(agents)) ? agents : [];
@@ -918,6 +1203,7 @@ function _pmemFmtDateTime(ts) {
 }
 function pmemSelectConv(enc) {
   try { _pmemConvSel = decodeURIComponent(enc); } catch (e) { _pmemConvSel = enc; }
+  _pmemShown = PMEM_PAGE_SIZE;
   prMemoryManager();
 }
 var _pmemQTimer = null;
@@ -928,20 +1214,33 @@ function pmemUISet(field, value, ev) {
     if (ev && ev.isComposing) return;
     clearTimeout(_pmemQTimer);
     _pmemQTimer = setTimeout(function () {
+      _pmemShown = PMEM_PAGE_SIZE;
       prMemoryManager();
       var s = document.getElementById('pmemSearch');
       if (s) { s.focus(); try { s.setSelectionRange(s.value.length, s.value.length); } catch (e) {} }
     }, 220);
     return;
   }
-  else if (field === 'cat') _pmemFilterCat = value;
-  else if (field === 'src') _pmemFilterSrc = value;
-  else if (field === 'sort') _pmemSort = value;
+  else if (field === 'cat') { _pmemFilterCat = value; _pmemShown = PMEM_PAGE_SIZE; }
+  else if (field === 'src') { _pmemFilterSrc = value; _pmemShown = PMEM_PAGE_SIZE; }
+  else if (field === 'sort') { _pmemSort = value; _pmemShown = PMEM_PAGE_SIZE; }
+  else if (field === 'view') { _pmemView = ['list','timeline','calendar'].indexOf(value) >= 0 ? value : 'list'; _pmemShown = PMEM_PAGE_SIZE; }
+  else if (field === 'date') {
+    var _dm = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    _pmemFilterDate = (_dm && pmemDateKey(new Date(+_dm[1], +_dm[2] - 1, +_dm[3]).getTime()) === value) ? value : '';
+    if (_pmemFilterDate) _pmemCalMonth = _pmemMonthKeyOf(_pmemFilterDate);
+    _pmemShown = PMEM_PAGE_SIZE;
+  } else if (field === 'calMonth') {
+    var cur = /^\d{4}-(0[1-9]|1[0-2])$/.test(_pmemCalMonth) ? _pmemCalMonth : _pmemMonthKeyOf(pmemDateKey(Date.now()));
+    var dt = new Date(+cur.slice(0, 4), +cur.slice(5, 7) - 1 + (parseInt(value, 10) || 0), 1);
+    _pmemCalMonth = dt.getFullYear() + '-' + ('0' + (dt.getMonth() + 1)).slice(-2);
+  } else if (field === 'more') _pmemShown += PMEM_PAGE_SIZE;
   prMemoryManager();
 }
 function _pmemFiltered(list, now) {
   var q = _pmemQ.trim().toLowerCase();
   var out = list.filter(function (e) {
+    if (_pmemFilterDate && pmemDateKey(e.time) !== _pmemFilterDate) return false;
     if (_pmemFilterCat && e.category !== _pmemFilterCat && e.tier !== _pmemFilterCat) return false;
     if (_pmemFilterSrc && e.source !== _pmemFilterSrc
         && !(e.sources || []).some(function (s) { return s.source === _pmemFilterSrc; })) return false;
@@ -987,7 +1286,7 @@ function prMemoryManager() {
     '身份/偏好禁忌/重要事件/承诺/关系变化必须记，琐事情绪梗按角色性格看情况记；说「记住……」立即记下。<br>' +
     '每条记忆会随时间慢慢变淡：身份、偏好这类几乎不忘（长期保留），情绪和琐事淡得快；' +
     '「当前强度」就是它现在还记得多牢。聊天时按相关性、重要度、鲜活度、情感强度挑几条想起来，' +
-    '真正发出去的消息用到了才算一次「想起」。相似的记忆可以「整理巩固」合并成一条，来源和次数都会保留。全部存在本机。' +
+    '真正发出去的消息用到了才算一次「想起」。每条记忆会记成2-4句沉浸细节（过程和感受都留一点），单条最多500字。相似的记忆可以「整理巩固」合并成一条，来源和次数都会保留。全部存在本机。列表一次显示30条，可加载更多；还能切时间线/日历视图，按日期筛选。' +
     '</details>';
   if (pmemHasQuarantine(_pmemConvSel)) {
     h += '<div style="font-size:12px;color:#c0392b;margin-bottom:12px">⚠️ 这个话题有一份损坏的旧记忆数据，已隔离保存、不会被覆盖；下面显示的是完好的部分。</div>';
@@ -1012,7 +1311,7 @@ function prMemoryManager() {
   h += '<div style="display:flex;gap:8px;margin:12px 0"><button class="pent-btn" style="flex:1" onclick="pmemExportTopic()">📤 导出本话题</button>' +
     '<button class="pent-btn" style="flex:1" onclick="pmemImportTopic()">📥 导入到本话题</button>' +
     '<button class="pent-btn" style="flex:1" onclick="pmemExportAll()">📦 导出全部</button></div>';
-  h += '<div style="display:flex;gap:8px;margin-bottom:12px"><input id="pmemAddInp" class="pent-inp" style="flex:1" placeholder="手动记一条到这个话题…"><button class="pent-btn" onclick="pmemManualAdd()">记下</button>' +
+  h += '<div style="display:flex;gap:8px;margin-bottom:12px"><input id="pmemAddInp" class="pent-inp" maxlength="500" style="flex:1" placeholder="手动记一条到这个话题…（每条最多500字）"><button class="pent-btn" onclick="pmemManualAdd()">记下</button>' +
     '<button class="pent-btn" onclick="pmemConsolidateUI()" title="把相似的记忆合并成一条">🧩 整理巩固</button></div>';
   // 搜索 / 筛选 / 排序
   var srcs = {};
@@ -1036,9 +1335,25 @@ function prMemoryManager() {
         [['time', '最近记录'], ['importance', '重要度'], ['strength', '当前强度'],
          ['recall', '想起次数'], ['lastRecall', '最近想起'], ['emotion', '情感强度']])
     + '</div>';
+  h += '<div style="display:flex;gap:6px;margin-bottom:12px">' +
+    [['list','📋 列表'],['timeline','🕰️ 时间线'],['calendar','📅 日历']].map(function (v) {
+      return '<button class="pent-btn" style="flex:1;padding:7px 4px;' + (_pmemView === v[0] ? '' : 'opacity:.55') +
+        '" onclick="pmemUISet(\'view\',\'' + v[0] + '\')">' + v[1] + '</button>';
+    }).join('') + '</div>';
+  if (_pmemView === 'calendar') h += _pmemCalendarHTML(all);
+  else if (_pmemFilterDate) h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px">' +
+    '<span style="flex:1">📅 只看 ' + pmEsc(_pmemFilterDate) + ' 记下的记忆</span>' +
+    '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'date\',\'\')">清除日期</button></div>';
   if (!all.length) h += PUI.empty('🏛️', '这个话题还空着', '聊满 100 条会自动提炼，或说「记住……」');
   else if (!list.length) h += PUI.empty('🔍', '没有匹配的记忆', '换个关键词或清掉筛选试试');
-  list.forEach(function (e) {
+  var shownList = list.slice(0, _pmemShown);
+  if (_pmemView === 'timeline') shownList = shownList.slice().sort(function (a, b) { return (b.time || 0) - (a.time || 0); });
+  var _lastDay = '';
+  shownList.forEach(function (e) {
+    if (_pmemView === 'timeline') {
+      var _day = pmemDateKey(e.time);
+      if (_day !== _lastDay) { _lastDay = _day; h += '<div style="font-size:13px;font-weight:700;margin:14px 0 7px">🕰️ ' + pmEsc(_day || '日期未知') + '</div>'; }
+    }
     var strength = Math.round(pmemStrength(e, now) * 100);
     var valenceTxt = e.emotionValence > 0.05 ? '偏积极 +' + e.emotionValence.toFixed(2)
       : (e.emotionValence < -0.05 ? '偏消极 ' + e.emotionValence.toFixed(2) : '中性');
@@ -1070,6 +1385,8 @@ function prMemoryManager() {
       '<span onclick="pmemDelete(\'' + pmEsc(e.id) + '\')" style="cursor:pointer;color:#c0392b;padding:4px">✕</span>',
       { style: 'align-items:flex-start' });
   });
+  if (list.length > shownList.length) h += '<button class="pent-btn" onclick="pmemUISet(\'more\',\'1\')" style="width:100%;margin-top:12px">⬇️ 加载更多（已显示 ' + shownList.length + ' / ' + list.length + ' 条）</button>';
+  else if (list.length > PMEM_PAGE_SIZE) h += '<div style="text-align:center;font-size:12px;color:var(--ink-soft);margin-top:12px">已显示全部 ' + list.length + ' 条</div>';
   if (all.length) h += '<button class="pent-btn" onclick="pmemClearAll()" style="width:100%;margin-top:14px;background:transparent;color:#c0392b;box-shadow:none;border:1px solid rgba(192,57,43,.4)">🗑️ 清空这个话题的记忆</button>';
   el.style.overflow = 'auto'; PUI.setHTML(el, h, 'memory');
 }
@@ -1077,7 +1394,7 @@ function pmemManualAdd() {
   var inp = document.getElementById('pmemAddInp');
   if (!inp || !inp.value.trim()) return;
   var ok = pmemAdd(_pmemConvSel || pmemCurrentConv(),
-    { text: inp.value.trim(), importance: 7, tier: 'must', category: 'explicit', source: 'manual', confidence: 0.95 });
+    { text: inp.value.trim().slice(0, PMEM_TEXT_MAX), importance: 7, tier: 'must', category: 'explicit', source: 'manual', confidence: 0.95 });
   prMemoryManager();
   if (typeof pnotify === 'function') {
     pnotify(ok ? { title: '🏛️ 已记下', icon: '✅' }

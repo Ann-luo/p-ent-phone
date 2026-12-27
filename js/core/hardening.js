@@ -2,7 +2,7 @@
 // 纯逻辑尽量无 DOM 依赖，tests/smoke.js 可在 Node 里直接加载验证。
 (function (global) {
   'use strict';
-  var APP_VERSION = '3.4.9';
+  var APP_VERSION = '3.5.11';
   var BACKUP_SCHEMA = 3;
 
   function lsGet(key) {
@@ -100,6 +100,56 @@
     return u;
   }
 
+
+  // ── 各互动处上下文上限（用户可调，自己决定 token 花多少）──────────
+  // 默认值 = 原硬编码上限；条数类填 0 = 不带该上下文；字数类有下限防填坏。
+  var CTX_DEFAULTS = {
+    chatMsgs: 50,      // 聊天带最近消息条数
+    coreMem: 40,       // 核心档案注入条数
+    moments: 8,        // 聊天提示带朋友圈条数
+    diary: 3,          // 聊天提示带日记篇数
+    forumPosts: 5,     // 聊天提示带论坛帖数
+    forumReplies: 8,   // 论坛回帖带已有回复条数
+    smsMsgs: 30,       // 短信上下文条数
+    groupHist: 8,      // 群聊带历史条数
+    groupMemMsgs: 6,   // 聊天带群聊动态条数
+    callHist: 16,      // 通话带历史条数
+    callSummaries: 3,  // 聊天带最近通话摘要通数
+    momentsGen: 6,     // 生成朋友圈参考聊天条数
+    diaryGen: 40,      // 写日记参考聊天条数
+    checkChars: 6000,  // 查手机拼装字数上限
+    extractChars: 12000 // 记忆提炼拼装字数上限
+  };
+  var CTX_RANGES = {
+    chatMsgs: [0, 500], coreMem: [0, 200], moments: [0, 50], diary: [0, 20],
+    forumPosts: [0, 30], forumReplies: [0, 50], smsMsgs: [0, 200],
+    groupHist: [0, 100], groupMemMsgs: [0, 50], callHist: [0, 100], callSummaries: [0, 10],
+    momentsGen: [0, 50], diaryGen: [0, 200],
+    checkChars: [500, 60000], extractChars: [1000, 60000]
+  };
+  function ctxCfg() {
+    var c = lsGet('pent_ctx_cfg') || {}, out = {};
+    Object.keys(CTX_DEFAULTS).forEach(function (k) {
+      var v = parseInt(c[k], 10);
+      if (!isFinite(v)) v = CTX_DEFAULTS[k];
+      var r = CTX_RANGES[k];
+      out[k] = Math.max(r[0], Math.min(r[1], v));
+    });
+    return out;
+  }
+  function setCtxCfg(patch) {
+    var c = Object.assign(ctxCfg(), patch || {});
+    lsSet('pent_ctx_cfg', c);
+    return ctxCfg();
+  }
+  // 取尾部 n 条；n<=0 返回空（slice(-0) 会返回全部，是坑）
+  function ptail(arr, n) {
+    arr = Array.isArray(arr) ? arr : [];
+    n = parseInt(n, 10);
+    if (!isFinite(n) || n <= 0) return [];
+    return arr.slice(-n);
+  }
+
   // ── 上下文压缩 ────────────────────────────────────────────────
   // 超过 cap 字符：保留 system + 最近消息，中间抽取式摘要成一条 system 备注；
   // 单条超长消息保留头尾。永不改原数组。
@@ -176,6 +226,7 @@
     // 迁移清洗：AI 小手机密码任何版本都不许随备份进来
     Object.keys(data.ls).forEach(function (k) {
       if (k.indexOf('pent_aiphone_lock_') === 0) { delete data.ls[k]; notes.push('已剥离 AI 小手机密码键'); }
+      if (k.indexOf('pent_memvec_') === 0 && k !== 'pent_memvec_cfg') { delete data.ls[k]; notes.push('已剥离向量缓存（可重建）'); }
     });
     Object.keys(data.idb).forEach(function (k) {
       var val = data.idb[k];
@@ -212,10 +263,21 @@
     usage: usage, estTokens: estTokens, msgsTokens: msgsTokens,
     budgetCheck: budgetCheck, budgetRecord: budgetRecord, budgetAddOutput: budgetAddOutput,
     compressText: compressText, compressMessages: compressMessages,
+    ctxCfg: ctxCfg, setCtxCfg: setCtxCfg, CTX_DEFAULTS: CTX_DEFAULTS, ptail: ptail,
     checksum: checksum, backupChecksum: backupChecksum,
     migrateBackup: migrateBackup, stampBackup: stampBackup
   };
   // 设置页内联 handler 用
+  global.pctx = function (key) { return ctxCfg()[key]; };
+  global.ptail = ptail;
+  global.phardSetCtx = function (key, val) {
+    var patch = {}; patch[key] = parseInt(val, 10);
+    var c = setCtxCfg(patch);
+    if (typeof invalidatePromptCache === 'function') invalidatePromptCache();
+    if (typeof psmsUpdateAllContext === 'function') psmsUpdateAllContext();
+    if (typeof showToast === 'function') showToast('🎚️ 上下文上限已保存：' + key + ' = ' + c[key] + '（默认 ' + CTX_DEFAULTS[key] + '）');
+    return c[key];
+  };
   global.phardSetBudget = function (key, val) {
     var patch = {}; patch[key] = parseInt(val, 10) || 0;
     setBudgetCfg(patch);

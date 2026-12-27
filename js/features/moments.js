@@ -35,7 +35,7 @@ function renderMoments() {
 
   const container = document.getElementById('momentsList');
   var _mq = (window._momentsQuery || '').trim().toLowerCase();
-  var _searchHtml = '<div style="padding:8px 12px"><input id="momentsSearch" placeholder="🔍 搜朋友圈…" value="' + pEscAll(window._momentsQuery || '') + '" oninput="window._momentsQuery=this.value;window._momentsShown=30;renderMoments()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
+  var _searchHtml = '<div style="padding:8px 12px 0;display:flex;gap:6px"><button class="pent-btn" style="flex:1" onclick="pgroupOpen()">👥 群聊</button></div><div style="padding:8px 12px"><input id="momentsSearch" placeholder="🔍 搜朋友圈…" value="' + pEscAll(window._momentsQuery || '') + '" oninput="window._momentsQuery=this.value;window._momentsShown=30;renderMoments()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
   var _hadFocus = document.activeElement && document.activeElement.id === 'momentsSearch';
   var _sel = _hadFocus ? document.activeElement.selectionStart : null;
   if (!moments.length && !_mq) {
@@ -82,6 +82,8 @@ function renderMoments() {
               ${liked ? '❤️' : '🤍'} ${likeCount || ''}
             </span>
             <span class="m-reply-btn" onclick="toggleComment(${pJsArg(m.id)})">💬 ${comments.length || ''}</span>
+            <span class="m-reply-btn" onclick="pmomentBanter(${pJsArg(m.id)})" title="本地互怼，免费">🔥互怼</span>
+            <span class="m-reply-btn" onclick="pmomentBanterAI(${pJsArg(m.id)})" title="模型互怼，烧一点API">✨模型怼</span>
             <span class="m-del-btn" onclick="deleteMoment(${pJsArg(m.id)})">🗑️</span>
           </div>`;
 
@@ -360,7 +362,7 @@ function autoPostMoment() {
   const capAid = activeAgentId;
 
   // Build a short context from recent chat
-  const recentMessages = messages.slice(-6).filter(function(m) { return m.type !== 'gift_sent' && m.type !== 'gift_received'; }).map(m =>
+  const recentMessages = ptail(messages, pctx('momentsGen')).filter(function(m) { return m.type !== 'gift_sent' && m.type !== 'gift_received'; }).map(m =>
     (m.role === 'user' ? '她' : '你') + '：' + (m.text || (m.type === 'red_packet' ? '[红包]' : ''))
   ).join('\n');
 

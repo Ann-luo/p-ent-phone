@@ -102,14 +102,13 @@ function renderPageChat() {
   presetMsgWindow(); // 打开/回到聊天默认看最新内容（滚到底），不留在最早/历史位置
   try { if (typeof updateAvatars === 'function') updateAvatars(); } catch (e) {}
   try { if (typeof updateCharacterStatus === 'function') updateCharacterStatus(); } catch (e) {}
-  setTimeout(function () {
-    try { renderMessages(true); }
-    catch (e) {
-      var c = document.getElementById('messages');
-      if (c) c.innerHTML = '<div style="text-align:center;padding:24px 16px;color:#999;font-size:13px;">聊天记录加载失败，点底部「微信」再试一次<br><button onclick="renderMessages(true)" style="margin-top:10px;padding:8px 18px;border:none;border-radius:16px;background:var(--wechat-green,#07c160);color:#fff;cursor:pointer;">重新加载</button></div>';
-      phealChatPage('chat');
-    }
-  }, 50);
+  // 同步渲染最新窗口：旧写法延时 50ms，期间会先露出上次停留的最早/历史位置
+  try { renderMessages(true, { latest: true }); }
+  catch (e) {
+    var c = document.getElementById('messages');
+    if (c) c.innerHTML = '<div style="text-align:center;padding:24px 16px;color:#999;font-size:13px;">聊天记录加载失败，点底部「微信」再试一次<br><button onclick="renderPageChat()" style="margin-top:10px;padding:8px 18px;border:none;border-radius:16px;background:var(--wechat-green,#07c160);color:#fff;cursor:pointer;">重新加载</button></div>';
+    phealChatPage('chat');
+  }
   try { if (typeof renderQuickReplies === 'function') renderQuickReplies(); } catch (e) {}
 }
 
@@ -211,6 +210,9 @@ function _winAttach(container) {
   }, { passive: true });
   container.addEventListener('scroll', function () {
     if (Date.now() < _winSuppressScrollUntil) return;
+    // 聊天页隐藏时 scrollTop 会被浏览器归零，不能误判成「滑到顶部」去加载更早消息
+    var page = document.getElementById('pageChat');
+    if (!container.clientHeight || (page && !page.classList.contains('active'))) return;
     var total = Array.isArray(messages) ? messages.length : 0;
     var distBottom = container.scrollHeight - container.scrollTop - container.clientHeight;
     _winFollow = distBottom < 240 && _winEnd >= total;
@@ -253,17 +255,20 @@ function pjumpToMessage(idx) {
 }
 
 function _winPinBottom(container) {
-  // 打开聊天默认最新：立即 + 下一帧 + 延时复钉（字体/气泡高度变化后仍在底部）
-  _winSuppressScrollUntil = Date.now() + 450;
-  container.scrollTop = container.scrollHeight;
-  requestAnimationFrame(function () { container.scrollTop = container.scrollHeight; });
-  setTimeout(function () {
+  // 打开聊天默认最新：立即 + 下一帧 + 两次延时复钉。App 刚显示/字体气泡
+  // 高度变化时 scrollHeight 会变，只钉一次容易停在半路甚至顶部。
+  function pin() {
     if (!_winFollow) return;
     var page = document.getElementById('pageChat');
-    if (page && !page.classList.contains('active')) return;
-    _winSuppressScrollUntil = Date.now() + 200;
+    if (!container.clientHeight || (page && !page.classList.contains('active'))) return;
+    _winSuppressScrollUntil = Date.now() + 220;
     container.scrollTop = container.scrollHeight;
-  }, 160);
+  }
+  _winSuppressScrollUntil = Date.now() + 520;
+  container.scrollTop = container.scrollHeight;
+  requestAnimationFrame(pin);
+  setTimeout(pin, 90);
+  setTimeout(pin, 280);
 }
 function renderMessages(scrollToBottom = true, opts) {
   opts = opts || {};
@@ -288,7 +293,10 @@ function renderMessages(scrollToBottom = true, opts) {
   var topic = _winTopicKey();
   var topicChanged = topic !== _winTopic;
   if (topicChanged) { _winTopic = topic; _winStart = null; _winEnd = null; _winFollow = true; }
-  if (_winStart == null || _winEnd == null || total === 0) {
+  if (opts.latest) {
+    // 打开聊天：窗口尾部强制对齐最新一条，不沿用上次翻历史的窗口
+    _winEnd = total; _winStart = Math.max(0, total - RENDER_LIMIT); _winFollow = true;
+  } else if (_winStart == null || _winEnd == null || total === 0) {
     _winEnd = total; _winStart = Math.max(0, total - RENDER_LIMIT); _winFollow = true;
   } else if (total > _winEnd && _winFollow && scrollToBottom !== false) {
     var size = Math.max(RENDER_LIMIT, _winEnd - _winStart);
@@ -407,7 +415,7 @@ function renderMessages(scrollToBottom = true, opts) {
     var anchorRow = container.querySelector('.msg-row[data-msg-id="' + anchorId + '"]');
     if (anchorRow) container.scrollTop = anchorRow.offsetTop - anchorOffset;
     else container.scrollTop = prevTop;
-  } else if (scrollToBottom && (topicChanged || distBottom < 240 || _winFollow)) {
+  } else if (scrollToBottom && (opts.latest || topicChanged || distBottom < 240 || _winFollow)) {
     _winFollow = true;
     _winPinBottom(container);
   } else {

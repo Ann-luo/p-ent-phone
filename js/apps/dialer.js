@@ -9,6 +9,7 @@ function prDialer(){
     +'<span style="width:60px;text-align:center"></span>'
     +'<div onclick="pdcall()" style="width:60px;height:60px;border-radius:50%;background:#34c759;line-height:60px;font-size:28px;cursor:pointer;text-align:center">📞</div>'
     +'<div onclick="pdback()" style="width:60px;text-align:center;font-size:24px;cursor:pointer;color:var(--ink-soft)">⌫</div></div>';
+  h+='<div style="display:flex;gap:8px;margin-top:18px"><button class="pent-btn" style="flex:1;padding:12px" onclick="pcallStart(\'voice\')">📞 和它语音通话</button><button class="pent-btn" style="flex:1;padding:12px" onclick="pcallStart(\'video\')">📹 和它视频通话</button></div><div style="font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center">模拟通话，不真拨号</div>';
   if(hist.length){
     h+='<div style="margin-top:20px;font-size:14px;font-weight:600">🕘 通话记录</div>';
     hist.slice(0,20).forEach(function(c,i){

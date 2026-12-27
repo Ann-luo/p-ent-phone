@@ -153,8 +153,9 @@
       old.style.cssText = 'position:fixed;inset:0;z-index:5;pointer-events:none;transition:background 1.2s';
       document.body.appendChild(old);
     }
-    old.style.background = 'linear-gradient(180deg,' + t.tint + ',transparent 55%)';
-    old.title = t.icon + ' ' + t.name;
+    if (old._pmoodTier !== t.name) { old._pmoodTier = t.name; // 档位没变不重绘
+      old.style.background = 'linear-gradient(180deg,' + t.tint + ',transparent 55%)';
+      old.title = t.icon + ' ' + t.name; }
   }
 
   // ── 3. 双人小游戏：猜拳 + 五子棋（9×9 本地算法），输了贴纸条 ──────

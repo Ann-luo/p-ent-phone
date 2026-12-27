@@ -43,9 +43,9 @@ function buildSystemPrompt() {
   if (mem.food) memoryFacts.push('她爱吃' + mem.food);
   if (mem.days) memoryFacts.push('你们认识' + mem.days + '了');
 
-  var otherMemories = memoryStore.filter(function(m) {
+  var otherMemories = ptail(memoryStore.filter(function(m) {
     return m.key !== '名字' && m.key !== '爱好' && m.key !== '喜欢吃的';
-  }).slice(-40); // 核心档案注入上限，其余靠宫殿按相关性召回
+  }), pctx('coreMem')); // 核心档案注入上限（设置可调，0=不带），其余靠宫殿按相关性召回
   for (var i = 0; i < otherMemories.length; i++) {
     memoryFacts.push(otherMemories[i].key + '：' + otherMemories[i].value);
   }
@@ -79,8 +79,8 @@ function buildSystemPrompt() {
   if (personaExtra) prompt += '\n\n额外设定：' + personaExtra;
 
   // ── Recent moments context ──────────────────────────────────────
-  if (moments.length > 0) {
-    var recentMoments = moments.slice(-8).reverse();
+  if (moments.length > 0 && pctx('moments') > 0) {
+    var recentMoments = ptail(moments, pctx('moments')).reverse();
     prompt += '\n\n最近的朋友圈动态（你可以在聊天里自然提到）：';
     for (var j = 0; j < recentMoments.length; j++) {
       var m = recentMoments[j];
@@ -108,8 +108,8 @@ function buildSystemPrompt() {
   prompt += '\n\n【沉默的权利】如果你心情很差 / 很累 / 不想说话 / 被气到了，可以只回「[SILENT]」表示不想聊。回了 [SILENT] 就不要再接任何其他文字。今天你这个状态：' + silenceChance + '。如果心情还行就别用。';
 
   // ── Recent diary context ────────────────────────────────────────
-  if (diaryEntries.length > 0) {
-    var recentDiaryCtx = diaryEntries.slice(-3);
+  if (diaryEntries.length > 0 && pctx('diary') > 0) {
+    var recentDiaryCtx = ptail(diaryEntries, pctx('diary'));
     prompt += '\n\n【你的日记（最近）】';
     for (var di = 0; di < recentDiaryCtx.length; di++) {
       var dc = recentDiaryCtx[di];
@@ -161,7 +161,7 @@ function buildSystemPrompt() {
     if (typeof _pforumCache !== 'undefined' && _pforumCache.length) {
       var _fp = _pforumCache.filter(function (x) {
         return !x.roomId || x.roomId === activeRoomId;
-      }).slice(-5);
+      }); _fp = ptail(_fp, pctx('forumPosts'));
       if (_fp.length) {
         prompt += '\n\n【论坛近况（本话题）】';
         _fp.forEach(function (x) {
@@ -408,10 +408,11 @@ async function callDeepSeek(userText, onChunk, opts) {
   var fullText = '';
   var myAbort = null;
   try {
+    try { if (typeof pmemVecWarm === 'function') await pmemVecWarm(pmemConv(agent.id, activeRoomId), userText); } catch (e) {}
     const systemPrompt = buildSystemPrompt();
-    var ctxMsgs = messages.slice(-80).filter(function (m) {
+    var ctxMsgs = messages.slice(-Math.max(80, pctx('chatMsgs') * 2)).filter(function (m) {
       return !exclude[m.id] && _msgInContext(m);
-    }).slice(-50);
+    }); ctxMsgs = ptail(ctxMsgs, pctx('chatMsgs'));
     // 本次 userText 随后会单独追加：历史里若已含同一条（send 先 push 再调用），
     // 去掉尾部那条，避免模型看到用户连说两遍。excludeIds 已覆盖主路径，
     // 这里兜住贴纸/礼物等旧调用方。

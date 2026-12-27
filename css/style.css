@@ -515,7 +515,8 @@
       border-radius: 12px;
       box-shadow: 0 2px 16px rgba(0,0,0,.15);
       z-index: 30;
-      overflow: hidden;
+      overflow-y: auto;
+      max-height: min(70vh, 520px);
     }
     .plus-menu.show { display: block; }
     .plus-menu .pm-item {
