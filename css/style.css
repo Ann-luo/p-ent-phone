@@ -2777,7 +2777,8 @@ img,video{max-width:100%}
 /* 子 App 内部：覆盖旧深色内联样式，统一奶油米白 */
 .pent-app .pa-body{color:var(--ink)}
 .pent-app .pa-body [style*="color:#fff"]:not(button),.pent-app .pa-body [style*="color: #fff"]:not(button){color:var(--ink)!important}
-.pent-app .pa-body [style*="color:#999"],.pent-app .pa-body [style*="color:#888"],.pent-app .pa-body [style*="color:#aaa"],.pent-app .pa-body [style*="color:#bbb"],.pent-app .pa-body [style*="color:#ccc"]{color:var(--ink-soft)!important}
+.pent-app .pa-body [style*="color:#999"],.pent-app .pa-body [style*="color:#888"],.pent-app .pa-body [style*="color:#aaa"],.pent-app .pa-body [style*="color:#bbb"],.pent-app .pa-body [style*="color:#ccc"],.pent-app .pa-body [style*="color:#666"],.pent-app .pa-body [style*="color:#777"]{color:var(--ink-soft)!important}
+.pent-app .pa-body [style*="color:#ddd"],.pent-app .pa-body [style*="color:#eee"],.pent-app .pa-body [style*="color: #ddd"],.pent-app .pa-body [style*="color: #eee"]{color:var(--ink)!important}
 .pent-app .pa-body [style*="background:rgba(255,255,255"],.pent-app .pa-body [style*="background: rgba(255,255,255"]{background:var(--cream-tile)!important}
 .pent-app .pa-body [style*="border-bottom:1px solid rgba(255,255,255"],.pent-app .pa-body [style*="border:1px solid rgba(255,255,255"]{border-color:var(--border-color)!important}
 .pent-app .pa-body input,.pent-app .pa-body textarea,.pent-app .pa-body select{

@@ -4,7 +4,7 @@
 
 给 AI 聊天加一整台手机：锁屏、多页桌面、20+ 个 App、7 个小游戏、AI 论坛、短信、记忆宫殿、像素小屋。点 Phone 图标进入完整 AI 聊天；每个「房间 → 话题」是一个独立世界，同位体互不串话。
 
-**v3.3.15**（versionCode 28）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
+**v3.3.16**（versionCode 29）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
 
 > [!WARNING]
 > **使用前请先读 [《免责声明与使用协议》](DISCLAIMER.md)。**

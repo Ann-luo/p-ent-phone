@@ -530,7 +530,7 @@ async function prMessages() {
   el.style.overflow = '';
   _psmsView = 'list'; _psmsAgentId = null; _psmsRoomId = null;
   var h = '<div style="padding:8px 12px;display:flex;align-items:center;gap:8px">' +
-    '<span style="font-size:20px;font-weight:600;color:#fff;flex:1">💬 短信</span>' +
+    '<span style="font-size:20px;font-weight:600;color:var(--ink);flex:1">💬 短信</span>' +
     '<span onclick="psmsNewChat()" style="font-size:22px;cursor:pointer">➕</span>' +
     '<span onclick="psmsOpenSettings()" style="font-size:18px;cursor:pointer;opacity:.6;margin-left:4px">⚙</span></div>';
   var list = (agents || []), hasAny = false;
@@ -550,17 +550,17 @@ async function prMessages() {
       h += '<div class="list-item" data-psms-open="' + psmsEsc(ag.id) + '|' + psmsEsc(rm.id) +
         '" style="display:flex;align-items:center;gap:12px;cursor:pointer">' +
         '<span style="font-size:28px">' + pavatarHTML(pagentAvatar(ag.id), '🤖', 24) + '</span>' +
-        '<div style="flex:1;min-width:0"><div style="font-size:15px;color:#fff">' +
+        '<div style="flex:1;min-width:0"><div style="font-size:15px;color:var(--ink)">' +
         psmsEsc(ag.name) + (rms.length > 1 ? ' · ' + psmsEsc(rm.name) : '') + '</div>' +
-        '<div style="font-size:12px;color:#888;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+        '<div style="font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
         psmsEsc(prev) + '</div></div>' +
-        '<div style="text-align:right"><div style="font-size:10px;color:#666">' +
+        '<div style="text-align:right"><div style="font-size:10px;color:var(--ink-soft)">' +
         new Date(last.time).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
         (un ? '<span class="psms-unread">' + un + '</span>' : '') + '</div></div>';
     }
   }
   if (!hasAny) {
-    h += '<div style="color:#888;text-align:center;padding:40px">💬<br>点击 ➕ 新建对话<br>' +
+    h += '<div style="color:var(--ink-soft);text-align:center;padding:40px">💬<br>点击 ➕ 新建对话<br>' +
       '<span style="font-size:12px">选择智能体和房间开始短信聊天</span></div>';
   }
   if (seq !== _psmsViewSeq) return;
@@ -578,11 +578,11 @@ async function psmsNewChat() {
   _psmsView = 'new';
   var el = document.getElementById('paMessagesB');
   var list = (agents || []);
-  var h = '<div style="padding:12px"><div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:12px">新建短信对话</div>';
+  var h = '<div style="padding:12px"><div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:12px">新建短信对话</div>';
   for (var i = 0; i < list.length; i++) {
     var ag = list[i];
     var rms = rooms && rooms[ag.id] ? rooms[ag.id] : [{ id: 'default', name: '日常' }];
-    h += '<div style="margin-bottom:8px"><div style="font-size:14px;color:#aaa;margin-bottom:4px">' +
+    h += '<div style="margin-bottom:8px"><div style="font-size:14px;color:var(--ink-soft);margin-bottom:4px">' +
       pavatarHTML(pagentAvatar(ag.id), '🤖', 24) + ' ' + psmsEsc(ag.name) + '</div>';
     for (var j = 0; j < rms.length; j++) {
       h += '<div class="list-item" data-psms-open="' + psmsEsc(ag.id) + '|' + psmsEsc(rms[j].id) +
@@ -615,14 +615,14 @@ async function psmsOpenChat(aid, rid, keepOffset) {
   _psmsHasMore = msgs.length > _psmsOffset;
   var show = msgs.slice(Math.max(0, msgs.length - _psmsOffset));
   var h = '<div style="display:flex;flex-direction:column;height:100%">';
-  h += '<div style="display:flex;align-items:center;padding:8px 12px;gap:8px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0">' +
+  h += '<div style="display:flex;align-items:center;padding:8px 12px;gap:8px;border-bottom:1px solid var(--line);flex-shrink:0">' +
     '<span onclick="prMessages()" style="cursor:pointer;font-size:22px">‹</span>' +
     '<span style="font-size:28px">' + pavatarHTML(pagentAvatar(ag.id), '🤖', 24) + '</span>' +
-    '<div style="flex:1"><div style="font-size:15px;color:#fff">' + psmsEsc(ag.name) + '</div>' +
-    '<div style="font-size:11px;color:#888">' + psmsEsc(rn) + '</div></div></div>';
+    '<div style="flex:1"><div style="font-size:15px;color:var(--ink)">' + psmsEsc(ag.name) + '</div>' +
+    '<div style="font-size:11px;color:var(--ink-soft)">' + psmsEsc(rn) + '</div></div></div>';
   if (_psmsHasMore) {
     h += '<div style="text-align:center;padding:6px;flex-shrink:0">' +
-      '<span onclick="psmsLoadMore()" style="color:#007aff;cursor:pointer;font-size:12px">▲ 加载更早的消息</span></div>';
+      '<span onclick="psmsLoadMore()" style="color:var(--accent);cursor:pointer;font-size:12px">▲ 加载更早的消息</span></div>';
   }
   h += '<div id="psmsList" style="flex:1;overflow-y:auto;padding:8px;-webkit-overflow-scrolling:touch">';
   var lastDay = '';
@@ -633,19 +633,19 @@ async function psmsOpenChat(aid, rid, keepOffset) {
     if (day !== lastDay) { lastDay = day; h += '<div class="psms-date">' + psmsEsc(day) + '</div>'; }
     h += '<div style="display:flex;flex-direction:column;align-items:' + (isAI ? 'flex-start' : 'flex-end') +
       ';margin:4px 0" data-psms-del="' + psmsEsc(m.id || '') + '">';
-    if (isAI) h += '<span style="font-size:10px;color:#888;margin-left:8px">' + psmsEsc(ag.name) + '</span>';
+    if (isAI) h += '<span style="font-size:10px;color:var(--ink-soft);margin-left:8px">' + psmsEsc(ag.name) + '</span>';
     h += '<div style="max-width:75%;padding:8px 12px;border-radius:' +
       (isAI ? '2px 12px 12px 12px' : '12px 2px 12px 12px') + ';background:' +
-      (isAI ? 'rgba(255,255,255,.12)' : '#34c759') + ';color:' + (isAI ? '#ddd' : '#000') +
+      (isAI ? 'var(--bubble-other)' : 'var(--bubble-self)') + ';color:var(--ink);border:1px solid var(--line)' +
       ';font-size:14px;word-break:break-word">' + psmsEsc(m.text).replace(/\n/g, '<br>') + '</div>';
-    h += '<span style="font-size:9px;color:#666;margin-top:1px">' +
+    h += '<span style="font-size:9px;color:var(--ink-soft);margin-top:1px">' +
       new Date(m.time).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) +
       (!isAI ? ' <span class="psms-read">' +
         (msgs.slice(realIdx + 1).some(function (x) { return x.role === 'ai'; }) ? '已读' : '未读') +
         '</span>' : '') + '</span></div>';
   }
   h += '</div>';
-  h += '<div style="display:flex;gap:8px;padding:8px;padding-bottom:50px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0">' +
+  h += '<div style="display:flex;gap:8px;padding:8px;padding-bottom:50px;border-top:1px solid var(--line);flex-shrink:0">' +
     '<input id="psmsInp" class="pent-inp" style="flex:1" placeholder="输入短信…" onkeydown="if(event.key===\'Enter\')psmsSendMsg()">' +
     '<button class="pent-btn" onclick="psmsSendMsg()">发送</button></div></div>';
   el.innerHTML = h;
@@ -1066,7 +1066,7 @@ if(typeof papplyTheme==='function'){try{papplyTheme()}catch(e){}}; /* theme vars
 // ===== STANDALONE GAMES =====
 var PGAMES=[{id:"pgame_2048",icon:"🔢",name:"2048",desc:"滑动合并数字，凑出2048"},{id:"pgame_gomoku",icon:"⚫",name:"五子棋",desc:"15路棋盘，对战AI"},{id:"pgame_guess",icon:"🎯",name:"猜数字",desc:"1-100之间猜"},{id:"pgame_rps",icon:"✊",name:"石头剪刀布",desc:"三局两胜vs AI"},{id:"pgame_bj",icon:"🃏",name:"21点",desc:"经典扑克"},{id:"pgame_snake",icon:"🐍",name:"贪吃蛇",desc:"控制蛇吃食物，越长越快"},{id:"pgame_minesweeper",icon:"💣",name:"扫雷",desc:"避开地雷，翻开所有格子"}];
 function popenGame(gid){try{if(gid==="pgame_2048")pgame2048();else if(gid==="pgame_gomoku")pgamegomoku();else if(gid==="pgame_guess")pgameguess();else if(gid==="pgame_rps")pgamerps();else if(gid==="pgame_bj")pgamebj();else if(gid==="pgame_snake")pgamesnake();else if(gid==="pgame_minesweeper")pgameminesweeper()}catch(e){pnotify({title:'游戏打开失败',text:e.message,icon:'⚠️'})}}
-function prGames(){var el=document.getElementById("paGamesB");var rem=[];try{rem=JSON.parse(PStore.ls.getRaw("pent_removed")||"[]")}catch(e){}var h="<div style=padding:12px;color:#fff;font-size:15px;text-align:center;margin-bottom:8px>已安装的小游戏</div>";var inst=PGAMES.filter(function(g){return rem.indexOf(g.id)<0});if(inst.length===0){h+="<div style=color:#888;text-align:center;padding:40px>🎮<br>还没有安装游戏<br><span style=font-size:12px>去商店下载吧</span></div>"}else{for(var i=0;i<inst.length;i++){var g=inst[i];h+="<div class=list-item style=display:flex;align-items:center;gap:12px;cursor:pointer><span style=font-size:28px>"+g.icon+"</span><div style=flex:1><div style=font-size:15px;color:#fff>"+g.name+"</div><div style=font-size:12px;color:#888>"+g.desc+"</div></div><span style=color:#007aff>▶ 开始</span></div>"}}PUI.setHTML(el,h,'games');var items=el.querySelectorAll(".list-item");for(var j=0;j<items.length;j++){(function(gid){items[j].onclick=function(){popenGame(gid)}})(inst[j].id)}}
+function prGames(){var el=document.getElementById("paGamesB");var rem=[];try{rem=JSON.parse(PStore.ls.getRaw("pent_removed")||"[]")}catch(e){}var h="<div style=padding:12px;color:#fff;font-size:15px;text-align:center;margin-bottom:8px>已安装的小游戏</div>";var inst=PGAMES.filter(function(g){return rem.indexOf(g.id)<0});if(inst.length===0){h+="<div style=color:#888;text-align:center;padding:40px>🎮<br>还没有安装游戏<br><span style=font-size:12px>去商店下载吧</span></div>"}else{for(var i=0;i<inst.length;i++){var g=inst[i];h+="<div class=list-item style=display:flex;align-items:center;gap:12px;cursor:pointer><span style=font-size:28px>"+g.icon+"</span><div style=flex:1><div style=font-size:15px;color:#fff>"+g.name+"</div><div style=font-size:12px;color:#888>"+g.desc+"</div></div><span style=color:var(--accent)>▶ 开始</span></div>"}}PUI.setHTML(el,h,'games');var items=el.querySelectorAll(".list-item");for(var j=0;j<items.length;j++){(function(gid){items[j].onclick=function(){popenGame(gid)}})(inst[j].id)}}
 
 
 

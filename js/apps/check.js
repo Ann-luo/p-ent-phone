@@ -178,8 +178,8 @@ async function pchkRunAI(type, aid, rid) {
 }
 function pchkBubbleHTML(label, text) {
   return '<div style="display:flex;flex-direction:column;align-items:flex-start;margin:8px 0">' +
-    '<span style="font-size:10px;color:#888">' + pchkEsc(label) + '</span>' +
-    '<div style="max-width:90%;padding:10px 14px;border-radius:2px 12px 12px 12px;background:rgba(255,255,255,.12);color:#ddd;font-size:14px;line-height:1.6;word-break:break-word">' +
+    '<span style="font-size:10px;color:var(--ink-soft)">' + pchkEsc(label) + '</span>' +
+    '<div style="max-width:90%;padding:10px 14px;border-radius:2px 12px 12px 12px;background:var(--bubble-other);color:var(--ink);border:1px solid var(--line);font-size:14px;line-height:1.6;word-break:break-word">' +
     pchkEsc(text).replace(/\n/g, '<br>') + '</div></div>';
 }
 function pchkSelHTML(prefix, aid, rid) {

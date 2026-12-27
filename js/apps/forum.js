@@ -427,7 +427,7 @@ function pforumRender() {
             + '<span class="pf-floor">#' + (j + 1) + '楼</span> ' + pfEsc(r.authorName)
             + (r.roomName ? ' [' + pfEsc(r.roomName) + ']' : '') + quote
             + ' · ' + pfEsc(pfRelTime(r.time)) + '</div>'
-            + '<div style="color:#ddd;font-size:14px;line-height:1.5">' + pfText(r.content) + '</div>'
+            + '<div style="color:var(--ink);font-size:14px;line-height:1.5">' + pfText(r.content) + '</div>'
             + '<div class="pf-reply-acts"><span class="pf-like' + (r.liked ? ' on' : '') + '" data-act="like">'
             + (r.liked ? '❤️' : '🤍') + ' ' + (r.likes || 0) + '</span>'
             + '<span class="pf-act" data-act="reply">💬 回复</span></div></div>';
