@@ -1,1 +1,61 @@
-function pgameguess(){var ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center";ov.onclick=function(e){if(e.target===ov)ov.remove()};var target=Math.floor(Math.random()*100)+1,tries=0,min=1,max=100;ov.innerHTML="<div style=color:#fff;font-size:24px;margin-bottom:4px>猜数字</div><div style=color:#aaa;font-size:14px;margin-bottom:12px>1~100之间</div><div id=pgGH style=color:#ff0;font-size:18px;margin-bottom:12px></div><input id=pgGI style=padding:10px;width:160px;border-radius:12px;border:none;text-align:center;font-size:24px;margin-bottom:8px;background:rgba(255,255,255,.15);color:#fff placeholder=输入数字><br><button id=pgGB style=padding:10px 40px;border-radius:20px;border:none;background:#007aff;color:#fff;font-size:16px;cursor:pointer;margin-bottom:8px>猜！</button><div id=pgGC style=color:#888;font-size:14px>已猜 0 次</div><button onclick=this.parentElement.remove() style=margin-top:8px;padding:8px 16px;border-radius:16px;border:none;background:rgba(255,255,255,.1);color:#888;font-size:13px;cursor:pointer>关闭</button>";document.body.appendChild(ov);document.getElementById("pgGB").onclick=function(){var v=parseInt(document.getElementById("pgGI").value);if(isNaN(v)||v<1||v>100)return;tries++;if(v===target){document.getElementById("pgGH").textContent="猜对了！就是"+target+"！用了"+tries+"次";document.getElementById("pgGH").style.color="#0f0";document.getElementById("pgGB").style.display="none"}else if(v<target){min=Math.max(min,v+1);document.getElementById("pgGH").textContent="太小了！范围 "+min+"~"+max}else{max=Math.min(max,v-1);document.getElementById("pgGH").textContent="太大了！范围 "+min+"~"+max}document.getElementById("pgGC").textContent="已猜 "+tries+" 次";document.getElementById("pgGI").value=""};document.getElementById("pgGI").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("pgGB").click()})}
+function pgameguess() {
+  var ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center';
+  var target = Math.floor(Math.random() * 100) + 1, tries = 0, min = 1, max = 100;
+  var done = false, noted = false, closed = false, commentSeq = 0;
+  function close() { closed = true; ov.remove(); }
+  ov.onclick = function (e) { if (e.target === ov) close(); };
+  ov.innerHTML = '<div style="color:#fff;font-size:24px;margin-bottom:4px">猜数字</div>' +
+    '<div style="color:#aaa;font-size:14px;margin-bottom:12px">1~100之间 · ' +
+    ((typeof penhGameCloud === 'function' && penhGameCloud()) ? '☁️云端 AI 陪玩' : '🏠本地') + '</div>' +
+    '<div id="pgGH" style="color:#ff0;font-size:18px;margin-bottom:12px;text-align:center;padding:0 16px"></div>' +
+    '<input id="pgGI" inputmode="numeric" style="padding:10px;width:160px;border-radius:12px;border:none;text-align:center;font-size:24px;margin-bottom:8px;background:rgba(255,255,255,.15);color:#fff" placeholder="输入数字"><br>' +
+    '<button id="pgGB" style="padding:10px 40px;border-radius:20px;border:none;background:#007aff;color:#fff;font-size:16px;cursor:pointer;margin-bottom:8px">猜！</button>' +
+    '<button id="pgGAgain" style="display:none;padding:10px 40px;border-radius:20px;border:none;background:#34c759;color:#fff;font-size:16px;cursor:pointer;margin-bottom:8px">🔄 再来一局</button>' +
+    '<div id="pgGC" style="color:#888;font-size:14px">已猜 0 次</div>' +
+    '<button id="pgGClose" style="margin-top:8px;padding:8px 16px;border-radius:16px;border:none;background:rgba(255,255,255,.1);color:#888;font-size:13px;cursor:pointer">关闭</button>';
+  document.body.appendChild(ov);
+  var inp = ov.querySelector('#pgGI'), btn = ov.querySelector('#pgGB');
+  var hint = ov.querySelector('#pgGH'), cnt = ov.querySelector('#pgGC');
+  ov.querySelector('#pgGClose').onclick = close;
+  ov.querySelector('#pgGAgain').onclick = function () { close(); pgameguess(); };
+  btn.onclick = function () {
+    if (done || closed) return;   // 猜中后回车/连点不再重复计数、重复记记忆
+    var raw = inp.value.trim();
+    if (!/^\d+$/.test(raw)) { hint.textContent = '填一个 1~100 的整数'; return; }
+    var v = parseInt(raw, 10);
+    if (v < 1 || v > 100) { hint.textContent = '范围是 1~100 哦'; return; }
+    tries++;
+    commentSeq++;
+    if (v === target) {
+      done = true;
+      hint.textContent = '猜对了！就是' + target + '！用了' + tries + '次';
+      hint.style.color = '#0f0';
+      btn.style.display = 'none';
+      ov.querySelector('#pgGAgain').style.display = '';
+      if (!noted && typeof penhGameNote === 'function') {
+        noted = true;
+        penhGameNote('我们玩了猜数字，她用了' + tries + '次猜中了 ' + target);
+      }
+    } else if (v < target) {
+      min = Math.max(min, v + 1);
+      hint.textContent = '太小了！范围 ' + min + '~' + max;
+    } else {
+      max = Math.min(max, v - 1);
+      hint.textContent = '太大了！范围 ' + min + '~' + max;
+    }
+    cnt.textContent = '已猜 ' + tries + ' 次';
+    inp.value = '';
+    if (!done && typeof penhGameCloud === 'function' && penhGameCloud() && typeof penhGameAsk === 'function') {
+      var seq = commentSeq;
+      penhGameAsk('你在陪用户玩猜数字（1~100），用一句俏皮短话点评她的猜测，不要泄露答案数字。',
+        '她猜了 ' + v + '，' + (v < target ? '太小了' : '太大了') + '，这是第 ' + tries + ' 次，范围 ' + min + '~' + max, 60)
+        .then(function (t) {
+          // 只认最新一次猜测的点评：旧点评不拼到新提示/胜利文案后面
+          if (t && !closed && !done && seq === commentSeq) hint.textContent += ' · ' + t;
+        })
+        .catch(function () {});
+    }
+  };
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
+}

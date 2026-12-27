@@ -1,33 +1,5 @@
-// Storage Layer — IndexedDB helpers (uses pent_db_v1)
-
-function idbGet(key) {
-  return idbOpen().then(function(db) {
-    return new Promise(function(resolve) {
-      var tx = db.transaction(IDB_STORE, 'readonly');
-      var req = tx.objectStore(IDB_STORE).get(key);
-      req.onsuccess = function() { resolve(req.result ? req.result.value : undefined); };
-      req.onerror = function() { resolve(undefined); };
-    });
-  });
-}
-
-function idbPut(key, value) {
-  return idbOpen().then(function(db) {
-    return new Promise(function(resolve, reject) {
-      var tx = db.transaction(IDB_STORE, 'readwrite');
-      var req = tx.objectStore(IDB_STORE).put({ key: key, value: value });
-      req.onsuccess = function() { resolve(); };
-      req.onerror = function() { reject(req.error); };
-    });
-  });
-}
-
-function idbDelete(key) {
-  return idbOpen().then(function(db) {
-    return new Promise(function(resolve) {
-      var tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).delete(key);
-      tx.oncomplete = function() { resolve(); };
-    });
-  });
-}
+// Storage Layer — 兼容垫片 (阶段2): 实现已统一到 js/core/store.js 的 PStore。
+// 旧全局名 idbGet/idbPut/idbDelete 保留, 内部全部走 PStore.idb。
+function idbGet(key) { return PStore.idb.get(key); }
+function idbPut(key, value) { return PStore.idb.put(key, value); }
+function idbDelete(key) { return PStore.idb.delete(key); }

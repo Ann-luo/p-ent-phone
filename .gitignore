@@ -1,4 +1,12 @@
 备份/
 *.apk
+*.idsig
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.bak
+key.properties
+local.properties
 .DS_Store
 Thumbs.db

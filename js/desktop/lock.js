@@ -1,0 +1,406 @@
+// ===== js/desktop/lock.js — 锁屏逻辑与设置 =====
+// 阶段1拆分: 原 index.html 内联脚本第 6249-6565 行, 顺序与全局作用域不变。
+// ====================================================================
+//  Lock Screen Logic
+// ====================================================================
+
+function hashPassword(pwd) {
+  // Simple hash using built-in; avoid plaintext storage
+  var hash = 0;
+  var salt = 'bles_lock_2024';
+  var str = salt + pwd;
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charCodeAt(i);
+    hash = ((hash << 5) - hash) + c;
+    hash |= 0;
+  }
+  return 'h_' + Math.abs(hash).toString(36);
+}
+
+// PIN/答案只存哈希：旧明文存档读到即迁移并清掉明文
+function _lsMigrate() {
+  if (lockConfig.pin) {
+    lockConfig.pinHash = hashPassword(lockConfig.pin);
+    lockConfig.pinLen = lockConfig.pin.length;
+    lockConfig.pin = '';
+  }
+  if (lockConfig.answer) {
+    lockConfig.answerHash = hashPassword(String(lockConfig.answer).trim().toLowerCase());
+    lockConfig.answer = '';
+  }
+}
+function _lsPinLen() { _lsMigrate(); return lockConfig.pinLen || 0; }
+function _lsConfigured() {
+  _lsMigrate();
+  return lockConfig.mode === 'qa'
+    ? !!(lockConfig.question && lockConfig.answerHash)
+    : !!(lockConfig.pinHash && _lsPinLen() >= 4);
+}
+// 尝试冷却：连续错 5 次锁 30 秒，之后翻倍（上限 5 分钟）
+function _lsFailState() {
+  try { return JSON.parse(localStorage.getItem('pent_desklock_fail') || '{}') || {}; } catch (e) { return {}; }
+}
+function _lsCooldownLeft() {
+  return Math.max(0, Math.ceil(((_lsFailState().until || 0) - Date.now()) / 1000));
+}
+function _lsFailHit() {
+  var st = _lsFailState(); st.n = (st.n || 0) + 1; var wait = 0;
+  if (st.n >= 5) { wait = Math.min(300, 30 * Math.pow(2, st.n - 5)); st.until = Date.now() + wait * 1000; }
+  try { localStorage.setItem('pent_desklock_fail', JSON.stringify(st)); } catch (e) {}
+  return wait;
+}
+function _lsFailReset() { try { localStorage.removeItem('pent_desklock_fail'); } catch (e) {} }
+function _lsEl(id) { return document.getElementById(id); }
+function _lsSave() { if (typeof saveData === 'function') saveData(); }
+function renderLockScreen() {
+  var bg = _lsEl('lsBg');
+  if (!bg || !_lsEl('lsKeypad')) return;
+  if (lockConfig.wallpaper) {
+    bg.style.background = 'url(' + lockConfig.wallpaper + ') center/cover no-repeat';
+  } else {
+    bg.style.background = '';
+  }
+
+  // Update time
+  updateLockTime();
+  if (!window._lsTimeInterval) {
+    window._lsTimeInterval = setInterval(updateLockTime, 30000);
+  }
+
+  // Build keypad
+  var keypad = document.getElementById('lsKeypad');
+  var digits = ['1','2','3','4','5','6','7','8','9','','0','⌫'];
+  keypad.innerHTML = digits.map(function(d) {
+    if (d === '') return '<div class="ls-key placeholder"></div>';
+    if (d === '⌫') return '<div class="ls-key del" onclick="deletePinDigit()">⌫</div>';
+    return '<div class="ls-key" onclick="addPinDigit(\'' + d + '\')">' + d + '</div>';
+  }).join('');
+
+  // Build PIN dots based on current pin length
+  refreshPinDots();
+}
+
+function updateLockTime() {
+  var tEl = _lsEl('lsTime'), dEl = _lsEl('lsDate');
+  if (!tEl || !dEl) return;
+  var now = new Date();
+  var h = String(now.getHours()).padStart(2, '0');
+  var m = String(now.getMinutes()).padStart(2, '0');
+  tEl.textContent = h + ':' + m;
+  var weekdays = ['周日','周一','周二','周三','周四','周五','周六'];
+  dEl.textContent = (now.getMonth()+1) + '月' + now.getDate() + '日 ' + weekdays[now.getDay()];
+}
+
+var _pinBuffer = '';
+function refreshPinDots() {
+  var pinLen = lockConfig.mode === 'pin' ? _lsPinLen() : 6;
+  var dots = document.getElementById('lsPinDots');
+  if (!dots) return;
+  var html = '';
+  for (var i = 0; i < pinLen; i++) {
+    html += '<div class="ls-pin-dot' + (i < _pinBuffer.length ? ' filled' : '') + '"></div>';
+  }
+  dots.innerHTML = html;
+}
+
+function addPinDigit(d) {
+  var pinLen = _lsPinLen();
+  if (pinLen < 4 || _pinBuffer.length >= pinLen) return;   // 没设好 PIN 时不进校验
+  _pinBuffer += d;
+  refreshPinDots();
+  if (_pinBuffer.length >= pinLen) {
+    setTimeout(function() { verifyPin(); }, 150);
+  }
+}
+
+function deletePinDigit() {
+  _pinBuffer = _pinBuffer.slice(0, -1);
+  refreshPinDots();
+}
+
+function showLockInput() {
+  document.getElementById('lsTapHint').style.display = 'none';
+  document.getElementById('lsResetHint').style.display = 'none';
+  document.getElementById('lsError').textContent = '';
+  _pinBuffer = '';
+
+  if (lockConfig.mode === 'qa') {
+    document.getElementById('lsPinSection').style.display = 'none';
+    document.getElementById('lsQASection').style.display = 'flex';
+    document.getElementById('lsQuestion').textContent = lockConfig.question || '请输入密码';
+    setTimeout(function() {
+      var inp = document.getElementById('lsAnswerInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+    }, 300);
+  } else {
+    document.getElementById('lsPinSection').style.display = 'flex';
+    document.getElementById('lsQASection').style.display = 'none';
+    refreshPinDots();
+  }
+}
+
+function verifyPin() {
+  _lsMigrate();
+  var cd = _lsCooldownLeft();
+  if (cd > 0) {
+    _pinBuffer = ''; refreshPinDots();
+    document.getElementById('lsError').textContent = '试错太多次，' + cd + ' 秒后再试';
+    return;
+  }
+  if (lockConfig.pinHash && hashPassword(_pinBuffer) === lockConfig.pinHash) {
+    _lsFailReset();
+    unlockScreen();
+  } else {
+    var wait = _lsFailHit();
+    _pinBuffer = '';
+    refreshPinDots();
+    lockFailedAttempts++;
+    document.getElementById('lsError').textContent = wait > 0 ? '试错太多次，锁定 ' + wait + ' 秒' : '密码错误，请重试';
+    document.getElementById('lsPinLabel').textContent = '密码错误';
+    // Flash dots red
+    var dots = document.querySelectorAll('#lsPinDots .ls-pin-dot');
+    dots.forEach(function(d) { d.classList.add('error'); });
+    setTimeout(function() {
+      dots.forEach(function(d) { d.classList.remove('error'); });
+      document.getElementById('lsPinLabel').textContent = '输入密码';
+    }, 600);
+    if (lockFailedAttempts >= 5) {
+      document.getElementById('lsResetHint').style.display = 'block';
+    }
+  }
+}
+
+function verifyLockAnswer() {
+  _lsMigrate();
+  var cd = _lsCooldownLeft();
+  if (cd > 0) {
+    document.getElementById('lsError').textContent = '试错太多次，' + cd + ' 秒后再试';
+    return;
+  }
+  var input = (document.getElementById('lsAnswerInput').value || '').trim().toLowerCase();
+  if (lockConfig.answerHash && hashPassword(input) === lockConfig.answerHash) {
+    _lsFailReset();
+    unlockScreen();
+  } else {
+    document.getElementById('lsAnswerInput').value = '';
+    lockFailedAttempts++;
+    var wait = _lsFailHit();
+    document.getElementById('lsError').textContent = wait > 0 ? '试错太多次，锁定 ' + wait + ' 秒' : '答案不对，再想想？';
+    if (lockFailedAttempts >= 5) {
+      document.getElementById('lsResetHint').style.display = 'block';
+    }
+  }
+}
+
+function unlockScreen() {
+  _pinBuffer = '';
+  lockFailedAttempts = 0;
+  lockActive = false;
+  // If 聊天 was pending (user clicked 聊天 but lock was active), open it now
+  // shell.js 的全局可能尚未就绪，缺失时不能让解锁本身崩掉
+  if (typeof _pcurApp !== 'undefined' && _pcurApp === 'phone'
+      && typeof _pdt !== 'undefined') {
+    _pdt.classList.remove('show');
+    var appEl = _lsEl('app'); if (appEl) appEl.classList.add('pent-show');
+    if (typeof phealChatPage === 'function') phealChatPage();
+  }
+  var ls = _lsEl('lockScreen');
+  if (!ls) { startLockTimer(); return; }
+  ls.classList.add('unlocking');
+  setTimeout(function() {
+    ls.classList.remove('active', 'unlocking');
+    ls.style.display = 'none';
+    ['lsTapHint', 'lsPinSection', 'lsQASection', 'lsResetHint'].forEach(function (id) {
+      var el = _lsEl(id); if (el) el.style.display = id === 'lsTapHint' ? '' : 'none';
+    });
+    var err = _lsEl('lsError'); if (err) err.textContent = '';
+    var ans = _lsEl('lsAnswerInput'); if (ans) ans.value = '';
+  }, 420);
+  startLockTimer();
+}
+
+function lockNow() {
+  if (!lockConfig.enabled) return false;
+  if (lockActive) return false;
+  // Validate: must have a password set
+  if (lockConfig.mode === 'pin' && !_lsConfigured()) {
+    showToast('请先在设置中配置锁屏密码 🔐');
+    return false;
+  }
+  if (lockConfig.mode === 'qa' && !_lsConfigured()) {
+    showToast('请先在设置中配置问题和答案 🔐');
+    return false;
+  }
+  var ls = _lsEl('lockScreen');
+  if (!ls) return false;
+  lockActive = true;
+  _pinBuffer = '';
+  lockFailedAttempts = 0;
+  // Close any open overlays so they don't show through the lock
+  ['settingsOverlay', 'agentListOverlay', 'agentEditorOverlay'].forEach(function (id) {
+    var el = _lsEl(id); if (el) el.classList.remove('show');
+  });
+  ls.classList.remove('unlocking');
+  ls.style.display = 'flex';
+  ls.classList.add('active');
+  ['lsTapHint', 'lsPinSection', 'lsQASection', 'lsResetHint'].forEach(function (id) {
+    var el = _lsEl(id); if (el) el.style.display = id === 'lsTapHint' ? '' : 'none';
+  });
+  var err2 = _lsEl('lsError'); if (err2) err2.textContent = '';
+  var ans2 = _lsEl('lsAnswerInput'); if (ans2) ans2.value = '';
+  renderLockScreen();
+  if (lockTimer) clearTimeout(lockTimer);
+  lockTimer = null;
+  return true;
+}
+
+function startLockTimer() {
+  if (lockTimer) clearTimeout(lockTimer);
+  lockTimer = null;
+  if (!lockConfig.enabled || lockActive) return;
+  var mins = lockConfig.autoLockMinutes || 5;
+  if (mins <= 0) return; // Never auto-lock
+  lockTimer = setTimeout(function() {
+    lockNow();
+  }, mins * 60000);
+}
+
+function resetLockTimer() {
+  if (lockActive) return;
+  startLockTimer();
+}
+
+// Click-to-unlock: tap anywhere on the lock screen content area
+function initLockTap() {
+  var content = _lsEl('lsContent');
+  if (!content || content._lsTapBound) return;   // 防重复初始化叠加监听
+  content._lsTapBound = true;
+  content.addEventListener('click', function(e) {
+    // Only trigger if PIN/QA section is not already visible
+    var pinVisible = document.getElementById('lsPinSection').style.display === 'flex';
+    var qaVisible = document.getElementById('lsQASection').style.display === 'flex';
+    if (!pinVisible && !qaVisible) {
+      showLockInput();
+    }
+  });
+}
+
+// ====================================================================
+//  Lock Screen Settings
+// ====================================================================
+
+function toggleLockEnable() {
+  lockConfig.enabled = !lockConfig.enabled;
+  var toggle = document.getElementById('lockEnableToggle');
+  if (toggle) toggle.classList.toggle('on', lockConfig.enabled);
+  var section = document.getElementById('lockSettingsSection');
+  if (section) section.style.display = lockConfig.enabled ? 'block' : 'none';
+
+  if (lockConfig.enabled) {
+    // Reflect current config in UI
+    document.getElementById('lockModeSelect').value = lockConfig.mode || 'pin';
+    document.getElementById('lockPinInput').value = '';
+    document.getElementById('lockQuestionInput').value = lockConfig.question || '';
+    document.getElementById('lockAnswerInput').value = '';
+    document.getElementById('lockAutoMinutes').value = String(lockConfig.autoLockMinutes || 5);
+    switchLockMode();
+    if (lockConfig.wallpaper) {
+      var clr = document.getElementById('clearLockBg');
+      if (clr) clr.style.display = 'inline';
+    }
+    // 开启也要落盘，否则刷新后锁屏开关自己关回去；但还没设好密码时先不落盘，
+    // 等设置页校验通过保存，避免持久化一个没密码的「已开启」状态。
+    var configured = _lsConfigured();
+    if (configured) _lsSave();
+  } else {
+    // Disable: unlock if locked
+    if (lockActive) { unlockScreen(); }
+    if (lockTimer) { clearTimeout(lockTimer); lockTimer = null; }
+    _lsSave();
+  }
+}
+
+function switchLockMode() {
+  var sel = document.getElementById('lockModeSelect');
+  if (!sel) return;
+  var mode = sel.value === 'qa' ? 'qa' : 'pin';
+  lockConfig.mode = mode;
+  var pinSec = document.getElementById('lockPinSection');
+  var qaSec = document.getElementById('lockQASection');
+  if (pinSec) pinSec.style.display = mode === 'pin' ? 'block' : 'none';
+  // PIN 模式下问题-答案作为找回验证（忘记 PIN 时答对才能重置）
+  if (qaSec) qaSec.style.display = 'block';
+  _lsSave();
+}
+
+function setLockWallpaper(input) {
+  var file = input.files && input.files[0];
+  if (!file) return;
+  if (file.size > 10 * 1024 * 1024) { showToast('图片不能超过 10MB'); return; }
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var img = new Image();
+    img.onload = function() {
+      var canvas = document.createElement('canvas');
+      var maxW = 400;
+      var scale = Math.min(1, maxW / img.width);
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      var ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      lockConfig.wallpaper = canvas.toDataURL('image/jpeg', 0.6);
+      var clr2 = document.getElementById('clearLockBg'); if (clr2) clr2.style.display = 'inline';
+      _lsSave();
+      if (lockActive) renderLockScreen();
+      showToast('锁屏壁纸已更新 🖼️');
+    };
+    img.onerror = function() { showToast('图片加载失败 ❌'); };
+    img.src = e.target.result;
+  };
+  reader.onerror = function() { showToast('读取失败 ❌'); };
+  reader.readAsDataURL(file);
+  input.value = '';
+}
+
+function clearLockWallpaper() {
+  lockConfig.wallpaper = '';
+  var clr = document.getElementById('clearLockBg'); if (clr) clr.style.display = 'none';
+  _lsSave();
+  if (lockActive) renderLockScreen();
+  showToast('锁屏壁纸已恢复默认');
+}
+
+function forgotLockPassword() {
+  _lsMigrate();
+  var cd = _lsCooldownLeft();
+  if (cd > 0) { showToast('🔐 试错太多次，' + cd + ' 秒后再试'); return; }
+  if (!lockConfig.answerHash) {
+    alert('还没有设置找回问题，无法验证身份，不能直接重置。\n\n解锁后请到设置里给锁屏补一个找回问题-答案，之后忘记密码就能答题重置。');
+    return;
+  }
+  var ans = prompt('回答找回问题，答对才能重置锁屏密码：\n\n' + (lockConfig.question || ''));
+  if (ans === null) return;
+  if (hashPassword(String(ans).trim().toLowerCase()) !== lockConfig.answerHash) {
+    var wait = _lsFailHit();
+    showToast(wait > 0 ? '🔐 答案不对，锁定 ' + wait + ' 秒' : '🔐 答案不对，不能重置');
+    return;
+  }
+  _lsFailReset();
+  if (!confirm('验证通过。确定要重置锁屏密码吗？\n\n⚠️ 这将关闭锁屏功能\n✅ 聊天数据、日记、记忆 全部保留\n\n之后可以在设置中重新开启并设置新密码。')) return;
+  lockConfig.enabled = false;
+  lockConfig.pin = ''; lockConfig.pinHash = ''; lockConfig.pinLen = 0;
+  lockConfig.question = '';
+  lockConfig.answer = ''; lockConfig.answerHash = '';
+  lockActive = false;
+  _pinBuffer = '';
+  lockFailedAttempts = 0;
+  if (lockTimer) { clearTimeout(lockTimer); lockTimer = null; }
+  var ls = _lsEl('lockScreen');
+  if (ls) { ls.classList.remove('active', 'unlocking'); ls.style.display = 'none'; }
+  _lsSave();
+  showToast('锁屏密码已重置，请重新设置 🔓');
+}
+
+// ╔══════════════════════════════════════════════════════════════╗
+// ║  模块 F: 设置 / Toast / 输入 / 初始化 (App Entry)          ║
+// ╚══════════════════════════════════════════════════════════════╝

@@ -4,7 +4,7 @@ var _pdock = null;
 function pdockInit() {
   if (_pdock) return;
   try {
-    var saved = JSON.parse(localStorage.getItem('pent_dock') || 'null');
+    var saved = JSON.parse(PStore.ls.getRaw('pent_dock') || 'null');
     if (saved && Array.isArray(saved) && saved.length >= 1 && saved.length <= 8) {
       _pdock = saved;
     }
@@ -22,7 +22,7 @@ function pdockGet() {
 function pdockSet(apps) {
   _pdock = apps;
   PDOCK = apps;
-  try { localStorage.setItem('pent_dock', JSON.stringify(apps)); } catch(e) {}
+  try { PStore.ls.setRaw('pent_dock', JSON.stringify(apps)); } catch(e) {}
 }
 
 function pdockReplace(oldId, newId) {
@@ -47,7 +47,7 @@ function pdockSwapMenu(dockId) {
   s.innerHTML = '<div style="width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin:8px auto 16px"></div><div style="color:#fff;font-size:16px;font-weight:600;text-align:center;margin-bottom:8px">替换 Dock 图标</div><div style="color:#888;font-size:12px;text-align:center;margin-bottom:12px">选择一个 App 替换</div>';
   var prot = ['phone','paStore','paSettings'];
   var removed = [];
-  try { removed = JSON.parse(localStorage.getItem('pent_removed') || '[]'); } catch(e) {}
+  try { removed = JSON.parse(PStore.ls.getRaw('pent_removed') || '[]'); } catch(e) {}
   var currentDock = pdockGet();
   for (var i = 0; i < PAPPS.length; i++) {
     var app = PAPPS[i];
@@ -56,12 +56,12 @@ function pdockSwapMenu(dockId) {
     (function(a) {
       var row = document.createElement('div');
       row.style.cssText = 'display:flex;align-items:center;padding:12px;gap:12px;color:#fff;font-size:15px;cursor:pointer;border-radius:12px';
-      row.innerHTML = '<span style="font-size:24px">' + a.icon + '</span><span style="flex:1">' + a.label + '</span>';
+      row.innerHTML = '<span class="papp-ico">' + a.icon + '</span><span style="flex:1">' + a.label + '</span>';
       if (prot.indexOf(a.id) >= 0) row.innerHTML += '<span style="font-size:10px;color:#888">系统</span>';
       row.onclick = function() {
         pdockReplace(dockId, a.id);
         prenderDT();
-        pnotify({ title: '🔧 Dock 已更新', text: a.label, icon: a.icon });
+        pnotify({ title: '🔧 Dock 已更新', text: a.label, icon: '📱' });
         ov.remove();
       };
       s.appendChild(row);
