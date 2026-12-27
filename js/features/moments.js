@@ -316,6 +316,37 @@ function publishUserMoment() {
 
 // AI auto-post moments
 var _autoPostInFlight = false, _autoPostFailCount = 0;
+// AI 主动朋友圈配图：按内容关键词/时段本地画一张氛围图（canvas→PNG），不烧 API。
+function pmomentArtImage(content) {
+  try {
+    var text = String(content || '');
+    var h = new Date().getHours();
+    var scene = /雨|淋/.test(text) ? ['🌧️', '#5a7a9a', '#2f4a66']
+      : /雪|冷|冬/.test(text) ? ['❄️', '#cfe4f2', '#7aa8c6']
+      : /猫|哈基米/.test(text) ? ['🐱', '#f2d8b0', '#c98a5a']
+      : /吃|饭|蛋糕|奶茶|咖啡/.test(text) ? ['🍰', '#f6d9c8', '#c97a6a']
+      : /海|浪/.test(text) ? ['🌊', '#a8d4e6', '#3a7a9a']
+      : /花|樱|春/.test(text) ? ['🌸', '#f6d3e0', '#c97a9a']
+      : (h >= 19 || h < 6) ? ['🌙', '#2a3560', '#141c38']
+      : ['☀️', '#f6e3b0', '#e0a86a'];
+    var c = document.createElement('canvas'); c.width = 600; c.height = 400;
+    var x = c.getContext('2d'); if (!x) return null;
+    var g = x.createLinearGradient(0, 0, 0, 400);
+    g.addColorStop(0, scene[1]); g.addColorStop(1, scene[2]);
+    x.fillStyle = g; x.fillRect(0, 0, 600, 400);
+    x.fillStyle = 'rgba(255,255,255,.75)';
+    for (var i = 0; i < 40; i++) {
+      var sx = (i * 137) % 600, sy = (i * 89) % 260;
+      x.fillRect(sx, sy, 3, 3);
+    }
+    x.fillStyle = 'rgba(255,255,255,.28)';
+    x.beginPath(); x.ellipse(140, 330, 220, 60, 0, 0, 7); x.fill();
+    x.beginPath(); x.ellipse(470, 350, 240, 70, 0, 0, 7); x.fill();
+    x.font = '150px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(scene[0], 300, 185);
+    return c.toDataURL('image/png');
+  } catch (e) { return null; }
+}
 function autoPostMoment() {
   if (!momentsConfig.autoEnabled || _autoPostInFlight) return;
   if (!apiKey || isSending) return; // no key or chat is sending, skip
@@ -361,14 +392,17 @@ function autoPostMoment() {
     if (moments.length && moments[moments.length - 1].content === reply) return; // 与上一条重复不发
     _autoPostFailCount = 0;
     if (capAid !== activeAgentId) return; // switched agent mid-flight: don't post into the wrong room
+    var _art = pmomentArtImage(reply);
     moments.push({
       id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
       author: 'bres',
       content: reply,
+      image: _art,
       time: Date.now(),
       likes: [],
       comments: [],
     });
+    if (_art && typeof punlockAchievement === 'function') punlockAchievement('moment_art');
     if (moments.length > 10000) moments = moments.slice(-10000); // 软上限 10000 条
     momentsConfig.lastAutoTime = Date.now();
     saveData();
@@ -456,7 +490,6 @@ function autoInteractMoments() {
 
   if (!actionTarget) {
     if (didSomething) { saveData(); renderMoments(); }
-    console.log('autoInteractMoments: nothing to do. moments=' + moments.length + ', withComments=' + moments.filter(function(m) { return (m.comments||[]).length > 0; }).length);
     return;
   }
 
@@ -497,7 +530,6 @@ function autoInteractMoments() {
   })
   .then(data => {
     const rawContent = data.choices?.[0]?.message?.content;
-    console.log('autoInteractMoments raw content:', JSON.stringify(rawContent), 'finish_reason:', data.choices?.[0]?.finish_reason);
     _interactInFlight = false;
     const reply = (rawContent || '').trim();
     if (!reply) { _interactBackoffUntil = Date.now() + 10 * 60000; return; } // silence: back off, don't retry every tick

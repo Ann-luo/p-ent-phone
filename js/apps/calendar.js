@@ -126,6 +126,27 @@ function prCal(y, m) {
       '<span onclick="pcalDeleteNote(\'' + k + '\')" style="cursor:pointer;color:#c0392b;padding:2px" title="删除">🗑️</span></div>';
   });
 
+  // ── 纪念日倒计时 ──
+  var _anns = (typeof pannList === 'function') ? pannList() : [];
+  h += '<div style="margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--cream-card)">' +
+    '<div style="font-weight:700;margin-bottom:8px">🎂 纪念日倒计时</div>';
+  if (!_anns.length) h += '<div style="color:var(--ink-soft);font-size:13px;margin-bottom:10px">还没有纪念日。加一个生日/相识日/重要日子，桌面会倒计时提醒。</div>';
+  _anns.map(function (x) { var n = pannNext(x); return { x: x, n: n }; })
+    .sort(function (a, b) { return a.n.days - b.n.days; })
+    .forEach(function (o) {
+      h += '<div class="list-item" style="align-items:center"><span style="flex:1"><b>' + pcalEsc(o.x.name) + '</b>' +
+        '<span style="color:var(--ink-soft);font-size:12px"> · ' + pcalEsc(o.x.date) +
+        (o.n.sinceDays > 0 ? ' · 已 ' + o.n.sinceDays + ' 天' : '') + '</span></span>' +
+        '<span style="font-weight:700;color:var(--accent)">' +
+        (o.n.days === 0 ? '就是今天！' : o.n.days > 0 ? '还有 ' + o.n.days + ' 天' : '已过 ' + (-o.n.days) + ' 天') + '</span>' +
+        '<span onclick="pannDelete(\'' + pcalEsc(o.x.id) + '\')" style="cursor:pointer;color:#c0392b;padding:2px 6px" title="删除">🗑️</span></div>';
+    });
+  h += '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">' +
+    '<input id="pannName" class="pent-inp" placeholder="名称，如 相识日" maxlength="20" style="flex:1;min-width:110px">' +
+    '<input id="pannDate" type="date" class="pent-inp" style="flex:1;min-width:140px">' +
+    '<button class="pent-btn" onclick="pannAdd()">➕ 添加</button></div>' +
+    '<div style="font-size:11px;color:var(--ink-soft);margin-top:6px">默认每年循环倒计时；桌面小卡片会显示最近的一个。</div></div>';
+
   var _calEl = document.getElementById('paCalB'); if (!_calEl) return;
   PUI.setHTML(_calEl, h, 'calendar');
   if (_calEditing) {
@@ -175,3 +196,23 @@ function pcalDeleteNote(key) {
 }
 // 旧入口兼容：选中该日并直接进编辑
 function paddCN(ds) { pcalSelect(ds, true); }
+
+function pannAdd() {
+  var nameEl = document.getElementById('pannName'), dateEl = document.getElementById('pannDate');
+  var name = nameEl ? nameEl.value.trim().slice(0, 20) : '';
+  var date = dateEl ? dateEl.value : '';
+  if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    if (typeof showToast === 'function') showToast('🎂 填名称和日期再添加'); return;
+  }
+  var list = pannList();
+  list.push({ id: 'ann_' + Date.now().toString(36), name: name, date: date, yearly: true });
+  pannSave(list);
+  if (typeof punlockAchievement === 'function') punlockAchievement('anniversary_set');
+  if (typeof showToast === 'function') showToast('🎂 纪念日已添加：' + pannText());
+  prCal(_calY, _calM);
+}
+function pannDelete(id) {
+  var list = pannList().filter(function (x) { return x.id !== id; });
+  pannSave(list);
+  prCal(_calY, _calM);
+}

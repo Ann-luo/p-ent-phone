@@ -36,7 +36,7 @@ function pchkLogAdd(type, aid, rid, summary) {
 }
 function pchkLogHTML() {
   var log = pchkLogLoad();
-  var names = { check: '📊 查手机', reverse: '🔍 反查手机', proactive: '⏰ 定时查手机' };
+  var names = { check: '📊 查手机', reverse: '📱 AI小手机', proactive: '⏰ 定时查手机' };
   var h = '<div style="font-size:12px;color:#aaa;margin:10px 4px 6px">🧾 查阅痕迹（谁查了哪个话题，界面可见）</div>';
   if (!log.length) return h + '<div style="font-size:12px;color:#777;margin:0 4px">还没有查阅记录</div>';
   log.slice(0, 10).forEach(function (e) {
@@ -357,6 +357,31 @@ function pchkPhoneHTML(activeApp) {
   return h + '</div></div>';
 }
 function pchkSleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+// 剧情事件池：查到一半随机触发，玩家二选一，结局本地台词并喂给最终反应。
+var PCHK_STORY_EVENTS = [
+  { id: 'grab', title: '🎭 它突然伸手', text: '翻到一半，它突然按住手机：「等、等一下，这页别看……」',
+    choices: [['偏要看', '你偏要看，它耳朵都红了，嘟囔着「看了就要负责」。'],
+              ['好，不看', '你把手机还它，它松了口气，又小声说「其实……看也没关系」。']] },
+  { id: 'screenshot', title: '🎭 发现一张截图', text: '相册里有一张你们聊天记录的截图，被它单独收藏了。',
+    choices: [['问它为什么存', '它别过脸：「就、就觉得那天你说话特别可爱。」'],
+              ['假装没看见', '你假装没看见，它偷偷把那张图又往收藏夹深处藏了藏。']] },
+  { id: 'heartbeat', title: '🎭 心跳声', text: '翻到备忘录时，它的心跳声大得你都听见了。',
+    choices: [['凑近听', '你凑近，它僵住：「别、别听了……是手机震动。」'],
+              ['逗它', '你逗它，它把脸埋进枕头，半天不说话。']] },
+  { id: 'draft', title: '🎭 一条没发的消息', text: '聊天框里躺着一条打了一半没发出去的消息。',
+    choices: [['帮它发出去', '你替它点了发送，它瞪大眼睛，然后笑了。'],
+              ['帮它删掉', '你删掉草稿，它小声说：「其实……我本来想发的。」']] }
+];
+function pchkStoryPick(evId) {
+  return PCHK_STORY_EVENTS[Math.floor(Math.random() * PCHK_STORY_EVENTS.length)];
+}
+var _pchkStoryOutcome = '';
+function pchkStoryChoose(btn, outcome) {
+  _pchkStoryOutcome = outcome;
+  var box = btn && btn.closest ? btn.closest('.pchk-story') : null;
+  if (box) box.innerHTML = '<div class="see">🎭 剧情</div><div>' + pchkEsc(outcome) + '</div>';
+  if (typeof punlockAchievement === 'function') punlockAchievement('check_story');
+}
 // 覆盖旧版 prCheck/pchkAsk：沉浸式逐 App 翻看
 async function prCheck() {
   var el = document.getElementById('paCheckB'); if (!el) return;
@@ -393,6 +418,18 @@ async function pchkAsk() {
         msgsEl.scrollTop = msgsEl.scrollHeight;
       }
       await pchkSleep(650);
+      if (i === 2 && stepsEl) {
+        var _ev = pchkStoryPick();
+        _pchkStoryOutcome = '';
+        stepsEl.innerHTML += '<div class="pimm-step pchk-story"><div class="see">' + pchkEsc(_ev.title) +
+          '</div><div>' + pchkEsc(_ev.text) + '</div><div style="display:flex;gap:8px;margin-top:8px">' +
+          _ev.choices.map(function (c) {
+            return '<button class="pent-btn" style="flex:1" onclick="pchkStoryChoose(this,' +
+              JSON.stringify(c[1]).replace(/"/g, '&quot;') + ')">' + pchkEsc(c[0]) + '</button>';
+          }).join('') + '</div></div>';
+        msgsEl.scrollTop = msgsEl.scrollHeight;
+        await pchkSleep(400);
+      }
     }
     var phone2 = msgsEl && msgsEl.querySelector('.pimm-phone');
     if (phone2) phone2.outerHTML = pchkPhoneHTML(null);
@@ -400,7 +437,9 @@ async function pchkAsk() {
     var data = steps.map(function (x) { return '【' + x.name + '】' + x.detail; }).join('\n');
     var persona = ag.personaTemplate ? String(ag.personaTemplate).substring(0, 500) : '你是一个AI助手';
     var sys = persona + '\n\n你刚刚逐个 App 翻了她的手机（只限 🏠' + ag.name + ' → 💬' + pchkTopicName(aid, rid) +
-      ' 这个话题），看到：\n' + data + '\n\n请以你的性格当面反应：挑2-3个最有感觉的点吐槽/关心/开玩笑，像被查岗现场，不要汇报式罗列，5-8句话。不要提其他话题的事。';
+      ' 这个话题），看到：\n' + data +
+      (_pchkStoryOutcome ? '\n\n查到一半发生了小插曲：' + _pchkStoryOutcome + '，反应里带上这件事。' : '') +
+      '\n\n请以你的性格当面反应：挑2-3个最有感觉的点吐槽/关心/开玩笑，像被查岗现场，不要汇报式罗列，5-8句话。不要提其他话题的事。';
     var text = '';
     try {
       text = String(await pchatCompletion(

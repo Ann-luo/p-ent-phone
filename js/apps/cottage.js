@@ -225,6 +225,41 @@
     if (st.mood > 85) return '今天心情超好！';
     return '';
   }
+  // 天气联动：读真实天气缓存（pent_wx_ctx），无缓存不编、只按昼夜画。
+  function wxKind() {
+    try {
+      var c = JSON.parse(PStore.ls.getRaw('pent_wx_ctx') || 'null');
+      if (!c || !c.desc || Date.now() - (c.t || 0) > 6 * 3600000) return null;
+      var d = String(c.desc);
+      if (/雨|雷|阵雨|暴雨/.test(d)) return { kind: 'rain', label: '🌧️ ' + d };
+      if (/雪/.test(d)) return { kind: 'snow', label: '❄️ ' + d };
+      if (/阴|多云|雾|霾/.test(d)) return { kind: 'cloud', label: '☁️ ' + d };
+      if (/晴/.test(d)) return { kind: 'sun', label: '☀️ ' + d };
+      return { kind: 'cloud', label: '🌤️ ' + d };
+    } catch (e) { return null; }
+  }
+  function drawWxOutside(x0, y0, w, h, garden) {
+    var wx = wxKind(); if (!wx) return;
+    var t = Date.now() / 300;
+    if (wx.kind === 'rain') {
+      ctx.strokeStyle = 'rgba(120,170,220,.85)'; ctx.lineWidth = 2;
+      for (var i = 0; i < 14; i++) {
+        var rx = x0 + ((i * 37 + t * 30) % w), ry = y0 + ((i * 53 + t * 90) % h);
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 3, ry + 10); ctx.stroke();
+      }
+    } else if (wx.kind === 'snow') {
+      ctx.fillStyle = 'rgba(255,255,255,.95)';
+      for (var j = 0; j < 16; j++) {
+        var sx2 = x0 + ((j * 41 + Math.sin(t + j) * 6 + w) % w), sy2 = y0 + ((j * 47 + t * 22) % h);
+        ctx.fillRect(sx2, sy2, 3, 3);
+      }
+    } else if (wx.kind === 'cloud') {
+      px(x0 + 4, y0 + 6, 34, 12, 'rgba(255,255,255,.92)');
+      px(x0 + w - 40, y0 + 16, 32, 11, 'rgba(240,244,248,.9)');
+    } else if (wx.kind === 'sun' && !garden) {
+      px(x0 + w - 24, y0 + 4, 16, 16, '#f5c542'); px(x0 + w - 20, y0 + 8, 8, 8, '#ffd968');
+    }
+  }
   function dayPhase() {
     var h = new Date().getHours();
     if (h >= 6 && h < 9) return { name: '清晨', tint: 'rgba(255,190,120,.14)', sky: '#f7d9b0' };
@@ -490,10 +525,13 @@
       if (dayPhase().name === '夜晚') { px(292, 16, 26, 26, '#f2ead0'); px(302, 12, 24, 24, r.wall); }
       else { px(286, 18, 34, 34, '#f5c542'); px(292, 24, 22, 22, '#ffd968'); }
       px(30, 26, 52, 16, '#fff'); px(120, 16, 62, 18, '#fff');
+      drawWxOutside(0, 0, W, FLOOR_Y, true);
       drawGarden();
     } else {
       // 窗户+挂画
-      px(146, 16, 68, 56, '#fff'); px(152, 22, 56, 44, dayPhase().sky); px(176, 22, 4, 44, '#fff'); px(152, 42, 56, 4, '#fff');
+      px(146, 16, 68, 56, '#fff'); px(152, 22, 56, 44, dayPhase().sky);
+      drawWxOutside(152, 22, 56, 44, false);
+      px(176, 22, 4, 44, '#fff'); px(152, 42, 56, 4, '#fff');
       px(24, 22, 44, 34, '#c9a86a'); px(29, 27, 34, 24, '#f3e3c2'); px(40, 32, 12, 12, '#e56b9a');
     }
     r.furn.forEach(drawFurn);
@@ -753,6 +791,7 @@
         }).join('') + '</div>' + lookRow('user', S.userLook) + lookRow('ai', S.aiLook) +
         '<button class="pent-btn" style="width:100%;margin-top:8px" onclick="pcotAiDress()">🤖 让' + esc(aiName()) + '自己换装</button></div>';
     }
+    if (panel === 'duo') return window.plife ? window.plife.duoHTML() : '';
     if (panel === 'log') return '<div id="pcotLog">' + logHTML() + '</div>';
     if (panel === 'set') {
       function sw(id, on, title, desc) {
@@ -810,7 +849,7 @@
       return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:3px"><span style="font-size:11.5px;font-weight:600">' + name + '</span>' +
         bar('⚡体力', st.energy, '#f0a13a') + bar('😊心情', st.mood, '#e56b9a') + bar('🍚饱腹', st.full, '#7ab648') + '</div>';
     }
-    el.innerHTML = '🏠 ' + roomOf(S.room).name + ' · ' + dayPhase().name + ' · ❤️亲密度 ' + (S.affinity || 0) + (harv ? ' · 🧺' + harv : '') +
+    el.innerHTML = '🏠 ' + roomOf(S.room).name + ' · ' + dayPhase().name + (wxKind() ? ' · ' + wxKind().label + '（窗外）' : '') + ' · ❤️亲密度 ' + (S.affinity || 0) + (harv ? ' · 🧺' + harv : '') +
       statRow('你', S.stats.user) + statRow(esc(aiName()), S.stats.ai);
   }
   function seedRowHTML() {
@@ -854,7 +893,7 @@
         '<input id="pcotInp" placeholder="在小屋里说话…（同步主聊天）" style="flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--border-color,#ccc);background:var(--cream-tile,#fff);color:var(--ink,#333);font-size:14px" onkeydown="if(event.key===\'Enter\')pcotSend()">' +
         '<button class="pent-btn" onclick="pcotSend()">发送</button></div>' +
       '<div style="display:flex;gap:6px;margin-bottom:8px">' +
-        [['dress', '👕 捏人换装'], ['log', '📜 活动日志'], ['set', '⚙️ AI 操控开关']].map(function (t) {
+        [['dress', '👕 捏人换装'], ['duo', '🎲 双人游戏'], ['log', '📜 活动日志'], ['set', '⚙️ AI 操控开关']].map(function (t) {
           return '<button class="pent-btn pcot-tab" data-p="' + t[0] + '" style="flex:1;opacity:.62" onclick="pcotPanel(\'' + t[0] + '\')">' + t[1] + '</button>';
         }).join('') + '</div>' +
       '<div id="pcotPanel"></div>';

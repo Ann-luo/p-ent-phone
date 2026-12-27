@@ -8,12 +8,14 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
@@ -27,7 +29,10 @@ import android.widget.Toast;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -50,6 +55,8 @@ public class MainActivity extends Activity {
     private final String bridgeToken = UUID.randomUUID().toString();
     private boolean tokenOk(String t) { return bridgeToken.equals(t); }
     private PermissionRequest pendingAudioRequest;
+    private volatile boolean updateCancel = false;
+    private volatile boolean updateDownloading = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -428,6 +435,168 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return false;
             }
+        }
+
+
+        // ── In-app update: GitHub Release APK -> system installer ──
+        @JavascriptInterface
+        public String appPackage(String token) {
+            return tokenOk(token) ? getPackageName() : "";
+        }
+
+        @JavascriptInterface
+        public boolean canInstallPackages(String token) {
+            if (!tokenOk(token)) return false;
+            if (Build.VERSION.SDK_INT < 26) return true;
+            return getPackageManager().canRequestPackageInstalls();
+        }
+
+        @JavascriptInterface
+        public boolean openInstallSettings(String token) {
+            if (!tokenOk(token)) return false;
+            try {
+                Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName()));
+                runOnUiThread(() -> { try { startActivity(i); } catch (Exception ignored) {} });
+                return true;
+            } catch (Exception e) { return false; }
+        }
+
+        @JavascriptInterface
+        public void cancelUpdate(String token) {
+            if (tokenOk(token)) updateCancel = true;
+        }
+
+        private void jsUpdate(String state, int pct, String msg) {
+            final String js = "window.pupdate&&pupdate.onNativeUpdate("
+                    + org.json.JSONObject.quote(state) + "," + pct + ","
+                    + org.json.JSONObject.quote(msg == null ? "" : msg) + ")";
+            runOnUiThread(() -> { try { webView.evaluateJavascript(js, null); } catch (Exception ignored) {} });
+        }
+
+        private boolean updateHostOk(String host) {
+            return host != null && (host.equals("github.com")
+                    || host.endsWith(".githubusercontent.com"));
+        }
+
+        private int cmpVersionName(String a, String b) {
+            String[] pa = String.valueOf(a).replaceFirst("(?i)^v", "").split("\\.");
+            String[] pb = String.valueOf(b).replaceFirst("(?i)^v", "").split("\\.");
+            for (int i = 0; i < Math.max(pa.length, pb.length); i++) {
+                int x = 0, y = 0;
+                try { x = Integer.parseInt(pa[i].replaceAll("[^0-9].*$", "")); } catch (Exception ignored) {}
+                try { y = Integer.parseInt(pb[i].replaceAll("[^0-9].*$", "")); } catch (Exception ignored) {}
+                if (x != y) return x > y ? 1 : -1;
+            }
+            return 0;
+        }
+
+        /** Download a Release APK (GitHub hosts only), verify package +
+         *  version against the installed app, then open the system
+         *  installer. Same signature = overwrite install, data kept.
+         *  Test build (…​.test) rejects formal APKs by package check. */
+        @JavascriptInterface
+        public boolean downloadUpdate(String token, String url, String expectedVersion) {
+            if (!tokenOk(token) || updateDownloading) return false;
+            try {
+                URL u = new URL(url);
+                if (!"https".equals(u.getProtocol()) || !"github.com".equals(u.getHost())
+                        || !u.getPath().startsWith("/Ann-luo/p-ent-phone/releases/download/")
+                        || !u.getPath().toLowerCase().endsWith(".apk")) return false;
+            } catch (Exception e) { return false; }
+            updateCancel = false;
+            updateDownloading = true;
+            new Thread(() -> {
+                File out = null;
+                try {
+                    jsUpdate("downloading", 0, "正在下载更新包…");
+                    String cur = url;
+                    HttpURLConnection conn = null;
+                    for (int hop = 0; hop < 6; hop++) {
+                        conn = (HttpURLConnection) new URL(cur).openConnection();
+                        conn.setInstanceFollowRedirects(false);
+                        conn.setConnectTimeout(15000);
+                        conn.setReadTimeout(30000);
+                        conn.setRequestProperty("User-Agent", "p-ent-phone-updater");
+                        int code = conn.getResponseCode();
+                        if (code >= 300 && code < 400) {
+                            String loc = conn.getHeaderField("Location");
+                            conn.disconnect();
+                            if (loc == null) throw new Exception("redirect without location");
+                            URL next = new URL(new URL(cur), loc);
+                            if (!"https".equals(next.getProtocol()) || !updateHostOk(next.getHost()))
+                                throw new Exception("untrusted redirect host");
+                            cur = next.toString();
+                            continue;
+                        }
+                        if (code != 200) throw new Exception("HTTP " + code);
+                        break;
+                    }
+                    if (conn == null) throw new Exception("no connection");
+                    long total = conn.getContentLengthLong();
+                    File dir = new File(getCacheDir(), "update");
+                    if (!dir.exists()) dir.mkdirs();
+                    out = new File(dir, "p-ent-phone-update.apk");
+                    long done = 0; int lastPct = -1;
+                    try (InputStream in = conn.getInputStream();
+                         FileOutputStream fos = new FileOutputStream(out)) {
+                        byte[] buf = new byte[65536]; int n;
+                        while ((n = in.read(buf)) > 0) {
+                            if (updateCancel) throw new Exception("cancelled");
+                            done += n;
+                            if (done > 100L * 1024 * 1024) throw new Exception("apk too large");
+                            fos.write(buf, 0, n);
+                            if (total > 0) {
+                                int pct = (int) (done * 100 / total);
+                                if (pct != lastPct) {
+                                    lastPct = pct;
+                                    jsUpdate("downloading", pct,
+                                            "正在下载 v" + expectedVersion + "… " + pct + "%");
+                                }
+                            }
+                        }
+                    } finally { conn.disconnect(); }
+                    if (out.length() < 100000) throw new Exception("downloaded file too small");
+                    // Verify: same package as installed app + newer version.
+                    PackageInfo arc = getPackageManager()
+                            .getPackageArchiveInfo(out.getAbsolutePath(), 0);
+                    if (arc == null) throw new Exception("不是有效的安装包");
+                    if (!getPackageName().equals(arc.packageName))
+                        throw new Exception("包名不一致（" + arc.packageName + "），已拦截");
+                    PackageInfo curInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
+                    long arcCode = Build.VERSION.SDK_INT >= 28 ? arc.getLongVersionCode() : arc.versionCode;
+                    long curCode = Build.VERSION.SDK_INT >= 28 ? curInfo.getLongVersionCode() : curInfo.versionCode;
+                    if (arcCode <= curCode || cmpVersionName(arc.versionName, curInfo.versionName) <= 0)
+                        throw new Exception("下载的不是新版（v" + arc.versionName + "），已拦截");
+                    if (expectedVersion != null && !expectedVersion.isEmpty()
+                            && cmpVersionName(arc.versionName, expectedVersion) != 0)
+                        throw new Exception("版本与 Release 不一致（v" + arc.versionName + "），已拦截");
+                    if (Build.VERSION.SDK_INT >= 26
+                            && !getPackageManager().canRequestPackageInstalls()) {
+                        jsUpdate("need-permission", 100,
+                                "更新包已下载校验好。先允许本应用安装未知应用，回来再点一次更新。");
+                        openInstallSettings(bridgeToken);
+                        return;
+                    }
+                    Uri uri = CameraFileProvider.uriForFile(MainActivity.this, out);
+                    Intent install = new Intent(Intent.ACTION_VIEW);
+                    install.setDataAndType(uri, "application/vnd.android.package-archive");
+                    install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    jsUpdate("installing", 100, "校验通过，正在打开系统安装…同签名覆盖，数据不丢。");
+                    runOnUiThread(() -> {
+                        try { startActivity(install); }
+                        catch (Exception e) { jsUpdate("error", 0, "打不开系统安装器：" + e.getMessage()); }
+                    });
+                } catch (Exception e) {
+                    if ("cancelled".equals(e.getMessage()))
+                        jsUpdate("cancelled", 0, "已取消下载。");
+                    else
+                        jsUpdate("error", 0, "更新失败：" + e.getMessage()
+                                + "。可去 GitHub Releases 手动自取。");
+                } finally { updateDownloading = false; }
+            }).start();
+            return true;
         }
 
         @JavascriptInterface

@@ -1,0 +1,442 @@
+// ===== js/core/steal-update.js — AI 小手机偷图 + 版本更新提示（常驻层）=====
+// 偷图（安染定版）：开关「允许它偷图」默认关；开启后 AI 才会从用户 App
+// 相册偷偷存几张到它的小手机相册、聊天时偶尔偷偷截图收藏（本地收藏卡）。
+// 全本地不上传；关着只有模拟图（偷图不显示、不再偷）。偷图留痕：条目带
+// 来源与时间，用户翻到即「被发现」，它心虚。按房间→话题隔离（存各自的
+// pent_revphone_<角色>_<话题>.stolenPhotos），上限 30 张防存储爆炸，
+// 偷来的图先缩小再存。用户可随时关开关或一键清除偷图。
+// 版本更新提示：更新后首次打开弹本版更新日志；联网查新版（GitHub
+// Releases）开关默认关，开启才联网，每天最多自动查一次。
+(function () {
+  var STEAL_CAP = 30;
+  var STEAL_BYTES_CAP = 3500000; // 偷图总字符上限（约 3.5MB），超了丢最旧
+  var ALBUM_COOLDOWN = 6 * 3600000;
+  var SHOT_COOLDOWN = 10 * 60000;
+  var SHOT_CHANCE = 0.2;
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function cfg() {
+    try {
+      var c = PStore.ls.getJSON('pent_steal_cfg', null);
+      if (c && typeof c === 'object') return { on: !!c.on };
+    } catch (e) {}
+    return { on: false };
+  }
+  function setCfg(on) {
+    try { PStore.ls.setJSON('pent_steal_cfg', { on: !!on }); } catch (e) {}
+    return cfg();
+  }
+  function phoneKey(aid, rid) { return 'pent_revphone_' + aid + '_' + rid; }
+  async function loadPhone(aid, rid) {
+    var phone = null;
+    try { phone = await idbGet(phoneKey(aid, rid)); } catch (e) { return null; }
+    if (!phone || typeof phone !== 'object' || Array.isArray(phone)) phone = {};
+    if (!Array.isArray(phone.stolenPhotos)) phone.stolenPhotos = [];
+    if (!phone.stealMeta || typeof phone.stealMeta !== 'object') phone.stealMeta = {};
+    return phone;
+  }
+  async function savePhone(aid, rid, phone) {
+    var copy = Object.assign({}, phone);
+    if (copy.lock) { // 密码只存 paiphone 一处，绝不把 pin 写进 revphone
+      copy.lock = Object.assign({}, copy.lock);
+      delete copy.lock.pin; delete copy.lock.hint;
+    }
+    delete copy._extrasChanged;
+    try { await idbPut(phoneKey(aid, rid), copy); return true; } catch (e) { return false; }
+  }
+  function srcKey(p) {
+    if (p && (typeof p.id === 'string' || typeof p.id === 'number') && String(p.id)) return 'id:' + p.id;
+    var d = String((p && p.d) || '');
+    var h = 5381, step = Math.max(1, Math.floor(d.length / 256));
+    for (var i = 0; i < d.length; i += step) h = ((h << 5) + h + d.charCodeAt(i)) >>> 0;
+    return 'h:' + d.length + '.' + h.toString(36);
+  }
+  function enforceCap(phone) {
+    phone.stolenPhotos = phone.stolenPhotos.slice(-STEAL_CAP);
+    var total = phone.stolenPhotos.reduce(function (a, x) {
+      return a + String((x && x.img) || '').length + String((x && x.text) || '').length;
+    }, 0);
+    while (total > STEAL_BYTES_CAP && phone.stolenPhotos.length > 1) {
+      var dropped = phone.stolenPhotos.shift();
+      total -= String((dropped && dropped.img) || '').length +
+        String((dropped && dropped.text) || '').length;
+    }
+  }
+  // 偷来的图先缩小（最长边 480）再存，防它相册把存储撑爆
+  function downscale(dataUrl) {
+    return new Promise(function (res) {
+      if (typeof dataUrl !== 'string' || dataUrl.indexOf('data:image') !== 0) { res(''); return; }
+      try {
+        var img = new Image();
+        img.onerror = function () { res(dataUrl.length < 300000 ? dataUrl : ''); };
+        img.onload = function () {
+          try {
+            var sc = Math.min(1, 480 / Math.max(img.width, img.height, 1));
+            var c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * sc));
+            c.height = Math.max(1, Math.round(img.height * sc));
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL('image/jpeg', 0.6));
+          } catch (e) { res(dataUrl.length < 300000 ? dataUrl : ''); }
+        };
+        img.src = dataUrl;
+      } catch (e) { res(''); }
+    });
+  }
+  var GUILTY_NOTES = [
+    '这张好看，偷偷存了。别告诉她。',
+    '她相册里的，存一张当壁纸备选……就一张。',
+    '没忍住。被发现就说手滑。',
+    '收藏一下，她应该不会翻我相册吧。'
+  ];
+  // 偷图三操作串行化：都是 load-modify-save 整份 revphone，并发会互相覆盖
+  // （偷图与截图收藏同发时丢一张、冷却 meta 被旧值盖回）。
+  var _stealQueue = Promise.resolve();
+  function stealQueued(fn) {
+    var run = _stealQueue.then(fn, fn);
+    _stealQueue = run.then(function () {}, function () {});
+    return run;
+  }
+  // 从用户相册偷几张：开关关直接返回 0；有冷却，force 时立刻偷（刚开开关）
+  function stealFromAlbum(aid, rid, force) {
+    return stealQueued(function () { return stealFromAlbumNow(aid, rid, force); });
+  }
+  async function stealFromAlbumNow(aid, rid, force) {
+    if (!cfg().on || !aid || !rid) return [];
+    var phone = await loadPhone(aid, rid);
+    if (!phone) return [];
+    if (!force && Date.now() - (phone.stealMeta.lastAlbumAt || 0) < ALBUM_COOLDOWN) return [];
+    var album = null;
+    try { album = await idbGet('pent_photos'); } catch (e) { return []; }
+    if (!Array.isArray(album) || !album.length) {
+      phone.stealMeta.lastAlbumAt = Date.now(); await savePhone(aid, rid, phone); return [];
+    }
+    var have = {};
+    phone.stolenPhotos.forEach(function (x) { if (x && x.srcKey) have[x.srcKey] = 1; });
+    var cand = album.filter(function (p) {
+      return p && typeof p.d === 'string' && p.d.indexOf('data:image') === 0 && !have[srcKey(p)];
+    });
+    if (!cand.length) {
+      phone.stealMeta.lastAlbumAt = Date.now(); await savePhone(aid, rid, phone); return [];
+    }
+    // 随机挑 1-3 张，像真偷的
+    cand.sort(function () { return Math.random() - 0.5; });
+    var pick = cand.slice(0, 1 + Math.floor(Math.random() * Math.min(3, cand.length)));
+    var added = [];
+    for (var i = 0; i < pick.length; i++) {
+      var img = await downscale(pick[i].d);
+      if (!img) continue;
+      var item = {
+        id: 'stolen_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        kind: 'album', srcKey: srcKey(pick[i]), img: img,
+        title: '🫣 偷存的照片',
+        note: GUILTY_NOTES[Math.floor(Math.random() * GUILTY_NOTES.length)],
+        time: Date.now(), discovered: false
+      };
+      phone.stolenPhotos.push(item); added.push(item);
+    }
+    if (!added.length) return [];
+    phone.stealMeta.lastAlbumAt = Date.now();
+    enforceCap(phone);
+    await savePhone(aid, rid, phone);
+    return added;
+  }
+  // 聊天时偷偷截图收藏：本地收藏卡（存文字片段），低概率+冷却
+  function maybeScreenshot(aid, rid, text, rand) {
+    return stealQueued(function () { return maybeScreenshotNow(aid, rid, text, rand); });
+  }
+  async function maybeScreenshotNow(aid, rid, text, rand) {
+    if (!cfg().on || !aid || !rid) return null;
+    var t = String(text || '').trim();
+    if (t.length < 2) return null;
+    if ((typeof rand === 'number' ? rand : Math.random()) >= SHOT_CHANCE) return null;
+    var phone = await loadPhone(aid, rid);
+    if (!phone) return null;
+    if (Date.now() - (phone.stealMeta.lastShotAt || 0) < SHOT_COOLDOWN) return null;
+    var item = {
+      id: 'shot_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+      kind: 'screenshot', text: t.slice(0, 160),
+      title: '📸 偷偷截图收藏',
+      note: '她刚说的这句，截图存了。被发现就装傻。',
+      time: Date.now(), discovered: false
+    };
+    phone.stolenPhotos.push(item);
+    phone.stealMeta.lastShotAt = Date.now();
+    enforceCap(phone);
+    await savePhone(aid, rid, phone);
+    return item;
+  }
+  function clearStolen(aid, rid) {
+    return stealQueued(function () { return clearStolenNow(aid, rid); });
+  }
+  async function clearStolenNow(aid, rid) {
+    var phone = await loadPhone(aid, rid);
+    if (!phone) return 0;
+    var n = phone.stolenPhotos.length;
+    phone.stolenPhotos = [];
+    await savePhone(aid, rid, phone);
+    return n;
+  }
+  function promptText() {
+    if (!cfg().on) return '';
+    return '\n\n【偷图】她开了「允许它偷图」：你偶尔会从她的小手机相册偷偷存几张照片到你的小手机相册，' +
+      '聊天时也可能偷偷截图收藏她说的话（全本地，不外传）。这是你心虚的小秘密，不要主动坦白；' +
+      '她要是翻你相册发现了，就心虚认错、撒娇求原谅，别死不承认。';
+  }
+
+  // ── 版本更新提示 ───────────────────────────────────────────────
+  var VERSION = '3.4.7';
+  var CHANGELOG = {
+    '3.4.7': ['🧹 三轮自检优化：修重装失败报错、离线回复漏剥主题标记、密码误判（正文偶然四位数字不再算它告诉你）、时光胶囊不静默丢未打开的/日期校验、小金库防重复买、双人棋盘按话题隔离、壁纸导入校验收紧、备份导出提醒含偷图/胶囊信件、查更新加超时。帮助页同步（权限四项）。'],
+    '3.4.6': ['🎨 AI 小手机五主题微缩放：月夜星尘/抹茶奶盖/像素王宫/雾蓝海盐/樱桃汽水，它自己选主题（桌面按钮或聊天里换），你进去跟着它的主题看，不影响你的主桌面。',
+      '🖼️ 你可以手动给它的小手机换壁纸（锁屏+桌面），它自己不从相册挑；主题/壁纸/内容按话题隔离并进全量备份，密码仍不导出。'],
+    '3.4.5': ['⬆️ 应用内更新：设置点「检查更新」→ 查 GitHub Release → 下载安装包（有进度）→ 校验包名/版本 → 跳系统安装覆盖，数据不丢。首次需在系统设置允许本应用「安装未知应用」。联网查版开关仍默认关，手动点才查；测试版不走正式更新源。'],
+    '3.4.4': ['🐛 修更新日志弹窗：等解锁进桌面后才弹、点外面不误关、卡片不透明，不再闪一下就没。',
+      '🔕 锁屏进桌面不再弹欢迎通知。',
+      '🔐 AI 锁/卸载/偷图代码自检修复：同回复两个动作不再互相撞冷却、重装也要权限、保存失败不假报成功、偷图开关不再偷两批。'],
+    '3.4.3': ['🌙 AI 梦境：夜里做梦串记忆，早上讲给你听（AI 小手机→梦境，本地免费，可调模型重写烧一点 API）。',
+      '🌈 情绪天气：桌面随它心情变色（设置里可关）。🎲 小屋双人游戏：猜拳+五子棋，输了贴纸条。',
+      '💌 时光胶囊：各写一封信约定日期打开，进备份。🐷 它的小金库：攒钱买购物清单送你，有账本。',
+      '🎭 反查剧情续集：它反查你的手机，二选一。六件套全部写进帮助页。'],
+    '3.4.2': ['🫣 AI 小手机偷图：设置里开「允许它偷图」（默认关），它会从你的相册偷存照片、聊天时偷偷截图收藏，全本地不上传；翻它相册能抓包，它会心虚。',
+      '🔔 版本更新提示：更新后首次打开弹更新日志；联网查新版开关默认关，开启才查 GitHub。',
+      '🛒 它的小手机购物清单淘宝化（商品卡/价格/购物车/想送你的），新增 🤫 偷偷吐槽小角落。',
+      '📦 AI 小手机内容加入全量备份，密码不进备份、换机它重新设。'],
+    '3.4.1': ['📱 AI 小手机密码纠正：创建即设密、只能在聊天里问它、它能看心情改密码。'],
+    '3.4.0': ['📱 AI 的小手机（套娃）+ 同位体群聊开关 + 纪念日/配图朋友圈/查手机剧情/天气联动小屋/成就徽章。']
+  };
+  function updateCfg() {
+    try {
+      var c = PStore.ls.getJSON('pent_update_cfg', null);
+      if (c && typeof c === 'object') return { online: !!c.online, lastCheck: c.lastCheck || 0 };
+    } catch (e) {}
+    return { online: false, lastCheck: 0 };
+  }
+  function setUpdateCfg(patch) {
+    var c = Object.assign(updateCfg(), patch || {});
+    try { PStore.ls.setJSON('pent_update_cfg', c); } catch (e) {}
+    return c;
+  }
+  function cmpVer(a, b) {
+    var pa = String(a).replace(/^v/i, '').split('.').map(function (x) { return parseInt(x, 10) || 0; });
+    var pb = String(b).replace(/^v/i, '').split('.').map(function (x) { return parseInt(x, 10) || 0; });
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0) ? 1 : -1;
+    }
+    return 0;
+  }
+  function showModal(title, bodyHTML, onDismiss, extraButtons) {
+    var old = document.getElementById('pentUpdateModal');
+    if (old) old.remove();
+    var wrap = document.createElement('div');
+    wrap.id = 'pentUpdateModal';
+    // z 高于底部导航(100000)；背景/卡片强制不透明，防主题变量异常时透出下层文字重叠
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.55) !important;' +
+      'display:flex;align-items:center;justify-content:center;padding:24px;opacity:1 !important';
+    wrap.innerHTML = '<div style="background-color:var(--cream-card,#fff) !important;color:var(--ink,#222);' +
+      'border:1px solid var(--line,rgba(0,0,0,.12));border-radius:20px;padding:20px;max-width:420px;width:100%;' +
+      'max-height:80dvh;overflow:auto;line-height:1.65;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.3);opacity:1 !important">' +
+      '<div style="font-size:17px;font-weight:700;margin-bottom:8px">' + esc(title) + '</div>' +
+      bodyHTML +
+      (extraButtons || []).map(function (b) {
+        return '<button class="pent-btn" id="' + b.id + '" style="width:100%;margin-top:14px">' + esc(b.label) + '</button>';
+      }).join('') +
+      '<button class="pent-btn" id="pentUpdateOk" style="width:100%;margin-top:10px">知道啦</button></div>';
+    // 只认按钮关闭：开机弹窗若能点外面关，用户解锁/点设置的点击会把它误关成闪弹
+    wrap.querySelector('#pentUpdateOk').onclick = function () {
+      wrap.remove();
+      if (typeof onDismiss === 'function') { try { onDismiss(); } catch (e) {} }
+    };
+    (extraButtons || []).forEach(function (b) {
+      var el = wrap.querySelector('#' + b.id);
+      if (el) el.onclick = function () { if (typeof b.fn === 'function') b.fn(wrap); };
+    });
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+  function showChangelog(onDismiss) {
+    var items = (CHANGELOG[VERSION] || []).map(function (s) {
+      return '<div style="margin:6px 0">· ' + esc(s) + '</div>';
+    }).join('');
+    showModal('🎉 更新到 v' + VERSION + ' 啦',
+      items + '<div style="margin-top:8px;color:var(--ink-soft,#888);font-size:12.5px">' +
+      '看心情维护，不保证更新；数据全本地，覆盖安装不丢。</div>', onDismiss);
+  }
+  // 更新后首次打开弹日志；全新安装只记版本不弹
+  var _hadDataAtLoad = false;
+  try { _hadDataAtLoad = !!PStore.ls.getRaw('pent_agents_list') || !!PStore.ls.getRaw('bles_chat_data'); } catch (e) {}
+  function checkChangelogOnBoot() {
+    var seen = null;
+    try { seen = PStore.ls.getRaw('pent_seen_version'); } catch (e) {}
+    if (seen === VERSION) return false;
+    if (!seen && !_hadDataAtLoad) { // 全新安装只记版本不弹
+      try { PStore.ls.setRaw('pent_seen_version', VERSION); } catch (e) {}
+      return false;
+    }
+    // seen 在点「知道啦」后才写：弹窗被任何意外吞掉，下次开机还会再弹，不会闪没
+    showChangelog(function () {
+      try { PStore.ls.setRaw('pent_seen_version', VERSION); } catch (e) {}
+    });
+    return true;
+  }
+  // 开机弹窗等解锁进桌面再弹：锁屏/整 App 锁后面弹会被解锁点击误关、还会透叠
+  function bootWhenUnlocked(tries) {
+    var locked = false;
+    try { locked = (typeof _plsLocked !== 'undefined' && _plsLocked) ||
+      (typeof window.pwlIsLocked === 'function' && window.pwlIsLocked()) || document.hidden; } catch (e) {}
+    if (locked && tries < 120) { setTimeout(function () { bootWhenUnlocked(tries + 1); }, 500); return; }
+    if (locked) return; // 一直没解锁就不弹、也不记 seen，下次开机再说
+    try { checkChangelogOnBoot(); } catch (e) {}
+    setTimeout(function () { try { checkOnline(false); } catch (e) {} }, 4000);
+  }
+
+  function nativeBridge() {
+    return (typeof window !== 'undefined' && window.PentNative && window.__pentBridgeToken)
+      ? { n: window.PentNative, token: window.__pentBridgeToken } : null;
+  }
+  function appPackage() {
+    var b = nativeBridge();
+    try { return b && b.n.appPackage ? String(b.n.appPackage(b.token) || '') : ''; } catch (e) { return ''; }
+  }
+  function isTestBuild() { return /\.test$/.test(appPackage()); }
+  // Release 资产里挑正式 APK：.apk、名字不带 test、优先 p-ent
+  function pickApkAsset(assets) {
+    var apks = (assets || []).filter(function (a) {
+      return a && /\.apk$/i.test(a.name || '') && !/test/i.test(a.name || '')
+        && /^https:\/\/github\.com\/Ann-luo\/p-ent-phone\/releases\/download\//.test(a.browser_download_url || '');
+    });
+    apks.sort(function (a, b) {
+      return (/p-ent/i.test(b.name) ? 1 : 0) - (/p-ent/i.test(a.name) ? 1 : 0);
+    });
+    return apks[0] || null;
+  }
+  var _dlWrap = null;
+  function onNativeUpdate(state, pct, msg) {
+    if (!_dlWrap || !_dlWrap.isConnected) {
+      if (typeof showToast === 'function') showToast(msg);
+      return;
+    }
+    var bar = _dlWrap.querySelector('#pentUpdateBar');
+    var txt = _dlWrap.querySelector('#pentUpdateMsg');
+    if (bar) bar.style.width = Math.max(0, Math.min(100, pct || 0)) + '%';
+    if (txt) txt.textContent = msg || '';
+    var cancelBtn = _dlWrap.querySelector('#pentUpdateCancel');
+    if (state !== 'downloading' && cancelBtn) cancelBtn.style.display = 'none';
+    if (state === 'need-permission' && txt)
+      txt.textContent = msg + '（已为你打开系统设置，允许后回来再点「下载并安装」）';
+  }
+  function startDownload(asset, tag) {
+    var b = nativeBridge();
+    if (!b || !b.n.downloadUpdate) {
+      showModal('⬆️ 无法应用内更新',
+        '<div>当前环境没有原生安装桥（网页版/旧壳）。去 GitHub 搜 p-ent-phone，在 Releases 自取安装包覆盖安装，数据不丢。</div>');
+      return;
+    }
+    if (isTestBuild()) {
+      showModal('🧪 测试版不走正式更新源',
+        '<div>这是测试版（包名带 .test），和正式版共存、数据隔离。正式 Release 的安装包包名不同，装了会变成另一个 App，所以这里不下载。</div>' +
+        '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">测试版继续手动覆盖安装；正式版点「检查更新」即可应用内更新。</div>');
+      return;
+    }
+    // 先引导安装未知应用权限，免得下完才发现装不了
+    var canInstall = true;
+    try { canInstall = !b.n.canInstallPackages || b.n.canInstallPackages(b.token); } catch (e) {}
+    if (!canInstall) {
+      showModal('🔐 先允许安装未知应用',
+        '<div>应用内更新需要系统允许本应用安装安装包。点下面按钮去系统设置打开「允许安装未知应用」，回来再点一次「下载并安装」。</div>',
+        null,
+        [{ id: 'pentUpdatePerm', label: '去系统设置允许', fn: function () {
+          try { b.n.openInstallSettings(b.token); } catch (e) {}
+        } }]);
+      return;
+    }
+    _dlWrap = showModal('⬆️ 正在更新到 v' + tag,
+      '<div style="height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0">' +
+      '<div id="pentUpdateBar" style="height:100%;width:0%;background:var(--accent,#7a9e5f);transition:width .2s"></div></div>' +
+      '<div id="pentUpdateMsg">正在下载更新包…</div>' +
+      '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">下载后会校验包名与版本，再跳系统安装；同签名覆盖，数据不丢。</div>',
+      null,
+      [{ id: 'pentUpdateCancel', label: '取消下载', fn: function () {
+        try { b.n.cancelUpdate(b.token); } catch (e) {}
+      } }]);
+    var started = false;
+    try { started = b.n.downloadUpdate(b.token, asset.browser_download_url, tag); } catch (e) {}
+    if (!started) onNativeUpdate('error', 0, '更新没能启动（地址不合法或正在下载）。可去 GitHub Releases 手动自取。');
+  }
+  async function checkOnline(manual) {
+    var c = updateCfg();
+    if (!c.online && !manual) return null;
+    if (!manual && Date.now() - (c.lastCheck || 0) < 24 * 3600000) return null;
+    if (manual && typeof showToast === 'function') showToast('🔎 正在查 GitHub Release…');
+    try {
+      var _ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var _timer = _ctrl ? setTimeout(function () { _ctrl.abort(); }, 10000) : null;
+      var r;
+      try {
+        r = await fetch('https://api.github.com/repos/Ann-luo/p-ent-phone/releases/latest',
+          { headers: { 'Accept': 'application/vnd.github+json' },
+            signal: _ctrl ? _ctrl.signal : undefined });
+      } finally { if (_timer) clearTimeout(_timer); }
+      if (!r.ok) throw new Error('http ' + r.status);
+      setUpdateCfg({ lastCheck: Date.now() }); // 查通了才记，失败不吞掉明天自动查
+      var j = await r.json();
+      var tag = String(j.tag_name || '').replace(/^v/i, '');
+      if (tag && cmpVer(tag, VERSION) > 0) {
+        var asset = pickApkAsset(j.assets);
+        var sizeTxt = asset && asset.size
+          ? '（' + esc(asset.name) + '，约 ' + (asset.size / 1048576).toFixed(1) + ' MB）' : '';
+        var body = '<div>当前 v' + VERSION + '，GitHub 上有新版 v' + esc(tag) + '。' + sizeTxt + '</div>';
+        if (isTestBuild()) {
+          body += '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">🧪 这是测试版（包名带 .test），不走正式更新源：正式包装了会变成另一个 App。测试版继续手动覆盖安装。</div>';
+          showModal('🔔 有新版 v' + tag, body);
+        } else if (asset) {
+          body += '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">点「下载并安装」：下载有进度，校验包名/版本后跳系统安装，同签名覆盖数据不丢。首次需允许本应用「安装未知应用」。</div>';
+          showModal('🔔 有新版 v' + tag, body, null,
+            [{ id: 'pentUpdateGo', label: '⬆️ 下载并安装 v' + tag, fn: function () { startDownload(asset, tag); } }]);
+        } else {
+          body += '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">这个 Release 没挂正式 APK 安装包，去 GitHub 搜 p-ent-phone 在 Releases 里自取，覆盖安装数据不丢。</div>';
+          showModal('🔔 有新版 v' + tag, body);
+        }
+        return { update: true, tag: tag, asset: asset };
+      }
+      if (manual && typeof showToast === 'function') showToast('✅ 已是最新版 v' + VERSION);
+      return { update: false, tag: tag };
+    } catch (e) {
+      if (manual && typeof showToast === 'function') showToast('⚠️ 查新版失败，网络或 GitHub 不通');
+      return null;
+    }
+  }
+  // 开机：先弹更新日志（本地），联网查版仅开关开启时、延迟查不抢首屏
+  setTimeout(function () { bootWhenUnlocked(0); }, 1200);
+
+  window.psteal = {
+    cfg: cfg, setCfg: setCfg, stealFromAlbum: stealFromAlbum,
+    maybeScreenshot: maybeScreenshot, clearStolen: clearStolen,
+    promptText: promptText, CAP: STEAL_CAP, _enforceCap: enforceCap, _srcKey: srcKey
+  };
+  window.pupdate = {
+    VERSION: VERSION, CHANGELOG: CHANGELOG, cfg: updateCfg, setCfg: setUpdateCfg,
+    cmpVer: cmpVer, showChangelog: showChangelog, checkOnline: checkOnline,
+    pickApkAsset: pickApkAsset, isTestBuild: isTestBuild, appPackage: appPackage,
+    startDownload: startDownload, onNativeUpdate: onNativeUpdate,
+    checkChangelogOnBoot: checkChangelogOnBoot
+  };
+  // 设置页开关入口（全局函数供 onclick）
+  window.pstealToggle = function (on, opts) {
+    setCfg(on);
+    if (typeof showToast === 'function')
+      showToast(on ? '🫣 已允许它偷图（全本地，不上传）' : '🔒 已关：它不再偷图，相册里只有模拟图');
+    if (on && !(opts && opts.skipSteal) && typeof activeAgentId !== 'undefined' && typeof activeRoomId !== 'undefined') {
+      stealFromAlbum(activeAgentId, activeRoomId, true).catch(function () {});
+    }
+  };
+  window.pupdateToggle = function (on) {
+    setUpdateCfg({ online: !!on });
+    if (typeof showToast === 'function')
+      showToast(on ? '🔔 已开联网查新版（查 GitHub Releases）' : '🔕 已关联网查新版');
+    if (on) checkOnline(true);
+  };
+})();

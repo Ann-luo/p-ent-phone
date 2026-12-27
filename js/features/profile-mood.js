@@ -360,6 +360,18 @@ function checkAchievements() {
   renderAchievementSummary();
 }
 
+// 通用解锁入口：各功能模块触发时调用（成就按当前话题存）
+function punlockAchievement(id) {
+  try {
+    if (typeof achievements === 'undefined' || achievements[id]) return false;
+    achievements[id] = Date.now();
+    if (typeof saveData === 'function') saveData();
+    var def = ACHIEVEMENT_DEFS.find(function (d) { return d.id === id; });
+    if (def) showBadgeToast(def);
+    if (typeof renderAchievementSummary === 'function') renderAchievementSummary();
+    return true;
+  } catch (e) { return false; }
+}
 function showBadgeToast(def) {
   const toast = document.createElement('div');
   toast.className = 'badge-toast';

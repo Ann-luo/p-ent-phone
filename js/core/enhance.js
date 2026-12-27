@@ -472,10 +472,9 @@
         }
       }
     } catch (e) {}
-    if (!d.allow || typeof d.allow !== 'object') d.allow = {};
-    if (!d.allowUninstall || typeof d.allowUninstall !== 'object') d.allowUninstall = {};
-    if (!d.locked || typeof d.locked !== 'object') d.locked = {};
-    if (!d.lastToggle || typeof d.lastToggle !== 'object') d.lastToggle = {};
+    ['allow','allowUninstall','locked','lastToggle'].forEach(function (k) {
+      if (!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+    });
     for (var id in NON_LOCKABLE) { delete d.allow[id]; delete d.locked[id]; }
     for (var uid in NON_UNINSTALLABLE) { delete d.allowUninstall[uid]; }
     // 过期自动释放（状态机自愈，防 AI 忘了开锁把应用永久锁住）
@@ -536,7 +535,7 @@
   }
   // AI 锁/解锁状态机：返回 {ok, noop, reason, appId, label}
   // noop=true 表示重复/冲突被仲裁掉（不报错、不重复执行）。
-  window.penhAiLockAction = function (action, nameOrId, reason, topic) {
+  window.penhAiLockAction = function (action, nameOrId, reason, topic, opts) {
     var agentId = topic && topic.agentId, roomId = topic && topic.roomId;
     var appId = resolveAppId(nameOrId);
     if (!appId) return { ok: false, noop: true, reason: 'unknown-app' };
@@ -554,7 +553,7 @@
     } else {
       if (!isLocked) return { ok: true, noop: true, reason: 'already-unlocked', appId: appId, label: label };
     }
-    if (now - (c.lastActionAt || 0) < LOCK_LIMITS.globalCooldownMs)
+    if (!(opts && opts.batch) && now - (c.lastActionAt || 0) < LOCK_LIMITS.globalCooldownMs)
       return { ok: false, noop: true, reason: 'global-cooldown', appId: appId, label: label };
     if (now - (c.lastToggle[appId] || 0) < LOCK_LIMITS.appCooldownMs)
       return { ok: false, noop: true, reason: 'app-cooldown', appId: appId, label: label };
@@ -565,7 +564,8 @@
     }
     c.lastActionAt = now;
     c.lastToggle[appId] = now;
-    saveLockCfg({ locked: c.locked, lastActionAt: c.lastActionAt, lastToggle: c.lastToggle }, agentId, roomId);
+    if (!saveLockCfg({ locked: c.locked, lastActionAt: c.lastActionAt, lastToggle: c.lastToggle }, agentId, roomId))
+      return { ok: false, noop: true, reason: 'save-failed', appId: appId, label: label };
     var isCurrent = !topic || ((typeof activeAgentId === 'undefined' || topic.agentId === activeAgentId) &&
       (typeof activeRoomId === 'undefined' || topic.roomId === activeRoomId));
     if (isCurrent) {
@@ -583,7 +583,7 @@
     return { ok: true, noop: false, reason: action === 'lock' ? 'locked' : 'unlocked', appId: appId, label: label };
   };
   function removedList() {
-    try { var r = JSON.parse(PStore.ls.getRaw('pent_removed') || '[]'); return Array.isArray(r) ? r : []; }
+    try { var r = JSON.parse(PStore.ls.getRaw('pent_removed') || '[]'); return Array.isArray(r) ? r.filter(function (x, i) { return typeof x === 'string' && r.indexOf(x) === i; }) : []; }
     catch (e) { return []; }
   }
   // 卸载/重装后立马刷新桌面+商店+设置，不用退出重进
@@ -596,7 +596,7 @@
   };
   // AI 卸载/重装状态机：与锁共用冷却/仲裁；桌面是全局的，跨话题共用
   // 全局冷却记录防两个话题 AI 互相卸载/重装打架。只删图标不删数据。
-  window.penhAiUninstallAction = function (action, nameOrId, reason, topic) {
+  window.penhAiUninstallAction = function (action, nameOrId, reason, topic, opts) {
     var agentId = topic && topic.agentId, roomId = topic && topic.roomId;
     var appId = resolveAppId(nameOrId);
     if (!appId) return { ok: false, noop: true, reason: 'unknown-app' };
@@ -609,14 +609,15 @@
       if (!c.uninstallEnabled) return { ok: false, noop: true, reason: 'no-permission', appId: appId, label: label };
       if (!c.allowUninstall[appId]) return { ok: false, noop: true, reason: 'not-allowed', appId: appId, label: label };
       if (isRemoved) return { ok: true, noop: true, reason: 'already-uninstalled', appId: appId, label: label };
-    } else if (!isRemoved) {
-      return { ok: true, noop: true, reason: 'already-installed', appId: appId, label: label };
+    } else {
+      if (!c.uninstallEnabled) return { ok: false, noop: true, reason: 'no-permission', appId: appId, label: label };
+      if (!isRemoved) return { ok: true, noop: true, reason: 'already-installed', appId: appId, label: label };
     }
     var now = Date.now();
     var meta = {};
     try { meta = PStore.ls.getJSON('pent_ai_app_meta', {}) || {}; } catch (e) {}
     if (!meta.lastToggle || typeof meta.lastToggle !== 'object') meta.lastToggle = {};
-    if (now - (meta.lastActionAt || 0) < LOCK_LIMITS.globalCooldownMs)
+    if (!(opts && opts.batch) && now - (meta.lastActionAt || 0) < LOCK_LIMITS.globalCooldownMs)
       return { ok: false, noop: true, reason: 'global-cooldown', appId: appId, label: label };
     if (now - (meta.lastToggle[appId] || 0) < LOCK_LIMITS.appCooldownMs)
       return { ok: false, noop: true, reason: 'app-cooldown', appId: appId, label: label };
@@ -628,7 +629,8 @@
     } else {
       removed = removed.filter(function (x) { return x !== appId; });
     }
-    try { PStore.ls.setRaw('pent_removed', JSON.stringify(removed)); } catch (e) {}
+    try { PStore.ls.setRaw('pent_removed', JSON.stringify(removed)); }
+    catch (e) { return { ok: false, noop: true, reason: 'save-failed', appId: appId, label: label }; }
     meta.lastActionAt = now; meta.lastToggle[appId] = now;
     try { PStore.ls.setJSON('pent_ai_app_meta', meta); } catch (e) {}
     window.penhRefreshApps();
@@ -665,10 +667,11 @@
         actions.push({ ok: false, noop: true, reason: 'per-reply-cap', appId: appId }); continue;
       }
       var tag = m[1].toUpperCase();
+      var batch = actions.some(function (a) { return a.ok && !a.noop; });
       if (tag === 'UNINSTALL' || tag === 'INSTALL' || tag === 'REINSTALL') {
-        actions.push(window.penhAiUninstallAction(tag === 'UNINSTALL' ? 'uninstall' : 'install', name, reason, topic));
+        actions.push(window.penhAiUninstallAction(tag === 'UNINSTALL' ? 'uninstall' : 'install', name, reason, topic, { batch: batch }));
       } else {
-        actions.push(window.penhAiLockAction(tag === 'LOCK' ? 'lock' : 'unlock', name, reason, topic));
+        actions.push(window.penhAiLockAction(tag === 'LOCK' ? 'lock' : 'unlock', name, reason, topic, { batch: batch }));
       }
     }
     var clean = text.replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').replace(/\n{3,}/g, '\n\n').trim();
@@ -678,6 +681,13 @@
   window.penhLockPromptText = function () {
     var c = lockCfg();
     var out = '';
+    // AI 的小手机：密码创建时它自己设的，问密码只能在聊天里问（锁屏不透露）。
+    try {
+      var _aid = (typeof activeAgentId !== 'undefined' && activeAgentId) || 'default';
+      var _rid = (typeof activeRoomId !== 'undefined' && activeRoomId) || 'default';
+      if (window.paiphone) out += window.paiphone.promptText(_aid, _rid);
+      if (window.psteal) out += window.psteal.promptText();
+    } catch (e) {}
     if (c.uninstallEnabled) {
       var unLabels = Object.keys(c.allowUninstall).filter(function (id) { return c.allowUninstall[id]; }).map(appLabel);
       var removedLabels = removedList().map(appLabel);
@@ -709,7 +719,8 @@
     window.buildSystemPrompt._penhLockHooked = true;
   }
   window.addEventListener('load', hookSystemPrompt);
-  setInterval(hookSystemPrompt, 3000);
+  var _hookPromptIv = setInterval(function () { hookSystemPrompt();
+    if (window.buildSystemPrompt && window.buildSystemPrompt._penhLockHooked) clearInterval(_hookPromptIv); }, 3000);
   // 设置 UI：给 AI 权限开关 + 勾选可锁名单 + 当前被锁清单（可强制解锁）
   window.penhAppLockSettingsHTML = function () {
     var c = lockCfg();
@@ -809,7 +820,8 @@
   };
   window.penhReinstallApp = function (appId) {
     var removed = removedList().filter(function (x) { return x !== appId; });
-    try { PStore.ls.setRaw('pent_removed', JSON.stringify(removed)); } catch (e) {}
+    try { PStore.ls.setRaw('pent_removed', JSON.stringify(removed)); }
+    catch (e) { toast('📥 重装失败：本地存储写不进去'); return; }
     window.penhRefreshApps();
     toast('📥 已重装「' + appLabel(appId) + '」');
     if (typeof prSettings === 'function') prSettings();
@@ -872,7 +884,8 @@
     window.popenApp._penhHooked = true;
   }
   window.addEventListener('load', hookOpenApp);
-  setInterval(hookOpenApp, 3000);
+  var _hookOpenIv = setInterval(function () { hookOpenApp();
+    if (window.popenApp && window.popenApp._penhHooked) clearInterval(_hookOpenIv); }, 3000);
   window._penhLock = { cfg: lockCfg, key: lockKey, nonLockable: NON_LOCKABLE, limits: LOCK_LIMITS,
     action: window.penhAiLockAction, parse: window.penhParseLockMarkers };
 

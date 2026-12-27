@@ -3259,3 +3259,44 @@ body[data-ptheme="cherry"] .pdt-mid{border:1.5px dashed rgba(214,58,58,.35)}
 /* 商店/Dock 列表行图标：PAPPS 图标为可信内联 SVG，固定尺寸防撑爆 */
 .papp-ico{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;line-height:1}
 .papp-ico svg{width:26px;height:26px;display:block}
+
+/* AI 的小手机锁屏 */
+.paiphone-lock{border-radius:22px;padding:26px 18px 18px;color:#fff;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.paiphone-lock-time{font-size:52px;font-weight:200;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.paiphone-lock-date{font-size:13px;opacity:.92;margin-top:2px}
+.paiphone-lock-who{margin-top:14px;font-size:15px;font-weight:600}
+.paiphone-lock-note{font-size:12.5px;opacity:.92;margin-top:4px}
+.paiphone-lock-msg{margin:10px auto 0;max-width:320px;background:rgba(255,255,255,.18);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5}
+.paiphone-dots{display:flex;gap:14px;justify-content:center;margin:18px 0 14px}
+.paiphone-dot{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.85);box-sizing:border-box}
+.paiphone-dot.on{background:#fff}
+.paiphone-keys{display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:center}
+.paiphone-key{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:#fff;font-size:24px;cursor:pointer}
+.paiphone-key:active{background:rgba(255,255,255,.38)}
+.paiphone-lock-btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.paiphone-lock-foot{font-size:11px;opacity:.85;margin-top:10px}
+
+/* AI 小手机五主题微缩放：只作用于 #prevBody，不影响用户主桌面主题 */
+#prevBody.prev-themed{border-radius:24px;padding:10px;transition:background .25s,color .25s}
+#prevBody.prev-themed .pimm-phone{background:var(--cream-card);color:var(--ink);border-color:var(--line);box-shadow:0 12px 32px rgba(0,0,0,.18)}
+#prevBody.prev-themed .pimm-app{color:var(--ink)}
+#prevBody.prev-themed .pimm-app .ic{background:var(--cream-tile);border-color:var(--line)}
+#prevBody.prev-themed .pimm-item{background:var(--cream-card);color:var(--ink);border-color:var(--line)}
+#prevBody.prev-themed .pimm-item .meta,#prevBody.prev-themed .pimm-phone-bar{color:var(--ink-soft)}
+.prev-theme-panel{margin-top:12px;padding:10px;border-radius:16px;text-align:center;background:var(--cream-card);border:1px solid var(--line);color:var(--ink);font-size:13px}
+.prev-theme-dots{display:flex;gap:7px;justify-content:center;margin-top:8px}
+.prev-theme-dot{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.75);box-shadow:0 2px 7px rgba(0,0,0,.18)}
+.prev-theme-dot.on{outline:3px solid var(--accent);transform:scale(1.12)}
+.prev-theme-dot[data-t="moonlight"]{background:linear-gradient(135deg,#10294f 55%,#e8c87a 55%)}
+.prev-theme-dot[data-t="matcha"]{background:linear-gradient(135deg,#a8bf7e 55%,#f7f4e3 55%)}
+.prev-theme-dot[data-t="pixel"]{background:linear-gradient(135deg,#2a1a52 55%,#e8c87a 55%)}
+.prev-theme-dot[data-t="mist"]{background:linear-gradient(135deg,#a9c6da 55%,#eef4f8 55%)}
+.prev-theme-dot[data-t="cherry"]{background:linear-gradient(135deg,#d63a3a 55%,#fff6ec 55%)}
+#prevBody[data-prev-theme="moonlight"]{--cream:#0e1e3d;--cream-card:#16294d;--cream-tile:#1b3159;--ink:#f2e7cd;--ink-soft:#c3cfe4;--ink-faint:#9db0d2;--line:rgba(232,200,122,.28);--accent:#e8c87a;background:radial-gradient(90% 55% at 85% 0%,#3a5a94,rgba(8,22,48,0) 75%),linear-gradient(180deg,#0a1c3d,#27436e)}
+#prevBody[data-prev-theme="matcha"]{--cream:#f4f2df;--cream-card:#fdfcf2;--cream-tile:#e7ecd2;--ink:#3f4630;--ink-soft:#5c6647;--ink-faint:#75805c;--line:rgba(110,125,75,.2);--accent:#4d6836;background:radial-gradient(70% 40% at 0 18%,rgba(168,191,126,.55),transparent 70%),linear-gradient(170deg,#f8f5e2,#e3eac6)}
+#prevBody[data-prev-theme="pixel"]{--cream:#241547;--cream-card:#33205f;--cream-tile:#3d2670;--ink:#f3e3bd;--ink-soft:#d3c2f2;--ink-faint:#b39fe0;--line:rgba(232,200,122,.38);--accent:#e8c87a;background:radial-gradient(80% 45% at 50% 0,rgba(107,79,174,.55),transparent 70%),linear-gradient(180deg,#2c1a5c,#180d36)}
+#prevBody[data-prev-theme="pixel"] .pimm-phone,#prevBody[data-prev-theme="pixel"] .pimm-app .ic,#prevBody[data-prev-theme="pixel"] .pimm-item,#prevBody[data-prev-theme="pixel"] .prev-theme-panel{border-radius:8px}
+#prevBody[data-prev-theme="mist"]{--cream:#e9f1f6;--cream-card:#fbfdfe;--cream-tile:#eef5f9;--ink:#2c4a66;--ink-soft:#3f5f7a;--ink-faint:#5d7d99;--line:rgba(80,120,155,.2);--accent:#3f6d92;background:radial-gradient(80% 40% at 50% 0,rgba(255,255,255,.9),transparent 70%),linear-gradient(180deg,#f2f7fa,#c9dcea)}
+#prevBody[data-prev-theme="cherry"]{--cream:#fff3e6;--cream-card:#fffaf2;--cream-tile:#fde8d8;--ink:#63302e;--ink-soft:#864a44;--ink-faint:#a05f57;--line:rgba(190,80,70,.2);--accent:#c22e2e;background:radial-gradient(60% 34% at 105% 0,rgba(232,84,84,.28),transparent 70%),linear-gradient(180deg,#fff8ee,#fde3d2)}
+#prevBody.prev-has-wall .pimm-phone .pimm-phone-bar,#prevBody.prev-has-wall .pimm-phone .pimm-app{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+#prevBody.prev-has-wall .pimm-phone .pimm-app .ic{background:rgba(255,255,255,.82)}

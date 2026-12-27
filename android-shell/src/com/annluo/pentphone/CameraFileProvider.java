@@ -30,7 +30,10 @@ public class CameraFileProvider extends ContentProvider {
     public static Uri uriForFile(android.content.Context ctx, File file) {
         return new Uri.Builder()
                 .scheme("content")
-                .authority(AUTHORITY)
+                .authority(ctx.getPackageName() + ".fileprovider")
+                .appendPath(file.getParentFile() != null
+                        && "update".equals(file.getParentFile().getName())
+                        ? "update" : "camera")
                 .appendPath(file.getName())
                 .build();
     }
@@ -39,6 +42,12 @@ public class CameraFileProvider extends ContentProvider {
         // Only a plain file name is accepted; no path traversal.
         String name = uri.getLastPathSegment();
         if (name == null || name.contains("/") || name.contains("..")) return null;
+        // Update APKs live in cache/update/, camera shots in cache/camera/.
+        if (name.toLowerCase().endsWith(".apk")) {
+            File dir = new File(getContext().getCacheDir(), "update");
+            if (!dir.exists()) dir.mkdirs();
+            return new File(dir, name);
+        }
         return new File(cameraDir(getContext()), name);
     }
 
@@ -61,7 +70,12 @@ public class CameraFileProvider extends ContentProvider {
     }
 
     @Override
-    public String getType(Uri uri) { return "image/jpeg"; }
+    public String getType(Uri uri) {
+        String name = uri.getLastPathSegment();
+        if (name != null && name.toLowerCase().endsWith(".apk"))
+            return "application/vnd.android.package-archive";
+        return "image/jpeg";
+    }
 
     @Override
     public Cursor query(Uri uri, String[] projection, String selection,

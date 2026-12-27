@@ -252,3 +252,41 @@ function pinjectContext(messages) {
   msgs.unshift({ role: 'system', content: ctx });
   return msgs;
 }
+
+// ── 纪念日倒计时：pent_anniversaries [{id,name,date:'YYYY-MM-DD',yearly}] ──
+function pannList() {
+  try {
+    var a = PStore.ls.getJSON('pent_anniversaries', []);
+    return Array.isArray(a) ? a.filter(function (x) { return x && x.name && /^\d{4}-\d{2}-\d{2}$/.test(x.date || ''); }) : [];
+  } catch (e) { return []; }
+}
+function pannSave(list) {
+  try { PStore.ls.setJSON('pent_anniversaries', (list || []).slice(0, 50)); } catch (e) {}
+}
+// 下一次发生与倒计时天数（yearly 每年循环；一次性过了返回负数）
+function pannNext(item, now) {
+  now = now || new Date();
+  var p = String(item.date).split('-'), y = +p[0], m = +p[1] - 1, d = +p[2];
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var target = new Date(y, m, d);
+  if (item.yearly !== false) {
+    target = new Date(today.getFullYear(), m, d);
+    if (target < today) target = new Date(today.getFullYear() + 1, m, d);
+  }
+  var days = Math.round((target - today) / 86400000);
+  var since = Math.round((today - new Date(y, m, d)) / 86400000);
+  return { target: target, days: days, sinceDays: since };
+}
+function pannNearest(now) {
+  var list = pannList().map(function (x) {
+    var n = pannNext(x, now); return { item: x, days: n.days, target: n.target, sinceDays: n.sinceDays };
+  }).filter(function (x) { return x.days >= 0; })
+    .sort(function (a, b) { return a.days - b.days; });
+  return list[0] || null;
+}
+function pannText(now) {
+  var n = pannNearest(now);
+  if (!n) return '';
+  if (n.days === 0) return '🎂 今天是「' + n.item.name + '」！';
+  return '🎂「' + n.item.name + '」还有 ' + n.days + ' 天';
+}

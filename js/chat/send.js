@@ -221,6 +221,8 @@ function sendMsg(text) {
   };
   messages.push(userMsg);
   saveData();
+  // 偷图开关开着时，它偶尔偷偷截图收藏这句（全本地，默认关）
+  if (window.psteal) { try { window.psteal.maybeScreenshot(topic.agentId, topic.roomId, msgText).catch(function(){}); } catch(e){} }
   appendMessageRow(userMsg);
   scrollChatToBottom();
   logMoodActivity();
@@ -315,7 +317,7 @@ function sendMsg(text) {
     var displayText = aiMsg.text;
     var sepIdx = displayText.indexOf('|||');
     if (sepIdx !== -1) displayText = displayText.substring(0, sepIdx);
-    displayText = displayText.replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '');
+    displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '');
     updateBubbleText(aiMsgId, displayText);
     scrollChatToBottom();
   }, callOpts).then(function(fullReply) {
@@ -351,6 +353,21 @@ function sendMsg(text) {
         fullText = window.penhParseLockMarkers(fullText, topic).cleanText;
       } else {
         fullText = fullText.replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').trim();
+      }
+    }
+    // AI 小手机密码：问答在聊天里打通——它亲口说出密码记为已透露；
+    // [PHONEPIN] 标记是它自己改密码（announce 亲口告诉 / silent 悄悄改）。
+    // 离线兜底/被中止只剥标记不执行。另有低概率心情随机改（12 小时冷却）。
+    if (window.paiphone) {
+      if (!offline && !callOpts.aborted) {
+        fullText = window.paiphone.parseReply(fullText, topic, msgText).cleanText;
+        var _mood = window.paiphone.maybeMoodChange(topic.agentId, topic.roomId);
+        if (_mood && _mood.revealed) {
+          fullText = (fullText ? fullText + '\n' : '') +
+            '对了，我刚把小手机密码改了，新密码是 ' + _mood.pin + '，只告诉你一个人哦。';
+        }
+      } else {
+        fullText = fullText.replace(/\[(PHONEPIN|PHONETHEME)\][\s\S]*?\[\/\1\]/gi, '').trim();
       }
     }
     if (!offline && !callOpts.aborted) {

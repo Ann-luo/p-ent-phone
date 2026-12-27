@@ -102,6 +102,7 @@ async function _cascadeDeleteTopic(agentId, roomId) {
     PStore.ls.remove('pent_mem3_extract_' + conv);
     PStore.ls.remove('pent_flat_extract_' + agentId + '_' + roomId);
     PStore.ls.remove('pent_cottage_' + agentId + '_' + roomId);
+    if (window.paiphone) window.paiphone.remove(agentId, roomId); // AI 小手机密码随话题删
   } catch (e) {}
   var keys = [
     'room_' + agentId + '_' + roomId,
@@ -376,6 +377,18 @@ const ACHIEVEMENT_DEFS = [
   { id: 'late_10', icon: '🌙', name: '深夜密语', desc: '深夜聊天 10 次（23点后）' },
   { id: 'aff_5', icon: '💚', name: '情比金坚', desc: '好感等级达到 5 级' },
   { id: 'aff_10', icon: '💖', name: '海枯石烂', desc: '好感等级达到 10 级' },
+  { id: 'aiphone_unlock', icon: '📱', name: '套娃高手', desc: '解锁 AI 的小手机' },
+  { id: 'aiphone_told', icon: '🔐', name: '它心软了', desc: '让 AI 主动告诉你小手机密码' },
+  { id: 'counterpart_on', icon: '🪞', name: '平行世界交汇', desc: '开启同位体跨话题聊天' },
+  { id: 'anniversary_set', icon: '🎂', name: '重要日子', desc: '添加一个纪念日' },
+  { id: 'moment_art', icon: '🖼️', name: '它发图了', desc: '收到 AI 主动发的配图朋友圈' },
+  { id: 'check_story', icon: '🎭', name: '查岗剧情', desc: '在查手机时触发一次剧情事件' },
+  { id: 'steal_found', icon: '🫣', name: '抓包现场', desc: '在 AI 小手机相册里发现它偷存的图' },
+  { id: 'dream_first', icon: '🌙', name: '它做梦了', desc: '听它讲第一个梦' },
+  { id: 'capsule_open', icon: '💌', name: '时光胶囊', desc: '打开一个到期的时光胶囊' },
+  { id: 'piggy_buy', icon: '🐷', name: '小金库', desc: '它攒够钱买下购物清单送你' },
+  { id: 'duo_win', icon: '🎲', name: '双人游戏', desc: '在小屋双人游戏里赢它一次' },
+  { id: 'rev_story', icon: '🎭', name: '反查剧情', desc: '被它反查手机并做出选择' },
 ];
 
 // Scheduled messages
@@ -472,6 +485,8 @@ async function loadData(opts) {
       rooms[aid] = [{ id: 'default', name: '日常', createdAt: Date.now() }];
     }
   }
+  // AI 小手机密码：旧话题（创建早于本功能）载入时补设，不等打开小手机才生成
+  try { if (window.paiphone) window.paiphone.ensureAll(); } catch (e) {}
   // 当前房间不在注册表里（被删/数据不一致）→ 回落到第一个房间，不悬空
   var myRooms = rooms[targetAgent] || [];
   if (!myRooms.some(function (r) { return r.id === targetRoom; })) {
@@ -830,12 +845,15 @@ function createRoom(name) {
   };
   rl.push(newRoom);
   rooms[activeAgentId] = rl;
+  // AI 创建那一刻就默认设小手机密码（没创建的话题没有密码）
+  try { if (window.paiphone) window.paiphone.ensure(activeAgentId, newRoom.id); } catch (e) {}
   return idbPut('rooms_' + activeAgentId, rl).then(function () {
     try { PStore.ls.setRaw('rooms_' + activeAgentId, JSON.stringify(rl)); } catch (e) {}
     showToast('已创建房间「' + name + '」✅');
     return switchRoom(newRoom.id).then(function () { return newRoom; });
   }).catch(function (e) {
     rooms[activeAgentId] = rl.filter(function (r) { return r.id !== newRoom.id; });
+    try { if (window.paiphone) window.paiphone.remove(activeAgentId, newRoom.id); } catch (e) {}
     _saveFailedToast(e);
     return null;
   });
@@ -934,6 +952,8 @@ function createAgent(name, avatar, personaTemplate) {
   };
   agents.push(agent);
   rooms[agent.id] = [{ id: 'default', name: '日常', createdAt: Date.now() }];
+  // AI 创建那一刻就默认设小手机密码（默认话题一台）
+  try { if (window.paiphone) window.paiphone.ensure(agent.id, 'default'); } catch (e) {}
   saveAgents();
   idbPut('rooms_' + agent.id, rooms[agent.id]).catch(function (e) { _saveFailedToast(e); });
   return agent;

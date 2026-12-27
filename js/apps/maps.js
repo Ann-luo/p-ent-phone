@@ -45,7 +45,7 @@ function pmapGo(q) {
   var inp = document.getElementById('pmapQ');
   if (inp) inp.value = q;
   // Geocode via Nominatim, then center the embed on the result.
-  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q))
+  fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(q), (typeof AbortSignal!=='undefined'&&AbortSignal.timeout)?{signal:AbortSignal.timeout(8000)}:undefined)
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(function (rows) {
       if (gen !== _pmapGen) return;
