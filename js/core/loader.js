@@ -14,6 +14,7 @@ var PLazy = (function () {
     paWeather: [['js/apps/weather.js', 'prWeather']],
     paMaps: [['js/apps/maps.js', 'prMaps']],
     paStore: [['js/apps/store.js', 'prStore']],
+    paGuide: [['js/apps/guide.js', 'prGuide']],
     paDialer: [['js/apps/dialer.js', 'prDialer']],
     paSettings: [['js/apps/settings.js', 'prSettings'], ['js/apps/model-manager.js', 'prModelManager']],
     paReverse: [['js/apps/check.js', 'pchkCollect'], ['js/apps/reverse.js', 'prReverse']],

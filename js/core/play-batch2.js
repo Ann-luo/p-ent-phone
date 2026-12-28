@@ -778,7 +778,7 @@
   window.pcheckSurprises = function () { checkSurprises(true); };
 
   // ── 惊喜 App 页面 ────────────────────────────────────────────────
-  var _tab = 'song', _avStyle = 'moon', _avTarget = 'ai', _songBusy = false, _avBusy = false;
+  var _tab = 'song', _avStyle = 'moon', _avTarget = 'ai', _songBusy = false, _avBusy = false, _songShown = 20; var SONG_CAP = 50, SONG_PAGE = 20;
   function inputStyle() { return 'width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box'; }
   window.prSurprise = function () {
     var el = document.getElementById('paSurpriseB'); if (!el) return;
@@ -796,13 +796,19 @@
         '<div id="psongCount" style="font-size:12px;opacity:.65;text-align:right;margin-top:4px">0 / ' + SONG_INPUT_MAX + '</div>' +
         '<div style="display:flex;gap:8px;margin-top:6px"><button class="pent-btn" style="flex:1;padding:12px" onclick="psongGen(false)">🎵 本地写一首</button>' +
         '<button class="pent-btn" style="flex:1;padding:12px" onclick="psongGen(true)">✨ 模型写（烧 API）</button></div>' +
-        d.songs.slice().reverse().slice(0, 20).map(function (s, i) {
+        '<div style="font-size:12.5px;opacity:.75;margin-top:10px">🎵 已存 ' + d.songs.length + '/' + SONG_CAP + ' 首（每话题上限 ' + SONG_CAP + ' 首，满了新歌会挤掉最旧的，舍不得先导出）' +
+        (d.songs.length ? ' <button class="pent-btn" style="padding:5px 10px;font-size:12px" onclick="psongExportAll()">📤 全部导出</button>' : '') + '</div>' +
+        d.songs.slice().reverse().slice(0, _songShown).map(function (s, i) {
           var idx = d.songs.length - 1 - i;
           return '<div style="margin-top:14px;background:var(--cream-card,#fff);border:1px solid var(--border-color,#e8e8e8);border-radius:16px;padding:14px">' +
-            '<b>' + esc(s.title) + '</b> <span style="font-size:12px;opacity:.65">' + (s.by === 'model' ? '模型现写' : '本地歌词') + '</span>' +
+            '<b>' + esc(s.title) + '</b> <span style="font-size:12px;opacity:.65">' + (s.by === 'model' ? '模型现写' : '本地歌词') + (s.time ? ' · ' + new Date(s.time).toLocaleDateString('zh-CN') : '') + '</span>' +
             '<div style="white-space:pre-wrap;line-height:1.75;margin-top:8px;font-size:14px">' + esc(s.lyrics) + '</div>' +
-            '<button class="pent-btn" style="margin-top:10px" onclick="psongPlay(' + idx + ')">▶️ 本地旋律</button></div>';
-        }).join('');
+            '<div style="display:flex;gap:6px;margin-top:10px"><button class="pent-btn" style="flex:1;padding:8px 2px" onclick="psongPlay(' + idx + ')">▶️ 本地旋律</button>' +
+            '<button class="pent-btn" style="flex:1;padding:8px 2px" onclick="psongExport(' + idx + ')">📤 导出</button>' +
+            '<button class="pent-btn" style="flex:1;padding:8px 2px;color:#ff3b30" onclick="psongDelete(' + idx + ')">🗑️ 删</button></div></div>';
+        }).join('') +
+        (d.songs.length > _songShown ? '<button class="pent-btn" style="width:100%;padding:12px;margin-top:14px" onclick="psongMore()">⬇️ 加载更早的歌（已显示 ' + Math.min(_songShown, d.songs.length) + ' / ' + d.songs.length + ' 首）</button>'
+          : (d.songs.length > SONG_PAGE ? '<div style="text-align:center;font-size:12.5px;opacity:.65;margin-top:12px">已显示全部 ' + d.songs.length + ' 首</div>' : ''));
     } else if (_tab === 'avatar') {
       h += '<b>🎨 画头像</b><div style="font-size:13px;opacity:.8;margin:6px 0 10px">写提示词，选给谁画，它带着人设和记忆去画：填了生图 API 就真生图（按你的渠道计费），没填用代码头像。画好的可下载、存相册、删除，也可自己导入图片。</div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + Object.keys(AV_TARGETS).map(function (t) {
@@ -868,7 +874,8 @@
     var chkKey = c.aid + '_' + c.rid + '_' + dateKey(new Date());
     if (window._psurpriseChecked !== chkKey) { window._psurpriseChecked = chkKey; setTimeout(function () { checkSurprises(false); }, 350); }
   };
-  window.psurpriseTab = function (t) { _tab = t; stopMelody(); window.prSurprise(); };
+  window.psurpriseTab = function (t) { _tab = t; _songShown = SONG_PAGE; stopMelody(); window.prSurprise(); };
+  window.psongMore = function () { _songShown += SONG_PAGE; window.prSurprise(); };
   window.pavStyle = function (s) { _avStyle = s; window.prSurprise(); };
   window.pavTarget = function (t) { if (AV_TARGETS[t]) _avTarget = t; window.prSurprise(); };
   window.psongCount = function () {
@@ -901,7 +908,9 @@
     }
     if (!song) song = localSong(theme, agentName(), userName(), theme + Date.now());
     var d = load(c.aid, c.rid);
+    var _songFull = d.songs.length >= SONG_CAP;
     d.songs.push(song); save(c.aid, c.rid, d);
+    if (_songFull) toast('🎵 歌单满 ' + SONG_CAP + ' 首，最旧的一首被挤掉了');
     unlock('song_first');
     toast('🎵 新歌写好了：' + song.title);
     window.prSurprise();
@@ -910,6 +919,37 @@
     if (_melodyTimer) { stopMelody(); toast('🎵 旋律停了'); return; }
     var c = cur(), d = load(c.aid, c.rid), s = d.songs[idx];
     playMelody(s ? s.title + s.theme : 'song');
+  };
+  function songText(s) {
+    return s.title + '\n' + (s.by === 'model' ? '模型现写' : '本地歌词') +
+      (s.time ? ' · ' + new Date(s.time).toLocaleString('zh-CN') : '') +
+      (s.theme ? '\n素材：' + s.theme : '') + '\n\n' + s.lyrics;
+  }
+  function songDownload(fname, text) {
+    if (typeof saveFileToDevice === 'function') return saveFileToDevice(fname, text, 'text/plain;charset=utf-8');
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove(); return true;
+  }
+  window.psongDelete = function (idx) {
+    var c = cur(), d = load(c.aid, c.rid);
+    if (!d.songs[idx]) return;
+    if (typeof confirm === 'function' && !confirm('删掉这首歌「' + d.songs[idx].title + '」？')) return;
+    d.songs.splice(idx, 1); save(c.aid, c.rid, d);
+    toast('🗑️ 歌已删除（还剩 ' + d.songs.length + '/' + SONG_CAP + ' 首）');
+    window.prSurprise();
+  };
+  window.psongExport = function (idx) {
+    var c = cur(), d = load(c.aid, c.rid), s = d.songs[idx];
+    if (!s) return;
+    songDownload('歌曲_' + String(s.title).replace(/[《》]/g, '') + '.txt', songText(s));
+  };
+  window.psongExportAll = function () {
+    var c = cur(), d = load(c.aid, c.rid);
+    if (!d.songs.length) { toast('🎵 还没有歌'); return; }
+    var text = '🎵 ' + agentName() + ' 的歌单（' + d.songs.length + ' 首）\n\n' +
+      d.songs.slice().reverse().map(songText).join('\n\n———\n\n');
+    songDownload('歌单_' + agentName() + '_' + d.songs.length + '首.txt', text);
   };
   window.pimgSave = function () {
     var base = ((document.getElementById('pimgBase') || {}).value || '').trim().slice(0, 300);

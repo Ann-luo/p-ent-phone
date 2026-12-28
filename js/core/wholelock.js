@@ -271,7 +271,7 @@
   };
 
   // 进 App 上锁 + 切后台回来再上锁
-  function arm() { if (active()) window.pwlLockNow(); }
+  function arm() { if (window.pentLockGuard && pentLockGuard.active()) return; if (active()) window.pwlLockNow(); }
   document.addEventListener('visibilitychange', function () { if (document.hidden) arm(); });
   window.addEventListener('pageshow', arm);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm);

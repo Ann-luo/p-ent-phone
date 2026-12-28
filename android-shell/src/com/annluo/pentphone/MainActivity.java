@@ -134,6 +134,10 @@ public class MainActivity extends Activity {
                     return launchCamera();
                 }
                 try {
+                    // Internal trigger (file picker), not user backgrounding:
+                    // tell the web layer not to lock on the way out/back.
+                    view.evaluateJavascript(
+                            "window.pentLockGuard&&pentLockGuard.begin('file')", null);
                     startActivityForResult(params.createIntent(), FILE_REQ);
                 } catch (Exception e) {
                     fileCallback = null;
@@ -205,6 +209,8 @@ public class MainActivity extends Activity {
             intent.putExtra(MediaStore.EXTRA_OUTPUT, captureUri);
             intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                     | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (webView != null) webView.evaluateJavascript(
+                    "window.pentLockGuard&&pentLockGuard.begin('camera')", null);
             startActivityForResult(intent, CAMERA_REQ);
             return true;
         } catch (Exception e) {
@@ -237,6 +243,10 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if ((requestCode == FILE_REQ || requestCode == CAMERA_REQ) && webView != null) {
+            webView.evaluateJavascript(
+                    "window.pentLockGuard&&pentLockGuard.returned()", null);
+        }
         if (requestCode == CAMERA_REQ && fileCallback != null) {
             Uri[] result = null;
             if (resultCode == RESULT_OK && captureUri != null

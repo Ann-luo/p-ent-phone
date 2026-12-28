@@ -448,10 +448,10 @@
   // 首个动作胜出、单回复最多 2 个动作、全局冷却 20 秒、单应用切换冷却
   // 60 秒、同时最多锁 5 个、单次最长 2 小时自动释放、用户随时强制解锁
   // 或关权限（一关全清），永远锁不死主人。
-  var NON_LOCKABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机' };
+  var NON_LOCKABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paWorldbook: '世界书（系统应用）' };
   window.PENH_NON_LOCKABLE = NON_LOCKABLE;
   // 不可卸载：系统应用 + 商店（重装入口）+ 记忆宫殿；小屋可卸载。
-  var NON_UNINSTALLABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paStore: '商店（重装入口）', paMemory: '记忆宫殿' };
+  var NON_UNINSTALLABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paStore: '商店（重装入口）', paMemory: '记忆宫殿', paWorldbook: '世界书（系统应用）' };
   window.PENH_NON_UNINSTALLABLE = NON_UNINSTALLABLE;
   var LOCK_LIMITS = { perReply: 2, globalCooldownMs: 20000, appCooldownMs: 60000, maxLocked: 5, maxDurationMs: 2 * 3600 * 1000 };
   function lockKey(agentId, roomId) {

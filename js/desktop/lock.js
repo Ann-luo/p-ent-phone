@@ -258,18 +258,25 @@ function lockNow() {
   return true;
 }
 
+function lockArm() { // 预上锁：退出聊天/切App/切后台时只记状态，下次进聊天才弹，不盖住别的App
+  if (!lockConfig.enabled || lockActive || !_lsConfigured()) return false;
+  lockActive = true; _pinBuffer=''; lockFailedAttempts=0;
+  var ls=_lsEl('lockScreen'); if(ls){ls.classList.remove('unlocking');ls.style.display='flex';ls.classList.add('active');}
+  if(lockTimer)clearTimeout(lockTimer); lockTimer=null; return true;
+}
 function startLockTimer() {
   if (lockTimer) clearTimeout(lockTimer);
   lockTimer = null;
   if (!lockConfig.enabled || lockActive) return;
   var mins = lockConfig.autoLockMinutes || 5;
   if (mins <= 0) return; // Never auto-lock
-  lockTimer = setTimeout(function() {
+  var _fire=function() { if (window.pentLockGuard && pentLockGuard.active()) { lockTimer=setTimeout(_fire,5000); return; }
     // 只在聊天 App 打开着时自动锁；人在桌面/别的 App 时只预上锁标记，
     // 下次点进聊天再过锁，不把聊天锁屏弹到别的 App 上面打架。
     if (typeof _pcurApp !== 'undefined' && _pcurApp === 'phone') lockNow();
     else if (lockConfig.enabled && _lsConfigured()) { lockActive = true; var ls = _lsEl('lockScreen'); if (ls) { ls.style.display = 'flex'; ls.classList.add('active'); } }
-  }, mins * 60000);
+  };
+  lockTimer = setTimeout(_fire, mins * 60000);
 }
 
 function resetLockTimer() {

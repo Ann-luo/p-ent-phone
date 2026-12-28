@@ -218,9 +218,11 @@
   }
   // 切后台：AI 小手机重新上锁（与整 App 锁同时上，回来先过整 App 锁再过它）
   document.addEventListener('visibilitychange', function () {
+    if (window.pentLockGuard && pentLockGuard.active()) return;
     if (document.hidden && typeof window.prevRelock === 'function') window.prevRelock();
   });
   window.addEventListener('pagehide', function () {
+    if (window.pentLockGuard && pentLockGuard.active()) return;
     if (typeof window.prevRelock === 'function') window.prevRelock();
   });
 

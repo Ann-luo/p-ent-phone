@@ -2,8 +2,58 @@
 // 纯逻辑尽量无 DOM 依赖，tests/smoke.js 可在 Node 里直接加载验证。
 (function (global) {
   'use strict';
-  var APP_VERSION = '3.5.11';
+  var APP_VERSION = '3.7.2';
   var BACKUP_SCHEMA = 3;
+
+  // ── 内部触发守卫：文件选择/相机等系统界面不算切后台 ──────────────
+  // 点导入会打开系统文件选择，WebView 随之 hidden；若照常上锁，回来
+  // 锁屏盖住导入、change 还可能被吞。守卫开启期间三处上锁（桌面锁/
+  // 整App锁/AI小手机锁）全部跳过；只有用户自己切后台才上锁。
+  var _guardUntil = 0, _guardWentHidden = false, _guardTimer = null;
+  function guardBegin(reason) {
+    _guardUntil = Date.now() + 120000; // 等系统界面打开的窗口
+    _guardWentHidden = false;
+    if (_guardTimer) { clearTimeout(_guardTimer); _guardTimer = null; }
+    return true;
+  }
+  function guardReturned() {
+    // 已从系统界面回来：再护 3 秒，让 change/导入处理完、pageshow 不误锁
+    _guardUntil = Date.now() + 3000;
+    _guardWentHidden = false;
+    if (_guardTimer) clearTimeout(_guardTimer);
+    _guardTimer = setTimeout(function () { _guardUntil = 0; _guardTimer = null; }, 3100);
+  }
+  function guardActive() { return Date.now() < _guardUntil || _guardWentHidden; }
+  global.pentLockGuard = { begin: guardBegin, returned: guardReturned, active: guardActive,
+    _state: function () { return { until: _guardUntil, wentHidden: _guardWentHidden }; } };
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    // 点任何文件输入（含包着它的 label）先开守卫，赶在系统界面打开前
+    document.addEventListener('click', function (e) {
+      try {
+        var t = e.target;
+        var inp = t && t.closest ? t.closest('input[type="file"]') : null;
+        if (!inp && t && t.closest) {
+          var lab = t.closest('label');
+          if (lab && lab.querySelector && lab.querySelector('input[type="file"]')) inp = lab;
+        }
+        if (inp) guardBegin('file');
+      } catch (err) {}
+    }, true);
+    document.addEventListener('change', function (e) {
+      try { if (e.target && e.target.type === 'file') guardReturned(); } catch (err) {}
+    }, true);
+    document.addEventListener('cancel', function (e) {
+      try { if (e.target && e.target.type === 'file') guardReturned(); } catch (err) {}
+    }, true);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        // 守卫期间 hidden = 系统界面盖上来了；记下，回来时哪怕超时也护住
+        if (Date.now() < _guardUntil) _guardWentHidden = true;
+      } else if (_guardWentHidden) {
+        guardReturned();
+      }
+    });
+  }
 
   function lsGet(key) {
     try {

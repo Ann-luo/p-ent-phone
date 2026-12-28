@@ -13,7 +13,7 @@
   <style>
     /* 开场动画（冷启动）：封面放大版，轻触或 3 秒自动进入锁屏 */
     #pentSplash{position:fixed;inset:0;z-index:100000000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#f3e9cf;background:radial-gradient(120% 70% at 85% 0%,#27436e 0%,#101f42 45%,#081630 100%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .45s ease,transform .45s ease}
-    #pentSplash.ps-out{opacity:0;transform:scale(1.04);pointer-events:none}
+    #pentSplash.ps-out{opacity:0;transform:scale(1.04);pointer-events:auto}
     #pentSplash .ps-star{position:absolute;border-radius:50%;background:#ffe9b8;opacity:.25;animation:psTwinkle 2.4s ease-in-out infinite}
     @keyframes psTwinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.95;transform:scale(1.25)}}
     #pentSplash .ps-date{position:absolute;top:calc(28px + env(safe-area-inset-top));left:26px;font-size:12px;letter-spacing:4px;color:rgba(243,233,207,.55);animation:psFadeUp .8s .1s ease both}
@@ -54,15 +54,20 @@
     el.appendChild(s);
   }
   var done=false;
-  function enter(){
+  function enter(e){
+    if(e){e.preventDefault();e.stopPropagation();}
     if(done) return; done=true;
     clearTimeout(timer);
+    // 轻触开场的那一下不能穿透成锁屏解锁：淡出期间开场层继续挡点击，
+    // 并给锁屏留 800ms 幽灵点击保护窗（WebView 偶发补发 click）。
+    window.__pentSplashGuardUntil=Date.now()+800;
     el.classList.add('ps-out');
     setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); },480);
   }
-  var timer=setTimeout(enter,3000);
+  var timer=setTimeout(function(){enter(null)},3000);
   el.addEventListener('click',enter);
-  el.addEventListener('touchstart',enter,{passive:true});
+  el.addEventListener('touchstart',enter,{passive:false});
+  el.addEventListener('touchend',function(e){e.preventDefault();e.stopPropagation();},{passive:false});
 })();
 </script>
 
@@ -126,6 +131,7 @@
 <script src="js/core/play-batch1.js"></script>
 <script src="js/core/play-batch2.js"></script>
 <script src="js/core/groupchat.js"></script>
+<script src="js/core/tavern.js"></script>
 <script src="js/core/enhance.js"></script>
 <script src="js/core/wholelock.js"></script>
 <script src="js/dock.js"></script>
@@ -993,6 +999,9 @@
 <div class="pent-app" id="paPet"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">宠物</span></div><div class="pa-body" id="paPetB"></div></div>
 <div class="pent-app" id="paGroup"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">群聊</span></div><div class="pa-body" id="paGroupB"></div></div>
 <div class="pent-app" id="paSurprise"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">惊喜</span></div><div class="pa-body" id="paSurpriseB"></div></div>
+<div class="pent-app" id="paCardShop"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">角色卡商店</span></div><div class="pa-body" id="paCardShopB"></div></div>
+<div class="pent-app" id="paGuide"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">新手小本本</span></div><div class="pa-body" id="paGuideB"></div></div>
+<div class="pent-app" id="paWorldbook"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">世界书</span></div><div class="pa-body" id="paWorldbookB"></div></div>
 <div class="pent-app" id="paMemory"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">记忆宫殿</span></div><div class="pa-body" id="paMemoryB"></div></div>
 
 <div class="pnavbar" id="pnavbar"><button onclick="pcloseApp()" title="返回">▷</button><button onclick="_pgoHome()" title="桌面">○</button><button onclick="pshowNC()" title="通知">▢</button></div>

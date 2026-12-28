@@ -530,7 +530,7 @@ const _st2 = sb7.pmsgWindowState();
 ok(_st2.start === 280 && _st2.end === 500, '上滑仍可加载更早（窗口280-500）');
 
 // ── 20. v3.5.11 四层锁顺序（整机→桌面→聊天锁→AI小手机锁）──
-const wholeSrc = fs.readFileSync(path.join(ROOT, 'js/core/wholelock.js'), 'utf8');
+const wholeSrc = fs.readFileSync(path.join(ROOT, "js/core/wholelock.js"), "utf8");
 const shellSrc = fs.readFileSync(path.join(ROOT, 'js/desktop/shell.js'), 'utf8');
 const deskLockSrc = fs.readFileSync(path.join(ROOT, 'js/desktop/lock.js'), 'utf8');
 ok(!wholeSrc.includes("plsUnlock === 'function') plsUnlock()"), '通知跳转不绕过桌面锁（不再直调plsUnlock）');
@@ -541,12 +541,197 @@ ok(shellSrc.includes("lockNow()){_pcurApp='phone'}"), '聊天锁没设密码时�
 ok(deskLockSrc.includes('_lsUpperLocked()'), '上层锁未过时聊天锁不许先验密码');
 ok(deskLockSrc.includes("_pcurApp === 'phone') lockNow()"), '自动锁只在聊天打开时弹，不盖别的App');
 const helpSrc = fs.readFileSync(path.join(ROOT, 'js/apps/settings.js'), 'utf8');
-ok(helpSrc.includes('聊天 App 专门锁（还在！'), '帮助页写明聊天锁还在+四层顺序');
+ok(helpSrc.includes('③聊天锁') && helpSrc.includes('⑤AI 锁应用'), '帮助页写明五种锁顺序');
 ok(shellSrc.includes('pwlOpenTarget(id);return'), '整机锁着时打开App排队不绕过');
 ok(shellSrc.includes('if(_plsLocked){window._pPendingAfterDesktop=id;return}'), '桌面锁着时打开App排队不绕过');
 ok(deskLockSrc.includes('function forgotLockPassword() {\n  if (_lsUpperLocked()) return;'), '上层锁未过时不许重置聊天锁');
-ok(helpSrc.includes('v3.5.11'), '设置页脚版本同步3.5.11');
+ok(helpSrc.includes('v3.7.2'), '设置页脚版本同步3.7.2');
 
+
+// ── 21. v3.6.0 酒馆角色卡 + 世界书 App + 歌细化 ──
+console.log('[tavern]');
+const tavSrc = fs.readFileSync(path.join(ROOT, 'js/core/tavern.js'), 'utf8');
+const storeSrc2 = fs.readFileSync(path.join(ROOT, 'js/apps/store.js'), 'utf8');
+const enhSrc2 = fs.readFileSync(path.join(ROOT, 'js/core/enhance.js'), 'utf8');
+const pb2Src = fs.readFileSync(path.join(ROOT, 'js/core/play-batch2.js'), 'utf8');
+ok(index.includes('js/core/tavern.js') && index.includes('id="paWorldbook"'), '世界书App脚本+容器已注册');
+ok(shellSrc.includes("id:'paWorldbook'") && shellSrc.includes("label:'世界书'"), '桌面有世界书图标');
+ok(shellSrc.includes("'paMemory','paWorldbook'") && storeSrc2.includes("'paMemory','paWorldbook'"), '世界书不可删除/商店不可卸载');
+ok(enhSrc2.includes("paWorldbook: '世界书（系统应用）'") && (enhSrc2.match(/paWorldbook/g) || []).length >= 2, 'AI不可锁也不可卸载世界书');
+ok(helpSrc.includes('世界书 / 🃏 酒馆角色卡') && helpSrc.includes('每话题最多存 50 首'), '帮助页同步世界书+歌上限');
+ok(pb2Src.includes('psongDelete') && pb2Src.includes('psongExportAll') && pb2Src.includes('psongMore') && pb2Src.includes('已存 '), '歌删除/导出/分页/上限提示齐全');
+// 纯逻辑：vm 加载 tavern（假 localStorage/window）
+const _ls = {};
+const sbT = { console, setInterval: () => 0, clearInterval: () => {}, TextEncoder, TextDecoder, atob, btoa,
+  localStorage: { getItem: k => (k in _ls ? _ls[k] : null), setItem: (k, v) => { _ls[k] = String(v); }, removeItem: k => delete _ls[k] },
+  messages: [{ role: 'user', text: '我们去月亮湖吧' }], userProfile: { name: '安染' },
+  activeAgentId: 'a1', activeRoomId: 'r1' };
+sbT.window = sbT; sbT.globalThis = sbT;
+vm.createContext(sbT);
+vm.runInContext(tavSrc, sbT);
+const T = sbT.ptavern;
+const cardV2 = { spec: 'chara_card_v2', spec_version: '2.0', data: { name: '沈执', description: '{{char}}是病娇', personality: '占有欲强', scenario: '雨夜', first_mes: '你来了，{{user}}', mes_example: '<START>\n{{char}}: 嗯', system_prompt: '', post_history_instructions: '保持人设', tags: ['病娇'],
+  character_book: { name: '沈执书', entries: [
+    { id: 0, keys: ['月亮湖'], secondary_keys: [], content: '月亮湖在城北', constant: false, selective: true, enabled: true, insertion_order: 10 },
+    { id: 1, keys: [], content: '常驻设定', constant: true, enabled: true, insertion_order: 1 },
+    { id: 2, keys: ['不存在词'], content: '不该触发', constant: false, enabled: true, insertion_order: 5 },
+    { id: 3, keys: ['月亮湖'], content: '停用的', constant: false, enabled: false, insertion_order: 2 } ] } } };
+const parsedCard = T.parseCard(cardV2);
+ok(parsedCard && parsedCard.name === '沈执' && parsedCard.character_book.entries.length === 4, 'V2角色卡解析+内嵌世界书');
+ok(T.parseCard({ name: '旧卡', description: 'V1', first_mes: 'hi' }).name === '旧卡', 'V1角色卡解析');
+ok(T.personaFromCard(parsedCard).includes('沈执是病娇') && T.personaFromCard(parsedCard).includes('雨夜'), '人设组装含宏替换/场景');
+const book = T.normBook(parsedCard.character_book);
+const hits = T.matchEntries([book], '我们去月亮湖吧');
+ok(hits.length === 2 && hits[0].entry.content === '常驻设定' && hits[1].entry.content === '月亮湖在城北', '世界书常驻+关键词触发/停用不触发/按序');
+ok(T.matchEntries([book], '随便聊聊').length === 1, '关键词未命中只带常驻');
+const exported = T.buildCard({ name: '沈执', personaTemplate: 'x', tavern: parsedCard }, [book]);
+ok(exported.spec === 'chara_card_v2' && exported.data.character_book.entries.length === 4, '导出V2卡带世界书');
+ok(T.parseCard(exported).name === '沈执', '导出卡可再导入（往返）');
+// PNG 内嵌往返：最小 PNG（1x1）拼 IEND
+const png1 = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000a49444154789c6360000000020001e221bc330000000049454e44ae426082', 'hex');
+const pngCard = T.pngWithCard(png1.buffer.slice(png1.byteOffset, png1.byteOffset + png1.byteLength), cardV2);
+const back = T.parsePngCard(pngCard.buffer.slice(pngCard.byteOffset, pngCard.byteOffset + pngCard.byteLength));
+ok(back && back.data.name === '沈执', 'PNG角色卡内嵌/解析往返');
+// 绑定：角色 vs 话题覆盖
+_ls['pent_tavern_books'] = JSON.stringify([Object.assign({}, book, { id: 'book_x' })]);
+_ls['pent_tavern_bind'] = JSON.stringify({ a1: ['book_x'] });
+ok(T.boundBookIds('a1', 'r1').length === 1 && T.boundBookIds('a1', 'r2').length === 1, '角色绑定全部话题生效');
+_ls['pent_tavern_bind'] = JSON.stringify({ a1: ['book_x'], 'a1__r1': [] });
+ok(T.boundBookIds('a1', 'r1').length === 0 && T.boundBookIds('a1', 'r2').length === 1, '话题绑定覆盖角色（本话题不加载）');
+ok(T.promptBlock('a1', 'r2').includes('月亮湖在城北'), 'prompt注入命中条目');
+// 回归：空书点「加条目」不能没反应（空草稿条目曾被 normBook 过滤掉）
+ok(T.normBook({ name: '空书', entries: [{ id: 'e_draft', keys: [], content: '', comment: '新条目', constant: false }] }).entries.length === 1, '空草稿条目（只有名字）不被清洗过滤');
+const _wbEl = { innerHTML: '' };
+sbT.document = { getElementById: id => id === 'paWorldbookB' ? _wbEl : null };
+sbT.showToast = () => {};
+_ls['pent_tavern_books'] = JSON.stringify([{ id: 'book_empty', name: '空书', entries: [] }]);
+sbT.ptavernAddEntry('book_empty');
+ok(JSON.parse(_ls['pent_tavern_books'])[0].entries.length === 1, '加条目后条目真的存进去了');
+ok(_wbEl.innerHTML.includes('id="ptvKeys"') && _wbEl.innerHTML.includes('保存条目') && _wbEl.innerHTML.includes('1 条'), '加条目后编辑框展开可见（不是没反应）');
+
+// ── 22. v3.6.3 锁屏闪动消失回归 ──
+ok(index.includes('__pentSplashGuardUntil') && index.includes("addEventListener('touchend'"), '开场轻触不穿透锁屏（幽灵点击保护窗）');
+ok(index.includes('#pentSplash.ps-out{opacity:0;transform:scale(1.04);pointer-events:auto}'), '开场淡出期间继续挡点击');
+ok(shellSrc.includes('Date.now()<window.__pentSplashGuardUntil'), '锁屏忽略开场保护窗内的点击');
+ok(shellSrc.includes('gen!==_plsGen||_plsLocked'), '重新上锁作废旧解锁定时器（锁屏不被藏掉）');
+ok(shellSrc.includes('function plsUnlock(){if(!_plsLocked)return;'), '重复解锁调用直接忽略');
+
+// ── 23. v3.6.3 文件选择不算切后台（导入不被锁屏吞）──
+console.log('[lockguard]');
+const wholeLockGuardSrc = fs.readFileSync(path.join(ROOT, "js/core/wholelock.js"), "utf8");
+const aiSrc = fs.readFileSync(path.join(ROOT, 'js/core/aiphone.js'), 'utf8');
+const mainJava = fs.readFileSync(path.join(ROOT, 'android-shell/src/com/annluo/pentphone/MainActivity.java'), 'utf8');
+ok(hard.includes('pentLockGuard') && hard.includes("closest('input[type=\"file\"]')"), '守卫定义+点文件输入先开守卫');
+ok(shellSrc.includes('pentLockGuard.active()'), '桌面锁切后台时查守卫');
+ok(wholeLockGuardSrc.includes('pentLockGuard.active()) return'), '整App锁切后台时查守卫');
+ok((aiSrc.match(/pentLockGuard\.active\(\)\) return/g) || []).length >= 2, 'AI小手机锁 visibility/pagehide 都查守卫');
+ok(mainJava.includes("pentLockGuard.begin('file')") && mainJava.includes("pentLockGuard.begin('camera')") && mainJava.includes('pentLockGuard.returned()'), '原生文件选择/相机开守卫、回来续护');
+// 纯逻辑：vm 加载 hardening 验证守卫状态机
+const sbG = { console, setTimeout, clearTimeout, localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } };
+sbG.window = sbG; vm.createContext(sbG); vm.runInContext(hard, sbG);
+ok(sbG.pentLockGuard.active() === false, '守卫默认关（自己切后台照常上锁）');
+sbG.pentLockGuard.begin('file');
+ok(sbG.pentLockGuard.active() === true, '点导入开守卫');
+sbG.pentLockGuard.returned();
+ok(sbG.pentLockGuard.active() === true && sbG.pentLockGuard._state().wentHidden === false, '选完回来续护3秒让导入处理完');
+
+// v3.6.4 五锁逻辑
+const chatLockSrc=fs.readFileSync(path.join(ROOT,'js/desktop/lock.js'),'utf8');
+ok(shellSrc.includes('_pBackgroundLock')&&shellSrc.includes('pentLockGuard.active())return'),'真切后台统一锁、文件守卫统一不锁');
+ok(shellSrc.includes("_pcurApp==='phone'&&id!=='phone'")&&shellSrc.includes('lockArm'),'退出/切出聊天预上锁');
+ok(shellSrc.includes("_pcurApp==='paReverse'&&id!=='paReverse'")&&shellSrc.includes('prevRelock'),'退出/切出AI小手机上锁');
+ok(chatLockSrc.includes('function lockArm')&&chatLockSrc.includes('pentLockGuard.active()'),'聊天锁预上锁不盖别的App、自动锁避开文件选择');
+ok(helpSrc.includes('五种锁别搞混')&&helpSrc.includes('打开文件选择/相机/相册统一不算切后台'),'帮助页五锁说明同步');
+
+// ── 24. v3.6.5 世界书导入分类回归（示例文件曾被误认角色卡）──
+console.log('[worldbook-import]');
+const exampleBook = { name: '哈基米国示例世界书', entries: [
+  { keys: ['哈基米'], content: '哈基米国是安染陛下的王国，侍从Kit负责陪聊和干活。', enabled: true, constant: false, order: 1 },
+  { keys: ['小手机'], content: 'p-ent-phone是陛下的开源小手机，不保证维护。', enabled: true, constant: false, order: 2 } ] };
+ok(T.parseCard(exampleBook) === null, '只有 name+entries 不是角色卡');
+ok(T.classifyImport(exampleBook).kind === 'book' && T.normBook(T.classifyImport(exampleBook).book).entries.length === 2, '示例世界书导入认成世界书（2条）');
+ok(T.classifyImport(T.bookToTavern(T.normBook(exampleBook))).kind === 'book', '自己导出的世界书能再导入（往返）');
+const stWorldInfo = { entries: { 0: { key: ['月'], keysecondary: ['湖'], content: '月亮湖', comment: '湖', disable: false, order: 5 },
+  1: { key: [], content: '停用条目', constant: true, disable: true } } };
+const stBook = T.normBook(T.classifyImport(stWorldInfo).book);
+ok(T.classifyImport(stWorldInfo).kind === 'book' && stBook.entries.length === 2 && stBook.entries[0].secondary[0] === '湖' && stBook.entries[1].enabled === false, '酒馆 World Info entries 字典/keysecondary/disable 兼容');
+ok(T.classifyImport([{ keys: ['a'], content: 'b' }]).kind === 'book', '顶层条目数组认成世界书');
+ok(T.classifyImport({ name: '书', description: '说明', entries: [{ keys: ['a'], content: 'b' }] }).kind === 'book', '带 description 的世界书不误认角色');
+ok(T.classifyImport(cardV2).kind === 'card' && T.classifyImport({ name: '旧卡', description: 'V1', first_mes: 'hi' }).kind === 'card', 'V2/V1 角色卡仍认角色（不误伤）');
+ok(T.classifyImport({ name: '只有名字' }) === null, '只有名字的文件明确拒绝');
+ok(tavSrc.includes("accept=\"*/*\"") && tavSrc.includes('0x89') && tavSrc.includes('\\uFEFF'), '选文件不灰掉/PNG按文件头认/JSON去BOM');
+// ── 25. v3.6.6 导入去重 + 误认残留清理 ──
+console.log('[tavern-dedupe]');
+const nb1 = T.normBook(exampleBook), nb2 = T.normBook(JSON.parse(JSON.stringify(exampleBook)));
+ok(T.bookSig(nb1) === T.bookSig(nb2), '同一本世界书签名一致（去重依据）');
+ok(T.bookSig(nb1) !== T.bookSig(T.normBook({ name: '哈基米国示例世界书', entries: [{ keys: ['x'], content: 'y' }] })), '同名不同条目不误判重复');
+const fakePersona = '你是哈基米国示例世界书。\n\n用简短自然的语气回复，像真人聊天一样，不要提自己是 AI 或角色卡。';
+const fakeAgent = { id: 'agent_fake', name: '哈基米国示例世界书', avatar: '🃏', personaTemplate: fakePersona, tavern: { name: '哈基米国示例世界书', description: '', personality: '', scenario: '', first_mes: '', mes_example: '', system_prompt: '' } };
+ok(T.isFakeBookAgent(fakeAgent, { '哈基米国示例世界书': 1 }, { '哈基米国示例世界书': 4 }) === true, '误导入的空人设同名角色被识别为残留');
+const realAgent = { id: 'agent_real', name: 'Kit侍从', avatar: '🃏', personaTemplate: '你是Kit侍从。\n\n哈基米国侍从', tavern: { name: 'Kit侍从', description: '哈基米国侍从', first_mes: '陛下，侍从在。' } };
+ok(T.isFakeBookAgent(realAgent, { '王宫世界书': 1 }, { 'Kit侍从': 1 }) === false, '真角色卡角色不被清理');
+const manualAgent = { id: 'agent_m', name: '哈基米国示例世界书', personaTemplate: '我自己写的人设' };
+ok(T.isFakeBookAgent(manualAgent, { '哈基米国示例世界书': 1 }, { '哈基米国示例世界书': 2 }) === false, '手动建的同名角色（无tavern空人设）不被清理');
+ok(tavSrc.includes('findDupBook') && tavSrc.includes('不重复导入') && tavSrc.includes('不重复建') && tavSrc.includes('cleanupFakeAgents'), '导入去重+残留清理已接线');
+
+ok(tavSrc.includes('dupNotice')&&tavSrc.includes('ptvDupModal')&&tavSrc.includes('知道啦'),'重复导入醒目弹窗');
+
+// ── 26. v3.7.0 角色卡商店 + 新手小本本 ──
+console.log('[card-shop]');
+ok(index.includes('id="paCardShop"') && index.includes('id="paCardShopB"'), '角色卡商店容器已注册');
+ok(shellSrc.includes("id:'paCardShop'") && shellSrc.includes("label:'角色卡商店'") && shellSrc.includes("id==='paCardShop')prCardShop()"), '桌面图标+打开分发角色卡商店');
+ok(!shellSrc.includes("'paMemory','paWorldbook','paCardShop'") && !storeSrc2.includes('paCardShop') && !enhSrc2.includes('paCardShop'), '角色卡商店不在系统保护名单（可删/可锁/可卸载，应用商店按PAPPS列出）');
+ok(T.PRESET_CARDS.length === 3 && T.PRESET_BOOKS.length === 3, '预设3角色+3世界书');
+ok(T.PRESET_CARDS.every(p => { const n = T.presetCardText(p).length; return n >= 500 && n <= 1000; }), '每张预设角色卡500-1000字：' + T.PRESET_CARDS.map(p => p.data.name + T.presetCardText(p).length).join('/'));
+ok(T.PRESET_BOOKS.every(p => { const n = T.presetBookText(p).length; return n >= 500 && n <= 1000; }), '每本预设世界书500-1000字：' + T.PRESET_BOOKS.map(p => p.book.name + T.presetBookText(p).length).join('/'));
+ok(T.PRESET_CARDS.map(p => p.tag).join('/') === '温柔姐姐/毒舌损友/清冷学长' && T.PRESET_BOOKS.map(p => p.book.name).join('/') === '现代都市/校园时光/奇幻王国', '预设阵容对版');
+ok(!/Kit|沈执/.test(JSON.stringify(T.PRESET_CARDS) + JSON.stringify(T.PRESET_BOOKS)), '预设不塞私人角色');
+ok(helpSrc.includes('角色卡商店（一键导入）') && helpSrc.includes('新手小本本（基础+常见问题）') && helpSrc.includes('世界书不生效') && helpSrc.includes('Token 硬预算'), '帮助同步商店+新手小本本详细指南');
+// 商店渲染 + 一键导入（假 DOM/agents）
+const _shopEl = { innerHTML: '' };
+sbT.document = { getElementById: id => id === 'paCardShopB' ? _shopEl : (id === 'paWorldbookB' ? _wbEl : null) };
+sbT.agents = []; sbT.messages = [];
+let _opened = [];
+sbT.popenApp = id => _opened.push(id);
+sbT.switchAgent = () => null; sbT.setTimeout = fn => { fn(); return 0; };
+sbT.saveAgents = () => {}; sbT.saveData = () => {}; sbT.renderMessages = () => {}; sbT.updateAgentSelector = () => {};
+sbT.createAgent = (name, avatar, persona) => { const a = { id: 'agent_' + sbT.agents.length, name, avatar, personaTemplate: persona }; sbT.agents.push(a); return a; };
+sbT.prCardShop();
+ok(_shopEl.innerHTML.includes('林晚晴') && _shopEl.innerHTML.includes('陆小满') && _shopEl.innerHTML.includes('顾清寒') && _shopEl.innerHTML.includes('现代都市') && _shopEl.innerHTML.includes('一键导入'), '商店渲染3角色+3世界书+一键导入');
+sbT.ptavernPresetCard('preset_sister');
+ok(sbT.agents.length === 1 && sbT.agents[0].name === '林晚晴' && sbT.agents[0].avatar === '🌷' && sbT.messages.length === 1, '一键导入角色建角色+头像+开场白');
+sbT.ptavernPresetCard('preset_sister');
+ok(sbT.agents.length === 1 && _opened.includes('phone'), '已导入角色再点不建副本、去聊天');
+sbT.ptavernPresetBook('preset_city');
+ok(JSON.parse(_ls['pent_tavern_books']).some(b => b.name === '现代都市'), '一键导入世界书落库');
+const _bookCount = JSON.parse(_ls['pent_tavern_books']).length;
+sbT.ptavernPresetBook('preset_city');
+ok(JSON.parse(_ls['pent_tavern_books']).length === _bookCount && _opened.includes('paWorldbook'), '已导入世界书再点不建副本、去世界书勾选');
+sbT.prCardShop();
+ok(_shopEl.innerHTML.includes('已导入 · 去聊天') && _shopEl.innerHTML.includes('已导入 · 去世界书勾选'), '商店已导入状态显示');
+
+// ── 27. v3.7.2 新手小本本桌面 App（可删/商店下载回来） ──
+console.log('[guide-app]');
+const guideSrc = fs.readFileSync(path.join(ROOT, 'js/apps/guide.js'), 'utf8');
+const loaderSrc = fs.readFileSync(path.join(ROOT, 'js/core/loader.js'), 'utf8');
+ok(index.includes('id="paGuide"') && index.includes('id="paGuideB"'), '新手小本本容器已注册');
+ok(shellSrc.includes("id:'paGuide'") && shellSrc.includes("label:'新手小本本'") && shellSrc.includes("id==='paGuide')prGuide()"), '桌面图标+打开分发新手小本本');
+ok(loaderSrc.includes("paGuide: [['js/apps/guide.js', 'prGuide']]"), '新手小本本懒加载接线');
+ok(!storeSrc2.includes('paGuide') && !enhSrc2.includes('paGuide') && !shellSrc.includes("'paWorldbook','paGuide'"), '新手小本本不在系统保护名单（可删/可锁/可卸载，商店按PAPPS下载回来）');
+ok(guideSrc.includes('备注：还有个「帮助」') && guideSrc.includes('设置 → ❓ 帮助与使用说明') && guideSrc.includes('商店') && guideSrc.includes('下载'), '小本本备注完整帮助+可删可下载说明');
+ok(helpSrc.includes('桌面有独立 App「新手小本本」') && helpSrc.includes('备注：设置里这个「帮助」是完整版'), '帮助同步小本本桌面位置+备注');
+ok(helpSrc.includes("popenApp(\\'paGuide\\')"), '设置里有新手小本本入口（找不到时也能进）');
+ok(shellSrc.includes("PAPPS[j].id==='paGuide'") && shellSrc.includes('ordered.splice(_gi+1,0,PAPPS[j])'), '老用户桌面顺序里小本本插到世界书后（不沉到最后一页末尾）');
+
+// ── 28. v3.7.2 小本本跳转 + 删App统一商店 ──
+console.log('[guide-jump-store-delete]');
+ok(shellSrc.includes("document.querySelectorAll('.pent-app.show').forEach(function(p){if(p.id!==id)p.classList.remove('show')})"), '跨App跳转先隐藏旧App（小本本底部跳转不再被盖住）');
+ok(guideSrc.includes("popenApp(\\'paSettings\\')") && guideSrc.includes("popenApp(\\'paCardShop\\')"), '小本本底部两个跳转入口齐全');
+ok(!guideSrc.includes('长按图标删除') && guideSrc.includes('统一去「商店」卸载'), '小本本文案统一商店删、无长按删除说法');
+ok(!helpSrc.includes('图标长按可编辑/删除') && helpSrc.includes('删 App 统一去「商店」卸载'), '帮助文案统一商店删、无长按删除说法');
+const _fm = shellSrc.slice(shellSrc.indexOf('function pfolderMenu'), shellSrc.indexOf('function pfolderOpen'));
+ok(!_fm.includes('premoveConfirm') && !_fm.includes('删除 App'), '长按菜单不加删除App（只文件夹）');
+ok(storeSrc2.includes('premoveConfirm(a.id,a.label)'), '应用商店仍是卸载入口');
 
 console.log('\nSMOKE ' + pass + '/' + (pass + fail) + (fail ? ' FAILED' : ' OK'));
 process.exit(fail ? 1 : 0);
