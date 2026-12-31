@@ -208,6 +208,7 @@ p-ent-phone/
 - 非商用（CC BY-NC 4.0），数据完全本地
 
 ## 📝 开发记录
+- [v4.6.4 重构记录（4.34）：删掉旧代码、重做五主题积木桌面，再把大文件一块块拆开](https://ann-luo.github.io/effective-pancake/2026/12/31/pent-phone-v464-vue-v4-rewrite.html)
 - [v1 开发全记录（69 章）](https://ann-luo.github.io/effective-pancake/2026/07/30/phone-desktop-dev-record.html)
 - [v2 模块化重构（16 章）](https://ann-luo.github.io/effective-pancake/2026/08/04/pent-phone-v2-modules.html)
 - [论坛 AI 社区开发全记录（17 章）](https://ann-luo.github.io/effective-pancake/2026/08/09/forum-ai-bbs.html)
