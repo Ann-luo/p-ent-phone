@@ -10,10 +10,14 @@
       "css/07-style.css",
       "css/08-style.css",
       "css/09-style.css",
-      "css/10-style.css"
+      "css/10-style.css",
+      "css/11-app-refinement.css",
+      "css/12-theme-artistry.css",
+      "css/13-desktop-artistry.css",
+      "css/14-compact-desktop.css"
     ],
-    "sha256": "c66118a46bc495e51abc047f4d5cf652afd38986f4d7dca1ec301bddc538d228",
-    "lines": 4700
+    "sha256": "743a0527437bb6845fbc91f7ec4664aba9cbdd00e4c63558e0100e3d41003334",
+    "lines": 5356
   },
   "js/memory.js": {
     "parts": [
@@ -22,8 +26,8 @@
       "js/memory/03-extract.js",
       "js/memory/04-palace-ui.js"
     ],
-    "sha256": "c7daf08a3cd0a990a48b8a327ea331b8d6dbdf2eb5624cc1705a581c5709fc4f",
-    "lines": 1671
+    "sha256": "91316eb55c3663a39c83464d8760dc445bd80b51e8efb7a656876f6765938453",
+    "lines": 2115
   },
   "js/desktop/shell.js": {
     "parts": [
@@ -31,8 +35,8 @@
       "js/desktop/shell/02-desktop-backup.js",
       "js/desktop/shell/03-messages-games.js"
     ],
-    "sha256": "0aa23712b7414c65d52dba98bfbb6f9dc1934b7b1a3219ce24222c9f94110130",
-    "lines": 1306
+    "sha256": "d10ecb7685bd8ac888b21d0e8a21e586b9bd15b5899464c94add187aa4851ed7",
+    "lines": 1407
   },
   "js/core/state.js": {
     "parts": [

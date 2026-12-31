@@ -1,0 +1,287 @@
+{
+  "results": [
+    [
+      "paPhotos",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paFiles",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paMusic",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paNotify",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paMemo",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paCalendar",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paClock",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paCalc",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paWeather",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paCheck",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paReverse",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paForum",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paSettings",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paStore",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paDialer",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paGames",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paMessages",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paMaps",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paCottage",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paPet",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paGroup",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paSurprise",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paCustom",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paCardShop",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paGuide",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paWorldbook",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paMcp",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ],
+    [
+      "paMemory",
+      true,
+      {
+        "width": 390,
+        "scrollWidth": 390,
+        "body": true,
+        "height": 844
+      }
+    ]
+  ],
+  "errors": [
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  ]
+}

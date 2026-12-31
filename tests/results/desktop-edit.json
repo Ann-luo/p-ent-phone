@@ -1,0 +1,221 @@
+{
+  "results": [
+    [
+      true,
+      "matcha/390 alarm fits"
+    ],
+    [
+      true,
+      "matcha/390 weather refresh fits"
+    ],
+    [
+      true,
+      "matcha/390 real long-press app enters edit"
+    ],
+    [
+      true,
+      "matcha/390 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "matcha/390 component actually widens"
+    ],
+    [
+      true,
+      "matcha/390 component config saved"
+    ],
+    [
+      true,
+      "moonlight/390 alarm fits"
+    ],
+    [
+      true,
+      "moonlight/390 weather refresh fits"
+    ],
+    [
+      true,
+      "moonlight/390 real long-press app enters edit"
+    ],
+    [
+      true,
+      "moonlight/390 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "moonlight/390 component actually widens"
+    ],
+    [
+      true,
+      "moonlight/390 component config saved"
+    ],
+    [
+      true,
+      "pixel/390 alarm fits"
+    ],
+    [
+      true,
+      "pixel/390 weather refresh fits"
+    ],
+    [
+      true,
+      "pixel/390 real long-press app enters edit"
+    ],
+    [
+      true,
+      "pixel/390 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "pixel/390 component actually widens"
+    ],
+    [
+      true,
+      "pixel/390 component config saved"
+    ],
+    [
+      true,
+      "mist/390 alarm fits"
+    ],
+    [
+      true,
+      "mist/390 weather refresh fits"
+    ],
+    [
+      true,
+      "mist/390 real long-press app enters edit"
+    ],
+    [
+      true,
+      "mist/390 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "mist/390 component actually widens"
+    ],
+    [
+      true,
+      "mist/390 component config saved"
+    ],
+    [
+      true,
+      "cherry/390 alarm fits"
+    ],
+    [
+      true,
+      "cherry/390 weather refresh fits"
+    ],
+    [
+      true,
+      "cherry/390 real long-press app enters edit"
+    ],
+    [
+      true,
+      "cherry/390 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "cherry/390 component actually widens"
+    ],
+    [
+      true,
+      "cherry/390 component config saved"
+    ],
+    [
+      true,
+      "matcha/320 alarm fits"
+    ],
+    [
+      true,
+      "matcha/320 weather refresh fits"
+    ],
+    [
+      true,
+      "matcha/320 real long-press app enters edit"
+    ],
+    [
+      true,
+      "matcha/320 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "matcha/320 component actually widens"
+    ],
+    [
+      true,
+      "matcha/320 component config saved"
+    ],
+    [
+      true,
+      "pixel/320 alarm fits"
+    ],
+    [
+      true,
+      "pixel/320 weather refresh fits"
+    ],
+    [
+      true,
+      "pixel/320 real long-press app enters edit"
+    ],
+    [
+      true,
+      "pixel/320 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "pixel/320 component actually widens"
+    ],
+    [
+      true,
+      "pixel/320 component config saved"
+    ],
+    [
+      true,
+      "cherry/430 alarm fits"
+    ],
+    [
+      true,
+      "cherry/430 weather refresh fits"
+    ],
+    [
+      true,
+      "cherry/430 real long-press app enters edit"
+    ],
+    [
+      true,
+      "cherry/430 real widget long-press opens resizing"
+    ],
+    [
+      true,
+      "cherry/430 component actually widens"
+    ],
+    [
+      true,
+      "cherry/430 component config saved"
+    ],
+    [
+      true,
+      "touch long press + drag swaps actual home slots"
+    ],
+    [
+      true,
+      "finish exits edit"
+    ],
+    [
+      true,
+      "real horizontal swipe changes desktop page"
+    ],
+    [
+      true,
+      "home component size persists after reload"
+    ],
+    [
+      true,
+      "slot order persists after reload"
+    ],
+    [
+      true,
+      "no JS errors []"
+    ]
+  ],
+  "fail": []
+}

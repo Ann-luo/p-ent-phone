@@ -1,0 +1,225 @@
+{
+  "results": [
+    [
+      true,
+      "matcha filter 0 selected"
+    ],
+    [
+      true,
+      "matcha no green emoji"
+    ],
+    [
+      true,
+      "matcha filter 1 selected"
+    ],
+    [
+      true,
+      "matcha no green emoji"
+    ],
+    [
+      true,
+      "matcha filter 2 selected"
+    ],
+    [
+      true,
+      "matcha no green emoji"
+    ],
+    [
+      true,
+      "matcha 3 different empty messages"
+    ],
+    [
+      true,
+      "matcha actual adds"
+    ],
+    [
+      true,
+      "matcha actual open filter"
+    ],
+    [
+      true,
+      "matcha actual completed filter"
+    ],
+    [
+      true,
+      "matcha no JS errors []"
+    ],
+    [
+      true,
+      "moonlight filter 0 selected"
+    ],
+    [
+      true,
+      "moonlight no green emoji"
+    ],
+    [
+      true,
+      "moonlight filter 1 selected"
+    ],
+    [
+      true,
+      "moonlight no green emoji"
+    ],
+    [
+      true,
+      "moonlight filter 2 selected"
+    ],
+    [
+      true,
+      "moonlight no green emoji"
+    ],
+    [
+      true,
+      "moonlight 3 different empty messages"
+    ],
+    [
+      true,
+      "moonlight actual adds"
+    ],
+    [
+      true,
+      "moonlight actual open filter"
+    ],
+    [
+      true,
+      "moonlight actual completed filter"
+    ],
+    [
+      true,
+      "moonlight no JS errors []"
+    ],
+    [
+      true,
+      "pixel filter 0 selected"
+    ],
+    [
+      true,
+      "pixel no green emoji"
+    ],
+    [
+      true,
+      "pixel filter 1 selected"
+    ],
+    [
+      true,
+      "pixel no green emoji"
+    ],
+    [
+      true,
+      "pixel filter 2 selected"
+    ],
+    [
+      true,
+      "pixel no green emoji"
+    ],
+    [
+      true,
+      "pixel 3 different empty messages"
+    ],
+    [
+      true,
+      "pixel actual adds"
+    ],
+    [
+      true,
+      "pixel actual open filter"
+    ],
+    [
+      true,
+      "pixel actual completed filter"
+    ],
+    [
+      true,
+      "pixel no JS errors []"
+    ],
+    [
+      true,
+      "mist filter 0 selected"
+    ],
+    [
+      true,
+      "mist no green emoji"
+    ],
+    [
+      true,
+      "mist filter 1 selected"
+    ],
+    [
+      true,
+      "mist no green emoji"
+    ],
+    [
+      true,
+      "mist filter 2 selected"
+    ],
+    [
+      true,
+      "mist no green emoji"
+    ],
+    [
+      true,
+      "mist 3 different empty messages"
+    ],
+    [
+      true,
+      "mist actual adds"
+    ],
+    [
+      true,
+      "mist actual open filter"
+    ],
+    [
+      true,
+      "mist actual completed filter"
+    ],
+    [
+      true,
+      "mist no JS errors []"
+    ],
+    [
+      true,
+      "cherry filter 0 selected"
+    ],
+    [
+      true,
+      "cherry no green emoji"
+    ],
+    [
+      true,
+      "cherry filter 1 selected"
+    ],
+    [
+      true,
+      "cherry no green emoji"
+    ],
+    [
+      true,
+      "cherry filter 2 selected"
+    ],
+    [
+      true,
+      "cherry no green emoji"
+    ],
+    [
+      true,
+      "cherry 3 different empty messages"
+    ],
+    [
+      true,
+      "cherry actual adds"
+    ],
+    [
+      true,
+      "cherry actual open filter"
+    ],
+    [
+      true,
+      "cherry actual completed filter"
+    ],
+    [
+      true,
+      "cherry no JS errors []"
+    ]
+  ],
+  "fail": []
+}

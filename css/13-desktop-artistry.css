@@ -1,0 +1,145 @@
+/* 桌面精修：保持原积木 ID、拖拽、分页、Dock 顺序与用户数据；仅重绘卡片与修正压缩时的内部布局。 */
+body[data-ptheme] .pent-dt{color:var(--ink)}
+body[data-ptheme] .pent-dt #pdtp1{padding:7px 12px 6px}
+body[data-ptheme] .pcherry-home{gap:8px;grid-template-rows:minmax(0,184fr) minmax(0,126fr) minmax(0,166fr) minmax(0,80fr) minmax(0,94fr)}
+body[data-ptheme] .pcherry-row{gap:8px}
+body[data-ptheme] .pcherry-row-top{grid-template-columns:minmax(0,1.54fr) minmax(0,1fr)}
+body[data-ptheme] .pcherry-row-mid{grid-template-columns:minmax(0,1.73fr) minmax(0,.9fr)}
+body[data-ptheme] .pcherry-row-memory{grid-template-columns:minmax(0,1.04fr) minmax(0,1.20fr)}
+body[data-ptheme] .pcherry-card{background:var(--af-card);color:var(--ink);border:1px solid var(--af-edge);border-radius:var(--af-radius);box-shadow:var(--af-surface-shadow)}
+/* Clock and weather: avoid text overlap and never hide actual alarm entry. */
+body[data-ptheme] .pcherry-clock{display:flex;flex-direction:column;min-height:0;gap:3px;padding:11px 12px 9px;background:var(--af-shirt),var(--af-art) center 58%/cover no-repeat,var(--af-card);border:1px solid var(--af-accent-line)}
+body[data-ptheme] .pcherry-clock::after{right:8px;top:8px;width:50px;height:41px;opacity:.76;border-radius:0;background:var(--af-emblem) center/contain no-repeat;transform:none}
+body[data-ptheme] .pcherry-clock-head{font-size:10px;letter-spacing:1.15px;padding-right:25px;align-items:baseline;gap:5px;line-height:1.1;min-height:12px}
+body[data-ptheme] .pcherry-eyebrow{font-family:var(--af-display);font-size:10px;letter-spacing:1.2px;color:var(--af-detail)!important;white-space:normal}
+body[data-ptheme] .pcherry-clock-head [data-cherry-date]{font-size:10px;letter-spacing:0;white-space:nowrap;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-clock-main{padding:0;flex:0 1 auto}
+body[data-ptheme] .pcherry-clock-time{font-family:var(--af-display);font-size:clamp(38px,13.6vw,57px);line-height:.98;letter-spacing:-1.4px;color:var(--af-detail)!important;text-shadow:none}
+body[data-ptheme] .pcherry-clock-sub{font-size:11px;margin-top:3px;color:var(--ink-soft)!important;white-space:nowrap}
+body[data-ptheme] .pcherry-clock-capsule{display:block!important;width:max-content;max-width:100%;border:1px solid var(--af-edge);background:var(--af-card);color:var(--ink-soft)!important;font-size:10px;margin:1px 0 0;padding:3px 7px;line-height:1.15}
+body[data-ptheme] .pcherry-alarm{margin-top:auto;min-height:28px;gap:3px;flex:none;width:100%;padding-top:2px}
+body[data-ptheme] .pcherry-alarm-next{gap:3px;font-size:10px;flex:1;min-width:0;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-alarm-next svg{width:12px;height:12px;color:var(--af-detail)}
+body[data-ptheme] .pcherry-alarm input{width:68px;min-width:0;flex:0 0 68px;min-height:28px;padding:3px 3px;font-size:11px;background:var(--af-card)!important;border:1px solid var(--af-edge)!important;border-radius:var(--af-small);color:var(--ink)!important}
+body[data-ptheme] .pcherry-alarm button,body[data-ptheme] .pcherry-memory-add button,body[data-ptheme] .pcherry-today-todo form button{width:28px;height:28px;background:var(--af-button-shine)!important;color:var(--af-main-ink)!important;border:1px solid var(--af-accent-line);border-radius:var(--af-button);box-shadow:none;flex:none}
+body[data-ptheme] .pcherry-weather{display:flex;flex-direction:column;padding:9px 10px 8px;color:var(--ink);background:var(--af-card);border-color:var(--af-edge);box-shadow:var(--af-surface-shadow)}
+body[data-ptheme] .pcherry-weather::before{background:var(--af-art) center/cover no-repeat;opacity:.13}
+body[data-ptheme="cherry"] .pcherry-weather::before{background:repeating-conic-gradient(#d8646430 0% 25%,transparent 0% 50%) 0 0/20px 20px;opacity:.5}
+body[data-ptheme] .pcherry-weather-art{width:65px;height:65px;right:-9px;bottom:11px;opacity:.28;box-shadow:none}
+body[data-ptheme] .pcherry-weather-top{padding:0;gap:4px;letter-spacing:0;font-size:11px;color:var(--ink);flex:none;white-space:nowrap}
+body[data-ptheme] .pcherry-switch{gap:3px}
+body[data-ptheme] .pcherry-switch i{background:var(--af-soft);border:1px solid var(--af-edge)}
+body[data-ptheme] .pcherry-switch input:checked+i{background:var(--af-main)}
+body[data-ptheme] .pcherry-switch em{color:var(--ink-soft);font-size:10px}
+body[data-ptheme] .pcherry-weather-main{padding:5px 0 0;flex:1 1 auto;min-height:0;min-width:0;position:relative;justify-content:flex-start;gap:2px;color:var(--ink)}
+body[data-ptheme] .pcherry-weather-temp{font-family:var(--af-display);font-size:35px;line-height:1;color:var(--af-detail)}
+body[data-ptheme] .pcherry-weather-desc{font-size:11px;line-height:1.32;max-width:100%;margin-top:2px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)!important}
+body[data-ptheme] .pcherry-weather-area{display:block;margin-top:0;max-width:100%;font-size:10px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-weather-foot{position:relative;inset:auto;display:flex;align-items:center;gap:3px;margin-top:3px;min-height:26px;flex:none;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-weather-foot>span{min-width:0;flex:1;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-ptheme] .pcherry-weather-foot button{width:27px;height:27px;flex:0 0 27px;background:var(--af-card);border:1px solid var(--af-edge);color:var(--af-detail);box-shadow:none;border-radius:var(--af-button)}
+body[data-ptheme="pixel"] .pcherry-clock-time{font-family:ui-monospace,monospace;font-size:clamp(36px,12.5vw,53px);letter-spacing:0;color:#f5dba1!important;text-shadow:2px 2px 0 #160e24}
+body[data-ptheme="moonlight"] .pcherry-clock-time{color:#f2d79c!important}
+body[data-ptheme="pixel"] .pcherry-clock,body[data-ptheme="pixel"] .pcherry-weather{border:2px solid #b99b60;border-radius:5px;box-shadow:3px 3px 0 #130c20!important}
+body[data-ptheme="moonlight"] .pcherry-clock{background:linear-gradient(90deg,#131a33e8,#10193362),var(--af-art) center/cover}
+body[data-ptheme="cherry"] .pcherry-clock,body[data-ptheme="cherry"] .pcherry-weather{border:1px dotted #c85463;box-shadow:inset 0 0 0 2px #ffeedf}
+body[data-ptheme="mist"] .pcherry-clock{border-radius:12px;box-shadow:0 2px 0 #b7d0e0}
+body[data-ptheme="matcha"] .pcherry-clock{border-radius:23px 23px 8px 23px}
+/* Compact player: remove hard-coded cherry red on every other theme, preserve play, seek and mode. */
+body[data-ptheme] .pcherry-music{display:flex;flex-direction:column;justify-content:space-between;padding:10px 11px 7px;gap:3px}
+body[data-ptheme] .pcherry-music-top{gap:6px;min-width:0}
+body[data-ptheme] .pcherry-music-cover{width:40px;height:40px;border-radius:var(--af-small);border:1px solid var(--af-edge);box-shadow:none}
+body[data-ptheme] .pcherry-music-copy{min-width:0}
+body[data-ptheme] .pcherry-music-copy small{font-size:9.5px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-music-copy b{font-family:var(--af-display);font-size:14px;color:var(--ink)!important}
+body[data-ptheme] .pcherry-music-copy i{font-size:10px;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-music-import{font-size:10px;padding:5px 6px;white-space:nowrap;background:var(--af-soft);border:1px solid var(--af-edge);border-radius:var(--af-button);color:var(--af-detail)!important;box-shadow:none}
+body[data-ptheme] .pcherry-music-seek{gap:5px;margin-top:1px;min-height:17px;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-music-seek input{accent-color:var(--af-main);height:17px}
+body[data-ptheme] .pcherry-music-controls{gap:5px;justify-content:space-between;margin:0}
+body[data-ptheme] .pcherry-music-controls>button{width:31px;height:31px;min-width:31px;background:var(--af-soft);color:var(--af-detail)!important;border:1px solid var(--af-edge);border-radius:var(--af-button);box-shadow:none}
+body[data-ptheme] .pcherry-music-controls .is-play{width:37px;height:37px;min-width:37px;background:var(--af-button-shine);color:var(--af-main-ink)!important;border-color:var(--af-accent-line)}
+body[data-ptheme] .pcherry-music-controls .pcherry-music-mode{width:auto;min-width:36px;padding:0 7px;font-size:10px;border-radius:var(--af-button)}
+body[data-ptheme] .pcherry-wave{gap:2px;flex:0 1 auto;min-width:0;height:12px}
+body[data-ptheme] .pcherry-wave i{background:var(--af-detail);width:2px;animation:none!important}
+body[data-ptheme] .pcherry-wave.is-playing i:nth-child(2n){height:10px}
+body[data-ptheme] .pcherry-note{padding:9px 10px 7px;background:repeating-linear-gradient(180deg,var(--af-card) 0 23px,var(--af-soft) 24px,var(--af-card) 25px)}
+body[data-ptheme] .pcherry-note-head{font-family:var(--af-display);font-size:13px;letter-spacing:0;color:var(--ink)!important;gap:2px}
+body[data-ptheme] .pcherry-note-head em{font:500 9px/1.15 system-ui,sans-serif;white-space:nowrap;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-note textarea{line-height:1.45;margin:4px 0 0;font-size:12px;min-height:16px;color:var(--ink)!important}
+body[data-ptheme] .pcherry-note>button{font-size:10px;padding:4px 5px;color:var(--af-detail)}
+/* Memory widget authentic art, compact controls and original add/switch/edit. */
+body[data-ptheme] .pcherry-memory-photo{border-bottom:1px solid var(--af-edge);flex:0 0 51px}
+body[data-ptheme] .pcherry-memory-photo span,body[data-ptheme] .pcherry-memory-image-btn{background:var(--af-card)!important;color:var(--ink)!important;border:1px solid var(--af-edge);border-radius:var(--af-button);font-size:10px}
+body[data-ptheme] .pcherry-memory-photo span{left:7px;bottom:6px;padding:3px 6px}
+body[data-ptheme] .pcherry-memory-image-btn{right:6px;bottom:6px;padding:3px 7px}
+body[data-ptheme] .pcherry-memory-body{background:var(--af-card);padding:6px 8px;gap:3px;justify-content:space-between;color:var(--ink)}
+body[data-ptheme] .pcherry-memory-body p{font-size:11.7px;line-height:1.35;min-height:0;flex:1;max-height:32px;overflow:hidden}
+body[data-ptheme] .pcherry-memory-meta{margin:0;font-size:9.5px;line-height:1.1}
+body[data-ptheme] .pcherry-memory-actions{margin:0;gap:3px}
+body[data-ptheme] .pcherry-memory-actions button{min-width:26px;height:25px;padding:0 6px;background:var(--af-soft)!important;color:var(--af-detail)!important;border:1px solid var(--af-edge);border-radius:var(--af-button);font-size:10px;white-space:nowrap}
+body[data-ptheme] .pcherry-memory-actions [data-cherry-memory-open]{min-width:0;flex:1;margin:0;padding:0 4px}
+body[data-ptheme] .pcherry-memory-add{margin:0;gap:4px}
+body[data-ptheme] .pcherry-memory-add input,body[data-ptheme] .pcherry-today-todo form input{border:1px solid var(--af-edge)!important;border-radius:var(--af-small);font-size:11px;min-height:26px;padding:4px 7px;color:var(--ink)!important;background:var(--af-card)!important}
+body[data-ptheme] .pcherry-memory-add button{width:26px;height:26px}
+/* App icons and Dock: five different silhouettes on the same slots; no data or position changes. */
+body[data-ptheme] .pent-dt .pcherry-slot,body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .papp{background:var(--af-card)!important;border:1px solid var(--af-edge)!important;border-radius:var(--af-radius)!important;box-shadow:var(--af-surface-shadow)!important;color:var(--ink)!important;padding:4px 2px}
+body[data-ptheme] .pent-dt .pcherry-slot .papp-label{font-family:var(--af-display);font-size:11px;font-weight:650;color:var(--ink)!important;line-height:1.1;text-shadow:none}
+body[data-ptheme] .pent-dt :is(.pcherry-slot-ico,.pcherry-dock-ico,.pdt-page:not(#pdtp1) .papp-img){width:36px;height:36px;border:1px solid var(--af-accent-line)!important;border-radius:var(--af-small)!important;box-shadow:inset 0 0 0 2px #fff3!important;background:var(--af-button-shine)!important;color:var(--af-main-ink)!important}
+body[data-ptheme] .pent-dt .pcherry-slot[data-slot-size="large"] .pcherry-slot-ico{width:39px;height:39px}
+body[data-ptheme] .pent-dt .pcherry-slot-ico svg,body[data-ptheme] .pent-dt .pcherry-dock-ico svg{width:20px;height:20px;stroke:currentColor}
+body[data-ptheme="matcha"] .pent-dt :is(.pcherry-slot-ico,.pcherry-dock-ico){border-radius:50% 50% 48% 12px!important}
+body[data-ptheme="moonlight"] .pent-dt :is(.pcherry-slot-ico,.pcherry-dock-ico){border-radius:50%!important;box-shadow:inset 0 0 0 2px #edd7a55a,inset 0 0 0 3px #5e4b40!important}
+body[data-ptheme="pixel"] .pent-dt :is(.pcherry-slot-ico,.pcherry-dock-ico){border-radius:3px!important;clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+body[data-ptheme="pixel"] .pent-dt .pcherry-slot{border:1px solid #a08459!important;border-radius:5px!important}
+body[data-ptheme="mist"] .pent-dt :is(.pcherry-slot-ico,.pcherry-dock-ico){border-radius:10px!important}
+body[data-ptheme="cherry"] .pent-dt :is(.pcherry-slot-ico,.pcherry-dock-ico){border-radius:50%!important;border:2px dotted #fff0da!important;outline:1px solid #bd3b4b;outline-offset:-1px}
+body[data-ptheme] .pent-dt .pdock{background:var(--af-card)!important;border:1px solid var(--af-accent-line)!important;border-radius:var(--af-radius)!important;box-shadow:var(--af-surface-shadow)!important;margin:0 11px 8px;padding:5px 8px calc(5px + env(safe-area-inset-bottom,0px))!important}
+body[data-ptheme] .pent-dt .pcherry-dock{padding:0!important;min-height:48px;gap:5px}
+body[data-ptheme] .pent-dt .pcherry-dock-item{min-height:46px;padding:2px}
+body[data-ptheme] .pent-dt .pcherry-dock-ico{width:min(42px,100%)!important;height:42px!important}
+body[data-ptheme="pixel"] .pent-dt .pdock{border:2px solid #b29361!important;border-radius:5px!important;box-shadow:3px 3px 0 #0f0b20!important}
+body[data-ptheme="cherry"] .pent-dt .pdock{background:repeating-conic-gradient(#d85c6330 0% 25%,transparent 0% 50%) 0 0/18px 18px,var(--af-card)!important;border:1px dotted #c34c5b!important}
+body[data-ptheme] .pcherry-today-cal>button{background:var(--af-soft)!important;color:var(--af-detail)!important;border-radius:var(--af-small);padding:4px 6px}
+body[data-ptheme] .pcherry-today-cal>button b{font-family:var(--af-display);font-size:23px;color:var(--af-detail)!important}
+body[data-ptheme] .pcherry-today-cal>button span{color:var(--ink-soft)!important;font-size:10px}
+body[data-ptheme] .pcherry-today-cal input{min-width:0;color:var(--ink)!important;border-bottom-color:var(--af-edge)!important;background:transparent;font-size:11px}
+body[data-ptheme] .pcherry-today-todo-head{font-size:11px;color:var(--ink)!important;gap:4px}
+body[data-ptheme] .pcherry-todo-next,body[data-ptheme] .pcherry-todo-empty{font-size:11px;color:var(--ink-soft)!important}
+body[data-ptheme] .pcherry-today-todo{padding:6px 9px;gap:3px}
+body[data-ptheme] #pdtdots .active{background:var(--af-detail)!important}
+@media(max-height:780px){body[data-ptheme] .pcherry-home{gap:6px}body[data-ptheme] .pcherry-clock{padding:8px 9px 7px;gap:2px}body[data-ptheme] .pcherry-clock-time{font-size:42px}body[data-ptheme] .pcherry-clock-capsule{font-size:9px;padding:2px 6px}body[data-ptheme] .pcherry-weather{padding:7px 8px 6px}body[data-ptheme] .pcherry-weather-temp{font-size:30px}body[data-ptheme] .pcherry-music-cover{width:34px;height:34px}body[data-ptheme] .pcherry-music-controls>button{width:28px;height:28px;min-width:28px}body[data-ptheme] .pcherry-music-controls .is-play{width:34px;height:34px;min-width:34px}body[data-ptheme] .pcherry-memory-photo{flex-basis:40px}body[data-ptheme] .pcherry-memory-meta{display:none}body[data-ptheme] .pcherry-memory-body{padding:4px 6px;gap:2px}body[data-ptheme] .pcherry-memory-body p{font-size:11px;max-height:29px}}
+@media(max-width:360px){body[data-ptheme] .pent-dt #pdtp1{padding-inline:8px}body[data-ptheme] .pcherry-row{gap:5px}body[data-ptheme] .pcherry-row-top{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr)}body[data-ptheme] .pcherry-clock-head{padding-right:15px;gap:2px}body[data-ptheme] .pcherry-clock-time{font-size:39px}body[data-ptheme] .pcherry-clock::after{width:35px;height:28px;right:5px}body[data-ptheme] .pcherry-alarm input{width:57px;flex-basis:57px;font-size:9.5px}body[data-ptheme] .pcherry-alarm button{width:25px;height:25px}body[data-ptheme] .pcherry-music{padding:7px 8px 6px}body[data-ptheme] .pcherry-music-top{gap:4px}body[data-ptheme] .pcherry-music-import{padding:4px;font-size:9px}body[data-ptheme] .pcherry-music-controls{gap:3px}body[data-ptheme] .pcherry-wave{display:none}body[data-ptheme] .pcherry-note{padding:7px 7px 5px}body[data-ptheme] .pcherry-memory-actions button{font-size:9px;padding-inline:3px}body[data-ptheme] .pent-dt .pcherry-slot-ico{width:30px;height:30px}body[data-ptheme] .pent-dt .pcherry-slot[data-slot-size="large"] .pcherry-slot-ico{width:32px;height:32px}body[data-ptheme] .pent-dt .pcherry-slot-ico svg{width:18px;height:18px}}
+@media(max-height:620px){body[data-ptheme] .pcherry-clock-time{font-size:31px}body[data-ptheme] .pcherry-clock-capsule{display:none!important}body[data-ptheme] .pcherry-weather-area{display:none}body[data-ptheme] .pcherry-memory-body p{max-height:15px;line-clamp:1}body[data-ptheme] .pcherry-memory-photo{flex-basis:30px}body[data-ptheme] .pcherry-weather-temp{font-size:26px}}
+/* Direct desktop edit entry, home component sizes, and stable drag preview. */
+body[data-ptheme] .pcherry-home{grid-template-rows:minmax(0,184fr) minmax(0,126fr) minmax(0,166fr) minmax(0,80fr) minmax(0,var(--af-today-fr,94fr))}
+body[data-ptheme] .pcherry-row-top{grid-template-columns:var(--af-top-cols,minmax(0,1.54fr) minmax(0,1fr))}
+body[data-ptheme] .pcherry-row-mid{grid-template-columns:var(--af-mid-cols,minmax(0,1.73fr) minmax(0,.9fr))}
+body[data-ptheme] .pcherry-row-memory{grid-template-columns:var(--af-memory-cols,minmax(0,1.04fr) minmax(0,1.20fr))}
+.af-edit-entry{font:600 10px/1.1 system-ui,sans-serif;color:var(--ink);background:var(--af-card);border:1px solid var(--af-edge);border-radius:var(--af-button);margin-left:10px;padding:4px 9px;min-height:22px;vertical-align:middle}
+body[data-ptheme] .pent-dt.pdt-edit .pcherry-slot,body[data-ptheme] .pent-dt.pdt-edit .pdt-block{animation:none!important;outline:1px dotted var(--af-detail);outline-offset:-3px;touch-action:none}
+body[data-ptheme] .pent-dt.pdt-edit .papp{touch-action:none}
+body[data-ptheme] .pent-dt.pdt-edit .pcherry-card:not(:has(input:focus,textarea:focus)){outline:1px dotted var(--af-detail);outline-offset:-3px}
+.pdt-drag-source{opacity:.32!important}
+.pdt-drag-preview{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--af-card)!important;border:2px solid var(--af-detail)!important;border-radius:var(--af-radius);color:var(--ink)!important;box-shadow:0 7px 20px #0005!important;box-sizing:border-box}
+.pdt-drag-preview .pcherry-slot-ico,.pdt-drag-preview .papp-img{width:37px;height:37px;display:grid;place-items:center;background:var(--af-button-shine);color:var(--af-main-ink);border-radius:var(--af-small)}
+.pdt-drag-preview .papp-label{font-size:12px;color:var(--ink)!important;text-shadow:none}
+.pdt-drag-preview svg{width:21px;height:21px}
+body[data-ptheme] .pent-dt .pdt-drop-target{outline:2px solid var(--af-detail)!important;outline-offset:1px;box-shadow:inset 0 0 0 2px var(--af-detail)!important}
+body[data-ptheme] .pent-dt .pdt-editbar{display:flex;flex-direction:row;gap:5px;left:10px;right:10px;bottom:calc(80px + env(safe-area-inset-bottom,0px));max-width:456px;margin:0 auto;padding:5px;background:var(--af-card);border:1px solid var(--af-edge);border-radius:var(--af-radius);box-shadow:0 5px 12px #0003}
+body[data-ptheme] .pent-dt .pdt-editbar span{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;min-height:40px;padding:6px 4px;color:var(--ink);background:var(--af-soft);border:1px solid var(--af-edge);border-radius:var(--af-button);box-shadow:none;font-size:12px;white-space:nowrap}
+body[data-ptheme] .pent-dt #pdteditbtn{background:var(--af-button-shine);color:var(--af-main-ink)}
+.af-home-adjust{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:420px;margin:0 auto;z-index:9999999;padding:13px;background:var(--af-card);color:var(--ink);border:1px solid var(--af-accent-line);border-radius:var(--af-radius);box-shadow:0 6px 20px #0003}
+.af-home-adjust-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.af-home-adjust-head b{font:700 18px/1.4 var(--af-display)}
+.af-home-adjust p{font-size:12px;color:var(--ink-soft);line-height:1.5;margin:8px 0}
+.af-home-size-row{display:flex;gap:6px}
+.af-home-size-row button,.af-home-adjust-head button{min-height:42px;padding:6px 12px;flex:1;color:var(--ink);background:var(--af-soft);border:1px solid var(--af-edge);border-radius:var(--af-button);font:650 13px/1.25 system-ui,sans-serif}
+.af-home-adjust-head button{flex:none}
+.af-home-size-row button[aria-pressed="true"]{background:var(--af-button-shine);color:var(--af-main-ink);border-color:var(--af-accent-line)}
+/* Later pages have three columns. XL spans all three, not an implicit fourth column. */
+body[data-ptheme] .pdt-page:not(#pdtp1) .pdt-block--l,body[data-ptheme] .pdt-page:not(#pdtp1) .pdt-block--xl{grid-column:1/-1}
+body[data-ptheme] .pdt-page:not(#pdtp1) .pdt-block--xl{min-height:112px}
+body[data-ptheme] .pdt-page:not(#pdtp1) .pdt-block--s .pdt-block-tools{left:2px;right:2px;bottom:2px;gap:2px;flex-wrap:wrap;justify-content:center;padding:3px}
+body[data-ptheme] .pdt-page:not(#pdtp1) .pdt-block--s .pdt-block-tools span{order:-1;flex:1 0 100%;font-size:10px}
+body[data-ptheme] .pdt-page:not(#pdtp1) .pdt-block--s .pdt-block-tools button{min-width:24px;width:24px;min-height:26px;height:26px;padding:0}

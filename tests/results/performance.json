@@ -1,0 +1,66 @@
+{
+  "baseline.html": [
+    {
+      "theme": "matcha",
+      "frames": 60,
+      "median": 16.69999999999891,
+      "p95": 33.29999999999927,
+      "over50": 1,
+      "max": 100,
+      "scrollRange": 4758,
+      "scrollTop": 1680
+    },
+    {
+      "theme": "pixel",
+      "frames": 60,
+      "median": 16.69999999999891,
+      "p95": 16.700000000000728,
+      "over50": 0,
+      "max": 33.5,
+      "scrollRange": 4758,
+      "scrollTop": 1680
+    },
+    {
+      "theme": "cherry",
+      "frames": 60,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999272,
+      "over50": 0,
+      "max": 16.800000000000182,
+      "scrollRange": 4758,
+      "scrollTop": 1680
+    }
+  ],
+  "refined.html": [
+    {
+      "theme": "matcha",
+      "frames": 60,
+      "median": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "over50": 0,
+      "max": 16.800000000000182,
+      "scrollRange": 4437,
+      "scrollTop": 1680
+    },
+    {
+      "theme": "pixel",
+      "frames": 60,
+      "median": 16.699999999999818,
+      "p95": 16.799999999999272,
+      "over50": 0,
+      "max": 33.5,
+      "scrollRange": 4443,
+      "scrollTop": 1680
+    },
+    {
+      "theme": "cherry",
+      "frames": 60,
+      "median": 16.700000000000728,
+      "p95": 33.399999999999636,
+      "over50": 1,
+      "max": 66.60000000000036,
+      "scrollRange": 4437,
+      "scrollTop": 1680
+    }
+  ]
+}

@@ -89,9 +89,10 @@ function prMemoryContent() {
     return (e.sources || []).some(function (x) { return x.source === _pmemFilterSrc; });
   })) _pmemFilterSrc = '';
   var list = _pmemFiltered(all, now);
-  var h = '<div style="display:flex;align-items:center;padding:0 0 10px;gap:8px"><span class="pa-back" onclick="pcloseApp()" role="button" aria-label="返回">‹</span>' +
-    '<span style="font-size:18px;font-weight:600;flex:1">🏛️ 记忆宫殿</span><span style="font-size:12px;color:var(--ink-soft)">' +
-    (list.length === all.length ? all.length + ' 条' : list.length + ' / ' + all.length + ' 条') + '</span></div>';
+  var _toolsOpen = !!(el.querySelector && el.querySelector('.af-tools') && el.querySelector('.af-tools').open);
+  var h = '<div class="af-hero"><div class="af-hero-copy"><small>MEMORY PALACE</small><strong>记忆宫殿</strong><p>' +
+    (list.length === all.length ? all.length + ' 条记忆' : list.length + ' / ' + all.length + ' 条记忆') + '</p></div><span class="af-hero-glyph" aria-hidden="true">✧</span></div>';
+  var _helpStart = h.length;
   h += '<details style="font-size:12px;color:var(--ink-soft);margin-bottom:12px;line-height:1.7">' +
     '<summary style="cursor:pointer">ℹ️ 记忆是怎么工作的？</summary>' +
     '层级：房间在上、话题在下，每个话题的记忆互相隔离，不串门。主聊天和短信各聊满 100 条分别提炼一次，互不影响；' +
@@ -100,6 +101,7 @@ function prMemoryContent() {
     '「当前强度」就是它现在还记得多牢。聊天时按相关性、重要度、鲜活度、情感强度挑几条想起来，' +
     '真正发出去的消息用到了才算一次「想起」。每条记忆会记成2-4句沉浸细节（过程和感受都留一点），单条最多500字。相似的记忆可以「整理巩固」合并成一条，来源和次数都会保留。全部存在本机。列表一次显示30条，可加载更多；还能切时间线/日历视图，按日期筛选。' +
     '</details>';
+  var _helpHtml=h.slice(_helpStart); h=h.slice(0,_helpStart);
   if (pmemHasQuarantine(_pmemConvSel)) {
     h += '<div style="font-size:12px;color:#c0392b;margin-bottom:12px">⚠️ 这个话题有一份损坏的旧记忆数据，已隔离保存、不会被覆盖；下面显示的是完好的部分。</div>';
   }
@@ -111,21 +113,21 @@ function prMemoryContent() {
   });
   _roomOrder.forEach(function (rid) {
     var g = _byRoom[rid];
-    h += '<div style="font-size:13px;font-weight:600;margin:10px 0 6px">🏠 ' + pmEsc(g.name) + '</div>';
-    h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">';
+    h += '<div class="af-room"><div class="af-room-title">🏠 ' + pmEsc(g.name) + '</div>';
+    h += '<div class="af-room-topics">';
     g.topics.forEach(function (c) {
       var cnt = pmemLoad(c.conv).length;
-      h += '<button class="pent-btn" style="padding:6px 12px;font-size:12px;' + (_pmemConvSel === c.conv ? '' : 'opacity:.55') +
-        '" onclick="pmemSelectConv(\'' + encodeURIComponent(c.conv) + '\')">💬 ' + pmEsc(c.topicName) + ' ' + cnt + '</button>';
+      h += '<button class="pent-btn" aria-pressed="' + (_pmemConvSel === c.conv) + '" style="padding:6px 12px;font-size:12px;" onclick="pmemSelectConv(\'' + encodeURIComponent(c.conv) + '\')">💬 ' + pmEsc(c.topicName) + ' ' + cnt + '</button>';
     });
-    h += '</div>';
+    h += '</div></div>';
   });
-  h += '<div style="display:flex;gap:8px;margin:12px 0"><button class="pent-btn" style="flex:1" onclick="pmemExportTopic()">📤 导出本话题</button>' +
+  var _toolStart=h.length;
+  h += '<div class="af-actions"><button class="pent-btn" style="flex:1" onclick="pmemExportTopic()">📤 导出本话题</button>' +
     '<button class="pent-btn" style="flex:1" onclick="pmemImportTopic()">📥 导入到本话题</button>' +
     '<button class="pent-btn" style="flex:1" onclick="pmemExportAll()">📦 导出全部</button></div>';
   var _gc = pmemGraphCfg(), _dream = pmemLastDream(_pmemConvSel);
-  h += '<div style="display:flex;gap:8px;margin-bottom:8px"><button class="pent-btn" style="flex:1" onclick="pmemDreamUI()">🌙 做梦整理</button>'
-    + '<button class="pent-btn" style="flex:1" onclick="pmemExportObsidian()">🪨 导出 Obsidian</button></div>';
+  h += '<div class="af-flow"><button class="pent-btn af-secondary" style="flex:1" onclick="pmemDreamUI()">🌙 做梦整理</button>'
+    + '<button class="pent-btn af-secondary" style="flex:1" onclick="pmemExportObsidian()">🪨 导出 Obsidian</button></div>';
   if (_dream && _dream.text) h += '<div style="font-size:12px;color:var(--ink-soft);white-space:pre-wrap;line-height:1.7;margin-bottom:8px">' + pmEsc(_dream.text) + '</div>';
   h += '<div style="font-size:11px;color:var(--ink-soft);margin-bottom:8px">📅 每日小账：'
     + pmemDailyLedger(_pmemConvSel, 7).map(function (d) { return d.date.slice(5) + ' 记' + d.count + (d.must ? '(⭐' + d.must + ')' : ''); }).join(' · ') + '</div>';
@@ -133,9 +135,10 @@ function prMemoryContent() {
     + '<label><input type="checkbox" ' + (_gc.links ? 'checked' : '') + ' onchange="pmemGraphToggle(\'links\',this.checked)"> 🔗 双链联想</label>'
     + '<label><input type="checkbox" ' + (_gc.serendipity ? 'checked' : '') + ' onchange="pmemGraphToggle(\'serendipity\',this.checked)"> ✨ 随机浮现</label>'
     + '<label><input type="checkbox" ' + (_gc.mood ? 'checked' : '') + ' onchange="pmemGraphToggle(\'mood\',this.checked)"> 💗 心境共鸣</label></div>';
-  h += '<div style="display:flex;gap:8px;margin-bottom:12px"><input id="pmemRecallQ" class="pent-inp" style="flex:1;min-width:0" placeholder="🔎 试召回：输入一句话，看它会想起什么…"><button class="pent-btn" onclick="pmemRecallTestUI()">试召回</button></div><div id="pmemRecallOut"></div>';
-  h += '<div style="display:flex;gap:8px;margin-bottom:12px"><input id="pmemAddInp" class="pent-inp" maxlength="500" style="flex:1;min-width:0" placeholder="手动记一条到这个话题…（每条最多500字）"><button class="pent-btn" onclick="pmemManualAdd()">记下</button>' +
-    '<button class="pent-btn" onclick="pmemConsolidateUI()" title="把相似的记忆合并成一条">🧩 整理巩固</button></div>';
+  h += '<div class="af-search"><input id="pmemRecallQ" class="pent-inp" style="flex:1;min-width:0" placeholder="🔎 试召回：输入一句话，看它会想起什么…"><button class="pent-btn" onclick="pmemRecallTestUI()">试召回</button></div><div id="pmemRecallOut"></div>';
+  var _toolHtml=h.slice(_toolStart);h=h.slice(0,_toolStart);
+  h += '<div class="af-add"><input id="pmemAddInp" class="pent-inp" maxlength="500" style="flex:1;min-width:0" placeholder="手动记一条到这个话题…（每条最多500字）"><button class="pent-btn" onclick="pmemManualAdd()">记下</button>' +
+    '<button class="pent-btn af-secondary" onclick="pmemConsolidateUI()" title="把相似的记忆合并成一条">🧩 整理巩固</button></div>';
   // 搜索 / 筛选 / 排序
   var srcs = {};
   all.forEach(function (e) { (e.sources || []).forEach(function (s) { srcs[s.source] = 1; }); });
@@ -148,7 +151,7 @@ function prMemoryContent() {
   }
   h += '<input id="pmemSearch" class="pent-inp" style="width:100%;margin-bottom:8px;box-sizing:border-box" placeholder="🔍 搜索记忆（内容/标签/情感）…" value="'
     + pmEsc(_pmemQ) + '" oninput="pmemUISet(\'q\',this.value,event)" oncompositionend="pmemUISet(\'q\',this.value)">';
-  h += '<div style="display:flex;gap:8px;margin-bottom:12px">'
+  h += '<div class="af-filters">'
     + sel('pmemCatSel', 'cat', _pmemFilterCat,
         [['', '全部类别'], ['must', '⭐必须记'], ['optional', '🍃看情况'], ['pinned', '📌钉选核心'], ['open', '⏳未解决'], ['archived', '🗄️已归档']]
           .concat(Object.keys(PMEM_CATS).map(function (k) { return [k, PMEM_CATS[k]]; })))
@@ -158,11 +161,11 @@ function prMemoryContent() {
         [['time', '最近记录'], ['importance', '重要度'], ['strength', '当前强度'],
          ['recall', '想起次数'], ['lastRecall', '最近想起'], ['emotion', '情感强度']])
     + '</div>';
-  h += '<div style="display:flex;gap:6px;margin-bottom:12px">' +
+  h += '<div class="af-segment">' +
     [['list','📋 列表'],['timeline','🕰️ 时间线'],['calendar','📅 日历'],['star','✨ 星图']].map(function (v) {
-      return '<button class="pent-btn" style="flex:1;padding:7px 4px;' + (_pmemView === v[0] ? '' : 'opacity:.55') +
-        '" onclick="pmemUISet(\'view\',\'' + v[0] + '\')">' + v[1] + '</button>';
+      return '<button class="pent-btn" aria-pressed="' + (_pmemView === v[0]) + '" style="flex:1;padding:7px 4px;" onclick="pmemUISet(\'view\',\'' + v[0] + '\')">' + v[1] + '</button>';
     }).join('') + '</div>';
+  h += '<details class="af-tools"' + (_toolsOpen ? ' open' : '') + '><summary>记忆工具 · 导入导出 / 做梦 / 召回</summary><div class="af-tools-inner">' + _toolHtml + _helpHtml + '</div></details>';
   if (_pmemView === 'calendar') h += _pmemCalendarHTML(all);
   else if (_pmemView === 'star') h += _pmemStarHTML(list, now);
   else if (_pmemFilterDate) h += '<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px">' +
@@ -189,10 +192,10 @@ function prMemoryContent() {
     var evidenceTxt = (e.evidence && e.evidence.length)
       ? '<div style="font-size:11px;color:var(--ink-soft);margin-top:2px">证据：「' + pmEsc(e.evidence[0].text) + '」</div>' : '';
     h += PUI.listRaw('<div style="flex:1;min-width:0">' +
-      '<div style="font-size:14px">' + (e.pinned ? '📌 ' : '') + pmEsc(e.text) + '</div>' +
+      '<span class="af-memory-tag">' + (e.pinned ? '📌 钉选 · ' : '') + pmEsc(PMEM_KINDS[e.kind] || '经历') + '</span><div class="af-memory-text">' + pmEsc(e.text) + '</div>' +
       ((e.conflictWith && e.conflictWith.length) ? '<div style="font-size:11px;color:#c0392b">⚠️ 与另一条记忆有出入，以较新的为准，可手动删旧的</div>' : '') +
       (e.why ? '<div style="font-size:11px;color:var(--ink-soft)">为什么记：' + pmEsc(e.why) + '</div>' : '') +
-      '<div style="font-size:11px;color:var(--ink-soft);margin-top:3px;line-height:1.7">' +
+      '<details class="af-meta"><summary>记忆详情 · ' + pmEsc(_pmemFmtDate(e.time)) + '</summary><div style="font-size:11px;color:var(--ink-soft);margin-top:3px;line-height:1.7">' +
       (e.tier === 'must' ? '⭐必须记' : '🍃看情况') + '·' + pmEsc(PMEM_CATS[e.category] || e.category) + '·' + pmEsc(PMEM_KINDS[e.kind] || '经历')
       + (e.status === 'open' ? ' · ⏳未解决' : (e.status === 'done' ? ' · ✅已解决' : ''))
       + (e.triggerAt ? ' · ⏰' + _pmemFmtDate(e.triggerAt) + '浮现' : '')
@@ -205,22 +208,22 @@ function prMemoryContent() {
       ' · 出现 ' + (e.occurrenceCount || 1) + ' 次' +
       ((e.consolidateCount || e.mergedCount) ? ' · 巩固合并过 ' + Math.max(e.consolidateCount || 0, 0) + ' 次（并入 ' + (e.mergedCount || 0) + ' 条）' : '') +
       ((e.revisions && e.revisions.length) ? ' · 纠正过 ' + e.revisions.length + ' 次' : '') +
-      '</div>' + evidenceTxt +
+      '</div>' + evidenceTxt + '</details>' +
       '<div style="display:flex;align-items:center;gap:6px;margin-top:4px">' +
       '<div style="flex:1;height:5px;border-radius:3px;background:rgba(128,128,128,.25);overflow:hidden">' +
       '<div style="width:' + strength + '%;height:100%;background:var(--accent,#7a9e7e)"></div></div>' +
       '<span style="font-size:11px;color:var(--ink-soft)">当前强度 ' + strength + '% · ' + pmemDecayState(e, now) + '</span></div>' +
       '</div>' +
-      '<div style="display:flex;flex-direction:column;gap:2px;align-items:center">'
+      '<div class="af-mem-actions" style="display:flex;flex-direction:column;gap:2px;align-items:center">'
       + '<span onclick="pmemToggleField(\'' + pmEsc(e.id) + '\',\'pinned\')" title="钉选核心（永不衰减、一直记着）" style="cursor:pointer;padding:3px;opacity:' + (e.pinned ? '1' : '.35') + '">📌</span>'
       + ((e.status === 'open' || e.status === 'done') ? '<span onclick="pmemToggleField(\'' + pmEsc(e.id) + '\',\'status\')" title="标记已解决/未解决" style="cursor:pointer;padding:3px">' + (e.status === 'open' ? '⏳' : '✅') + '</span>' : '')
       + '<span onclick="pmemToggleField(\'' + pmEsc(e.id) + '\',\'archived\')" title="归档（淡去不删除，可恢复）/恢复" style="cursor:pointer;padding:3px;opacity:' + (e.archived ? '1' : '.35') + '">🗄️</span>'
       + '<span onclick="pmemDelete(\'' + pmEsc(e.id) + '\')" style="cursor:pointer;color:#c0392b;padding:3px">✕</span></div>',
-      { style: 'align-items:flex-start' });
+      { cls: 'af-memory-card'+(e.pinned?' af-pinned':''), style: 'align-items:flex-start' });
   });
   if (list.length > shownList.length) h += '<button class="pent-btn" onclick="pmemUISet(\'more\',\'1\')" style="width:100%;margin-top:12px">⬇️ 加载更多（已显示 ' + shownList.length + ' / ' + list.length + ' 条）</button>';
   else if (list.length > PMEM_PAGE_SIZE) h += '<div style="text-align:center;font-size:12px;color:var(--ink-soft);margin-top:12px">已显示全部 ' + list.length + ' 条</div>';
-  if (all.length) h += '<button class="pent-btn" onclick="pmemClearAll()" style="width:100%;margin-top:14px;background:transparent;color:#c0392b;box-shadow:none;border:1px solid rgba(192,57,43,.4)">🗑️ 清空这个话题的记忆</button>';
+  if (all.length) h += '<button class="pent-btn af-danger" onclick="pmemClearAll()" style="width:100%;margin-top:14px;background:transparent;color:#c0392b;box-shadow:none;border:1px solid rgba(192,57,43,.4)">🗑️ 清空这个话题的记忆</button>';
   el.style.overflow = 'auto'; PUI.setHTML(el, h, 'memory');
 }
 function pmemManualAdd() {
@@ -248,9 +251,13 @@ function pmemDelete(id) {
   }
   prMemoryManager();
 }
-function pmemClearAll() {
+async function pmemClearAll() {
   var conv = _pmemConvSel || pmemCurrentConv();
-  if (!confirm('清空这个话题的全部长期记忆？')) return;
+  var gen = typeof PRouter !== 'undefined' ? PRouter.generation() : null;
+  var yes = typeof PUI !== 'undefined' && PUI.confirmAction
+    ? await PUI.confirmAction('清空这个话题的全部长期记忆？建议先导出备份。', {title:'清空话题记忆',confirmLabel:'清空'})
+    : confirm('清空这个话题的全部长期记忆？');
+  if (!yes || (gen !== null && PRouter.generation() !== gen) || conv !== (_pmemConvSel || pmemCurrentConv())) return;
   pmemSave(conv, []);
   prMemoryManager();
 }

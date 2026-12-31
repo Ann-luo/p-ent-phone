@@ -1,0 +1,125 @@
+/* v4.6.6: mobile browser chrome reduces innerHeight. Keep control rows complete,
+   use compact rows on short screens, scroll instead of clipping at extremes. */
+body[data-ptheme] .pent-dt #pdtp1{overflow-y:auto!important;overscroll-behavior-y:contain}
+body[data-ptheme] .pcherry-home{grid-template-rows:minmax(145px,184fr) minmax(108px,126fr) minmax(138px,166fr) minmax(57px,80fr) minmax(73px,var(--af-today-fr,94fr));min-height:553px}
+body[data-ptheme] .pcherry-music{min-height:0;flex-direction:column;justify-content:space-between;gap:1px;padding:7px 9px 6px;box-sizing:border-box}
+body[data-ptheme] .pcherry-music-top{flex:0 0 auto;min-height:0}
+body[data-ptheme] .pcherry-music-seek{flex:0 0 17px;min-height:17px;margin:0}
+body[data-ptheme] .pcherry-music-controls{flex:0 0 auto;min-height:34px;gap:4px;align-items:center;justify-content:space-between;margin:0}
+body[data-ptheme] .pcherry-music-controls>button{flex:0 0 auto}
+body[data-ptheme] .pcherry-music-controls .is-play{width:34px;height:34px;min-width:34px}
+@media(max-height:780px){
+ body[data-ptheme] .pcherry-home{min-height:531px;grid-template-rows:minmax(137px,184fr) minmax(98px,126fr) minmax(134px,166fr) minmax(56px,80fr) minmax(72px,var(--af-today-fr,94fr))}
+ body[data-ptheme] .pcherry-music{padding:5px 8px 5px;gap:1px}
+ body[data-ptheme] .pcherry-music-cover{width:30px;height:30px}
+ body[data-ptheme] .pcherry-music-copy small{font-size:9px;line-height:1.1}
+ body[data-ptheme] .pcherry-music-copy b{font-size:12.5px;line-height:1.18}
+ body[data-ptheme] .pcherry-music-copy i{font-size:9.3px;line-height:1.12}
+ body[data-ptheme] .pcherry-music-import{font-size:9.5px;padding:4px 6px}
+ body[data-ptheme] .pcherry-music-seek{flex:0 0 14px;min-height:14px;font-size:9px;gap:4px}
+ body[data-ptheme] .pcherry-music-seek input{height:14px;min-height:0}
+ body[data-ptheme] .pcherry-music-controls{min-height:29px;gap:3px}
+ body[data-ptheme] .pcherry-music-controls>button{width:28px;height:28px;min-width:28px}
+ body[data-ptheme] .pcherry-music-controls .is-play{width:29px;height:29px;min-width:29px}
+ body[data-ptheme] .pcherry-music-controls .pcherry-music-mode{padding:0 5px;width:auto;min-width:31px;font-size:9px}
+ body[data-ptheme] .pcherry-music-controls svg{width:15px;height:15px}
+}
+@media(max-width:350px){body[data-ptheme] .pcherry-music-controls{gap:2px}body[data-ptheme] .pcherry-music-cover{width:27px;height:27px}body[data-ptheme] .pcherry-music-import{font-size:9px;padding:4px}body[data-ptheme] .pcherry-wave{display:none}}
+/* Secondary pages previously used a three-column grid with old span-2 M blocks,
+   so each half-size block occupied an entire row. Six logical columns allows
+   2+2+2 icons or 3+3 half-width widgets. Existing S/M/L/XL data untouched. */
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1){
+ grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-auto-rows:min-content;
+ gap:9px 8px!important;padding:12px 12px 10px!important;align-content:start;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain
+}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .papp{grid-column:span 2;min-height:73px;justify-content:center;gap:5px}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .pdt-block{min-height:0!important;box-shadow:var(--af-surface-shadow);background:var(--af-card);border:var(--af-line);border-radius:var(--af-radius);color:var(--ink)}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .pdt-block--s{grid-column:span 2!important}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .pdt-block--m{grid-column:span 3!important}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .pdt-block--l{grid-column:span 4!important}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .pdt-block--xl{grid-column:span 6!important}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .pdt-block::before{display:none}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .pdt-block :is(.pdt-w-cal,.pdt-w-todo){min-height:60px!important;padding:9px 7px!important;flex-direction:column;gap:2px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+body[data-ptheme] .pdt-w-cal .pdt-w-caldate,body[data-ptheme] .pdt-w-todo .pdt-w-todocount{font-family:var(--af-display);font-size:20px;font-weight:700;color:var(--af-detail)!important}
+body[data-ptheme] .pdt-w-cal .pdt-w-calweek,body[data-ptheme] .pdt-w-todo .pdt-w-todolabel{font-size:11px;color:var(--ink-soft)!important;opacity:1!important}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) [data-block="search"]{overflow:visible;z-index:6}
+body[data-ptheme] .pdt-searchwrap{padding:4px}
+body[data-ptheme] .pdt-searchwrap input{min-height:40px!important;background:var(--af-card)!important;border:0!important;border-radius:var(--af-small)!important;color:var(--ink)!important;padding:8px 12px!important;box-shadow:none!important}
+body[data-ptheme] .pdt-searchres{left:0;right:0;max-height:220px;overflow-y:auto;color:var(--ink);background:var(--af-card);border:var(--af-line);box-shadow:0 4px 16px #0003}
+body[data-ptheme] .pdt-searchres div{color:var(--ink)!important}
+body[data-ptheme] .pent-dt [data-block="custom"] .pdt-w-custom{margin:0!important;padding:9px 11px!important;border-radius:var(--af-radius)!important;background:transparent!important;color:var(--ink)!important;box-shadow:none!important;overflow-wrap:anywhere}
+body[data-ptheme] .pent-dt [data-block="custom"] .pdt-w-custom>b{font-family:var(--af-display);font-size:14px;color:var(--ink)}
+body[data-ptheme] .pent-dt [data-block="custom"] .pdt-w-custom>div{font-size:11px!important;line-height:1.45;margin-top:2px!important;color:var(--ink-soft)!important}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .papp-label{color:var(--ink)!important;max-width:96%;font-size:11.5px;font-weight:650}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .papp-img{width:39px;height:39px;display:grid;place-items:center}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .papp-img svg{width:23px;height:23px}
+body[data-ptheme] .pent-dt.pdt-edit .pdt-page:not(#pdtp1) .pdt-block-tools:not([hidden]){position:relative;inset:auto;margin:3px;padding:3px;gap:3px;flex-wrap:wrap;justify-content:center;background:var(--af-soft);box-shadow:none}
+body[data-ptheme] .pent-dt.pdt-edit .pdt-page:not(#pdtp1) .pdt-block-tools span{flex:1 1 100%;order:-1;font-size:10px}
+body[data-ptheme] .pent-dt.pdt-edit .pdt-page:not(#pdtp1) .pdt-block-tools button{min-width:28px;min-height:28px;width:28px;height:28px;padding:0}
+@media(max-height:760px){body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1){gap:7px 7px!important;padding:8px 10px!important}body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) > .papp{min-height:62px;gap:3px}body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .papp-img{width:32px;height:32px}body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .papp-img svg{width:20px;height:20px}body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1) .pdt-block :is(.pdt-w-cal,.pdt-w-todo){min-height:54px!important;padding:6px!important}}
+/* Preserve import MP3 even on the narrowest supported phone. */
+body[data-ptheme] .pcherry-music-import{display:inline-flex!important;align-items:center;justify-content:center}
+body[data-ptheme] #pdtwcal>div:first-child,body[data-ptheme] #pdtwtodo>div:first-child{color:var(--af-detail)!important;font-family:var(--af-display);font-size:21px!important;font-weight:700!important}
+body[data-ptheme] #pdtwcal>div:last-child,body[data-ptheme] #pdtwtodo>div:last-child{color:var(--ink-soft)!important;font-size:12px!important}
+/* Todo: real filtering is unchanged, three distinct empty views. No stock colored emoji. */
+body[data-ptheme] #pageTodo .todo-list{min-height:0;overflow-y:auto;padding:4px 0 12px}
+body[data-ptheme] #pageTodo .todo-header{gap:6px}
+body[data-ptheme] #pageTodo .todo-header h2{display:flex;align-items:center;gap:7px;color:var(--ink)!important}
+.af-todo-title-icon{display:inline-grid;place-items:center;width:22px;height:22px;flex:none;color:var(--af-detail)}
+.af-todo-title-icon svg,.af-todo-empty-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.af-todo-filters{display:flex;align-items:center;gap:5px;margin:8px 12px;padding:4px;border:var(--af-line);border-radius:var(--af-radius);background:var(--af-card)}
+body[data-ptheme] #pageTodo .af-todo-filters button{flex:1;min-width:0;min-height:42px;border:1px solid var(--af-edge);border-radius:var(--af-button);background:var(--af-soft)!important;color:var(--ink)!important;font-size:13px;font-weight:650;white-space:nowrap;box-shadow:none!important}
+body[data-ptheme] #pageTodo .af-todo-filters button[aria-pressed="true"]{background:var(--af-button-shine)!important;color:var(--af-main-ink)!important;border-color:var(--af-accent-line)!important}
+.af-todo-filters small{font-size:11px;margin-left:5px;color:inherit!important}
+body[data-ptheme] #pageTodo .todo-empty{padding:20px 13px!important;margin:10px 12px!important;min-height:0!important;background:var(--af-card)!important;border:var(--af-line)!important;border-radius:var(--af-radius)!important;box-shadow:none!important;text-align:center}
+body[data-ptheme] #pageTodo .todo-empty::before{display:none!important}
+body[data-ptheme] #pageTodo .todo-empty .big-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:var(--af-button);border:1px solid var(--af-edge);background:var(--af-soft);margin:0 auto 12px!important;color:var(--af-detail)!important;font-size:0}
+body[data-ptheme] #pageTodo .todo-empty .af-todo-empty-icon{display:inline-grid;place-items:center;width:32px;height:32px;color:var(--af-detail)!important;margin:0}
+body[data-ptheme] #pageTodo .todo-empty .empty-title{color:var(--ink)!important;font-size:16px;font-weight:650;margin-bottom:6px}
+body[data-ptheme] #pageTodo .todo-empty .empty-hint{color:var(--ink-soft)!important;font-size:12px;line-height:1.5}
+body[data-ptheme] #pageTodo .todo-add-wrap{display:flex;align-items:center;gap:6px;padding:7px 10px}
+body[data-ptheme] #pageTodo #todoAddInput{flex:1;min-width:0;font-size:13px;padding:9px 7px}
+.af-todo-date{flex:0 1 109px;min-width:84px;display:flex;flex-direction:column;border:var(--af-line);border-radius:var(--af-small);padding:4px 6px;background:var(--af-card);color:var(--ink)}
+.af-todo-date>span{font-size:10px;color:var(--ink-soft);line-height:1.25}
+body[data-ptheme] #pageTodo #todoDueInput{min-width:0!important;width:100%;max-width:100%;min-height:21px!important;height:23px;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important;font-size:11px!important}
+body[data-ptheme] #pageTodo .todo-add-wrap>button{flex:none;min-width:48px;padding:8px 10px;min-height:43px;background:var(--af-button-shine)!important;border-radius:var(--af-button);color:var(--af-main-ink)!important}
+/* Let the actual small themed icon stand on the wallpaper; remove redundant outer app box. */
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1)>.papp,body[data-ptheme] .pent-dt .pcherry-slot{
+ background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:var(--af-small)!important
+}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1)>.papp .papp-img{width:43px;height:43px}
+body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1)>.papp .papp-label{font-size:12px!important;text-shadow:0 1px 2px var(--af-bg)}
+body[data-ptheme] .pent-dt .pcherry-slot .papp-label{text-shadow:0 1px 2px var(--af-bg)}
+body[data-ptheme] .pent-dt.pdt-edit .papp{outline:1px dotted var(--af-detail);outline-offset:-2px}
+body[data-ptheme] .pent-dt .pdt-drop-target{border-color:var(--af-detail)!important;background:var(--af-soft)!important}
+@media(max-height:760px){
+ body[data-ptheme] .pent-dt .pdt-page:not(#pdtp1)>.papp .papp-img{width:38px;height:38px}
+}
+/* Chat history month calendar: no square aspect ratio on rows, optional collapse,
+   list retains independent vertical scroll with enough room even in browser chrome. */
+body[data-ptheme] #pageTimeline.active{display:flex!important;flex-direction:column;min-height:0;overflow:hidden}
+body[data-ptheme] #pageTimeline .moments-header{flex:0 0 auto;padding:8px 10px!important;gap:6px;margin:5px 12px!important}
+body[data-ptheme] #pageTimeline .moments-header h2{display:flex;align-items:center;gap:6px;min-width:0;font-size:18px}
+body[data-ptheme] #pageTimeline #timelineReplayBtn{font:650 13px/1.25 system-ui,sans-serif;width:auto;min-width:60px;white-space:nowrap;padding:7px 9px;color:var(--af-detail)!important;background:var(--af-card)!important;border:var(--af-line)!important;border-radius:var(--af-button);box-shadow:none}
+body[data-ptheme] #pageTimeline .timeline-calendar{flex:0 0 auto;margin:5px 12px 7px!important;padding:7px 8px!important;gap:3px!important;grid-template-columns:repeat(7,minmax(0,1fr));border:var(--af-line)!important;border-radius:var(--af-radius)!important;background:var(--af-card)!important;box-shadow:none!important}
+body[data-ptheme] #pageTimeline .tc-month-label{padding:0 0 4px;gap:5px;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+.af-month-title{flex:1;min-width:0;line-height:1.15;text-align:center;color:var(--ink)}
+.af-month-title b{display:block;font-size:15px;font-family:var(--af-display)}
+.af-month-title small{display:block;font:500 10px/1.3 system-ui,sans-serif;color:var(--ink-soft)}
+body[data-ptheme] #pageTimeline :is(.af-calendar-nav,.af-calendar-toggle){flex:none;min-height:33px;min-width:33px;border:var(--af-line);border-radius:var(--af-button);background:var(--af-soft)!important;color:var(--af-detail)!important;box-shadow:none!important;font-size:16px;font-weight:650}
+body[data-ptheme] #pageTimeline .af-calendar-toggle{font-size:11px;padding:5px 8px;white-space:nowrap}
+body[data-ptheme] #pageTimeline .tc-day-header{padding:4px 0;font-size:11px;color:var(--ink-soft)!important}
+body[data-ptheme] #pageTimeline .tc-day{aspect-ratio:auto!important;height:32px!important;min-height:32px;max-height:32px;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid transparent;border-radius:var(--af-small)!important;background:transparent;color:var(--ink)!important;font-family:var(--af-display);font-size:13px;line-height:1.1;box-shadow:none}
+body[data-ptheme] #pageTimeline .tc-day.other-month{color:var(--ink-soft)!important;opacity:.65}
+body[data-ptheme] #pageTimeline .tc-day.today{border-color:var(--af-detail)!important;color:var(--af-detail)!important}
+body[data-ptheme] #pageTimeline .tc-day.selected{background:var(--af-button-shine)!important;color:var(--af-main-ink)!important;border-color:var(--af-accent-line)!important}
+body[data-ptheme] #pageTimeline .tc-day.has-chat::after{background:var(--af-detail);bottom:2px;width:4px;height:4px}
+body[data-ptheme] #pageTimeline .tc-day.selected.has-chat::after{background:var(--af-main-ink)}
+body[data-ptheme] #pageTimeline .af-calendar-collapsed :is(.tc-day,.tc-day-header){display:none!important}
+body[data-ptheme] #pageTimeline .af-calendar-collapsed{padding-bottom:3px!important}
+body[data-ptheme] #pageTimeline #timelineMsgs{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:4px 14px 12px;border-top:var(--af-line);color:var(--ink)}
+body[data-ptheme] #pageTimeline .timeline-date-header{margin:7px 0 6px;color:var(--ink-soft)!important}
+body[data-ptheme] #pageTimeline #timelineMsgs .diary-empty{min-height:0!important;padding:14px 12px!important;margin:7px 0!important}
+body[data-ptheme] #pageTimeline #timelineMsgs .diary-empty::before{display:none!important}
+@media(max-height:620px){body[data-ptheme] #pageTimeline .tc-day{height:27px!important;min-height:27px;max-height:27px}body[data-ptheme] #pageTimeline .timeline-calendar{padding:4px 6px!important;gap:2px!important}}

@@ -39,7 +39,8 @@ must(inlined >= 20, '内联脚本太少: ' + inlined);
 for (const art of ['assets/cherry-soda-art.svg', 'assets/cherry-memory-art.svg', 'assets/moonlight-art.webp', 'assets/matcha-art.webp', 'assets/pixel-art.webp', 'assets/mist-art.webp']) {
   const b64 = readFileSync(join(ROOT, art)).toString('base64');
   must(html.includes(art), '主题美术资源未被引用 ' + art);
-  html = html.split(art).join('data:image/' + (art.endsWith('.webp') ? 'webp' : 'svg+xml') + ';base64,' + b64);
+  const uri = 'data:image/' + (art.endsWith('.webp') ? 'webp' : 'svg+xml') + ';base64,' + b64;
+  html = html.split('../' + art).join(uri).split(art).join(uri);
 }
 
 // 4) 懒加载模块注册表(PLazy 优先从这里注入,不请求相对路径)

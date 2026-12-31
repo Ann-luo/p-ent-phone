@@ -232,6 +232,14 @@ var _timelineReplayTimer = null;
 var _timelineYear = 0;
 var _timelineMonth = 0;
 
+var _timelineCalendarCollapsed = false;
+function toggleTimelineCalendar(){
+  _timelineCalendarCollapsed=!_timelineCalendarCollapsed;
+  var cal=document.getElementById('timelineCalendar');
+  if(!cal)return;cal.classList.toggle('af-calendar-collapsed',_timelineCalendarCollapsed);
+  var btn=cal.querySelector('#timelineCalendarToggle');
+  if(btn){btn.setAttribute('aria-expanded',String(!_timelineCalendarCollapsed));btn.textContent=_timelineCalendarCollapsed?'展开日历':'收起'}
+}
 function renderTimelineCalendar(year, month) {
   var cal = document.getElementById('timelineCalendar');
   if (!cal) return;
@@ -253,10 +261,10 @@ function renderTimelineCalendar(year, month) {
   var displayYear = labelDate.getFullYear();
   var displayMonth = labelDate.getMonth() + 1;
   var html = '<div class="tc-month-label">' +
-    '<span onclick="renderTimelineCalendar(_timelineYear,_timelineMonth-1)" style="cursor:pointer;float:left;">◀</span>' +
-    displayYear + '年 ' + displayMonth + '月' +
-    '<span onclick="renderTimelineCalendar(_timelineYear,_timelineMonth+1)" style="cursor:pointer;float:right;">▶</span>' +
-    '</div>';
+    '<button type="button" class="af-calendar-nav" onclick="renderTimelineCalendar(_timelineYear,_timelineMonth-1)" aria-label="上个月">‹</button>' +
+    '<div class="af-month-title"><b>'+displayYear+'年 '+displayMonth+'月</b><small>'+pEscAll(_timelineDate||'选择日期')+'</small></div>' +
+    '<button type="button" class="af-calendar-nav" onclick="renderTimelineCalendar(_timelineYear,_timelineMonth+1)" aria-label="下个月">›</button>' +
+    '<button type="button" id="timelineCalendarToggle" class="af-calendar-toggle" aria-expanded="'+(!_timelineCalendarCollapsed)+'" onclick="toggleTimelineCalendar()">'+(_timelineCalendarCollapsed?'展开日历':'收起')+'</button></div>';
   for (var w = 0; w < 7; w++) { html += '<div class="tc-day-header">' + weekDays[w] + '</div>'; }
   var firstDay = new Date(year, month, 1).getDay();
   var daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -269,11 +277,12 @@ function renderTimelineCalendar(year, month) {
     if (ds === todayStr) cls += ' today';
     if (chatDates.has(ds)) cls += ' has-chat';
     if (_timelineDate === ds) cls += ' selected';
-    html += '<div class="' + cls + '" onclick="showTimelineDate(\'' + ds + '\')">' + d2 + '</div>';
+    html += '<button type="button" class="' + cls + '" aria-label="'+ds+'" aria-pressed="'+(_timelineDate===ds)+'" onclick="showTimelineDate(\'' + ds + '\')">' + d2 + '</button>';
   }
   var remaining = 7 - ((firstDay + daysInMonth) % 7);
   if (remaining < 7) { for (var n = 1; n <= remaining; n++) { html += '<div class="tc-day other-month">' + n + '</div>'; } }
   cal.innerHTML = html;
+  cal.classList.toggle('af-calendar-collapsed',_timelineCalendarCollapsed);
 }
 
 function showTimelineToday() {

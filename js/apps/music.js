@@ -58,13 +58,13 @@ function _pmNotifyState(force) {
 function _pmSyncAppControls() {
   var st = pmusicState();
   var btn = document.getElementById('pmPlayBtn');
-  if (btn) btn.textContent = st.playing ? '⏸' : '▶️';
+  if (btn) { btn.textContent = st.playing ? '⏸' : '▶️'; if(btn.setAttribute){btn.setAttribute('data-playing',String(st.playing));btn.setAttribute('aria-label',st.playing?'暂停':'播放');} }
   var seek = document.getElementById('pmSeek');
   if (seek && document.activeElement !== seek) seek.value = st.duration ? st.currentTime / st.duration * 100 : 0;
   var tm = document.getElementById('pmTime');
   if (tm) tm.textContent = pft(st.currentTime) + ' / ' + pft(st.duration);
   var mode = document.getElementById('pmModeBtn');
-  if (mode) mode.textContent = pmModeLabel();
+  if (mode) mode.textContent = pmModeLabel().replace(/^\S+\s+/, '');
 }
 var _P_MUSIC_CAP = 100;
 function _pmEsc2(t) {
@@ -134,11 +134,23 @@ async function prMusicContent() {
   }
   var ids = _pmIds(a);
   _pmCacheMeta(a);
-  var h = '<div style="display:flex;gap:8px;margin-bottom:12px">' +
+  var h = '<div class="af-hero" id="afMusicIdle"' + (_pcurTrack ? ' hidden' : '') + '><div class="af-hero-copy"><small>YOUR MUSIC</small><strong>音乐收藏</strong><p>' + a.length + ' 首曲目 · 点一首开始播放</p></div><span class="af-hero-glyph" aria-hidden="true">♫</span></div>' +
+    '<div class="af-flow" style="margin-bottom:12px">' +
     '<button class="pent-btn" onclick="paddMusic()" style="flex:1">🎵 导入音乐</button>' +
-    '<button class="pent-btn" onclick="paddMusicURL()" style="flex:1">🔗 添加链接</button></div>';
+    '<button class="pent-btn af-secondary" onclick="paddMusicURL()" style="flex:1">🔗 添加链接</button></div>';
+  h += '<div id="pmPlayer" class="af-music-player" style="display:none">' +
+    '<div class="af-nowrow"><div class="af-music-art" aria-hidden="true"></div><div class="af-nowcopy"><small>NOW PLAYING · 正在播放</small><div id="pmNow"></div></div></div>' +
+    '<div id="pmVid" style="display:none;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin-bottom:8px"></div>' +
+    '<div style="display:flex;align-items:center;gap:12px"><input type="range" id="pmSeek" min="0" max="100" value="0" style="flex:1;accent-color:#07c160" oninput="pseek(this.value)">' +
+    '<span id="pmTime" style="font-size:11px;color:#888;min-width:80px;text-align:right">0:00 / 0:00</span></div>' +
+    '<div class="af-transport">' +
+    '<button onclick="pprevTrack()" class="pent-btn af-secondary" aria-label="上一首">⏮</button>' +
+    '<button onclick="ptogglePlay()" class="pent-btn" id="pmPlayBtn" aria-label="播放" data-playing="false">▶️</button>' +
+    '<button onclick="pnextTrack()" class="pent-btn af-secondary" aria-label="下一首">⏭</button>' +
+    '<button onclick="pmCycleMode()" class="pent-btn af-secondary" id="pmModeBtn" title="播放模式">' + pmModeLabel().replace(/^\S+\s+/, '') + '</button></div></div>';
   if (typeof window.plistenBarHtml === 'function') h += '<div id="pmListenBarWrap">' + window.plistenBarHtml('pmListenBar') + '</div>';
   if (a.length) {
+    h += '<div class="af-section-label">曲库 · ' + a.length + ' 首</div>';
     var _mq = String(window._pmSearch || '').trim().toLowerCase();
     h += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">'
       + '<input id="pmSearchInput" type="text" placeholder="🔍 搜曲名" value="' + _pmEsc2(window._pmSearch || '') + '" oninput="window._pmSearch=this.value;var p=this.selectionStart;prMusic().then(function(){var e=document.getElementById(\'pmSearchInput\');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}})" style="flex:1;padding:8px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:14px;outline:none;box-sizing:border-box">'
@@ -151,27 +163,17 @@ async function prMusicContent() {
       var badge = ({ netease: '🎶内嵌', qqmusic: '🎶内嵌', kugou: '🎤酷狗·跳转', kuwo: '🎶酷我·跳转', qishui: '🥤汽水·跳转', bilibili: '🎬内嵌', youtube: '🎬内嵌', douyin: '🎬抖音·跳转', direct: '🌐直链' })[t && t.type] ||
         (t && t.src ? '🌐' : '📁');
       var _playing = _pcurTrack === ids[i];
-      h += '<div class="list-item" style="' + (_playing ? 'background:rgba(7,193,96,.18);border-radius:10px' : '') + '" onclick="pplayTrack(decodeURIComponent(\'' + _pmArg(ids[i]) + '\'))">' +
-        '<span>' + (_playing ? '🎧' : isV ? '🎬' : '🎵') + '</span>' +
-        '<span style="flex:1;word-break:break-all">' + _pmEsc2(t && t.name) + '</span>' +
+      h += '<div class="list-item af-track' + (_playing ? ' af-playing' : '') + '" onclick="pplayTrack(decodeURIComponent(\'' + _pmArg(ids[i]) + '\'))">' +
+        '<span class="af-track-art" aria-hidden="true"></span>' +
+        '<span class="af-track-title">' + _pmEsc2(t && t.name) + '</span>' +
         '<span style="font-size:11px;color:#888">' + badge + '</span>' +
-        '<span onclick="event.stopPropagation();pdelTrack(decodeURIComponent(\'' + _pmArg(ids[i]) + '\'))" style="cursor:pointer;color:#ff3b30;padding:4px">✕</span></div>';
+        '<span class="af-track-remove" onclick="event.stopPropagation();pdelTrack(decodeURIComponent(\'' + _pmArg(ids[i]) + '\'))" style="cursor:pointer" role="button" aria-label="移除曲目">✕</span></div>';
     });
     if (!_shown) h += '<div style="color:#888;text-align:center;padding:24px">没找到这首 🔍</div>';
     h += '<div style="margin-top:8px"><button class="pent-btn" onclick="pshuffleAll()" style="width:100%">🔀 随机播放全部</button></div>';
   } else {
-    h += '<div style="color:#888;text-align:center;padding:40px">🎵<br>导入 MP3/MP4 或添加在线链接</div>';
+    h += '<div class="af-section-label">曲库</div>' + PUI.empty('🎵','曲库空着','导入 MP3/MP4 或添加在线链接');
   }
-  h += '<div id="pmPlayer" style="margin-top:12px;display:none;background:rgba(255,255,255,.05);border-radius:12px;padding:12px">' +
-    '<div id="pmNow" style="font-size:14px;color:#fff;text-align:center;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>' +
-    '<div id="pmVid" style="display:none;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin-bottom:8px"></div>' +
-    '<div style="display:flex;align-items:center;gap:12px"><input type="range" id="pmSeek" min="0" max="100" value="0" style="flex:1;accent-color:#07c160" oninput="pseek(this.value)">' +
-    '<span id="pmTime" style="font-size:11px;color:#888;min-width:80px;text-align:right">0:00 / 0:00</span></div>' +
-    '<div style="display:flex;justify-content:center;gap:20px;margin-top:8px">' +
-    '<button onclick="pprevTrack()" class="pent-btn">⏮</button>' +
-    '<button onclick="ptogglePlay()" class="pent-btn" id="pmPlayBtn">▶️</button>' +
-    '<button onclick="pnextTrack()" class="pent-btn">⏭</button>' +
-    '<button onclick="pmCycleMode()" class="pent-btn" id="pmModeBtn" title="播放模式">' + pmModeLabel() + '</button></div></div>';
   PUI.setHTML(el, h, 'music');
   if (_pcurTrack !== null) prenderPlayer();
 }
@@ -496,6 +498,7 @@ async function pshuffleAll() {
 function prenderPlayer() {
   var el = document.getElementById('pmPlayer');
   if (el) el.style.display = _pcurTrack ? 'block' : 'none';
+  var idle = document.getElementById('afMusicIdle'); if(idle) idle.hidden=!!_pcurTrack;
   var n = document.getElementById('pmNow');
   if (n && _pcurMeta) n.textContent = (pmusicState().playing ? '▶ ' : '♪ ') + (_pcurMeta.name || '');
   var _vid0 = document.getElementById('pmVid');

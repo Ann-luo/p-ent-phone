@@ -92,30 +92,32 @@ function ptodoSort(arr) {
   });
 }
 window.ptodoSort = ptodoSort;
-function ptodoSetFilter(f) { window._todoFilter = f; renderTodoPage(); }
+function ptodoSetFilter(f) { window._todoFilter = ['all','open','done'].indexOf(f)>=0 ? f : 'all'; renderTodoPage(); }
 window.ptodoSetFilter = ptodoSetFilter;
+function ptodoEmptyHTML(filter, count) {
+  var copy = filter === 'done' ? ['还没有已完成的待办','完成一条待办后，它会显示在这里。','shield']
+    : filter === 'open' ? (count ? ['未完成的都做完啦','可以休息一下，也可以添加新的待办。','star'] : ['没有未完成的待办','添加一条待办，就能在这里管理进度。','clock'])
+    : ['还没有待办事项','添加待办后，可按完成状态筛选。','note'];
+  var icon=typeof PUI!=='undefined'&&PUI.icon?PUI.icon(copy[2],{cls:'af-todo-empty-icon'}):'✧';
+  return '<div class="todo-empty af-todo-empty"><div class="big-icon" aria-hidden="true">'+icon+'</div><div class="empty-title">'+copy[0]+'</div><div class="empty-hint">'+copy[1]+'</div></div>';
+}
 function renderTodoPage() {
   var list = document.getElementById('todoList');
   if (!list) return;
   var _tf = window._todoFilter || 'all';
-  var _chips = '<div style="display:flex;gap:8px;padding:8px 12px 4px">'
+  var _chips = '<div class="af-todo-filters" role="group" aria-label="待办筛选">'
     + [['all','全部'],['open','未完成'],['done','已完成']].map(function (o) {
         var on = _tf === o[0];
-        return '<button onclick="ptodoSetFilter(\'' + o[0] + '\')" style="flex:1;padding:7px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);cursor:pointer;font-size:13px;'
-          + (on ? 'background:var(--accent,#07c160);color:#fff;font-weight:700' : 'background:var(--cream-card,#fff);color:var(--ink,#333)') + '">' + o[1] + '</button>';
+        var count=o[0]==='all'?todos.length:todos.filter(function(t){return o[0]==='done'?!!t.done:!t.done}).length;
+        return '<button type="button" aria-pressed="' + on + '" onclick="ptodoSetFilter(\'' + o[0] + '\')">' + o[1] + '<small>' + count + '</small></button>';
       }).join('') + '</div>';
   if (!todos.length) {
-    list.innerHTML = '<div class="todo-empty">'
-      + '<div class="big-icon">✅</div>'
-      + '<div class="empty-title">还没有待办事项</div>'
-      + '<div class="empty-hint">输入待办事项，按回车或点"添加"<br>AI 聊天时能看到你的待办清单</div>'
-      + '</div>';
-    list.innerHTML = _chips + list.innerHTML;
+    list.innerHTML = _chips + ptodoEmptyHTML(_tf,0);
   } else {
     var _today = new Date(); var _todayStr = _today.getFullYear() + '-' + String(_today.getMonth()+1).padStart(2,'0') + '-' + String(_today.getDate()).padStart(2,'0');
     var _view = ptodoSort(todos).filter(function (t) { return _tf === 'all' || (_tf === 'done' ? t.done : !t.done); });
     var html = _chips;
-    if (!_view.length) html += '<div style="text-align:center;padding:28px;color:#999;font-size:14px">' + (_tf === 'done' ? '还没有已完成的待办' : '未完成的都做完啦 🎉') + '</div>';
+    if (!_view.length) html += ptodoEmptyHTML(_tf,todos.length);
     for (var i = 0; i < _view.length; i++) {
       var t = _view[i];
       var _due = '';

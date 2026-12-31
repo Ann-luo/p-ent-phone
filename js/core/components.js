@@ -144,7 +144,41 @@ var PUI = (function () {
   function menuItem(label,o){o=o||{};return '<div class="pds-menu-item'+(o.danger?' pds-menu-item--danger':'')+'" role="button" tabindex="0"'+
     (o.onclick?' onclick="'+esc(o.onclick)+'"':'')+'>'+(o.icon?icon(o.icon):'')+'<span style="flex:1">'+esc(label||'')+'</span>'+(o.right||'')+'</div>';}
   function skeleton(o){o=o||{};return '<div class="pds-skeleton" aria-hidden="true" style="height:'+(o.h||18)+'px'+(o.style?';'+esc(o.style):'')+'"></div>';}
-  return { esc: esc, icon: icon, block: block, chip: chip, badge: badge, field: field, menuItem: menuItem, skeleton: skeleton, setHTML: setHTML, appIcon: appIcon, folderIcon: folderIcon, listItem: listItem,
+  /* 主题确认框：保留原有二次确认；仅显式接入的页面使用。旧 WebView 无 dialog 时回退系统确认。 */
+  function confirmAction(message, options) {
+    options = options || {};
+    if (typeof document === 'undefined' || !document.body || !document.createElement) return Promise.resolve(false);
+    var old = document.getElementById('afConfirmDialog');
+    if (old) return Promise.resolve(false);
+    var d = document.createElement('dialog');
+    if (typeof d.showModal !== 'function') return Promise.resolve(window.confirm(message));
+    d.id = 'afConfirmDialog'; d.className = 'af-confirm'; d.setAttribute('aria-labelledby','afConfirmTitle');
+    var h = document.createElement('h3'); h.id='afConfirmTitle'; h.textContent=options.title || '确认操作';
+    var p = document.createElement('p'); p.textContent=String(message || '');
+    var row = document.createElement('div'); row.className='af-confirm-row';
+    var cancel = document.createElement('button'); cancel.type='button'; cancel.className='af-confirm-cancel';cancel.textContent='取消';
+    var confirmBtn = document.createElement('button');confirmBtn.type='button';confirmBtn.className='af-confirm-ok';confirmBtn.textContent=options.confirmLabel || '确定';
+    row.appendChild(cancel);row.appendChild(confirmBtn);d.appendChild(h);d.appendChild(p);d.appendChild(row);document.body.appendChild(d);
+    var beforeFocus=document.activeElement,done=false;
+    return new Promise(function(resolve){
+      function finish(ok){
+        if(done)return;done=true;
+        if(typeof PRouter!=='undefined')PRouter.remove('sheet:afConfirmDialog');
+        document.removeEventListener('visibilitychange',onHide);
+        try{if(d.open)d.close()}catch(e){}
+        d.remove();try{if(beforeFocus&&beforeFocus.isConnected)beforeFocus.focus({preventScroll:true})}catch(e){}
+        resolve(!!ok);
+      }
+      function onHide(){if(document.hidden)finish(false)}
+      cancel.onclick=function(){finish(false)};confirmBtn.onclick=function(){finish(true)};
+      d.addEventListener('cancel',function(e){e.preventDefault();finish(false)});
+      d.addEventListener('close',function(){finish(false)});
+      document.addEventListener('visibilitychange',onHide);
+      try{d.showModal();cancel.focus();if(typeof PRouter!=='undefined') PRouter.push('sheet:afConfirmDialog',function(){finish(false)});}
+      catch(e){finish(false)}
+    });
+  }
+  return { confirmAction: confirmAction, esc: esc, icon: icon, block: block, chip: chip, badge: badge, field: field, menuItem: menuItem, skeleton: skeleton, setHTML: setHTML, appIcon: appIcon, folderIcon: folderIcon, listItem: listItem,
     listRaw: listRaw, card: card, empty: empty, sectionTitle: sectionTitle,
     button: button, showSheet: showSheet, hideSheet: hideSheet, toggleSheet: toggleSheet };
 })();

@@ -1,0 +1,169 @@
+{
+  "results": [
+    [
+      true,
+      "matcha compact calendar"
+    ],
+    [
+      true,
+      "matcha history area visible"
+    ],
+    [
+      true,
+      "matcha prev month"
+    ],
+    [
+      true,
+      "matcha next month"
+    ],
+    [
+      true,
+      "matcha selected day history visible"
+    ],
+    [
+      true,
+      "matcha calendar collapses and returns space"
+    ],
+    [
+      true,
+      "matcha history scrolls"
+    ],
+    [
+      true,
+      "matcha expand"
+    ],
+    [
+      true,
+      "moonlight compact calendar"
+    ],
+    [
+      true,
+      "moonlight history area visible"
+    ],
+    [
+      true,
+      "moonlight prev month"
+    ],
+    [
+      true,
+      "moonlight next month"
+    ],
+    [
+      true,
+      "moonlight selected day history visible"
+    ],
+    [
+      true,
+      "moonlight calendar collapses and returns space"
+    ],
+    [
+      true,
+      "moonlight history scrolls"
+    ],
+    [
+      true,
+      "moonlight expand"
+    ],
+    [
+      true,
+      "pixel compact calendar"
+    ],
+    [
+      true,
+      "pixel history area visible"
+    ],
+    [
+      true,
+      "pixel prev month"
+    ],
+    [
+      true,
+      "pixel next month"
+    ],
+    [
+      true,
+      "pixel selected day history visible"
+    ],
+    [
+      true,
+      "pixel calendar collapses and returns space"
+    ],
+    [
+      true,
+      "pixel history scrolls"
+    ],
+    [
+      true,
+      "pixel expand"
+    ],
+    [
+      true,
+      "mist compact calendar"
+    ],
+    [
+      true,
+      "mist history area visible"
+    ],
+    [
+      true,
+      "mist prev month"
+    ],
+    [
+      true,
+      "mist next month"
+    ],
+    [
+      true,
+      "mist selected day history visible"
+    ],
+    [
+      true,
+      "mist calendar collapses and returns space"
+    ],
+    [
+      true,
+      "mist history scrolls"
+    ],
+    [
+      true,
+      "mist expand"
+    ],
+    [
+      true,
+      "cherry compact calendar"
+    ],
+    [
+      true,
+      "cherry history area visible"
+    ],
+    [
+      true,
+      "cherry prev month"
+    ],
+    [
+      true,
+      "cherry next month"
+    ],
+    [
+      true,
+      "cherry selected day history visible"
+    ],
+    [
+      true,
+      "cherry calendar collapses and returns space"
+    ],
+    [
+      true,
+      "cherry history scrolls"
+    ],
+    [
+      true,
+      "cherry expand"
+    ],
+    [
+      true,
+      "no JS errors []"
+    ]
+  ],
+  "fail": []
+}

@@ -1,0 +1,196 @@
+/* v4.6.5 — 五套独立美术语言；只作用于现有 UI，原交互/数据/救急不变。
+   复用已经随包分发的原创主题美术。静态图片与轻描边，无新增网络、动画循环或模糊。 */
+body{--af-bg:#f8f6ed;--af-card:#fffdf6;--af-soft:#efefdf;--af-edge:#d4d6ba;--af-main:#465d31;--af-main-ink:#fffdf3;--af-detail:#75845c;--af-radius:22px;--af-small:14px;--af-button:999px;--af-line:1px solid var(--af-edge);--af-shirt:none;--af-art:url(../assets/matcha-art.webp);--af-motif:'❧';--af-surface-shadow:0 2px 5px #2838130b;--af-danger:#a22a3a}
+body[data-ptheme="matcha"]{--af-bg:#f6f3e7;--af-card:#fffdf4;--af-soft:#e7ebd2;--af-edge:#d1d4b4;--af-main:#485e33;--af-main-ink:#fffdf2;--af-detail:#60784b;--af-radius:22px;--af-small:14px;--af-button:999px;--af-art:url(../assets/matcha-art.webp);--af-motif:'❧';--af-shirt:linear-gradient(110deg,#f9f7eccc,#f3f0dc33)}
+body[data-ptheme="moonlight"]{--af-bg:#10182d;--af-card:#1a2840;--af-soft:#263753;--af-edge:#786e55;--af-main:#e5c583;--af-main-ink:#2b2119;--af-detail:#eed39a;--af-radius:18px;--af-small:12px;--af-button:999px;--af-art:url(../assets/moonlight-art.webp);--af-motif:'✦';--af-shirt:linear-gradient(110deg,#19223de6,#19223d25);--af-surface-shadow:0 2px 5px #0003;--af-danger:#ffaba8}
+body[data-ptheme="pixel"]{--af-bg:#24162f;--af-card:#3b254a;--af-soft:#51355f;--af-edge:#a88956;--af-main:#e8cc8f;--af-main-ink:#33223f;--af-detail:#f0dca7;--af-radius:7px;--af-small:6px;--af-button:4px;--af-art:url(../assets/pixel-art.webp);--af-motif:'◆';--af-shirt:linear-gradient(110deg,#3a2548e8,#3a254825);--af-surface-shadow:2px 2px 0 #130d2090;--af-danger:#ffaaa6}
+body[data-ptheme="mist"]{--af-bg:#eff4f6;--af-card:#fbfdfe;--af-soft:#e1edf4;--af-edge:#c5d6e1;--af-main:#345f80;--af-main-ink:#fff;--af-detail:#476c89;--af-radius:15px;--af-small:10px;--af-button:12px;--af-art:url(../assets/mist-art.webp);--af-motif:'≈';--af-shirt:linear-gradient(110deg,#f1f7fbe0,#f1f7fb25)}
+body[data-ptheme="cherry"]{--af-bg:#fff5ed;--af-card:#fffaf6;--af-soft:#fce3df;--af-edge:#edc1bb;--af-main:#ad3344;--af-main-ink:#fff9f3;--af-detail:#aa4552;--af-radius:22px;--af-small:14px;--af-button:999px;--af-art:url(../assets/cherry-memory-art.svg);--af-motif:'♥';--af-shirt:linear-gradient(110deg,#fff5ebe8,#fff5eb22);--af-surface-shadow:0 2px 5px #9b332516}
+/* App canvas: quiet background, not a wallpaper behind every line of text. */
+body[data-ptheme] .pent-app{background:var(--af-bg)!important}
+body[data-ptheme] .pent-app::before{opacity:.16!important;background:var(--af-art) right top/210px auto no-repeat!important;mask-image:linear-gradient(#000,transparent 230px);-webkit-mask-image:linear-gradient(#000,transparent 230px)}
+body[data-ptheme] .pent-app .pa-head{margin:7px 14px 6px!important;padding:8px 0!important;min-height:58px;gap:10px;background:transparent!important;border:0!important;border-bottom:var(--af-line)!important;border-radius:0!important;box-shadow:none!important}
+body[data-ptheme] .pent-app .pa-head::after{content:var(--af-motif);color:var(--af-detail);font-size:21px;opacity:1;padding-right:6px}
+body[data-ptheme] .pent-app .pa-title{font:700 21px/1.25 var(--ds-font-display,serif);letter-spacing:.4px}
+body[data-ptheme] .pent-app .pa-body{padding-inline:14px;line-height:1.55}
+body[data-ptheme] .pent-app .pa-back,body[data-ptheme] #pageChat .chat-header .back,body[data-ptheme] #app .back-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;flex:0 0 44px!important;border-radius:var(--af-button)!important;background:var(--af-soft)!important;border:var(--af-line)!important;box-shadow:none!important;color:var(--af-detail)!important}
+body[data-ptheme="pixel"] .pent-app .pa-back{box-shadow:2px 2px 0 #130d2090!important}
+body[data-ptheme] .pent-app .list-item,body[data-ptheme] .pent-app .pui-card,body[data-ptheme] .pent-app .pimm-item,body[data-ptheme] .pent-app .pimm-step{background:var(--af-card);border:var(--af-line);border-radius:var(--af-radius);box-shadow:var(--af-surface-shadow);padding:12px 13px;margin-bottom:8px}
+body[data-ptheme] .pent-app .list-item>span:first-child:not([style*="flex"]){background:var(--af-soft);border:0;border-radius:var(--af-small);min-width:34px;height:34px;font-size:17px}
+body[data-ptheme] .pent-app .pui-section{border:0;border-bottom:var(--af-line);margin:22px 1px 10px;padding:0 0 8px;font:700 16px/1.4 var(--ds-font-display,serif);letter-spacing:.25px}
+body[data-ptheme] .pent-app .pui-section::after{content:var(--af-motif);float:right;color:var(--af-detail);font-weight:400}
+body[data-ptheme] .pent-app .pui-empty{border:var(--af-line);background:var(--af-card);border-radius:var(--af-radius);box-shadow:none}
+/* Button controls: no system/gradient-plastic appearance. 44px for primary controls. */
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.plus-menu,.modal,.popup) .pent-btn,
+body[data-ptheme] .pent-app .pa-body button:not([class]):not([style*="background"]):not([id^="pg"]):not([hidden]),
+body[data-ptheme] .settings-sheet .btn-row button.primary{
+  -webkit-appearance:none;appearance:none;min-height:44px;padding:8px 13px;border:1px solid var(--af-main);border-radius:var(--af-button);background:var(--af-main);color:var(--af-main-ink);font-weight:600;font-size:14px;line-height:1.35;font-family:inherit;letter-spacing:.12px;box-shadow:none;text-shadow:none;touch-action:manipulation;transition:transform .12s ease
+}
+body[data-ptheme] .pent-app .pent-btn{white-space:normal;overflow-wrap:anywhere}
+body[data-ptheme] .pent-app .pent-btn:active,body[data-ptheme] .settings-sheet button:active{transform:scale(.98)}
+body[data-ptheme="pixel"] :is(.pent-app,#app,.settings-sheet) .pent-btn{border:1px solid #e7cc91;box-shadow:inset 0 0 0 2px #3b254a26,2px 2px 0 #100d20;border-radius:4px}
+body[data-ptheme="moonlight"] :is(.pent-app,#app,.settings-sheet) .pent-btn{box-shadow:inset 0 0 0 2px #f8e6b049}
+body[data-ptheme="cherry"] :is(.pent-app,#app,.settings-sheet) .pent-btn{box-shadow:inset 0 0 0 2px #fff5ed45}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) :is(.pent-btn,.pui-btn)[aria-pressed="false"],
+body[data-ptheme] .pent-app .pent-btn[style*="opacity:.55"],
+body[data-ptheme] .pent-app .pent-btn[style*="opacity: .55"],
+body[data-ptheme] .pent-app .af-secondary,
+body[data-ptheme] .settings-sheet .btn-row button:not(.primary){
+  opacity:1!important;background:var(--af-card)!important;color:var(--ink)!important;border:var(--af-line)!important;box-shadow:none!important;border-radius:var(--af-button)!important
+}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) button:disabled{opacity:.48!important;cursor:not-allowed}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(input,textarea,select):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]){
+  background:var(--af-card)!important;color:var(--ink)!important;border:var(--af-line)!important;border-radius:var(--af-small)!important;box-shadow:none!important;min-width:0;max-width:100%;font-family:inherit
+}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) select{
+  appearance:none;-webkit-appearance:none;padding-right:24px!important;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2l5 5 5-5' fill='none' stroke='%238b967d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 8px center!important
+}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(input[type="checkbox"],input[type="radio"]){
+  appearance:none;-webkit-appearance:none;display:inline-grid;place-items:center;vertical-align:middle;width:21px;height:21px;min-width:21px;min-height:21px;max-width:21px;margin:2px 5px 2px 0;padding:0;border:1px solid var(--af-detail);border-radius:6px;background:var(--af-card);box-shadow:none;accent-color:var(--af-main);flex:none;cursor:pointer
+}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) input[type="radio"]{border-radius:50%}
+body[data-ptheme="pixel"] :is(.pent-app,#app,.settings-sheet) input[type="checkbox"]{border-radius:2px}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(input[type="checkbox"],input[type="radio"]):checked{background:var(--af-main);border-color:var(--af-main)}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) input[type="checkbox"]:checked::after{content:'✓';font-size:15px;line-height:1;font-weight:800;color:var(--af-main-ink)}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) input[type="radio"]:checked::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--af-main-ink)}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) input[type="range"]{accent-color:var(--af-main)!important;box-shadow:none!important;min-width:0}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(button,input,textarea,select,summary):focus-visible{outline:2px solid var(--af-detail)!important;outline-offset:2px}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) :is(.toggle,.switch,.pui-switch){box-shadow:none;border:var(--af-line);background:var(--af-soft)}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) :is(.toggle.on,.switch.on,.pui-switch.on){background:var(--af-main)}
+body[data-ptheme] :is(.settings-sheet,.plus-menu,.modal,.popup){background:var(--af-card);border:var(--af-line);border-radius:var(--af-radius);box-shadow:0 8px 24px #0002;color:var(--ink)}
+body[data-ptheme] .settings-sheet{border-radius:var(--af-radius) var(--af-radius) 0 0}
+body[data-ptheme] .settings-sheet h3{font-family:var(--ds-font-display,serif);padding-bottom:10px;border-bottom:var(--af-line)}
+body[data-ptheme] .settings-sheet h3::after{content:var(--af-motif);float:right;color:var(--af-detail)}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) button[aria-pressed="true"]{background:var(--af-main)!important;color:var(--af-main-ink)!important}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet) button[aria-pressed="false"]{background:var(--af-soft)!important;color:var(--ink)!important;border:var(--af-line)!important;box-shadow:none!important}
+/* Chat: compact contextual tabs, flat header, distinct bubbles, light composer. */
+body[data-ptheme] #pageChat{background:var(--af-bg)!important}
+body[data-ptheme] #pageChat .chat-header{margin:6px 12px 0!important;padding:5px 0!important;gap:6px!important;background:transparent!important;border:0!important;border-bottom:var(--af-line)!important;border-radius:0!important;box-shadow:none!important}
+body[data-ptheme] #pageChat .chat-header .avatar{width:40px!important;height:40px!important;border:var(--af-line)!important;box-shadow:none!important}
+body[data-ptheme] #pageChat .chat-header .info .name{font-size:17px;letter-spacing:0;font-weight:700}
+body[data-ptheme] #pageChat .chat-header .info .status{background:transparent;border:0;padding:0;margin-top:2px}
+body[data-ptheme] #pageChat .chat-header :is(.room-btn,.search-btn,.menu-btn){height:36px;width:36px;min-width:36px;flex:0 0 36px;border:0!important;border-radius:var(--af-small)!important;background:transparent!important;box-shadow:none!important;color:var(--af-detail)!important}
+body[data-ptheme] #pageChat .chat-stage-strip{margin:7px 12px 4px!important;gap:5px!important;padding:3px;background:var(--af-soft);border:var(--af-line);border-radius:var(--af-small)}
+body[data-ptheme] #pageChat .chat-stage-strip button{min-width:0;min-height:44px;transform:none!important;box-shadow:none!important;background:transparent!important;border:0!important;border-radius:var(--af-small)!important;text-align:center;padding:5px 3px!important;color:var(--ink)!important}
+body[data-ptheme] #pageChat .chat-stage-strip button:first-child{background:var(--af-card)!important;border:1px solid var(--af-edge)!important}
+body[data-ptheme] #pageChat .chat-stage-strip button span{letter-spacing:1px;font-size:10px}
+body[data-ptheme] #pageChat .chat-stage-strip button b{font-size:12px;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-ptheme] #pageChat #messages:not(.has-bg){background:transparent}
+body[data-ptheme] #pageChat .msg-row .bubble{background:var(--af-card);border:var(--af-line);border-radius:var(--af-radius);box-shadow:none;padding:10px 13px}
+body[data-ptheme] #pageChat .msg-row.in .bubble{border-bottom-left-radius:5px;color:var(--ink)}
+body[data-ptheme] #pageChat .msg-row.out .bubble{background:var(--af-soft);border-bottom-right-radius:5px;color:var(--ink)}
+body[data-ptheme="pixel"] #pageChat .msg-row .bubble{border:1px solid var(--af-edge);border-radius:5px;box-shadow:2px 2px 0 #100d2040}
+body[data-ptheme="pixel"] #pageChat .msg-row.out .bubble{background:#e8d7aa;color:#3d2c40}
+body[data-ptheme="moonlight"] #pageChat .msg-row.out .bubble{background:#493e44;color:#ffe8b7}
+body[data-ptheme] #pageChat .chat-input-area{margin:4px 9px 6px!important;padding:6px!important;gap:4px!important;background:var(--af-card)!important;border:var(--af-line)!important;border-radius:var(--af-radius)!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;align-items:center}
+body[data-ptheme] #pageChat .chat-input-area :is(.plus-btn,.emoji-btn){width:37px;height:42px;min-width:37px;border:0!important;background:transparent!important;color:var(--af-detail)!important;box-shadow:none!important;border-radius:var(--af-small)!important}
+body[data-ptheme] #pageChat .chat-input-area button svg{width:19px!important;height:19px!important}
+body[data-ptheme] #pageChat .chat-input-area #msgInput{background:var(--af-soft)!important;border:0!important;min-height:42px;padding:9px 11px;line-height:1.4;max-width:100%;border-radius:var(--af-small)!important}
+body[data-ptheme] #pageChat .chat-input-area .send-btn:not(.stop){width:44px;height:44px;min-width:44px;border-radius:var(--af-button)!important;color:var(--af-main-ink)!important;background:var(--af-main)!important;border:var(--af-line)!important;box-shadow:none!important}
+body[data-ptheme] #pageChat .quick-replies .qr-btn{background:var(--af-card);border:var(--af-line);box-shadow:none;border-radius:var(--af-button);padding:7px 12px}
+body[data-ptheme] #pageChat .date-label span{background:transparent;border:0;box-shadow:none}
+body[data-ptheme] #app .tab-bar,body[data-ptheme] .pnavbar{background:var(--af-card)!important;border:var(--af-line)!important;box-shadow:none!important;border-radius:var(--af-radius)!important}
+body[data-ptheme] #app .tab-item{color:var(--ink-soft)!important}
+body[data-ptheme] #app .tab-item.active{color:var(--af-detail)!important;background:var(--af-soft)!important;border-radius:var(--af-small)!important;box-shadow:none!important}
+body[data-ptheme] .pnavbar button{min-width:44px;color:var(--af-detail)!important}
+/* App-specific artwork: same theme, different layout; existing art is local and static. */
+.af-hero{display:flex;align-items:center;gap:14px;min-height:116px;margin:3px 0 12px;padding:15px 14px;border:var(--af-line);border-radius:var(--af-radius);background:var(--af-shirt),var(--af-art) center 56%/cover no-repeat,var(--af-card);box-shadow:var(--af-surface-shadow);position:relative;overflow:hidden}
+.af-hero-copy{flex:1;min-width:0;max-width:75%;color:var(--ink);background:var(--af-card);padding:9px 12px;border-radius:var(--af-small);box-shadow:var(--af-surface-shadow)}
+.af-hero-copy small{font-size:10px;color:var(--ink-soft);letter-spacing:2px;font-weight:600}
+.af-hero-copy strong{display:block;font:700 21px/1.3 var(--ds-font-display,serif);margin:3px 0}
+.af-hero-copy p{color:var(--ink-soft);font-size:12px;margin-top:5px;line-height:1.5}
+.af-hero-glyph{color:var(--af-detail);font-size:27px;align-self:flex-end;text-shadow:0 1px 2px var(--af-card)}
+.af-room{padding:9px 12px;margin-bottom:10px;border:var(--af-line);border-radius:var(--af-radius);background:var(--af-card)}
+.af-room-title{font-weight:700;font-size:14px;margin-bottom:6px;color:var(--ink)}
+.af-room-topics,.af-flow{display:flex;flex-wrap:wrap;gap:7px}
+.af-room-topics button{min-height:40px!important;font-size:12px!important;padding:7px 12px!important}
+.af-segment{display:flex;gap:3px;background:var(--af-soft);border:var(--af-line);border-radius:var(--af-small);padding:4px;margin:8px 0 12px}
+body[data-ptheme] .pent-app .af-segment .pent-btn{flex:1;min-width:0;padding:6px 2px!important;font-size:12px!important;border-radius:var(--af-small)!important;min-height:42px;box-shadow:none;font-weight:700}
+body[data-ptheme] .pent-app .af-segment .pent-btn[aria-pressed="false"]{border-color:transparent!important;background:transparent!important;color:var(--ink)!important}
+.af-tools{margin:8px 0 12px;background:var(--af-card);border:var(--af-line);border-radius:var(--af-radius);padding:0 10px;color:var(--ink)}
+.af-tools summary,.af-meta summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:6px;list-style:none;font-weight:650;color:var(--af-detail)}
+.af-tools summary::-webkit-details-marker,.af-meta summary::-webkit-details-marker{display:none}
+.af-tools summary::after,.af-meta summary::after{content:'⌄';font-size:20px}
+.af-tools[open]>summary::after,.af-meta[open]>summary::after{content:'⌃'}
+.af-tools-inner{padding:4px 2px 10px}
+.af-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
+body[data-ptheme] .pent-app .af-actions .pent-btn{min-width:0;padding:7px 5px;font-size:12px}
+.af-search,.af-add{display:flex;gap:6px;align-items:center;margin:9px 0}
+.af-add .pent-btn,.af-search .pent-btn{flex:0 0 auto;padding-inline:10px!important;font-size:13px!important}
+.af-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.af-filters select{font-size:12px!important;padding-left:7px!important;min-width:0!important;width:100%}
+body[data-ptheme] .pent-app .af-memory-card{padding:12px 10px;border-radius:var(--af-small);box-shadow:none;border-left:3px solid var(--af-edge)}
+body[data-ptheme] .pent-app .af-memory-card.af-pinned{border-color:var(--af-detail);background:var(--af-card)}
+.af-memory-text{font-size:15px;font-weight:600;line-height:1.65;overflow-wrap:anywhere}
+.af-meta{margin-top:4px;font-size:12px}
+.af-meta summary{min-height:36px;font-size:11px;font-weight:600}
+.af-memory-tag{display:inline-block;padding:3px 8px;border-radius:var(--af-button);background:var(--af-soft);color:var(--ink);font-size:11px;margin-bottom:6px}
+.af-mem-actions>span{width:36px;min-height:38px;display:grid;place-items:center;border-radius:var(--af-small);background:var(--af-soft)}
+/* Music: current track and tools before list. Artwork is thematic, not fake album metadata. */
+#paMusic .af-music-player{margin:0 0 14px!important;padding:14px!important;background:var(--af-card)!important;border:var(--af-line);border-radius:var(--af-radius)!important;box-shadow:var(--af-surface-shadow)}
+.af-music-art{height:106px;border-radius:var(--af-small);background:var(--af-art) center 57%/cover no-repeat;margin-bottom:9px;border:var(--af-line)}
+#pmNow{font:700 18px/1.4 var(--ds-font-display,serif)!important;color:var(--ink)!important;margin:5px 0 10px!important}
+#paMusic #pmSeek{accent-color:var(--af-main)!important;padding:0}
+#paMusic .af-transport{display:flex;justify-content:center;align-items:center;gap:9px;margin:12px 0 2px;flex-wrap:wrap}
+body[data-ptheme] #paMusic .af-transport .pent-btn{min-width:44px;min-height:44px;padding:7px 10px;border-radius:var(--af-button);box-shadow:none;font-size:14px}
+body[data-ptheme] #paMusic #pmPlayBtn{width:54px;height:54px;font-size:20px}
+body[data-ptheme] #paMusic :is(#pmListenBar,#plListenBar){margin:10px 0!important;background:var(--af-card)!important;border:var(--af-line)!important;border-radius:var(--af-radius)!important;box-shadow:none}
+body[data-ptheme] #paMusic .af-track{padding:10px 11px;border-radius:var(--af-small);box-shadow:none}
+body[data-ptheme] #paMusic .af-track.af-playing{background:var(--af-soft)!important;border-color:var(--af-detail)}
+.af-track-art{height:37px;width:37px;flex:0 0 37px;background:var(--af-art) center/cover!important;border:var(--af-line)!important;border-radius:var(--af-small);color:transparent}
+.af-track-title{font-size:14px;font-weight:650;flex:1;min-width:0;overflow-wrap:anywhere}
+.af-track-remove{padding:5px 7px;min-width:34px;min-height:38px;display:grid;place-items:center;color:var(--af-danger);border-radius:var(--af-small);background:var(--af-soft)}
+.af-section-label{font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--ink);margin:15px 1px 8px;padding-bottom:6px;border-bottom:var(--af-line)}
+/* Desktop preserves all widgets and geometry: just finer framing. */
+body[data-ptheme] .pent-dt :is(.pdt-mid,.pblock,.pcherry-picker){box-shadow:var(--af-surface-shadow)}
+body[data-ptheme] .pent-dt .papp-img{border-color:var(--af-edge)}
+/* Narrow devices: do not hide the existing voice/emoji controls. */
+@media(max-width:360px){
+ body[data-ptheme] .pent-app .pa-body{padding-inline:9px!important}
+ body[data-ptheme] #pageChat .chat-header{margin-inline:7px!important;gap:4px!important}
+ body[data-ptheme] #pageChat .chat-header .avatar{width:36px!important;height:36px!important}
+ body[data-ptheme] #pageChat .chat-header :is(.room-btn,.search-btn,.menu-btn){width:32px;min-width:32px;flex-basis:32px}
+ body[data-ptheme] #pageChat .chat-input-area{margin-inline:5px!important;gap:2px!important;padding:5px!important}
+ body[data-ptheme] #pageChat .chat-input-area :is(.plus-btn,.emoji-btn){width:34px;min-width:34px}
+ .af-actions{gap:4px}.af-filters{gap:4px}
+ .af-hero-copy{max-width:84%}
+}
+@media(prefers-reduced-motion:reduce){body[data-ptheme] :is(.pent-app,#app,.settings-sheet) .pent-btn{transition:none!important}}
+.af-hero[hidden]{display:none!important}
+/* Keep user's custom bubble and chat backgrounds: explicit custom settings are inline. */
+body[data-ptheme] #pageChat .chat-input-area .send-btn.stop{background:#bb3247!important;color:white!important}
+/* Fine icon drawing and per-theme silhouettes. */
+body[data-ptheme] #app .tab-item .tab-icon{display:grid!important;place-items:center!important;width:23px!important;height:23px!important;flex:0 0 23px;overflow:visible!important;color:var(--af-detail)!important}
+body[data-ptheme] #app .tab-item .tab-icon svg{width:21px!important;height:21px!important;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+body[data-ptheme] #app .tab-item.active .tab-icon{color:var(--af-main)!important}
+body[data-ptheme] .pent-app .af-segment button{opacity:1!important}
+body[data-ptheme] .pent-app .af-filters select{padding-right:21px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10' viewBox='0 0 14 10'%3E%3Cpath d='M2 2l5 5 5-5' stroke='%23a69470' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")!important;background-position:right 6px center!important;background-repeat:no-repeat!important}
+body[data-ptheme] #paMusic .af-transport :is([aria-label="上一首"],[aria-label="下一首"],#pmPlayBtn){font-size:0!important;display:grid;place-items:center;padding:0!important;flex:none;width:46px}
+body[data-ptheme] #paMusic .af-transport #pmPlayBtn{width:54px}
+#paMusic .af-transport :is([aria-label="上一首"],[aria-label="下一首"],#pmPlayBtn)::before{content:'';display:block;width:20px;height:20px;background:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#paMusic .af-transport [aria-label="上一首"]::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M5 5h2v14H5zM19 5v14l-11-7z'/%3E%3C/svg%3E");-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M5 5h2v14H5zM19 5v14l-11-7z'/%3E%3C/svg%3E")}
+#paMusic .af-transport [aria-label="下一首"]::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M17 5h2v14h-2zM5 5v14l11-7z'/%3E%3C/svg%3E");-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M17 5h2v14h-2zM5 5v14l11-7z'/%3E%3C/svg%3E")}
+#paMusic #pmPlayBtn::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 4v16l13-8z'/%3E%3C/svg%3E");-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M7 4v16l13-8z'/%3E%3C/svg%3E")}
+#paMusic #pmPlayBtn[data-playing="true"]::before{mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M6 4h4v16H6zM14 4h4v16h-4z'/%3E%3C/svg%3E");-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M6 4h4v16H6zM14 4h4v16h-4z'/%3E%3C/svg%3E")}
+body[data-ptheme="pixel"] .pent-app :is(.pent-btn,.af-room-topics button){clip-path:polygon(4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 4px,4px 4px)}
+body[data-ptheme="pixel"] .pent-app .pent-btn:focus-visible{box-shadow:inset 0 0 0 3px #bc994e!important}
+body[data-ptheme="cherry"] .pent-app .pent-btn:not(.af-secondary):not([aria-pressed="false"]){border:1px dashed #fff3e6;outline:1px solid var(--af-main);outline-offset:-1px}
+body[data-ptheme="cherry"] #pageChat .send-btn:not(.stop){border:1px dashed #fff3e6!important;box-shadow:inset 0 0 0 2px #fff3e646!important}
+body[data-ptheme="matcha"] .pent-app .pent-btn:not(.af-secondary):not([aria-pressed="false"]){box-shadow:inset 0 0 0 2px #eff1d833}
+body[data-ptheme] .pent-app .af-danger{background:var(--af-card)!important;color:var(--af-danger)!important;border:1px solid var(--af-danger)!important;box-shadow:none!important}
+/* Genuine in-app confirmation: system file picker, permissions and other existing browser dialogs untouched. */
+.af-confirm{position:fixed;margin:auto;inset:0;width:min(328px,calc(100% - 40px));max-height:80dvh;overflow:auto;padding:19px 16px 16px;color:var(--ink);background:var(--af-card);border:var(--af-line);border-radius:var(--af-radius);box-shadow:0 12px 40px #0003}
+.af-confirm::backdrop{background:#13132380}
+.af-confirm h3{font:700 20px/1.4 var(--ds-font-display,serif);color:var(--ink);padding:0 0 12px;border-bottom:var(--af-line);margin:0}
+.af-confirm h3::after{content:var(--af-motif);float:right;color:var(--af-detail)}
+.af-confirm p{margin:12px 0 18px;font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.af-confirm-row{display:flex;gap:9px}
+.af-confirm-row button{flex:1;min-height:46px;appearance:none;-webkit-appearance:none;border:var(--af-line);border-radius:var(--af-button);font:650 14px/1.35 system-ui,sans-serif;cursor:pointer}
+.af-confirm-cancel{color:var(--ink);background:var(--af-soft)}
+.af-confirm-ok{color:#fff;background:#a82b40;border-color:#a82b40!important}
+.af-confirm-row button:focus-visible{outline:2px solid var(--af-detail);outline-offset:2px}
+body[data-ptheme="pixel"] .af-confirm{border:2px solid var(--af-edge);box-shadow:4px 4px 0 #151020}
+body[data-ptheme="moonlight"] .af-confirm{border-color:var(--af-detail)}
+body[data-ptheme="cherry"] .af-confirm{border:1px dashed var(--af-edge)}

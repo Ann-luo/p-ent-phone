@@ -475,6 +475,8 @@ sb5.prMemoryManager();
 ok((_memEl.innerHTML.match(/class="memrow"/g) || []).length === 30 && _memEl.innerHTML.includes('加载更多'), '宫殿分页：首屏只渲染30条+加载更多按钮');
 sb5.pmemUISet('more', '1');
 ok((_memEl.innerHTML.match(/class="memrow"/g) || []).length === 60, '加载更多后渲染60条');
+// 固定到造数据所在的月份，避免跨月/跨年后用当前月份断言 2026 年 12 月而误报。
+sb5._pmemCalMonth = '2026-12';
 sb5.pmemUISet('view', 'calendar');
 ok(_memEl.innerHTML.includes('2026年12月') && _memEl.innerHTML.includes('40条') && _memEl.innerHTML.includes('25条'), '日历视图显示每天条数');
 sb5.pmemUISet('date', '2026-12-26');
@@ -1270,7 +1272,7 @@ function fakeIDB() {
       ok(_cherrySrc.includes('data-cherry-alarm-form')&&_cherrySrc.includes('_palArm')&&_cherrySrc.includes('pent_cn')&&_cherrySrc.includes('addTodo'),'闹钟/日历备注/待办真功能');
       ok(_dockSrc.includes('已卸载 · 选它先装回')&&_dockSrc.includes('pent_folders'),'Dock含已卸载与文件夹全适配');
       ok(fs.existsSync(path.join(ROOT,'assets/cherry-soda-art.svg'))&&fs.existsSync(path.join(ROOT,'assets/cherry-memory-art.svg')),'樱桃原创美术资源存在');
-      ok(!/data-ptheme="cherry"[^\n]*dashed/.test(_cssSrc),'樱桃无粗虚线残留');
+      ok(!/data-ptheme="cherry"[^\n]*\b(?:[2-9]|[1-9]\d+)px\s+dashed/.test(_cssSrc),'樱桃无粗虚线残留（v4.6.5 允许概念图批准的 1px 细票根虚线）');
       ok(!_cherrySrc.includes('Cherry Soda</b>')&&!_cherrySrc.includes('夏日午后</b>'),'樱桃无写死假音乐/假记忆');
       ok(_shellSrc.includes('v4.2 五主题统一方案C积木桌面')&&!_shellSrc.includes("dataset.ptheme==='cherry'"),'五主题统一积木桌面无旧布局门控');
       ok(['moonlight','matcha','pixel','mist'].every(t=>_cherrySrc.includes('assets/'+t+'-art.webp')&&fs.existsSync(path.join(ROOT,'assets/'+t+'-art.webp'))),'四主题独立原创素材接入积木桌面');
