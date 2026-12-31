@@ -114,7 +114,7 @@ export const DialerApp = defineComponent({
         window.pnotify?.({ title: '📞 先输入号码', icon: '⚠️' });
         return;
       }
-      // 模拟通话 overlay 与记录落盘继续走旧页 pdcall（同一 pent_calls）
+      // 模拟通话 overlay 与记录落盘继续走现行 pdcall（同一 pent_calls）
       window._pdnum = num.value;
       if (typeof window.pdcall !== 'function') {
         window.pnotify?.({ title: '📞 通话模块还没就绪', icon: '⚠️' });
@@ -583,19 +583,19 @@ export const CalendarApp = defineComponent({
     const annName = ref('');
     const annDate = ref('');
 
-    const syncLegacy = (): void => {
+    const syncState = (): void => {
       window._calY = year.value;
       window._calM = month.value;
       window._calSel = selected.value;
       window._calEditing = editing.value;
     };
-    syncLegacy();
+    syncState();
     const moveMonth = (delta: number): void => {
       const next = new Date(year.value, month.value + delta, 1);
       const clamped = new Date(Math.min(2100, Math.max(1970, next.getFullYear())), next.getMonth(), 1);
       year.value = clamped.getFullYear();
       month.value = clamped.getMonth();
-      syncLegacy();
+      syncState();
     };
     const selectDay = (key: string, edit = false): void => {
       const valid = calValidKey(key);
@@ -606,7 +606,7 @@ export const CalendarApp = defineComponent({
       const [py = year.value, pm = month.value + 1] = valid.split('-').map(Number);
       year.value = py;
       month.value = pm - 1;
-      syncLegacy();
+      syncState();
     };
     const goToday = (): void => {
       const n = new Date();
@@ -614,22 +614,22 @@ export const CalendarApp = defineComponent({
       year.value = n.getFullYear();
       month.value = n.getMonth();
       editing.value = false;
-      syncLegacy();
+      syncState();
     };
     const startEdit = (): void => {
       draft.value = notes.value[selected.value] || '';
       editing.value = true;
-      syncLegacy();
+      syncState();
     };
     const saveNote = (): void => {
-      if (!calValidKey(selected.value)) { editing.value = false; syncLegacy(); return; }
+      if (!calValidKey(selected.value)) { editing.value = false; syncState(); return; }
       const text = draft.value.trim();
       const next = { ...notes.value };
       if (text) next[selected.value] = text; else delete next[selected.value];
       notes.value = next;
       calNotesSave(next);
       editing.value = false;
-      syncLegacy();
+      syncState();
       window.pnotify?.({ title: '📅 日历备注', text: text || '已删除', icon: '📅' });
     };
     const deleteNote = (key = selected.value): void => {
@@ -641,7 +641,7 @@ export const CalendarApp = defineComponent({
       notes.value = next;
       calNotesSave(next);
       if (valid === selected.value) editing.value = false;
-      syncLegacy();
+      syncState();
       window.pnotify?.({ title: '📅 日历备注', text: '已删除', icon: '📅' });
     };
     const addAnniversary = (): void => {
@@ -716,7 +716,7 @@ export const CalendarApp = defineComponent({
             h(PButton, { style: 'flex:1;padding:12px;font-weight:600', onClick: saveNote }, { default: () => '💾 保存备注' }),
             h(PButton, {
               style: 'flex:1;padding:12px;background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--ink-soft)',
-              onClick: () => { editing.value = false; syncLegacy(); },
+              onClick: () => { editing.value = false; syncState(); },
             }, { default: () => '取消' }),
           ]),
           h('div', { style: 'font-size:11px;color:var(--ink-soft);margin-top:8px' }, '清空内容保存 = 删除这条备注'),
@@ -757,7 +757,7 @@ export const CalendarApp = defineComponent({
                 '选中日在 ' + partY + '年' + partM + '月，不在当前显示的月份。',
                 h(PButton, {
                   style: 'padding:4px 10px;margin-left:6px',
-                  onClick: () => { year.value = partY; month.value = partM - 1; syncLegacy(); },
+                  onClick: () => { year.value = partY; month.value = partM - 1; syncState(); },
                 }, { default: () => '跳到该月' }),
               ])
             : null,
@@ -831,7 +831,7 @@ export const StoreApp = defineComponent({
       } catch { removed.value = []; }
     };
     onMounted(load);
-    const prot = ['phone', 'paStore', 'paSettings', 'paNotify', 'camera', 'paMemory', 'paWorldbook'];
+    const prot = ['phone', 'paStore', 'paSettings', 'paNotify', 'camera', 'paMemory', 'paWorldbook', 'paMcp'];
     const act = (id: string, label: string): void => {
       load();
       if (removed.value.includes(id)) window.preinstallApp?.(id);
@@ -859,7 +859,7 @@ export const StoreApp = defineComponent({
         '🏪', h('br'), '应用商店', h('br'),
         h('span', { style: 'font-size:12px' }, '在此管理应用的安装与卸载'),
       ]),
-      ...(window.PAPPS || []).filter((a) => !a.id.startsWith('pgame_')).map((a) => row(a.id, a.icon, a.label)),
+      ...(window.PAPPS || []).filter((a) => !a.id.startsWith('pgame_') && a.id !== 'paCustom' && !a.id.startsWith('pcustom_')).map((a) => row(a.id, a.icon, a.label)),
       (window.PGAMES && window.PGAMES.length)
         ? h('div', { style: 'margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)' }, [
             h('div', { style: 'font-size:15px;color:#fff;padding:0 12px;margin-bottom:8px' }, '🎮 小游戏'),
@@ -871,21 +871,21 @@ export const StoreApp = defineComponent({
   },
 });
 
-function hostApp(name: string, hostId: string, legacy: () => unknown, fullHeight = false) {
+function hostApp(name: string, hostId: string, renderContent: () => unknown, fullHeight = false) {
   return defineComponent({
     name,
     setup() {
       onMounted(() => {
-        try { window.__pvueHostPromise = Promise.resolve(legacy()); }
+        try { window.__pvueHostPromise = Promise.resolve(renderContent()); }
         catch (e) { window.__pvueHostPromise = Promise.reject(e); }
       });
       return () => h('div', { id: hostId, style: fullHeight ? 'height:100%;min-height:0' : undefined });
     },
   });
 }
-export const SettingsApp = hostApp('SettingsApp', 'pvueSettingsHost', () => window.prSettingsLegacy?.());
-export const MemoryApp = hostApp('MemoryApp', 'pvueMemoryHost', () => window.prMemoryLegacy?.());
-export const WorldbookApp = hostApp('WorldbookApp', 'pvueWorldbookHost', () => window.prWorldbookLegacy?.());
+export const SettingsApp = hostApp('SettingsApp', 'pvueSettingsHost', () => window.prSettingsContent?.());
+export const MemoryApp = hostApp('MemoryApp', 'pvueMemoryHost', () => window.prMemoryContent?.());
+export const WorldbookApp = hostApp('WorldbookApp', 'pvueWorldbookHost', () => window.prWorldbookContent?.());
 
 
 // ===== 10.6 第六批：桌面/锁屏宿主 + 相册/文件/音乐/通知/小游戏（聊天最后）=====
@@ -911,6 +911,7 @@ export const DesktopApp = defineComponent({
         h('span', { id: 'pdteditbtn', onClick: () => window.pdtToggleEdit?.() }, '✓ 完成'),
         h('span', { onClick: () => window.pdtCycleTheme?.() }, '🎨 主题'),
         h('span', { onClick: () => window.ppickWP?.() }, '🖼️ 壁纸'),
+        h('span', { onClick: () => (window as any).pblockTray?.() }, '🧱 积木盒'),
       ]),
     ];
   },
@@ -928,11 +929,16 @@ export const LockscreenApp = defineComponent({
       const time = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
       const date = (n.getMonth() + 1) + '月' + n.getDate() + '日 星期' + '日一二三四五六'[n.getDay()];
       return [
-        h('div', { class: 'pls-time', id: 'plstime' }, time),
-        h('div', { class: 'pls-date', id: 'plsdate' }, date),
-        h('div', { class: 'pls-hint' }, '点击解锁'),
+        h('div', { class: 'pls-orbit', 'aria-hidden': 'true' }),
+        h('div', { class: 'pls-card' }, [
+          h('div', { class: 'pls-caps' }, 'P-ENT-PHONE · HOME'),
+          h('div', { class: 'pls-date', id: 'plsdate' }, date),
+          h('div', { class: 'pls-time', id: 'plstime' }, time),
+          h('div', { class: 'pls-rule' }),
+          h('div', { class: 'pls-hint' }, '轻触解锁 · 回到你的小手机'),
+        ]),
         h('button', {
-          type: 'button',
+          type: 'button', class: 'pls-rescue',
           style: 'margin-top:22px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer',
           onClick: (e: MouseEvent) => { e.stopPropagation(); (window as any).pentOpenRescue ? (window as any).pentOpenRescue() : (location.href = 'assets/rescue.html'); },
         }, '🛟 出问题了？救急页'),
@@ -941,24 +947,24 @@ export const LockscreenApp = defineComponent({
   },
 });
 
-export const PhotosApp = hostApp('PhotosApp', 'pvuePhotosHost', () => window.prPhotosLegacy?.());
-export const FilesApp = hostApp('FilesApp', 'pvueFilesHost', () => window.prFilesLegacy?.());
-export const MusicApp = hostApp('MusicApp', 'pvueMusicHost', () => window.prMusicLegacy?.());
-export const NotifyApp = hostApp('NotifyApp', 'pvueNotifyHost', () => window.prNotifyLegacy?.());
-export const GamesApp = hostApp('GamesApp', 'pvueGamesHost', () => window.prGamesLegacy?.());
+export const PhotosApp = hostApp('PhotosApp', 'pvuePhotosHost', () => window.prPhotosContent?.());
+export const FilesApp = hostApp('FilesApp', 'pvueFilesHost', () => window.prFilesContent?.());
+export const MusicApp = hostApp('MusicApp', 'pvueMusicHost', () => window.prMusicContent?.());
+export const NotifyApp = hostApp('NotifyApp', 'pvueNotifyHost', () => window.prNotifyContent?.());
+export const GamesApp = hostApp('GamesApp', 'pvueGamesHost', () => window.prGamesContent?.());
 
 // ===== 10.6 第七批：短信/论坛/查手机/AI小手机/小屋/宠物/惊喜/群聊/角色卡商店（聊天最后）=====
 // 复杂页先 Vue 宿主接管挂载生命周期，内容渲染复用既有逻辑写入宿主；
-// 内部返回/重渲染走 Legacy 入口，不反复卸载 Vue，也不改数据键与话题隔离。
-export const MessagesApp = hostApp('MessagesApp', 'pvueMessagesHost', () => window.prMessagesLegacy?.(), true);
-export const ForumApp = hostApp('ForumApp', 'pvueForumHost', () => window.prForumLegacy?.(), true);
-export const CheckApp = hostApp('CheckApp', 'pvueCheckHost', () => window.prCheckLegacy?.(), true);
-export const ReverseApp = hostApp('ReverseApp', 'pvueReverseHost', () => window.prReverseLegacy?.(), true);
-export const CottageApp = hostApp('CottageApp', 'pvueCottageHost', () => window.prCottageLegacy?.());
-export const PetApp = hostApp('PetApp', 'pvuePetHost', () => window.prPetLegacy?.());
-export const SurpriseApp = hostApp('SurpriseApp', 'pvueSurpriseHost', () => window.prSurpriseLegacy?.());
-export const GroupApp = hostApp('GroupApp', 'pvueGroupHost', () => window.prGroupLegacy?.());
-export const CardShopApp = hostApp('CardShopApp', 'pvueCardShopHost', () => window.prCardShopLegacy?.());
+// 内部返回/重渲染走现行内容入口，不反复卸载 Vue，也不改数据键与话题隔离。
+export const MessagesApp = hostApp('MessagesApp', 'pvueMessagesHost', () => window.prMessagesContent?.(), true);
+export const ForumApp = hostApp('ForumApp', 'pvueForumHost', () => window.prForumContent?.(), true);
+export const CheckApp = hostApp('CheckApp', 'pvueCheckHost', () => window.prCheckContent?.(), true);
+export const ReverseApp = hostApp('ReverseApp', 'pvueReverseHost', () => window.prReverseContent?.(), true);
+export const CottageApp = hostApp('CottageApp', 'pvueCottageHost', () => window.prCottageContent?.());
+export const PetApp = hostApp('PetApp', 'pvuePetHost', () => window.prPetContent?.());
+export const SurpriseApp = hostApp('SurpriseApp', 'pvueSurpriseHost', () => window.prSurpriseContent?.());
+export const GroupApp = hostApp('GroupApp', 'pvueGroupHost', () => window.prGroupContent?.());
+export const CardShopApp = hostApp('CardShopApp', 'pvueCardShopHost', () => window.prCardShopContent?.());
 
 // ===== 10.6 第八批：聊天页（最后迁）=====
 // 聊天骨架是 index.html 静态 DOM，上面绑了大量一次性监听（输入框/语音/滚动/镜像），

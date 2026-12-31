@@ -257,14 +257,7 @@ function updateMoodUI() {
   else if (moodValue < 80) icon.textContent = '😊';
   else icon.textContent = '💖';
 
-  const st = document.getElementById('statusText');
-  if (moodValue < 15) st.textContent = '…我没事 不用担心';
-  else if (moodValue < 30) st.textContent = '今天有些疲惫呢…';
-  else if (moodValue < 45) st.textContent = '嗯 我在 一直都在';
-  else if (moodValue < 55) st.textContent = '能陪着你真好 💕';
-  else if (moodValue < 70) st.textContent = '想到你就忍不住微笑';
-  else if (moodValue < 85) st.textContent = '有你在身边 每一天都值得珍视💕';
-  else st.textContent = '此生有你 是我最深的幸运💖';
+  if (typeof psigRefresh === 'function') psigRefresh(false);
 
   document.getElementById('affDisplay').textContent = affectionLevel;
   document.getElementById('moodDisplay').textContent = moodValue;
@@ -275,42 +268,7 @@ function updateMoodUI() {
 // ====================================================================
 //  Character Status (time-based)
 // ====================================================================
-function updateCharacterStatus() {
-  const st = document.getElementById('statusText');
-  // Only update if mood UI isn't overriding it with mood text
-  // Use a separate data attribute to track if mood is being shown
-  const hour = new Date().getHours();
-  var status = '';
-  if (hour >= 7 && hour < 9) status = '正在吃早餐 🥐';
-  else if (hour >= 9 && hour < 12) status = '工作中 📋';
-  else if (hour >= 12 && hour < 14) status = '午休中 ☕';
-  else if (hour >= 14 && hour < 17) status = '在档案室整理文件 📚';
-  else if (hour >= 17 && hour < 19) status = '下班路上 🌆';
-  else if (hour >= 19 && hour < 22) status = '在家看书 📖';
-  else if (hour >= 22 && hour < 24) status = '准备休息了 🌙';
-  else status = '已经睡了 💤';
-  st.setAttribute('data-status', status);
-  // Update header status text to show the time-based status
-  if (!st.dataset.moodOverride || st.dataset.moodOverride === '0') {
-    st.textContent = status;
-  }
-}
-
-// Update header status text to show the time-based status
-const origUpdateMoodUI = updateMoodUI;
-updateMoodUI = function() {
-  origUpdateMoodUI();
-  // After mood update, alternate between mood and time-based status
-  const st = document.getElementById('statusText');
-  const timeStatus = st.getAttribute('data-status') || '';
-  // Show mood text for 10s after mood change, then status
-  st.dataset.moodOverride = '1';
-  clearTimeout(st._moodTimer);
-  st._moodTimer = setTimeout(() => {
-    st.dataset.moodOverride = '0';
-    if (timeStatus) st.textContent = timeStatus;
-  }, 10000);
-};
+function updateCharacterStatus() { if (typeof psigRefresh === 'function') psigRefresh(false); }
 
 
 

@@ -1,4 +1,4 @@
-// Vue 入口：挂载到既有容器，失败返回 false 由旧页兜底。
+// Vue 入口（第10.9切流后唯一页面入口）：挂载失败返回 false，由救急页兜底。
 // 桌面/锁屏是常驻 shell，独立实例；App 页共用单实例槽，互不卸载 shell。
 import { createApp, type App, type Component } from 'vue';
 import { MemoApp } from './MemoApp';
@@ -8,7 +8,7 @@ import {
   MessagesApp, MusicApp, NotifyApp, PetApp, PhotosApp, ReverseApp, SettingsApp, StoreApp,
   ChatApp, SurpriseApp, WeatherApp, WorldbookApp,
 } from './PagesApp';
-import { memoLoad, pilotCfg, pilotSet } from './adapter';
+import { memoLoad } from './adapter';
 
 const PAGES: Record<string, { el: string; comp: Component }> = {
   memo: { el: 'paMemoB', comp: MemoApp },
@@ -60,7 +60,7 @@ function unmountPage(page: string): void {
       appPageName = '';
     }
   } catch {
-    /* 卸载失败不挡旧页 */
+    /* 卸载失败不挡救急入口 */
   }
 }
 
@@ -128,14 +128,12 @@ function unmount(): void {
   if (appPageName) unmountPage(appPageName);
 }
 
-window.PVueMemo = { mount, unmount, version: 'vue3-pages-10.6b8' };
+window.PVueMemo = { mount, unmount, version: 'vue3-pages-10.10' };
 window.PVueMemoMount = mount;
 window.PVuePages = {
   mount: mountPage,
   unmount,
   unmountPage,
-  version: 'vue3-pages-10.6b8',
+  version: 'vue3-pages-10.10',
   pages: Object.keys(PAGES),
 };
-window.pvuePilotCfg = pilotCfg;
-window.pvuePilotSet = pilotSet;

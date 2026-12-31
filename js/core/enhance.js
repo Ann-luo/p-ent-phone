@@ -268,14 +268,14 @@
         else issues.push('记忆 ' + k + ' 格式异常');
       });
     } catch (e) {}
-    rows.push(['长期记忆条数', memTotal + ' 条（记忆宫殿每话题软上限 5000 条，按价值保留）']);
-    if (typeof _memMaxTopic !== 'undefined' && _memMaxTopic > 4000) issues.push('有个话题记忆已 ' + _memMaxTopic + ' 条，接近 5000 条软上限，建议导出备份（超了会按价值保留重要的）');
+    rows.push(['长期记忆条数', memTotal + ' 条（记忆宫殿每话题软上限 8000 条，按价值保留）']);
+    if (typeof _memMaxTopic !== 'undefined' && _memMaxTopic > 6400) issues.push('有个话题记忆已 ' + _memMaxTopic + ' 条，接近 8000 条软上限，建议导出备份（超了会按价值保留重要的）');
     try {
       var _mc = (typeof moments !== 'undefined' && Array.isArray(moments)) ? moments.length : 0;
       var _dc = (typeof diaryEntries !== 'undefined' && Array.isArray(diaryEntries)) ? diaryEntries.length : 0;
       rows.push(['朋友圈 / 日记（当前话题）', _mc + ' 条 / ' + _dc + ' 篇（分页渲染，长期保存）']);
-      if (_dc > 8000) issues.push('日记已 ' + _dc + ' 篇，接近 10000 篇软上限，建议导出备份');
-      if (_mc > 8000) issues.push('朋友圈已 ' + _mc + ' 条，接近 10000 条软上限，建议导出备份');
+      if (_dc > 16000) issues.push('日记已 ' + _dc + ' 篇，接近 20000 篇软上限，建议导出备份');
+      if (_mc > 16000) issues.push('朋友圈已 ' + _mc + ' 条，接近 20000 条软上限，建议导出备份');
     } catch (e) {}
     // 渠道配置完整性（不显示 Key 内容）
     try {
@@ -470,10 +470,19 @@
   // 首个动作胜出、单回复最多 2 个动作、全局冷却 20 秒、单应用切换冷却
   // 60 秒、同时最多锁 5 个、单次最长 2 小时自动释放、用户随时强制解锁
   // 或关权限（一关全清），永远锁不死主人。
-  var NON_LOCKABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paWorldbook: '世界书（系统应用）' };
+  var NON_LOCKABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paWorldbook: '世界书（系统应用）', paMcp: 'MCP 工具（系统应用）' };
   window.PENH_NON_LOCKABLE = NON_LOCKABLE;
+  function customLockInfo(appId) {
+    try { return typeof pcustomFindLockable === 'function' ? pcustomFindLockable(appId) : null; } catch (e) { return null; }
+  }
+  function isCustomAppId(appId) { return appId === 'paCustom' || String(appId || '').indexOf('pcustom_') === 0 || String(appId || '').indexOf('pcustomw_') === 0; }
+  function dynamicNonLockable(appId) {
+    if (NON_LOCKABLE[appId] || appId === 'paCustom') return true;
+    var info = customLockInfo(appId);
+    return !!(info && !info.aiLockable);
+  }
   // 不可卸载：系统应用 + 商店（重装入口）+ 记忆宫殿；小屋可卸载。
-  var NON_UNINSTALLABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paStore: '商店（重装入口）', paMemory: '记忆宫殿', paWorldbook: '世界书（系统应用）' };
+  var NON_UNINSTALLABLE = { phone: '聊天（对话框）', paSettings: '设置', paNotify: '通知中心', camera: '相机', paStore: '商店（重装入口）', paMemory: '记忆宫殿', paWorldbook: '世界书（系统应用）', paMcp: 'MCP 工具（系统应用）' };
   window.PENH_NON_UNINSTALLABLE = NON_UNINSTALLABLE;
   var LOCK_LIMITS = { perReply: 2, globalCooldownMs: 20000, appCooldownMs: 60000, maxLocked: 5, maxDurationMs: 2 * 3600 * 1000 };
   function lockKey(agentId, roomId) {
@@ -500,6 +509,10 @@
       if (!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
     });
     for (var id in NON_LOCKABLE) { delete d.allow[id]; delete d.locked[id]; }
+    Object.keys(d.allow).concat(Object.keys(d.locked)).forEach(function (cid) {
+      if (dynamicNonLockable(cid)) { delete d.allow[cid]; delete d.locked[cid]; }
+    });
+    Object.keys(d.allowUninstall).forEach(function (cid) { if (isCustomAppId(cid)) delete d.allowUninstall[cid]; });
     for (var uid in NON_UNINSTALLABLE) { delete d.allowUninstall[uid]; }
     // 过期自动释放（状态机自愈，防 AI 忘了开锁把应用永久锁住）
     var now = Date.now(), changed = false;
@@ -527,6 +540,7 @@
     toast('🔐 保存失败：本地存储写不进去（可能空间满了），先导出备份清理一下');
   }
   function appLabel(appId) {
+    var info = customLockInfo(appId); if (info) return info.label;
     try {
       var a = (typeof PAPPS !== 'undefined') && PAPPS.find(function (x) { return x.id === appId; });
       if (a) return a.label;
@@ -544,10 +558,20 @@
         if (byLabel) return byLabel.id;
       }
     } catch (e) {}
+    try {
+      if (typeof pcustomWidgets === 'function') {
+        var w = pcustomWidgets().find(function (x) { return x.id === s || ('pcustomw_' + x.id) === s || x.name === s; });
+        if (w) return 'pcustomw_' + w.id;
+      }
+      if (typeof pcustomApps === 'function') {
+        var ca = pcustomApps().find(function (x) { return x.id === s || ('pcustom_' + x.id) === s || x.name === s; });
+        if (ca) return 'pcustom_' + ca.id;
+      }
+    } catch (e) {}
     return null;
   }
   window.penhIsLocked = function (appId) {
-    if (!appId || NON_LOCKABLE[appId]) return false;
+    if (!appId || dynamicNonLockable(appId)) return false;
     var c = lockCfg();
     return !!(c.aiEnabled && c.locked[appId]);
   };
@@ -569,7 +593,7 @@
     var appId = resolveAppId(nameOrId);
     if (!appId) return { ok: false, noop: true, reason: 'unknown-app' };
     var label = appLabel(appId);
-    if (NON_LOCKABLE[appId]) return { ok: false, noop: true, reason: 'non-lockable', appId: appId, label: label };
+    if (dynamicNonLockable(appId)) return { ok: false, noop: true, reason: 'non-lockable', appId: appId, label: label };
     var c = lockCfg(agentId, roomId);
     var now = Date.now();
     var isLocked = !!c.locked[appId];
@@ -630,7 +654,7 @@
     var appId = resolveAppId(nameOrId);
     if (!appId) return { ok: false, noop: true, reason: 'unknown-app' };
     var label = appLabel(appId);
-    if (NON_UNINSTALLABLE[appId]) return { ok: false, noop: true, reason: 'non-uninstallable', appId: appId, label: label };
+    if (NON_UNINSTALLABLE[appId] || isCustomAppId(appId)) return { ok: false, noop: true, reason: 'non-uninstallable', appId: appId, label: label };
     var c = lockCfg(agentId, roomId);
     var removed = removedList();
     var isRemoved = removed.indexOf(appId) >= 0;
@@ -729,7 +753,7 @@
       }
     }
     if (!c.aiEnabled) return out;
-    var allowLabels = Object.keys(c.allow).filter(function (id) { return c.allow[id]; }).map(appLabel);
+    var allowLabels = Object.keys(c.allow).filter(function (id) { return c.allow[id] && !dynamicNonLockable(id); }).map(appLabel);
     if (!allowLabels.length) return out;
     var lockedLabels = Object.keys(c.locked).map(appLabel);
     return out + '\n\n【AI 应用锁】她给了你锁小手机应用的权限。你可以在回复里用标记锁/解锁她允许的应用：' +
@@ -776,7 +800,7 @@
           '<button class="pent-btn" style="padding:6px 12px" onclick="penhLockForceUnlock(\'' + id + '\')">强制解锁</button></div>';
       });
     }
-    var apps = (typeof PAPPS !== 'undefined' && Array.isArray(PAPPS)) ? PAPPS : [];
+    var apps = ((typeof PAPPS !== 'undefined' && Array.isArray(PAPPS)) ? PAPPS : []).filter(function (a) { return !isCustomAppId(a.id); });
     h += '<div style="font-size:13px;font-weight:600;margin:6px 0">勾选 AI 可以锁的应用</div>';
     apps.forEach(function (a) {
       var allowed = !!c.allow[a.id], banned = !!NON_LOCKABLE[a.id], isLocked = !!c.locked[a.id];
@@ -829,7 +853,7 @@
              : '🔓 已收回锁应用权限，被锁的应用全部释放');
   };
   window.penhLockApp = function (appId, on, el) {
-    if (NON_LOCKABLE[appId]) { if (el) el.checked = false; toast('🔓 系统应用不可锁'); return; }
+    if (dynamicNonLockable(appId)) { if (el) el.checked = false; toast(isCustomAppId(appId) ? '🔓 先在自定义工坊「AI 锁设置」允许它被锁' : '🔓 系统应用不可锁'); return; }
     var c = lockCfg();
     if (on) c.allow[appId] = true;
     else { delete c.allow[appId]; delete c.locked[appId]; } // 取消勾选=立即释放
@@ -841,7 +865,7 @@
     toast(on ? '🗑️ 已给它卸载应用权限（本话题），记得勾选可卸的应用' : '🔒 已收回卸载应用权限');
   };
   window.penhUninstallApp = function (appId, on, el) {
-    if (NON_UNINSTALLABLE[appId]) { if (el) el.checked = false; toast('🔒 这个应用不可卸载'); return; }
+    if (NON_UNINSTALLABLE[appId] || isCustomAppId(appId)) { if (el) el.checked = false; toast('🔒 这个应用不可卸载'); return; }
     var c = lockCfg();
     if (on) c.allowUninstall[appId] = true; else delete c.allowUninstall[appId];
     if (!saveLockCfg({ allowUninstall: c.allowUninstall })) { lockSaveFail(el, on); return; }
@@ -899,7 +923,7 @@
     var orig = window.popenApp;
     window.popenApp = function (id) {
       try {
-        if (id && NON_UNINSTALLABLE[id] === undefined && removedList().indexOf(id) >= 0) {
+        if (id && !isCustomAppId(id) && NON_UNINSTALLABLE[id] === undefined && removedList().indexOf(id) >= 0) {
           toast('🗑️「' + appLabel(id) + '」已被卸载，去商店或设置里重装');
           return;
         }

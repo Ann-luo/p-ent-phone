@@ -136,6 +136,29 @@ function pwxCityGet() {
   try { return String(PStore.ls.getRaw('pent_wx_city') || '').trim().slice(0, 60); }
   catch (e) { return ''; }
 }
+function pwxRealEnabled() {
+  try { return PStore.ls.getRaw('pent_wx_real_enabled') !== '0'; } catch (e) { return true; }
+}
+function pwxSetRealEnabled(on) {
+  on = !!on;
+  try { PStore.ls.setRaw('pent_wx_real_enabled', on ? '1' : '0'); } catch (e) { return false; }
+  try { document.dispatchEvent(new CustomEvent('pent-weather-mode', { detail: { real: on } })); } catch (e) {}
+  if (typeof pdtUpdateWidgets === 'function') pdtUpdateWidgets();
+  if (typeof showToast === 'function') showToast(on ? '🌤️ 桌面天气已切到真实天气' : '🍒 桌面天气已切到虚拟天气');
+  return true;
+}
+function pwxSnapshot() {
+  var real = pwxRealEnabled();
+  var ctx = _pwxCtxRead();
+  return {
+    real: real,
+    city: pwxCityGet(),
+    ctx: ctx,
+    stale: !!(ctx && Date.now() - ctx.t > 30 * 60000),
+    expired: !!(ctx && Date.now() - ctx.t > 6 * 3600000),
+    virtual: pgetWeather()
+  };
+}
 function pwxCitySet(city) {
   city = String(city == null ? '' : city).trim().slice(0, 60);
   var old = pwxCityGet();
@@ -192,11 +215,12 @@ function pwxCtxText() {
 }
 // 静默刷新真实天气（节流：进行中不重复、失败 10 分钟内不重试、30 分钟内新鲜不刷）
 // 返回 Promise 表示真的发起了请求；返回 null 表示跳过（调用方不用等）。
-function pwxRefreshSilent() {
+function pwxRefreshSilent(opts) {
+  var force = !!(opts && opts.force);
   var c = _pwxCtxRead();
-  if (c && Date.now() - c.t < 30 * 60000) return null;
+  if (!force && c && Date.now() - c.t < 30 * 60000) return null;
   if (_pwxCtxBusy) return _pwxCtxBusy;
-  if (Date.now() - _pwxCtxLastTry < 10 * 60000) return null;
+  if (!force && Date.now() - _pwxCtxLastTry < 10 * 60000) return null;
   _pwxCtxLastTry = Date.now();
   var city = pwxCityGet();   // 用长久保存的城市；留空才按 IP 自动定位
   var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -215,6 +239,8 @@ function pwxRefreshSilent() {
         temp: cur.temp_C, feels: cur.FeelsLikeC, t: Date.now(), city: city
       };
       try { PStore.ls.setRaw('pent_wx_ctx', JSON.stringify(ctx)); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('pent-weather-updated', { detail: ctx })); } catch (e) {}
+      if (typeof pdtUpdateWidgets === 'function') pdtUpdateWidgets();
       return true;
     })
     .catch(function () { return false; })

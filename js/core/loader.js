@@ -23,8 +23,8 @@ var PLazy = (function () {
     paNotify: [['js/vue/pages-vue.js', 'PVueMemoMount']],
     paGames: [['js/vue/pages-vue.js', 'PVueMemoMount']],
     paMessages: [['js/vue/pages-vue.js', 'PVueMemoMount']],
-    paReverse: [['js/apps/check.js', 'pchkCollect'], ['js/apps/reverse.js', 'prReverse'], ['js/vue/pages-vue.js', 'PVueMemoMount']],
-    paForum: [['js/apps/forum.js', 'prForum'], ['js/vue/pages-vue.js', 'PVueMemoMount']],
+    paReverse: [['js/apps/check.js', 'pchkCollect'], ['js/apps/reverse/01-core.js', ''], ['js/apps/reverse/02-pages.js', 'prReverse'], ['js/vue/pages-vue.js', 'PVueMemoMount']],
+    paForum: [['js/apps/forum/01-feed.js', ''], ['js/apps/forum/02-detail.js', 'prForum'], ['js/vue/pages-vue.js', 'PVueMemoMount']],
     paCheck: [['js/apps/check.js', 'prCheck'], ['js/vue/pages-vue.js', 'PVueMemoMount']],
     paCottage: [['js/apps/cottage.js', 'prCottage'], ['js/vue/pages-vue.js', 'PVueMemoMount']],
     paPet: [['js/vue/pages-vue.js', 'PVueMemoMount']],
@@ -49,19 +49,7 @@ var PLazy = (function () {
   function entryReady(it) {
     return !!loaded[it[0]] || (it[1] && typeof window[it[1]] === 'function');
   }
-  var VUE_PAGE = { paMemo:'memo', paCalc:'calc', paDialer:'dialer', paGuide:'guide', paWeather:'weather',
-    paMaps:'maps', paClock:'clock', paCalendar:'calendar', paSettings:'settings', paStore:'store',
-    paMemory:'memory', paWorldbook:'worldbook', paPhotos:'photos', paFiles:'files', paMusic:'music',
-    paNotify:'notify', paGames:'games', paMessages:'messages', paForum:'forum', paCheck:'check',
-    paReverse:'reverse', paCottage:'cottage', paPet:'pet', paSurprise:'surprise', paGroup:'group',
-    paCardShop:'cardshop' };
-  function itemNeeded(id, it) {
-    // 开关关（或救急切旧版）时不加载 Vue bundle，旧页不被 bundle 故障挡住
-    if (it[0] === 'js/vue/pages-vue.js' && VUE_PAGE[id]) {
-      try { if (typeof pvuePilotCfg === 'function' && !pvuePilotCfg()[VUE_PAGE[id]]) return false; } catch (e) {}
-    }
-    return true;
-  }
+  function itemNeeded(id, it) { return true; }
   function needsLoad(id) {
     var list = MAP[id];
     if (!list) return false;
@@ -125,8 +113,7 @@ var PLazy = (function () {
       if (!itemNeeded(id, it)) return;
       p = p.then(function () {
         var q = loadOne(it[0], it[1]);
-        // Vue bundle 坏了不挡旧页：分发器见不到 PVuePages 会自动回 Legacy
-        return it[0] === 'js/vue/pages-vue.js' ? q.catch(function () { return false; }) : q;
+        return q;
       });
     });
     return p.then(function () { return true; });
@@ -135,26 +122,16 @@ var PLazy = (function () {
     beginIntent: beginIntent, isCurrentIntent: isCurrentIntent, cancelIntents: cancelIntents };
 })();
 
-// ===== 第10.3步 Vue试点开关桥（常驻，设置页未打开备忘录也能切）=====
-// 配置键 pent_vue_pilot_cfg 与 vue-pilot/src/adapter.ts 同口径，默认开。
-function pvuePilotCfg(){try{var c=PStore.ls.getJSON('pent_vue_pilot_cfg',{});return{memo:!c||c.memo!==false,calc:!c||c.calc!==false,dialer:!c||c.dialer!==false,guide:!c||c.guide!==false,weather:!c||c.weather!==false,maps:!c||c.maps!==false,clock:!c||c.clock!==false,calendar:!c||c.calendar!==false,settings:!c||c.settings!==false,store:!c||c.store!==false,memory:!c||c.memory!==false,worldbook:!c||c.worldbook!==false,desktop:!c||c.desktop!==false,lockscreen:!c||c.lockscreen!==false,photos:!c||c.photos!==false,files:!c||c.files!==false,music:!c||c.music!==false,notify:!c||c.notify!==false,games:!c||c.games!==false,messages:!c||c.messages!==false,forum:!c||c.forum!==false,check:!c||c.check!==false,reverse:!c||c.reverse!==false,cottage:!c||c.cottage!==false,pet:!c||c.pet!==false,surprise:!c||c.surprise!==false,group:!c||c.group!==false,cardshop:!c||c.cardshop!==false,chat:!c||c.chat!==false}}catch(e){return{memo:true,calc:true,dialer:true,guide:true,weather:true,maps:true,clock:true,calendar:true,settings:true,store:true,memory:true,worldbook:true,desktop:true,lockscreen:true,photos:true,files:true,music:true,notify:true,games:true,messages:true,forum:true,check:true,reverse:true,cottage:true,pet:true,surprise:true,group:true,cardshop:true,chat:true}}}
-function pvuePilotSet(patch){try{var c=pvuePilotCfg();for(var k in patch)c[k]=patch[k];PStore.ls.setJSON('pent_vue_pilot_cfg',c)}catch(e){}}
-function pvuePilotToggle(on){pvuePilotSet({memo:!!on});if(typeof showToast==='function')showToast(on?'🧪 已开：备忘录 Vue 页':'已关：备忘录回旧版（数据同一份）')}
-function pvuePageToggle(page,on){var patch={};patch[page]=!!on;pvuePilotSet(patch);var names={calc:'计算器',dialer:'拨号',guide:'新手小本本',weather:'天气',maps:'地图',clock:'时钟',calendar:'日历',settings:'设置',store:'商店',memory:'记忆宫殿',worldbook:'世界书',photos:'相册',files:'文件',music:'音乐',notify:'通知',games:'小游戏',messages:'短信',forum:'论坛',check:'查手机',reverse:'AI小手机',cottage:'小屋',pet:'宠物',surprise:'惊喜',group:'群聊',cardshop:'角色卡商店',chat:'聊天'};if(typeof showToast==='function')showToast((on?'🧪 已开：':'已关：')+(names[page]||page)+(on?' Vue 页':'回旧版（数据同一份）'))}
-
-function pvueShellToggle(page,on){
-  var patch={};patch[page]=!!on;pvuePilotSet(patch);
-  var name=page==='desktop'?'桌面':page==='chat'?'聊天':'锁屏';
-  if(on){
-    if(page==='chat'){if(typeof PLazy!=='undefined')PLazy.load('js/vue/pages-vue.js','PVueMemoMount').then(function(){if(window.PVuePages&&pvuePilotCfg().chat)window.PVuePages.mount('chat')}).catch(function(){});}
-    else if(typeof window.pvueShellApply==='function')window.pvueShellApply(true);
-    else if(typeof PLazy!=='undefined')PLazy.load('js/vue/pages-vue.js','PVueMemoMount').then(function(){if(window.PVuePages&&pvuePilotCfg()[page])window.PVuePages.mount(page)}).catch(function(){});
-  }else{
-    try{if(window.PVuePages&&window.PVuePages.unmountPage)window.PVuePages.unmountPage(page)}catch(e){}
-    try{
-      if(page==='desktop'&&typeof window.pvueDesktopLegacyRestore==='function')window.pvueDesktopLegacyRestore();
-      if(page==='lockscreen'&&typeof window.pvueLockLegacyRestore==='function')window.pvueLockLegacyRestore();
-    }catch(e){}
-  }
-  if(typeof showToast==='function')showToast((on?'🧪 已开：':'已关：')+name+(on?' Vue 页':'回旧版（数据同一份）'));
+// ===== 第10.9切流：二十九页只走 Vue，不再保留旧页分发/开关 =====
+var _pentRescueOpenedAt=0;
+function pentVueMount(page){
+  try{
+    if(window.PVuePages&&window.PVuePages.mount(page))return true;
+  }catch(e){}
+  try{PStore.ls.setRaw('pent_rescue_last_error','Vue 页面挂载失败：'+page)}catch(e){}
+  if(Date.now()-_pentRescueOpenedAt>3000){_pentRescueOpenedAt=Date.now();if(typeof pnotify==='function')pnotify({title:'页面打开失败',text:'旧版已下线，请进救急页导出备份或安全模式重启',icon:'🛟'});if(typeof pentOpenRescue==='function')pentOpenRescue();}
+  return false;
+}
+function pentVueMountPromise(page){
+  return pentVueMount(page) ? (window.__pvueHostPromise||Promise.resolve()) : Promise.reject(new Error('Vue 页面挂载失败：'+page));
 }

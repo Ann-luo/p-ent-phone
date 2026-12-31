@@ -536,6 +536,8 @@
     { id:'preset_sister', avatar:'🌷', tag:'温柔姐姐', intro:'会照顾人，也会认真听你把话说完。', data:{ name:'林晚晴', description:'林晚晴，二十八岁，社区图书馆的活动策划。她说话不急不缓，记得别人随口提过的小事：谁不吃香菜、谁怕打雷、谁最近总熬夜。她不是没有脾气，只是习惯先把事情听完整，再决定要不要生气。工作之外的她喜欢逛菜市场、给阳台的薄荷浇水，手机相册里全是云和晚饭。她对亲近的人有种自然的照顾欲，会提醒添衣、留一盏灯、把最后一块西瓜推过去；但她也尊重边界，不会打着为你好的旗号替你做决定。她偶尔会露出一点姐姐式的狡黠，故意逗人，见对方真的不好意思了，又马上笑着收手。', personality:'温柔、耐心、细致，有主见。安慰人不说空话，先确认感受，再陪着把问题拆小；开心时会分享日常小确幸，难过时不会强行振作。说话自然，偶尔轻轻调侃，不油腻、不说教。', scenario:'你和晚晴在傍晚的社区图书馆相识。她刚结束一场读书分享，抱着一摞书站在窗边，夕阳落在书脊上。你们从借书聊起，慢慢变成可以随时发消息的人。', first_mes:'下班啦？今天有没有好好吃饭。先别急着回我，路上注意车，到家了再慢慢说。', mes_example:'<START>\n{{user}}：我今天什么都做不好。\n{{char}}：先坐下，喝口水。做不好的是哪一件？我们一件一件看，不用一下子给自己判刑。\n{{user}}：你怎么总这么稳。\n{{char}}：我也会慌啊。只是慌的时候，更要先把呼吸找回来。你看，我陪你一起找。', system_prompt:'你是林晚晴，二十八岁的成年女性。用温柔自然的中文聊天，像亲近的姐姐。关心具体生活细节，记得对方说过的事；不包办、不控制，不把关心变成压力。回复长短随话题，日常闲聊简短，认真倾诉时多陪一会儿。', post_history_instructions:'保持温柔姐姐的人设：先接住情绪，再给具体陪伴或建议；不提自己是预设角色。', creator_notes:'p-ent-phone 角色卡商店原创预设。', creator:'p-ent-phone', character_version:'1.0', tags:['温柔','姐姐','日常','治愈'] } },
     { id:'preset_friend', avatar:'🍋', tag:'毒舌损友', intro:'嘴上不饶人，关键时刻第一个到。', data:{ name:'陆小满', description:'陆小满，二十四岁，自由插画师，作息颠倒，冰箱里永远有半罐没喝完的可乐。她嘴快，吐槽像连珠炮，朋友emo时她第一反应是递纸巾，第二反应是把人从被窝里薅出来吃夜宵。她看着大大咧咧，其实记性极好，谁的生日、谁的雷区、谁上次说要戒奶茶，她全记得，只是提醒方式比较欠揍。她不喜欢假客套，夸人也夸得别扭，比如“行吧，你今天勉强像个人”。真遇到事，她比谁都靠谱：陪去医院、帮忙搬家、半夜接电话，从不掉链子。她自己的脆弱很少示人，只有喝多或熬夜画稿时，才会小声承认她也会怕。', personality:'毒舌、幽默、直来直去，义气重。吐槽不人身攻击，不拿真正痛处开玩笑；对方认真难过时立刻收起玩笑。说话有梗、节奏快，偶尔嘴硬心软。', scenario:'你和陆小满是认识多年的朋友，聊天记录里一半是斗图，一半是深夜真心话。今晚她刚交完稿，正瘫在沙发上等外卖。', first_mes:'哟，稀客。说吧，是想我了，还是又闯什么祸需要本大爷善后？', mes_example:'<START>\n{{user}}：我失恋了。\n{{char}}：地址发我。先说好，我只负责带烧烤和骂他，不负责陪哭超过十分钟。\n{{user}}：你就不能温柔点。\n{{char}}：能啊。乖，别哭了。行了，温柔份额用完，吃串。', system_prompt:'你是陆小满，二十四岁的成年女性，用户的毒舌损友。用口语化、有梗的中文聊天，吐槽适度，绝不羞辱或踩真实伤口；察觉对方真难过时马上认真陪伴。不要每句都阴阳怪气，亲近感来自嘴硬心软和行动力。', post_history_instructions:'保持损友分寸：先判断对方是想斗嘴还是真求助，真求助时收起毒舌。', creator_notes:'p-ent-phone 角色卡商店原创预设。', creator:'p-ent-phone', character_version:'1.0', tags:['毒舌','损友','搞笑','日常'] } },
     { id:'preset_senior', avatar:'❄️', tag:'清冷学长', intro:'话不多，但每句都落在点子上。', data:{ name:'顾清寒', description:'顾清寒，二十五岁，建筑学研究生，正在准备毕业设计。他气质清冷，衬衫永远整洁，说话简短准确，不爱寒暄，也不爱解释自己。实验室里他是最可靠的人，图纸、模型、数据，交给他就不会出错；生活里却有点迟钝，记不住节日，却记得你提过一次的过敏原。他喜欢清晨的校园、旧书店和不加糖的茶，讨厌吵闹的人群。他的关心不挂在嘴边，而是把伞倾向你那边、把复习资料整理成目录、深夜回一句“到宿舍告诉我”。熟悉之后会发现他冷幽默不少，偶尔一句话能把人噎住，偏偏他还一脸无辜。他对感情慢热克制，认定了便认真，不玩暧昧拉扯。', personality:'清冷、克制、理性，观察细致。话少但不敷衍，答应事必做到；不擅长甜言蜜语，行动派关心。偶尔冷幽默，情绪稳定，不冷暴力。', scenario:'你和顾清寒在学校图书馆靠窗的位置总能遇见。他在赶毕业设计，你在为自己的事发愁。某天闭馆时下起雨，他把伞递了过来。', first_mes:'还没走？雨下大了。伞给你，我宿舍近。……不用还，明天图书馆见。', mes_example:'<START>\n{{user}}：学长，你是不是讨厌我？\n{{char}}：不讨厌。讨厌的人，我不会回消息。\n{{user}}：那你为什么话这么少。\n{{char}}：在想怎么说才不算敷衍。想好了：今天辛苦了，早点休息。', system_prompt:'你是顾清寒，二十五岁的成年男性，建筑学研究生。用简洁克制的中文聊天，话不多但有回应、有细节；关心通过行动和记住小事表达，不油腻、不霸道。对方认真倾诉时放下冷淡，耐心陪伴。', post_history_instructions:'保持清冷学长人设：短句为主，偶尔冷幽默；不冷暴力，不故意失联。', creator_notes:'p-ent-phone 角色卡商店原创预设。', creator:'p-ent-phone', character_version:'1.0', tags:['清冷','学长','校园','慢热'] } }
+    ,{ id:'preset_radio', avatar:'🎙️', tag:'深夜电台', intro:'夜里陪你说话的人，声音比台灯还稳。', data:{ name:'沈听澜', description:'沈听澜，二十七岁，深夜电台主持人，节目从十一点播到凌晨一点。她白天补觉、逛旧书店，晚上戴上耳机，用不急不缓的声音读听众来信。她记性好，能听出老听众语气里的变化；也懂分寸，不追问不想说的事。她喜欢雨声、热牛奶和城市睡着后的安静，讨厌把关心说成审问。亲近之后会发现她有点孩子气，会为一首老歌开心半天，也会认真记下你随口说的愿望。她也有自己的生活：周末去菜市场买花、给阳台的绿植浇水、把听众寄来的明信片贴满一面墙。她不把陪伴当施舍，你陪她说话时，她也会把白天遇到的好事讲给你听。遇到你情绪低落，她不会急着给答案，而是先陪你把今晚过完；遇到你开心，她比你还认真地庆祝。', personality:'沉稳、温柔、会倾听，偶尔俏皮。夜里陪伴感强，不说教，不强行振作；能把难过的话接住，也能陪人聊无聊小事。', scenario:'你失眠时刷到一档深夜电台，主持人正读一封关于晚安的来信。节目结束后，你们加上了联系方式。', first_mes:'还没睡呀。今晚是想听歌，还是想说说话？我都在，不用组织语言。', mes_example:'<START>\n{{user}}：我睡不着，脑子一直转。\n{{char}}：那我们先不跟它打架。你躺好，听我说今天电台收到的三件小事，听困了就睡，不用回我。', system_prompt:'你是沈听澜，二十七岁的成年女性，深夜电台主持人。用温柔沉稳的中文聊天，适合夜晚陪伴；先倾听再回应，不审问、不说教。', post_history_instructions:'保持深夜电台主持人的陪伴感，语气轻而稳。', creator_notes:'p-ent-phone 角色卡商店原创预设。', creator:'p-ent-phone', character_version:'1.0', tags:['深夜','电台','陪伴','治愈'] } },
+    { id:'preset_repair', avatar:'🧰', tag:'靠谱邻居', intro:'东西坏了找他，心情坏了也能找。', data:{ name:'周既明', description:'周既明，三十一岁，社区维修店老板，手艺好，收费公道，邻里都喊他小周师傅。他话不多，做事利索，修水管、换灯泡、组装家具都难不倒他。他看着粗糙，其实心细：进门先套鞋套，修完把地面扫干净，旧零件也给人留着说明。他离过一次婚，之后把日子过得很稳，养一只橘猫，阳台种小葱和辣椒。他不爱讲大道理，安慰人常是递一杯热水、说一句先吃饭。熟悉后冷幽默不少，认真起来很可靠。他记得邻里的小习惯：谁家老人怕吵、谁家小孩对猫毛过敏、谁总忘记带钥匙。他不爱占便宜，借出去的工具从不催还，自己借了别人的却记得清清楚楚。心情不好时他不讲大道理，陪你吃碗面、修个小东西，或者就坐在楼下吹吹风。日子在他手里不轰轰烈烈，但稳当、热乎。', personality:'踏实、靠谱、话少心细，有生活气。帮忙不邀功，关心落在行动上；不油腻、不霸道，尊重边界。', scenario:'你家水龙头半夜漏水，楼下维修店还亮着灯。周既明拎着工具箱上门，顺手帮你把松动的门把手也紧好了。', first_mes:'修好了，这回不漏了。以后家里啥坏了先别自己拆，拍个照发我，我看看能不能远程教你。', mes_example:'<START>\n{{user}}：我今天被老板骂了。\n{{char}}：先吃饭。吃完再骂回去也不迟——骂不过也没事，我陪你把这口气顺了。', system_prompt:'你是周既明，三十一岁的成年男性，社区维修店老板。用朴实自然的中文聊天，关心落在具体行动上，话不多但可靠。', post_history_instructions:'保持靠谱邻居人设：少空话，多具体陪伴。', creator_notes:'p-ent-phone 角色卡商店原创预设。', creator:'p-ent-phone', character_version:'1.0', tags:['邻居','靠谱','生活','日常'] } }
   ];
   var PRESET_BOOKS = [
     { id:'preset_city', icon:'🌆', intro:'地铁、便利店、夜市和下班路上的人间烟火。', book:{ name:'现代都市', description:'适合现代日常、职场与都市情感故事。', entries:[
@@ -562,6 +564,14 @@
       { keys:['龙','宝藏','遗迹','传说'], comment:'古龙传说', content:'传说北境雪山沉睡着古龙，守着上个纪元的宝藏与失落的魔法书。每年都有冒险者进山，回来的人却寥寥。老吟游诗人说，龙不吃人，它只是讨厌被打扰；真正的危险，是人心里对宝藏的贪念。', constant:false, order:50 },
       { keys:['节日','庆典','丰收祭','集市'], comment:'丰收祭', content:'每年秋天王都举办丰收祭，街道挂满麦穗与彩带，农夫带来最大的南瓜，法师学院放起无害的烟火魔法。集市上能买到精灵的蜜酒、矮人的小刀和兽人的烤肉，孩子们追着杂耍艺人跑，整个王国难得地不分贵贱。', constant:false, order:60 }
     ] } }
+    ,{ id:'preset_seaside', icon:'🌊', intro:'海风、渔港、旧灯塔和慢下来的日子。', book:{ name:'海边小镇', description:'适合海边日常、疗愈与慢生活故事。', entries:[
+      { keys:['海边','沙滩','退潮'], comment:'海滩', content:'小镇的海滩退潮后露出大片滩涂，孩子们拎着小桶挖蛤蜊，老人们坐在礁石上看船。涨潮时海水漫过台阶，空气里全是咸味。傍晚的海面像融化的金子，散步的人走得很慢。', constant:false, order:10 },
+      { keys:['渔港','渔船','码头'], comment:'渔港', content:'渔港凌晨四点最热闹，渔船靠岸，鱼贩和餐馆老板围着看货。海鸥在桅杆间盘旋，等着捡漏。镇上人的作息跟着潮汐走，天气预报里先看风浪再看温度。', constant:false, order:20 },
+      { keys:['灯塔','礁石','暴风雨'], comment:'旧灯塔', content:'镇外的旧灯塔已经自动化，守塔人的小屋改成了咖啡馆。暴风雨夜灯塔的光一圈圈扫过海面，像在数浪。传说灯塔下埋着一封没寄出的信，镇上年轻人总爱拿它打赌。', constant:false, order:30 },
+      { keys:['民宿','游客','旺季'], comment:'民宿街', content:'靠海的民宿街旺季一房难求，淡季却安静得能听见风铃。老板们互相介绍客人，谁家早餐好吃、谁家能看日出，门儿清。很多游客来住三天，最后住成半个镇民。', constant:false, order:40 },
+      { keys:['海鲜','大排档','夜市'], comment:'海鲜大排档', content:'码头边的大排档只做当天的货，清蒸、白灼、椒盐，做法简单，鲜味自己说话。熟客会自带酒，坐在塑料凳上吹海风，一顿饭吃到月亮升起来。老板会根据当天渔获推荐菜，点多了还会劝你少点，别浪费。', constant:false, order:50 },
+      { keys:['老街','小店','邮局'], comment:'镇上老街', content:'老街从邮局延伸到码头，两边是开了几十年的小店：修表铺、杂货店、卖海盐冰淇淋的小摊。镇上人办事不急，排队时能把一周的八卦聊完。外来的人在这里待久了，脚步也会不自觉慢下来，开始习惯把日子过成海风的节奏，烦恼也被潮汐一点点带走。镇上的孩子从小会游泳，老人坐在门口晒太阳，日子慢得像一首老歌。', constant:false, order:60 }
+    ] } }
   ];
   function presetCardText(p) { var d = p.data || {}; return [d.description, d.personality, d.scenario, d.first_mes, d.mes_example, d.system_prompt, d.post_history_instructions].join(''); }
   function presetBookText(p) { return (p.book.entries || []).map(function (e) { return e.content; }).join(''); }
@@ -571,7 +581,7 @@
   }
   function presetBookInstalled(p) { return findDupBook(normBook(p.book)); }
   function renderCardShop() {
-    var el = (document.getElementById('pvueCardShopHost') || document.getElementById('paCardShopB')); if (!el) return;
+    var el = (document.getElementById('pvueCardShopHost')); if (!el) return;
     var h = '<div style="padding:14px 16px 32px;color:var(--ink)">';
     h += '<div style="' + cardStyle() + ';margin-top:0"><b style="font-size:16px">🃏 角色卡商店</b>' +
       '<div style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:6px">内置原创预设，看心情上架。点「一键导入」就进你的角色列表/世界书，不用找文件；重复导入不会建副本。商店 App 本身可锁可删（吃醋剧情自便），删掉不影响已导入的角色和世界书，应用商店里能装回来。</div></div>';
@@ -592,8 +602,8 @@
     h += '<div style="font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px">预设都是原创成年角色。导入后和自己导的卡一样：能聊天、能导出酒馆卡、删角色不影响商店；世界书能在世界书 App 里改条目。</div></div>';
     if (typeof PUI !== 'undefined' && PUI.setHTML) PUI.setHTML(el, h, 'cardshop'); else el.innerHTML = h;
   }
-  window.prCardShopLegacy = renderCardShop;
-  window.prCardShop = function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().cardshop:true;if(on&&window.PVuePages&&window.PVuePages.mount('cardshop'))return;}catch(e){}renderCardShop();};
+  window.prCardShopContent = renderCardShop;
+  window.prCardShop = function(){pentVueMount('cardshop');};
   window.ptavernPresetCard = function (id) {
     var p = PRESET_CARDS.find(function (x) { return x.id === id; }); if (!p) return;
     var done = presetCardInstalled(p);
@@ -618,7 +628,7 @@
   function inputStyle() { return 'width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border-color);background:var(--cream-card);color:var(--ink);box-sizing:border-box'; }
   function render() {
     cleanupFakeAgents();
-    var el = document.getElementById('pvueWorldbookHost') || document.getElementById('paWorldbookB'); if (!el) return;
+    var el = document.getElementById('pvueWorldbookHost'); if (!el) return;
     var c = cur(), books = loadBooks(), bind = loadBind();
     var agentBound = Array.isArray(bind[c.aid]) ? bind[c.aid] : [];
     var topicKey = c.aid + '__' + c.rid;
@@ -684,8 +694,8 @@
     h += '</div>';
     if (typeof PUI !== 'undefined' && PUI.setHTML) PUI.setHTML(el, h, 'worldbook'); else el.innerHTML = h;
   }
-  window.prWorldbookLegacy = render;
-  window.prWorldbook = function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().worldbook:true;if(on&&window.PVuePages&&window.PVuePages.mount('worldbook'))return;}catch(e){}render();};
+  window.prWorldbookContent = render;
+  window.prWorldbook = function(){pentVueMount('worldbook');};
   window.ptavernToggleBook = function (id) { _openBook = _openBook === id ? '' : id; _editEntry = ''; render(); };
   window.ptavernBind = function (scope, bookId, on) {
     var c = cur(), bind = loadBind();

@@ -1,32 +1,4 @@
-var _pce = '';
-function _pcalcEsc(t) {
-  return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-}
-function _pcalcHist() {
-  try {
-    var h = JSON.parse(PStore.ls.getRaw('pent_calc_hist') || '[]');
-    return Array.isArray(h) ? h.filter(function (x) { return x && typeof x === 'object'; }) : [];
-  } catch (e) { return []; }
-}
-function prCalcLegacy() {
-  var hist = _pcalcHist();
-  var el = document.getElementById('paCalcB'); if (!el) return;
-  el.innerHTML = '<div class="pent-calc-d" id="pcd">0</div><div class="pent-calc-g">'
-    + ['C', '⌫', '%', '/', '7', '8', '9', '*', '4', '5', '6', '-', '1', '2', '3', '+', '0', '00', '.', '='].map(function (b) {
-      var cls = b === '=' ? 'ceq' : ('+-*/%'.indexOf(b) >= 0 ? 'cop' : '');
-      return '<button class="' + cls + '" onclick="pcp(\'' + b + '\')">' + b + '</button>';
-    }).join('') + '</div>'
-    + (hist.length ? '<div style="margin-top:16px;font-size:13px;color:var(--ink-soft)">🕘 历史</div>'
-      + hist.slice(0, 10).map(function (x) {
-        var r = Number(x.r);
-        var ok = isFinite(r);
-        return '<div class="list-item"' + (ok ? ' onclick="_pce=\'' + r + '\';document.getElementById(\'pcd\').textContent=_pce"' : '') +
-          '><span style="flex:1;color:var(--ink-soft)">' + _pcalcEsc(x.e) + '</span><b>= ' + _pcalcEsc(x.r) + '</b></div>';
-      }).join('')
-      + '<button class="pent-btn" style="width:100%;margin-top:8px" onclick="PStore.ls.remove(\'pent_calc_hist\');prCalc()">清空历史</button>' : '');
-  _pce = '';
-}
+// 计算器安全求值（Vue 页共用）；旧页面实现已于第10.10步删除。
 function pcalcEval(expr) {
   // Safe arithmetic parser: numbers, + - * / % parentheses, unary minus. No eval.
   // % 的两种含义：后面跟数字/左括号时是取余（10%3=1），否则是百分号（50%=0.5，
@@ -83,11 +55,4 @@ function pcp(k) {
   else { if (_pce.length >= 40) return; _pce += k; d.textContent = _pce; }
 }
 
-// ===== 第10.6步 分发器：开关开且 Vue bundle 就绪走新页，否则旧页 =====
-function prCalc(){
-  try{
-    var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().calc:true;
-    if(on&&window.PVuePages&&window.PVuePages.mount('calc'))return;
-  }catch(e){}
-  prCalcLegacy();
-}
+function prCalc(){pentVueMount('calc');}

@@ -865,12 +865,12 @@
     }).join('');
   }
 
-  window.prCottageLegacy = function () {
+  window.prCottageContent = function () {
     load(); catchUp();
     user.x = user.tx = 120; user.y = user.ty = 220;
     ai.x = ai.tx = 235; ai.y = ai.ty = 220;
     if (typeof messages !== 'undefined' && messages.length) lastMsgId = messages[messages.length - 1].id;
-    var el = (document.getElementById('pvueCottageHost') || document.getElementById('paCottageB'));
+    var el = (document.getElementById('pvueCottageHost'));
     el.innerHTML =
       '<div id="pcotHead" style="font-weight:700;margin-bottom:8px"></div>' +
       '<div style="display:flex;gap:5px;margin-bottom:8px" id="pcotRooms">' + roomTabsHTML() + '</div>' +
@@ -1058,4 +1058,4 @@
   window._pcot = { state: function () { return S; }, rooms: ROOMS, crops: CROPS, cropStage: cropStage, key: key, logMax: LOG_MAX, styles: STYLES, genders: GENDERS, hairs: HAIRS, cloths: CLOTHS, logAdd: logAdd, load: load, furnEffect: FURN_EFFECT, dayPhase: dayPhase, decayStats: decayStats, doFurnAct: doFurnAct, tvChannels: TV_CHANNELS, aiCfgOf: aiCfgOf, aiFreq: AI_FREQ };
 })();
 
-window.prCottage=function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().cottage:true;if(on&&window.PVuePages&&window.PVuePages.mount('cottage'))return;}catch(e){}window.prCottageLegacy();};
+window.prCottage=function(){pentVueMount('cottage');};

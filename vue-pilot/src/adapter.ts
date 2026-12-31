@@ -6,14 +6,12 @@ import {
   CAL_NOTES_KEY,
   CALLS_KEY,
   MEMO_KEY,
-  PILOT_CFG_KEY,
   PLACES_KEY,
   type AlarmItem,
   type CalendarNotes,
   type CalcHistItem,
   type CallHistItem,
   type MemoItem,
-  type VuePilotCfg,
 } from './contracts';
 
 function store() {
@@ -22,52 +20,6 @@ function store() {
   return s;
 }
 
-export function pilotCfg(): VuePilotCfg {
-  try {
-    const c = store().ls.getJSON<Partial<VuePilotCfg>>(PILOT_CFG_KEY, {});
-    return {
-      memo: !c || c.memo !== false,
-      calc: !c || c.calc !== false,
-      dialer: !c || c.dialer !== false,
-      guide: !c || c.guide !== false,
-      weather: !c || c.weather !== false,
-      maps: !c || c.maps !== false,
-      clock: !c || c.clock !== false,
-      calendar: !c || c.calendar !== false,
-      settings: !c || c.settings !== false,
-      store: !c || c.store !== false,
-      memory: !c || c.memory !== false,
-      worldbook: !c || c.worldbook !== false,
-      desktop: !c || c.desktop !== false,
-      lockscreen: !c || c.lockscreen !== false,
-      photos: !c || c.photos !== false,
-      files: !c || c.files !== false,
-      music: !c || c.music !== false,
-      notify: !c || c.notify !== false,
-      games: !c || c.games !== false,
-      messages: !c || c.messages !== false,
-      forum: !c || c.forum !== false,
-      check: !c || c.check !== false,
-      reverse: !c || c.reverse !== false,
-      cottage: !c || c.cottage !== false,
-      pet: !c || c.pet !== false,
-      surprise: !c || c.surprise !== false,
-      group: !c || c.group !== false,
-      cardshop: !c || c.cardshop !== false,
-      chat: !c || c.chat !== false,
-    };
-  } catch {
-    return { memo: true, calc: true, dialer: true, guide: true, weather: true, maps: true, clock: true, calendar: true, settings: true, store: true, memory: true, worldbook: true, desktop: true, lockscreen: true, photos: true, files: true, music: true, notify: true, games: true, messages: true, forum: true, check: true, reverse: true, cottage: true, pet: true, surprise: true, group: true, cardshop: true, chat: true };
-  }
-}
-
-export function pilotSet(patch: Partial<VuePilotCfg>): void {
-  try {
-    store().ls.setJSON(PILOT_CFG_KEY, { ...pilotCfg(), ...patch });
-  } catch {
-    /* 配置写失败不影响数据，旧页仍可进 */
-  }
-}
 
 /** 备忘录状态仓库：与旧页同一键、同一结构，保存走 PStore（双写影子照常） */
 export const memoState = reactive<{ items: MemoItem[]; query: string }>({
@@ -90,7 +42,7 @@ export function memoLoad(): void {
 }
 
 function memoSave(): void {
-  // 落盘用普通对象数组，与旧页 pmemoSave 完全一致
+  // 落盘用普通对象数组，与既有数据结构完全一致
   store().ls.setJSON(
     MEMO_KEY,
     memoState.items.map((m) => {

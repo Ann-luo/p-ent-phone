@@ -2,7 +2,7 @@
 // 纯逻辑尽量无 DOM 依赖，tests/smoke.js 可在 Node 里直接加载验证。
 (function (global) {
   'use strict';
-  var APP_VERSION = '3.7.22';
+  var APP_VERSION = '4.6.4';
   var BACKUP_SCHEMA = 3;
 
   // ── 内部触发守卫：文件选择/相机等系统界面不算切后台 ──────────────

@@ -64,7 +64,9 @@ function removeMomentImage() {
 //  Avatar System
 // ====================================================================
 function getBresAvatar() {
-  return bresProfile.avatar || '🤖';
+  if (bresProfile && bresProfile.avatar) return bresProfile.avatar;
+  var a = (typeof getCurrentAgent === 'function') ? getCurrentAgent() : null;
+  return (a && a.avatar) || '🤖';
 }
 
 function getUserAvatar() {
@@ -76,7 +78,7 @@ function pagentAvatar(id) {
   if (id === 'user') return userProfile.avatar || '🙂';
   var a = (agents || []).find(function(x) { return x.id === id; });
   if (a) {
-    if (id === activeAgentId && bresProfile && bresProfile.avatar) return bresProfile.avatar;
+    if (bresProfile && bresProfile.avatar && (id === activeAgentId || id === 'bres' || a.name === 'AI助手' || !a.avatar)) return bresProfile.avatar;
     return a.avatar || '🤖';
   }
   return '🤖';
@@ -108,10 +110,15 @@ function updateAvatars() {
     bresEl.title = '单击切换智能体 · 双击拍一拍 ' + agentName;
     bresEl.style.cursor = 'pointer';
   }
+  try {
+    var smsApp = document.getElementById('paMessages');
+    if (smsApp && smsApp.classList.contains('show') && typeof prMessagesContent === 'function'
+        && (typeof _psmsView === 'undefined' || _psmsView === 'list')) prMessagesContent();
+  } catch (e) {}
   var pcAv = document.getElementById('pcAvatar');
   if (pcAv) {
     var uHtml = _avatarImgHTML(userProfile.avatar, userProfile.name);
-    if (uHtml) pcAv.innerHTML = uHtml; else pcAv.textContent = '🙂';
+    if (uHtml) pcAv.innerHTML = uHtml; else pcAv.textContent = String(userProfile.avatar || '🙂').slice(0,8);
   }
 }
 

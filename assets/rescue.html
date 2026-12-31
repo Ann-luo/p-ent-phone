@@ -22,7 +22,7 @@
 </head>
 <body class="pent-rescue">
 <h1>🛟 小手机救急页</h1>
-<div class="sub">这一页是独立的，不依赖小手机主界面。主界面打不开、卡死、白屏时，先在这里把备份导出来，再切旧版或重启。导出不带任何 API Key。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进这里。</div>
+<div class="sub">这一页是独立的，不依赖小手机主界面。主界面打不开、卡死、白屏时，先在这里把备份导出来，再安全模式重启或普通重启。导出不带任何 API Key。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进这里。</div>
 
 <div class="card">
   <div id="pentRescueStatus">正在看数据还在不在…</div>
@@ -30,11 +30,11 @@
 
 <div class="card">
   <button id="pentRescueBtnExport">💾 一键导出救急备份（不带 Key）</button>
-  <button id="pentRescueBtnLegacy" class="ghost">↩️ 切回旧版页面（关掉全部 Vue 新页）</button>
+  <button id="pentRescueBtnSafe" class="ghost">🧯 安全模式重启（停用动画与开场）</button>
   <button id="pentRescueBtnRestart" class="ghost">🔄 重启小手机（回到主界面）</button>
   <button id="pentRescueBtnDiag" class="ghost">📋 复制诊断信息（不含聊天内容和 Key）</button>
   <button id="pentRescueBtnClose" class="ghost" style="display:none">✕ 关闭救急页（回到小手机）</button>
-  <div class="note">切旧版只关新写法页面，数据同一份不丢；之后在设置里能再打开。重启只是重新打开主界面，不删数据。</div>
+  <div class="note">旧版页面已下线，不能再切回。安全模式只停用动画与开场，数据同一份不丢；之后再进救急页可退出安全模式。普通重启只是重新打开主界面，不删数据。</div>
 </div>
 
 <div id="pentRescueMsg">准备好了。先点「一键导出救急备份」最稳妥。</div>
@@ -56,6 +56,10 @@
     statusEl.textContent='本地数据：'+ks.length+' 项，约 '+(bytes/1024).toFixed(0)+' KB'
       +(ks.length?'（数据还在）':'（没读到数据：可能还没用过，或浏览器把数据隔开了）')
       +(err?'\n上次主界面报错：'+err.slice(0,200):'');
+    var safe=false; try{safe=localStorage.getItem('pent_safe_mode')==='1'}catch(e){}
+    statusEl.textContent+='\n安全模式：'+(safe?'已开启':'未开启');
+    var safeBtn=document.getElementById('pentRescueBtnSafe');
+    if(safeBtn)safeBtn.textContent=safe?'✅ 退出安全模式并重启':'🧯 安全模式重启（停用动画与开场）';
     statusEl.style.whiteSpace='pre-wrap';
   }
   // 深剥密钥：任何层级的 apiKey/ttsKey/sttKey/key(仅配置类)/headers 一律清空
@@ -139,6 +143,7 @@
     try{
       lsKeys().forEach(function(k){
         if(!isDataKey(k)) return;
+        if(k==='pent_vue_pilot_cfg'||k==='pent_safe_mode') return;
         if(k.indexOf('pent_aiphone_lock_')===0) return;
         if(k.indexOf('pent_memvec_')===0&&k!=='pent_memvec_cfg') return;
         if(k==='pent_wp'||k==='pent_ls_wp') return;
@@ -168,19 +173,22 @@
           +'\n备份含聊天记忆等私人内容，只存自己手里，别发给他人。'
           +(how==='browser'?'\n如果没看到下载，检查浏览器下载列表；还不行就换个浏览器打开这一页再导。':'\n在手机「下载」文件夹里找它。'));
       }else{
-        say('导出失败：这个环境不让下载文件。\n数据还在这台设备上没动。可以先点「切回旧版页面」再重启小手机，从设置里导出；或点「复制诊断信息」发给侍从。');
+        say('导出失败：这个环境不让下载文件。\n数据还在这台设备上没动。可以先点「安全模式重启」，从设置里导出；或点「复制诊断信息」发给侍从。');
       }
     }).catch(function(e){
       busy=false; btn.disabled=false;
       say('导出失败：'+(e&&e.message?e.message:e)+'\n数据还在这台设备上没动。先点「复制诊断信息」发给侍从看看。');
     });
   };
-  document.getElementById('pentRescueBtnLegacy').onclick=function(){
+  document.getElementById('pentRescueBtnSafe').onclick=function(){
     try{
-      localStorage.setItem('pent_vue_pilot_cfg',JSON.stringify({memo:false,calc:false,dialer:false,guide:false,weather:false,maps:false,clock:false,calendar:false,settings:false,store:false,memory:false,worldbook:false,desktop:false,lockscreen:false,photos:false,files:false,music:false,notify:false,games:false,messages:false,forum:false,check:false,reverse:false,cottage:false,pet:false,surprise:false,group:false,cardshop:false,chat:false}));
-      say('✅ 已切回旧版页面：桌面/锁屏和全部已迁页面都用旧写法，数据同一份不丢。\n现在点「重启小手机」回去看看；想换回新版，去设置里把开关打开就行。');
+      var safe=localStorage.getItem('pent_safe_mode')==='1';
+      localStorage.removeItem('pent_vue_pilot_cfg');
+      if(safe)localStorage.removeItem('pent_safe_mode'); else localStorage.setItem('pent_safe_mode','1');
+      say(safe?'✅ 已退出安全模式，正在重启小手机…':'🧯 已开启安全模式，正在重启小手机…\n动画与开场会停用，数据不删。想退出时再进救急页点同一按钮。');
+      setTimeout(function(){document.getElementById('pentRescueBtnRestart').click()},350);
     }catch(e){
-      say('切旧版失败：浏览器不让写本地数据（'+(e.message||e)+'）。\n先导出备份，再重启小手机试试。');
+      say('安全模式切换失败：浏览器不让写本地数据（'+(e.message||e)+'）。\n先导出备份，再普通重启小手机试试。');
     }
   };
   document.getElementById('pentRescueBtnRestart').onclick=function(){
@@ -199,6 +207,7 @@
       +'\n本地数据项：'+ks.length
       +'\nIndexedDB：'+(window.indexedDB?'有':'无')
       +'\n原生桥：'+(window.PentNative?'有':'无')
+      +'\n安全模式：'+((function(){try{return localStorage.getItem('pent_safe_mode')==='1'?'已开启':'未开启'}catch(e){return '未知'}})())
       +'\n救急入口：'+(embedded?'单HTML内嵌(#rescue)':'独立救急页')
       +'\n上次主界面报错：'+String(err).slice(0,300)
       +'\n设备：'+navigator.userAgent;

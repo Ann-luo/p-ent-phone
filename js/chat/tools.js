@@ -3,10 +3,14 @@
 // ====================================================================
 //  Emoji & UI toggles
 // ====================================================================
-function toggleEmoji() {
+function toggleEmoji(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
   document.getElementById('plusMenu').classList.remove('show');
   document.getElementById('emojiPanel').classList.toggle('show');
-  document.getElementById('msgInput').focus();
+  // 只弹/收表情面板: 不 focus 输入框, 并 blur 收键盘去光标; 想打字用户自己点输入框
+  var inp = document.getElementById('msgInput');
+  if (inp && document.activeElement === inp) inp.blur();
+  if (ev && ev.currentTarget && ev.currentTarget.blur) ev.currentTarget.blur();
 }
 
 
@@ -162,11 +166,12 @@ function updateTodoStats() {
   }
 }
 
-function addTodo(text) {
+function addTodo(text, opts) {
+  opts = opts || {};
   var input = document.getElementById('todoAddInput');
   var todoText = (text || (input ? input.value.trim() : '')).trim().slice(0, 200);
-  if (!todoText) return;
-  if (todos.length >= 1000) { showToast('待办太多了（上限 1000 条），先清一清 📋'); return; }
+  if (!todoText) return null;
+  if (todos.length >= 1000) { showToast('待办太多了（上限 1000 条），先清一清 📋'); return null; }
   var _dueEl = document.getElementById('todoDueInput');
   var _due = (!text && _dueEl && /^\d{4}-\d{2}-\d{2}$/.test(_dueEl.value)) ? _dueEl.value : '';
   if (input) input.value = '';
@@ -174,8 +179,8 @@ function addTodo(text) {
   // Check duplicate
   for (var i = 0; i < todos.length; i++) {
     if (todos[i].text.toLowerCase() === todoText.toLowerCase() && !todos[i].done) {
-      showToast('这条待办已存在 📋');
-      return;
+      if (!opts.silent) showToast('这条待办已存在 📋');
+      return todos[i];
     }
   }
   todos.unshift({
@@ -183,16 +188,17 @@ function addTodo(text) {
     text: todoText,
     done: false,
     createdAt: Date.now(),
-    source: text ? 'ai' : 'user', // if text param passed, it's from AI
+    source: opts.source || (text ? 'ai' : 'user'),
     completedAt: null,
     due: _due || '',
     priority: false,
   });
   saveData();
   renderTodoPage();
-  if (text) {
+  if (text && !opts.silent) {
     showToast('AI 已添加待办：' + todoText + ' ✅');
   }
+  return todos[0];
 }
 
 function toggleTodo(todoId) {

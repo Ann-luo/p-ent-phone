@@ -10,27 +10,6 @@ function _pmapSaved() {
 function _pmapArg(t) {
   return encodeURIComponent(String(t)).replace(/'/g, '%27').replace(/"/g, '%22');
 }
-function prMapsLegacy() {
-  var el = document.getElementById('paMapsB'); if (!el) return;
-  var saved = _pmapSaved();
-  var q = PStore.ls.getRaw('pent_map_q') || '广州';
-  var h = '<div style="display:flex;gap:8px;margin-bottom:10px">' +
-    '<input id="pmapQ" class="pent-inp" style="flex:1" placeholder="搜索地点…" value="' + pmEsc(q) + '" onkeydown="if(event.key===\'Enter\')pmapSearch()">' +
-    '<button class="pent-btn" onclick="pmapSearch()">搜索</button></div>';
-  h += '<div style="border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card)">' +
-    '<iframe id="pmapFrame" title="地图" style="width:100%;height:46dvh;border:0;display:block" loading="lazy" ' +
-    'referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-popups" ' +
-    'src="https://www.openstreetmap.org/export/embed.html?bbox=113.1%2C22.9%2C113.6%2C23.4&layer=mapnik"></iframe></div>';
-  h += '<div style="display:flex;gap:8px;margin:10px 0"><button class="pent-btn" style="flex:1" onclick="pmapOpenExternal()">🌐 在地图网站打开</button>' +
-    '<button class="pent-btn" style="flex:1" onclick="pmapSavePlace()">⭐ 收藏当前地点</button></div>';
-  h += '<div style="font-size:14px;font-weight:600;margin:8px 0">⭐ 收藏的地点</div>';
-  if (!saved.length) h += '<div style="color:var(--ink-soft);text-align:center;padding:18px">还没有收藏，搜个地点收藏起来吧</div>';
-  saved.forEach(function (p, i) {
-    h += '<div class="list-item" onclick="pmapGo(decodeURIComponent(\'' + _pmapArg(p) + '\'))"><span>📍</span><span style="flex:1">' + pmEsc(p) + '</span>' +
-      '<span onclick="event.stopPropagation();pmapDelPlace(' + i + ')" style="color:#c0392b;padding:4px">✕</span></div>';
-  });
-  PUI.setHTML(el, h, 'maps');
-}
 function pmapSearch() {
   var inp = document.getElementById('pmapQ');
   var q = inp ? inp.value.trim() : '';
@@ -83,4 +62,4 @@ function pmapDelPlace(i) {
   prMaps();
 }
 
-function prMaps(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().maps:true;if(on&&window.PVuePages&&window.PVuePages.mount('maps'))return;}catch(e){}prMapsLegacy();}
+function prMaps(){pentVueMount('maps');}

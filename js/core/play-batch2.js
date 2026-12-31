@@ -358,6 +358,25 @@
       window.pcallIncoming(kind, reason || '刚才挂太快了，我还没说完，再接一次嘛。');
     }, 7000);
   }
+
+  // 通话头像与微信聊天同一来源: AI=pagentAvatar(当前角色), 我=userProfile; 不用抽象代码图
+  function callAvatarHTML(who, size, radius) {
+    var av = who === 'me'
+      ? ((typeof userProfile !== 'undefined' && userProfile.avatar) || '🙂')
+      : (typeof pagentAvatar === 'function' ? pagentAvatar(cur().aid) : '🤖');
+    var safe = (typeof pSafeImgSrc === 'function') ? pSafeImgSrc(av) : '';
+    if (safe) return '<img alt="" src="' + esc(safe) + '" style="width:' + size + 'px;height:' + size + 'px;object-fit:cover;border-radius:' + radius + ';display:block">';
+    var txt = /^(data:|https?:|blob:)/i.test(String(av)) ? (who === 'me' ? '🙂' : '🤖') : String(av || (who === 'me' ? '🙂' : '🤖')).slice(0, 8);
+    return '<span style="width:' + size + 'px;height:' + size + 'px;border-radius:' + radius + ';display:grid;place-items:center;font-size:' + Math.round(size * .52) + 'px;background:rgba(255,255,255,.14)">' + esc(txt) + '</span>';
+  }
+  function callBothAvatarsHTML(kind) {
+    if (kind === 'video') return '<div style="position:relative">' +
+      '<div id="pcallAiAvatar" style="border:3px solid rgba(255,255,255,.35);border-radius:24px;overflow:hidden">' + callAvatarHTML('ai', 170, '21px') + '</div>' +
+      '<div id="pcallPip" style="position:absolute;right:-12px;bottom:-12px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.6);background:rgba(255,255,255,.14)"><span id="pcallUserAvatar">' + callAvatarHTML('me', 62, '12px') + '</span></div></div>';
+    return '<div style="display:flex;align-items:flex-end;gap:18px">' +
+      '<div style="text-align:center"><div id="pcallAiAvatar" style="border:3px solid rgba(255,255,255,.35);border-radius:50%;overflow:hidden">' + callAvatarHTML('ai', 104, '50%') + '</div><div style="font-size:12px;opacity:.8;margin-top:6px">' + esc(agentName()) + '</div></div>' +
+      '<div style="text-align:center"><div id="pcallUserAvatar" style="border:3px solid rgba(255,255,255,.35);border-radius:50%;overflow:hidden">' + callAvatarHTML('me', 104, '50%') + '</div><div style="font-size:12px;opacity:.8;margin-top:6px">' + esc(userName()) + '</div></div></div>';
+  }
   // AI 主动来电（聊天里弹窗，可接可挂；挂了它可能再拨）
   window.pcallIncoming = function (kind, reason) {
     kind = kind === 'video' ? 'video' : 'voice';
@@ -369,7 +388,7 @@
     ov.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(10,16,24,.72);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box';
     ov.innerHTML = '<div style="width:100%;max-width:380px;background:linear-gradient(180deg,#24344a,#141e2c);color:#fff;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)">' +
       '<div style="font-size:13px;opacity:.75">' + (kind === 'video' ? '📹 视频来电' : '📞 语音来电') + '</div>' +
-      '<img alt="" src="' + codeAvatarSVG('moon', agentName() + c.aid) + '" style="width:104px;height:104px;border-radius:50%;object-fit:cover;margin:18px 0 10px;border:3px solid rgba(255,255,255,.4)">' +
+      '<div style="display:flex;justify-content:center;margin:18px 0 10px">' + callBothAvatarsHTML('voice') + '</div>' +
       '<div style="font-size:24px;font-weight:800">' + esc(agentName()) + '</div>' +
       '<div style="opacity:.85;margin:10px 0 4px;line-height:1.6">「' + esc(reason || '想听听你的声音，接一下嘛。') + '」</div>' +
       '<div style="display:flex;gap:18px;justify-content:center;margin-top:24px">' +
@@ -405,13 +424,9 @@
     var ov = document.createElement('div');
     ov.id = 'pcallOv';
     ov.style.cssText = 'position:fixed;inset:0;z-index:100001;background:linear-gradient(180deg,#1d2b3a,#101820);display:flex;flex-direction:column;align-items:center;color:#fff;padding:max(22px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));box-sizing:border-box';
-    var avatarSrc = codeAvatarSVG('moon', agentName() + c.aid);
     ov.innerHTML =
       '<div style="font-size:13px;opacity:.75">' + (kind === 'video' ? '📹 视频通话' : '📞 语音通话') + (opts.incoming ? ' · 它打来的' : '') + '</div>' +
-      '<div style="position:relative;margin-top:14px">' +
-      '<img alt="" src="' + avatarSrc + '" style="width:' + (kind === 'video' ? '170px' : '104px') + ';height:' + (kind === 'video' ? '200px' : '104px') + ';object-fit:cover;border-radius:' + (kind === 'video' ? '24px' : '50%') + ';border:3px solid rgba(255,255,255,.35)">' +
-      (kind === 'video' ? '<div id="pcallPip" style="position:absolute;right:-12px;bottom:-12px;width:62px;height:80px;border-radius:14px;background:linear-gradient(160deg,#a8bf7e,#f7f4e3);display:flex;align-items:center;justify-content:center;font-size:30px;border:2px solid rgba(255,255,255,.6)">🙂</div>' : '') +
-      '</div>' +
+      '<div style="margin-top:14px">' + callBothAvatarsHTML(kind) + '</div>' +
       '<div style="font-size:24px;font-weight:800;margin-top:14px">' + esc(agentName()) + '</div>' +
       '<div id="pcallState" style="opacity:.8;margin-top:4px">' + (opts.incoming ? '已接通 0:00' : '正在呼叫…') + '</div>' +
       '<div id="pcallLog" style="flex:1;width:100%;max-width:480px;overflow-y:auto;margin-top:14px;display:flex;flex-direction:column;gap:8px;padding:2px;box-sizing:border-box"></div>' +
@@ -490,7 +505,7 @@
   window.pcallToggle = function (what) {
     if (!_call) return;
     if (what === 'mute') { _call.muted = !_call.muted; var b = document.getElementById('pcallMute'); if (b) b.textContent = _call.muted ? '🔇 已静音' : '🎤 静音'; }
-    if (what === 'cam') { _call.camOff = !_call.camOff; var p = document.getElementById('pcallPip'); if (p) p.textContent = _call.camOff ? '🚫' : '🙂'; var b2 = document.getElementById('pcallCam'); if (b2) b2.textContent = _call.camOff ? '📹 已关' : '📹 摄像头'; }
+    if (what === 'cam') { _call.camOff = !_call.camOff; var p = document.getElementById('pcallPip'); if (p) p.innerHTML = _call.camOff ? '<span style="width:62px;height:62px;display:grid;place-items:center;font-size:26px">🚫</span>' : '<span id="pcallUserAvatar">' + callAvatarHTML('me', 62, '12px') + '</span>'; var b2 = document.getElementById('pcallCam'); if (b2) b2.textContent = _call.camOff ? '📹 已关' : '📹 摄像头'; }
     if (what === 'tts') {
       _call.tts = !_call.tts;
       var b3 = document.getElementById('pcallTts'); if (b3) b3.textContent = _call.tts ? '🔊 TTS 开' : '🔇 纯打字';
@@ -506,7 +521,7 @@
     callCleanup();
     var ov = document.getElementById('pcallOv'); if (ov) ov.remove();
     toast('📞 通话结束' + (dur ? ' · ' + dur + ' 秒' : '（未接通）'));
-    if ((document.getElementById('pvueSurpriseHost') || document.getElementById('paSurpriseB'))) window.prSurpriseLegacy();
+    if ((document.getElementById('pvueSurpriseHost'))) window.prSurpriseContent();
     // 挂太快它不死心，可能再拨过来（最多再拨2次）
     if (dur && dur < 45) scheduleRedial(call.kind, call.aid, call.rid, '刚聊几句你就挂了，我还没听够，再接一次嘛。');
     else _redialCount = 0;
@@ -718,7 +733,7 @@
     d.peekLog.push({ text: '🎭 后续：' + text, time: Date.now() });
     save(c.aid, c.rid, d);
     toast(text);
-    if ((document.getElementById('pvueSurpriseHost') || document.getElementById('paSurpriseB'))) window.prSurpriseLegacy();
+    if ((document.getElementById('pvueSurpriseHost'))) window.prSurpriseContent();
   }
 
   // ── 通用剧情弹窗 ─────────────────────────────────────────────────
@@ -784,8 +799,8 @@
   // ── 惊喜 App 页面 ────────────────────────────────────────────────
   var _tab = 'song', _avStyle = 'moon', _avTarget = 'ai', _songBusy = false, _avBusy = false, _songShown = 20; var SONG_CAP = 50, SONG_PAGE = 20;
   function inputStyle() { return 'width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box'; }
-  window.prSurpriseLegacy = function () {
-    var el = (document.getElementById('pvueSurpriseHost') || document.getElementById('paSurpriseB')); if (!el) return;
+  window.prSurpriseContent = function () {
+    var el = (document.getElementById('pvueSurpriseHost')); if (!el) return;
     var c = cur(), d = load(c.aid, c.rid), cfg = imgCfg();
     var fest = festivalForDate(new Date()), next = nextFestival(new Date());
     var tabs = [['song', '🎵 写歌'], ['avatar', '🎨 头像'], ['fest', '🎉 节日'], ['call', '📞 通话'], ['peek', '📔 偷看']];
@@ -814,7 +829,7 @@
         (d.songs.length > _songShown ? '<button class="pent-btn" style="width:100%;padding:12px;margin-top:14px" onclick="psongMore()">⬇️ 加载更早的歌（已显示 ' + Math.min(_songShown, d.songs.length) + ' / ' + d.songs.length + ' 首）</button>'
           : (d.songs.length > SONG_PAGE ? '<div style="text-align:center;font-size:12.5px;opacity:.65;margin-top:12px">已显示全部 ' + d.songs.length + ' 首</div>' : ''));
     } else if (_tab === 'avatar') {
-      h += '<b>🎨 画头像</b><div style="font-size:13px;opacity:.8;margin:6px 0 10px">写提示词，选给谁画，它带着人设和记忆去画：填了生图 API 就真生图（按你的渠道计费），没填用代码头像。画好的可下载、存相册、删除，也可自己导入图片。</div>' +
+      h += '<b>🎨 画头像</b><div style="font-size:13px;opacity:.8;margin:6px 0 10px">写提示词，选给谁画，它带着人设和记忆去画：填了生图 API 就真生图（按你的渠道计费），没填用代码头像。画好或导入后会自动设为全局头像，微信聊天、通话双方头像、朋友圈一起同步，不再是抽象图各用各的；收藏里也可点「设为头像」换回旧的。可下载、存相册、删除。</div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + Object.keys(AV_TARGETS).map(function (t) {
           return '<button class="pent-btn" style="flex:1;padding:10px 2px;' + (_avTarget === t ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="pavTarget(\'' + t + '\')">' + AV_TARGETS[t] + '</button>';
         }).join('') + '</div>' +
@@ -838,6 +853,7 @@
             return '<div style="text-align:center"><img alt="" src="' + esc(a.src) + '" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--border-color,#ddd)">' +
               '<div style="font-size:11px;opacity:.65;margin-top:4px">' + esc(AV_TARGETS[a.target] || '给它画') + (a.by === 'api' ? ' · 生图' : a.by === 'import' ? ' · 导入' : ' · 代码') + '</div>' +
               '<div style="display:flex;gap:4px;margin-top:5px">' +
+              '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px" onclick="pavApply(' + idx + ')">✅设为头像</button>' +
               '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px" onclick="pavDownload(' + idx + ')">⬇️下载</button>' +
               '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px" onclick="pavToAlbum(' + idx + ')">📷存相册</button>' +
               '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px;color:#ff3b30" onclick="pavDelete(' + idx + ')">🗑️删</button></div></div>';
@@ -878,10 +894,10 @@
     var chkKey = c.aid + '_' + c.rid + '_' + dateKey(new Date());
     if (window._psurpriseChecked !== chkKey) { window._psurpriseChecked = chkKey; setTimeout(function () { checkSurprises(false); }, 350); }
   };
-  window.psurpriseTab = function (t) { _tab = t; _songShown = SONG_PAGE; stopMelody(); window.prSurpriseLegacy(); };
-  window.psongMore = function () { _songShown += SONG_PAGE; window.prSurpriseLegacy(); };
-  window.pavStyle = function (s) { _avStyle = s; window.prSurpriseLegacy(); };
-  window.pavTarget = function (t) { if (AV_TARGETS[t]) _avTarget = t; window.prSurpriseLegacy(); };
+  window.psurpriseTab = function (t) { _tab = t; _songShown = SONG_PAGE; stopMelody(); window.prSurpriseContent(); };
+  window.psongMore = function () { _songShown += SONG_PAGE; window.prSurpriseContent(); };
+  window.pavStyle = function (s) { _avStyle = s; window.prSurpriseContent(); };
+  window.pavTarget = function (t) { if (AV_TARGETS[t]) _avTarget = t; window.prSurpriseContent(); };
   window.psongCount = function () {
     var el = document.getElementById('psongTheme'), c = document.getElementById('psongCount');
     if (!el) return;
@@ -917,7 +933,7 @@
     if (_songFull) toast('🎵 歌单满 ' + SONG_CAP + ' 首，最旧的一首被挤掉了');
     unlock('song_first');
     toast('🎵 新歌写好了：' + song.title);
-    window.prSurpriseLegacy();
+    window.prSurpriseContent();
   };
   window.psongPlay = function (idx) {
     if (_melodyTimer) { stopMelody(); toast('🎵 旋律停了'); return; }
@@ -941,7 +957,7 @@
     if (typeof confirm === 'function' && !confirm('删掉这首歌「' + d.songs[idx].title + '」？')) return;
     d.songs.splice(idx, 1); save(c.aid, c.rid, d);
     toast('🗑️ 歌已删除（还剩 ' + d.songs.length + '/' + SONG_CAP + ' 首）');
-    window.prSurpriseLegacy();
+    window.prSurpriseContent();
   };
   window.psongExport = function (idx) {
     var c = cur(), d = load(c.aid, c.rid), s = d.songs[idx];
@@ -995,8 +1011,31 @@
     d.avatars.push({ style: _avStyle, src: src, by: by, target: target, prompt: prompt, time: Date.now() });
     save(c.aid, c.rid, d);
     unlock('avatar_draw');
-    toast(by === 'api' ? '🎨 头像画好了（' + AV_TARGETS[target] + '）' : '🎨 代码头像画好了（' + AV_TARGETS[target] + '）');
-    window.prSurpriseLegacy();
+    pavApplyAvatar(src, target, c.aid); toast('🎨 头像画好了，已设为全局头像（' + AV_TARGETS[target] + '），聊天和通话一起同步');
+    window.prSurpriseContent();
+  };
+
+  // 生成/导入头像全局同步: 按对象写入同一头像来源, 聊天/通话/朋友圈/短信顶栏一起变
+  function pavApplyAvatar(src, target, aid) {
+    src = sanitizeImgSrc(src); if (!src) return false;
+    if (target === 'user') { if (typeof userProfile !== 'undefined') userProfile.avatar = src; }
+    else {
+      if (typeof bresProfile !== 'undefined') bresProfile.avatar = src;
+      var ag = (typeof agents !== 'undefined' ? agents : []).find(function (x) { return x.id === (aid || cur().aid); });
+      if (ag) ag.avatar = src;
+    }
+    try { if (typeof saveData === 'function') saveData(); } catch (e) {}
+    try { if (typeof updateAvatars === 'function') updateAvatars(); } catch (e) {}
+    try { if (typeof renderMessages === 'function') renderMessages(); } catch (e) {}
+    try { if (typeof renderMoments === 'function') renderMoments(); } catch (e) {}
+    var aiEl = document.getElementById('pcallAiAvatar'), meEl = document.getElementById('pcallUserAvatar');
+    if (aiEl) aiEl.innerHTML = callAvatarHTML('ai', aiEl.offsetWidth || 104, aiEl.offsetWidth > 120 ? '21px' : '50%');
+    if (meEl) meEl.innerHTML = callAvatarHTML('me', meEl.offsetWidth || 104, meEl.offsetWidth < 80 ? '12px' : '50%');
+    return true;
+  }
+  window.pavApply = function (idx) {
+    var c = cur(), d = load(c.aid, c.rid), a = d.avatars[idx];
+    if (a && pavApplyAvatar(a.src, a.target, c.aid)) toast('✅ 已设为全局头像，聊天和通话一起同步');
   };
   window.pavDelete = function (idx) {
     var c = cur(), d = load(c.aid, c.rid);
@@ -1004,7 +1043,7 @@
     if (typeof confirm === 'function' && !confirm('删掉这张头像？')) return;
     d.avatars.splice(idx, 1); save(c.aid, c.rid, d);
     toast('🗑️ 头像已删除');
-    window.prSurpriseLegacy();
+    window.prSurpriseContent();
   };
   function avatarToPngData(src) {
     return new Promise(function (res, rej) {
@@ -1062,8 +1101,8 @@
       var d = load(c.aid, c.rid);
       d.avatars.push({ style: 'import', src: data, by: 'import', target: target, prompt: '', time: Date.now() });
       save(c.aid, c.rid, d);
-      toast('🖼️ 已导入头像收藏');
-      window.prSurpriseLegacy();
+      pavApplyAvatar(data, target, c.aid); toast('🖼️ 已导入并设为全局头像，聊天和通话一起同步');
+      window.prSurpriseContent();
     };
     if (typeof _pimgToData === 'function') _pimgToData(f, 512).then(done).catch(function () { toast('🖼️ 导入失败，换一张试试'); });
     else {
@@ -1083,7 +1122,7 @@
     d.userBirthday = u; d.agentBirthday = a;
     save(c.aid, c.rid, d);
     toast('🎂 生日已保存，生日当天有惊喜');
-    window.prSurpriseLegacy();
+    window.prSurpriseContent();
     checkSurprises(false);
   };
 
@@ -1095,4 +1134,4 @@
     parseRemember: parseRemember, automemCfg: automemCfg, callSummary: callSummary, callSummaryContext: callSummaryContext, callRecord: callRecord, AUTOMEM_DAY_CAP: AUTOMEM_DAY_CAP };
 })();
 
-window.prSurprise=function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().surprise:true;if(on&&window.PVuePages&&window.PVuePages.mount('surprise'))return;}catch(e){}window.prSurpriseLegacy();};
+window.prSurprise=function(){pentVueMount('surprise');};

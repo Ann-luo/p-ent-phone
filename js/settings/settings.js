@@ -16,9 +16,9 @@ function toggleSettings() {
     var agent = getCurrentAgent();
     const prev = document.getElementById('bresAvatarPreview');
     if (bresProfile.avatar) {
-      prev.innerHTML = '<img src="' + bresProfile.avatar + '" style="width:100%;height:100%;object-fit:cover;" alt="">';
+      prev.innerHTML = (typeof pavatarHTML==='function'?pavatarHTML(bresProfile.avatar,agent.avatar||'🤖',64):'🤖');
     } else {
-      prev.innerHTML = agent.avatar || '🤖';
+      prev.innerHTML = (typeof pavatarHTML==='function'?pavatarHTML(agent.avatar,'🤖',64):'🤖');
     }
     // Sync moments toggle
     const toggle = document.getElementById('autoMomentsToggle');

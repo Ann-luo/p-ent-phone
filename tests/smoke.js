@@ -7,6 +7,13 @@ const vm = require('vm');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
+const SPLIT_MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/module-split-manifest.json'), 'utf8'));
+const _readFileSync = fs.readFileSync;
+fs.readFileSync = function (file, ...args) {
+  const rel = path.relative(ROOT, String(file)).split(path.sep).join('/');
+  if (SPLIT_MANIFEST[rel]) return SPLIT_MANIFEST[rel].parts.map((part) => _readFileSync(path.join(ROOT, part), 'utf8')).join('');
+  return _readFileSync(file, ...args);
+};
 let pass = 0, fail = 0;
 function ok(cond, name) {
   if (cond) { pass++; console.log('  ✓ ' + name); }
@@ -248,8 +255,8 @@ ok(dirty.songs.length === 0 && dirty.avatars.length === 0 && dirty.peekCount ===
 // 接线守卫
 ok(index.includes('js/core/play-batch2.js') && index.includes('id="paSurprise"'), 'index 加载第二批+惊喜App');
 ok(shell.includes("label:'惊喜'") && shell.includes('prSurprise'), '桌面注册惊喜App');
-const dialer = fs.readFileSync(path.join(ROOT, 'js/apps/dialer.js'), 'utf8');
-ok(dialer.includes('pcallStart') && dialer.includes('语音通话') && dialer.includes('视频通话'), '电话App通话入口');
+const dialer = fs.readFileSync(path.join(ROOT, 'vue-pilot/src/PagesApp.ts'), 'utf8');
+ok(dialer.includes("pcallStart?.('voice')") && dialer.includes("pcallStart?.('video')") && dialer.includes('语音通话') && dialer.includes('视频通话'), '电话App通话入口在Vue页');
 ok(settings.includes('惊喜 App') && settings.includes('偷看日记') && settings.includes('生图 API'), '帮助页同步第二批玩法');
 const state = fs.readFileSync(path.join(ROOT, 'js/core/state.js'), 'utf8');
 ok(state.includes('song_first') && state.includes('diary_peek') && state.includes('call_first'), '第二批成就注册');
@@ -266,7 +273,7 @@ ok(play2Src.includes('scheduleRedial') && play2Src.includes('_redialCount >= 2')
 ok(play2Src.includes('[CALL:voice]') && play2Src.includes('_pcallHooked'), '聊天标记触发AI主动来电');
 ok(play2Src.includes('pcallSend') && play2Src.includes('纯打字') && play2Src.includes('ttsConfiguredOn'), '通话打字互动+没TTS纯打字');
 ok(play2Src.includes('personaMemoryContext') && play2Src.includes('buildAvatarPrompt'), '头像/通话/写歌带人设记忆');
-ok(!play2Src.includes('pavApply') && !play2Src.includes('设为它的头像'), '去掉设为它的头像');
+ok(play2Src.includes('pavApply') && play2Src.includes('设为头像'), '生成头像可设为全局头像');
 ok(play2Src.includes('pavDownload') && play2Src.includes('pavToAlbum') && play2Src.includes('pavDelete') && play2Src.includes('pavImport'), '头像可下载/存相册/删除/导入');
 ok(p2.SONG_INPUT_MAX === 200 && play2Src.includes('输入太长了'), '写歌输入上限200字拦截');
 ok(p2.localSong('x'.repeat(500), '沈执', '安染', 's').theme.length === 200, '本地写歌素材截断200');
@@ -453,7 +460,8 @@ ok(settings.includes('2-4句沉浸细节') && settings.includes('每条记忆上
 sb5.agents = [{ id: 'a', name: '沈执' }]; sb5.rooms = { a: [{ id: 'r', name: '日常' }] };
 sb5.activeAgentId = 'a'; sb5.activeRoomId = 'r';
 const _memEl = { innerHTML: '', style: {} };
-sb5.document = { getElementById: id => id === 'paMemoryB' ? _memEl : null };
+sb5.document = { getElementById: id => (id === 'paMemoryB' || id === 'pvueMemoryHost') ? _memEl : null };
+sb5.pentVueMount = () => { sb5.prMemoryContent(); return true; };
 sb5.pmEsc = x => String(x == null ? '' : x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 sb5.PUI = { empty: (i,t,d) => '<div>' + t + d + '</div>', listRaw: h => '<div class="memrow">' + h + '</div>',
   setHTML: (el,h) => { el.innerHTML = h; } };
@@ -518,7 +526,7 @@ sb7.window = sb7; sb7.activeAgentId = 'a1'; sb7.activeRoomId = 'r1';
 sb7.messages = Array.from({ length: 500 }, (_, i) => ({ id: 'm' + i, role: i % 2 ? 'user' : 'ai',
   text: '消息' + i, time: 1700000000000 + i * 60000 }));
 sb7.msgReactions = {}; sb7.userProfile = { name: '安染' }; sb7.getAgentName = () => '沈执';
-sb7.updateMoodUI = () => {}; sb7.renderQuickReplies = () => {};
+sb7.updateMoodUI = () => {}; sb7.renderQuickReplies = () => {}; sb7.pentVueMount = () => true;
 vm.createContext(sb7);
 vm.runInContext(renderSrc, sb7);
 // 模拟上次翻历史停在最早窗口
@@ -579,7 +587,8 @@ const enhSrc2 = fs.readFileSync(path.join(ROOT, 'js/core/enhance.js'), 'utf8');
 const pb2Src = fs.readFileSync(path.join(ROOT, 'js/core/play-batch2.js'), 'utf8');
 ok(index.includes('js/core/tavern.js') && index.includes('id="paWorldbook"'), '世界书App脚本+容器已注册');
 ok(shellSrc.includes("id:'paWorldbook'") && shellSrc.includes("label:'世界书'"), '桌面有世界书图标');
-ok(shellSrc.includes("'paMemory','paWorldbook'") && storeSrc2.includes("'paMemory','paWorldbook'"), '世界书不可删除/商店不可卸载');
+const _pagesSrc=fs.readFileSync(path.join(ROOT,'vue-pilot/src/PagesApp.ts'),'utf8');
+ok(shellSrc.includes("'paMemory','paWorldbook'") && _pagesSrc.includes("'paMemory', 'paWorldbook'"), '世界书不可删除/商店不可卸载');
 ok(enhSrc2.includes("paWorldbook: '世界书（系统应用）'") && (enhSrc2.match(/paWorldbook/g) || []).length >= 2, 'AI不可锁也不可卸载世界书');
 ok(helpSrc.includes('世界书 / 🃏 酒馆角色卡') && helpSrc.includes('每话题最多存 50 首'), '帮助页同步世界书+歌上限');
 ok(pb2Src.includes('psongDelete') && pb2Src.includes('psongExportAll') && pb2Src.includes('psongMore') && pb2Src.includes('已存 '), '歌删除/导出/分页/上限提示齐全');
@@ -625,7 +634,8 @@ ok(T.promptBlock('a1', 'r2').includes('月亮湖在城北'), 'prompt注入命中
 // 回归：空书点「加条目」不能没反应（空草稿条目曾被 normBook 过滤掉）
 ok(T.normBook({ name: '空书', entries: [{ id: 'e_draft', keys: [], content: '', comment: '新条目', constant: false }] }).entries.length === 1, '空草稿条目（只有名字）不被清洗过滤');
 const _wbEl = { innerHTML: '' };
-sbT.document = { getElementById: id => id === 'paWorldbookB' ? _wbEl : null };
+sbT.document = { getElementById: id => (id === 'paWorldbookB' || id === 'pvueWorldbookHost') ? _wbEl : null };
+sbT.pentVueMount = page => { if(page==='worldbook') sbT.prWorldbookContent(); if(page==='cardshop') sbT.prCardShopContent(); return true; };
 sbT.showToast = () => {};
 _ls['pent_tavern_books'] = JSON.stringify([{ id: 'book_empty', name: '空书', entries: [] }]);
 sbT.ptavernAddEntry('book_empty');
@@ -704,15 +714,15 @@ console.log('[card-shop]');
 ok(index.includes('id="paCardShop"') && index.includes('id="paCardShopB"'), '角色卡商店容器已注册');
 ok(shellSrc.includes("id:'paCardShop'") && shellSrc.includes("label:'角色卡商店'") && shellSrc.includes("id==='paCardShop')prCardShop()"), '桌面图标+打开分发角色卡商店');
 ok(!shellSrc.includes("'paMemory','paWorldbook','paCardShop'") && !storeSrc2.includes('paCardShop') && !enhSrc2.includes('paCardShop'), '角色卡商店不在系统保护名单（可删/可锁/可卸载，应用商店按PAPPS列出）');
-ok(T.PRESET_CARDS.length === 3 && T.PRESET_BOOKS.length === 3, '预设3角色+3世界书');
+ok(T.PRESET_CARDS.length === 5 && T.PRESET_BOOKS.length === 4, '预设5角色+4世界书');
 ok(T.PRESET_CARDS.every(p => { const n = T.presetCardText(p).length; return n >= 500 && n <= 1000; }), '每张预设角色卡500-1000字：' + T.PRESET_CARDS.map(p => p.data.name + T.presetCardText(p).length).join('/'));
 ok(T.PRESET_BOOKS.every(p => { const n = T.presetBookText(p).length; return n >= 500 && n <= 1000; }), '每本预设世界书500-1000字：' + T.PRESET_BOOKS.map(p => p.book.name + T.presetBookText(p).length).join('/'));
-ok(T.PRESET_CARDS.map(p => p.tag).join('/') === '温柔姐姐/毒舌损友/清冷学长' && T.PRESET_BOOKS.map(p => p.book.name).join('/') === '现代都市/校园时光/奇幻王国', '预设阵容对版');
+ok(T.PRESET_CARDS.map(p => p.tag).join('/') === '温柔姐姐/毒舌损友/清冷学长/深夜电台/靠谱邻居' && T.PRESET_BOOKS.map(p => p.book.name).join('/') === '现代都市/校园时光/奇幻王国/海边小镇', '预设阵容对版');
 ok(!/Kit|沈执/.test(JSON.stringify(T.PRESET_CARDS) + JSON.stringify(T.PRESET_BOOKS)), '预设不塞私人角色');
 ok(helpSrc.includes('角色卡商店（一键导入）') && helpSrc.includes('新手小本本（基础+常见问题）') && helpSrc.includes('世界书不生效') && helpSrc.includes('Token 硬预算'), '帮助同步商店+新手小本本详细指南');
 // 商店渲染 + 一键导入（假 DOM/agents）
 const _shopEl = { innerHTML: '' };
-sbT.document = { getElementById: id => id === 'paCardShopB' ? _shopEl : (id === 'paWorldbookB' ? _wbEl : null) };
+sbT.document = { getElementById: id => (id === 'paCardShopB' || id === 'pvueCardShopHost') ? _shopEl : ((id === 'paWorldbookB' || id === 'pvueWorldbookHost') ? _wbEl : null) };
 sbT.agents = []; sbT.messages = [];
 let _opened = [];
 sbT.popenApp = id => _opened.push(id);
@@ -720,7 +730,7 @@ sbT.switchAgent = () => null; sbT.setTimeout = fn => { fn(); return 0; };
 sbT.saveAgents = () => {}; sbT.saveData = () => {}; sbT.renderMessages = () => {}; sbT.updateAgentSelector = () => {};
 sbT.createAgent = (name, avatar, persona) => { const a = { id: 'agent_' + sbT.agents.length, name, avatar, personaTemplate: persona }; sbT.agents.push(a); return a; };
 sbT.prCardShop();
-ok(_shopEl.innerHTML.includes('林晚晴') && _shopEl.innerHTML.includes('陆小满') && _shopEl.innerHTML.includes('顾清寒') && _shopEl.innerHTML.includes('现代都市') && _shopEl.innerHTML.includes('一键导入'), '商店渲染3角色+3世界书+一键导入');
+ok(_shopEl.innerHTML.includes('林晚晴') && _shopEl.innerHTML.includes('陆小满') && _shopEl.innerHTML.includes('顾清寒') && _shopEl.innerHTML.includes('现代都市') && _shopEl.innerHTML.includes('一键导入'), '商店渲染5角色+4世界书+一键导入');
 sbT.ptavernPresetCard('preset_sister');
 ok(sbT.agents.length === 1 && sbT.agents[0].name === '林晚晴' && sbT.agents[0].avatar === '🌷' && sbT.messages.length === 1, '一键导入角色建角色+头像+开场白');
 sbT.ptavernPresetCard('preset_sister');
@@ -735,7 +745,7 @@ ok(_shopEl.innerHTML.includes('已导入 · 去聊天') && _shopEl.innerHTML.inc
 
 // ── 27. v3.7.2 新手小本本桌面 App（可删/商店下载回来） ──
 console.log('[guide-app]');
-const guideSrc = fs.readFileSync(path.join(ROOT, 'js/apps/guide.js'), 'utf8');
+const guideSrc = fs.readFileSync(path.join(ROOT, 'vue-pilot/src/PagesApp.ts'), 'utf8');
 const loaderSrc = fs.readFileSync(path.join(ROOT, 'js/core/loader.js'), 'utf8');
 ok(index.includes('id="paGuide"') && index.includes('id="paGuideB"'), '新手小本本容器已注册');
 ok(shellSrc.includes("id:'paGuide'") && shellSrc.includes("label:'新手小本本'") && shellSrc.includes("id==='paGuide')prGuide()"), '桌面图标+打开分发新手小本本');
@@ -749,12 +759,12 @@ ok(shellSrc.includes("PAPPS[j].id==='paGuide'") && shellSrc.includes('ordered.sp
 // ── 28. v3.7.2 小本本跳转 + 删App统一商店 ──
 console.log('[guide-jump-store-delete]');
 ok(shellSrc.includes("document.querySelectorAll('.pent-app.show').forEach(function(p){if(p.id!==id)p.classList.remove('show')})"), '跨App跳转先隐藏旧App（小本本底部跳转不再被盖住）');
-ok(guideSrc.includes("popenApp(\\'paSettings\\')") && guideSrc.includes("popenApp(\\'paCardShop\\')"), '小本本底部两个跳转入口齐全');
+ok(guideSrc.includes("popenApp?.('paSettings')") && guideSrc.includes("popenApp?.('paCardShop')"), '小本本底部两个跳转入口齐全');
 ok(!guideSrc.includes('长按图标删除') && guideSrc.includes('统一去「商店」卸载'), '小本本文案统一商店删、无长按删除说法');
 ok(!helpSrc.includes('图标长按可编辑/删除') && helpSrc.includes('删 App 统一去「商店」卸载'), '帮助文案统一商店删、无长按删除说法');
 const _fm = shellSrc.slice(shellSrc.indexOf('function pfolderMenu'), shellSrc.indexOf('function pfolderOpen'));
 ok(!_fm.includes('premoveConfirm') && !_fm.includes('删除 App'), '长按菜单不加删除App（只文件夹）');
-ok(storeSrc2.includes('premoveConfirm(a.id,a.label)'), '应用商店仍是卸载入口');
+ok(guideSrc.includes('premoveConfirm?.(id, label)'), '应用商店仍是卸载入口');
 
 
 // ── 29. v3.7.3 解锁空白 + 镜像输入框本地模拟 ──
@@ -1008,32 +1018,28 @@ function fakeIDB() {
   ok(_loaderSrc.includes("paMemo: [['js/apps/memo.js', 'prMemo'], ['js/vue/pages-vue.js', 'PVueMemoMount']]"), '备忘录懒加载Vue bundle（首屏不解析）');
   ok(!index.includes('pages-vue.js'), 'index首屏不引Vue bundle');
   const _memoSrc = fs.readFileSync(path.join(ROOT, 'js/apps/memo.js'), 'utf8');
-  ok(_memoSrc.includes('function prMemoLegacy()') && _memoSrc.includes('function prMemo()'), '旧页保留+分发器');
+  ok(!_memoSrc.includes('Legacy') && _memoSrc.includes("pentVueMount('memo')"), '备忘旧页已删只挂Vue');
   const _adapterSrc = fs.readFileSync(path.join(ROOT, 'vue-pilot/src/adapter.ts'), 'utf8');
   ok(!/localStorage\.|indexedDB\./.test(_adapterSrc) && _adapterSrc.includes('PStore'), '适配层只走PStore不直连存储');
   ok(fs.existsSync(path.join(ROOT, 'docs/vue-migration-contracts.md')) && fs.existsSync(path.join(ROOT, 'vue-pilot/src/contracts.ts')), '10.1契约文档+类型');
   const _setSrc10 = fs.readFileSync(path.join(ROOT, 'js/apps/settings.js'), 'utf8');
-  ok(_setSrc10.includes('pvuePilotToggle') && _setSrc10.includes('pvuePageToggle') && _setSrc10.includes('Vue 渐进迁移'), '设置开关+帮助同步');
+  ok(!_setSrc10.includes('pvuePilotToggle') && !_setSrc10.includes('pvuePageToggle') && _setSrc10.includes('安全模式'), '设置无旧开关+安全模式帮助');
   // 开关/分发逻辑（假数据）
   const _sb10 = { console, localStorage: (() => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, key: i => Object.keys(m)[i] ?? null, get length() { return Object.keys(m).length; } }; })() };
   _sb10.window = _sb10; _sb10.document = { addEventListener() {}, readyState: 'complete', getElementById: () => null, head: { appendChild() {} }, createElement: () => ({}) };
   vm.createContext(_sb10); loadStore(_sb10);
   vm.runInContext(_loaderSrc, _sb10);
-  ok(_sb10.pvuePilotCfg().memo === true, '试点开关默认开');
-  _sb10.pvuePilotSet({ memo: false });
-  ok(_sb10.pvuePilotCfg().memo === false, '试点开关可关');
-  let _legacyHit = 0, _vueHit = 0;
-  _sb10.PUI = { setHTML() { _legacyHit++; } };
+  ok(typeof _sb10.pvuePilotCfg === 'undefined' && typeof _sb10.pvuePilotSet === 'undefined', '旧开关接口已删');
+  let _vueHit = 0, _rescueHit = 0;
+  _sb10.pentOpenRescue = () => { _rescueHit++; };
+  _sb10.pnotify = () => {};
   vm.runInContext(_memoSrc, _sb10);
-  _sb10.PVueMemo = { mount() { _vueHit++; return true; } };
+  _sb10.PVuePages = { mount() { _vueHit++; return true; } };
   _sb10.prMemo();
-  ok(_vueHit === 0 && _legacyHit === 1, '关开关走旧页');
-  _sb10.pvuePilotSet({ memo: true });
+  ok(_vueHit === 1, '备忘强制挂Vue新版');
+  _sb10.PVuePages = { mount() { return false; } };
   _sb10.prMemo();
-  ok(_vueHit === 1, '开开关走Vue试点页');
-  _sb10.PVueMemo = { mount() { return false; } };
-  _sb10.prMemo();
-  ok(_legacyHit === 2, 'Vue挂载失败自动回旧页');
+  ok(_rescueHit === 1, 'Vue挂载失败进救急不回旧页');
 
   // ── 角色搜索修复 + 第10.5/10.6步 ──
   console.log('[search+step106]');
@@ -1046,13 +1052,10 @@ function fakeIDB() {
     ok(_loaderSrc.includes("paCalc: [['js/apps/calc.js', 'prCalc'], ['js/vue/pages-vue.js'") &&
        _loaderSrc.includes("paDialer: [['js/apps/dialer.js', 'prDialer'], ['js/vue/pages-vue.js'") &&
        _loaderSrc.includes("paGuide: [['js/apps/guide.js', 'prGuide'], ['js/vue/pages-vue.js'"), '10.6三页懒加载Vue bundle');
-    for (const [file, legacy] of [['js/apps/calc.js','prCalcLegacy'],['js/apps/dialer.js','prDialerLegacy'],['js/apps/guide.js','prGuideLegacy']]) {
+    for (const file of ['js/apps/calc.js','js/apps/dialer.js','js/apps/guide.js']) {
       const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
-      ok(src.includes('function ' + legacy) && src.includes('PVuePages'), file + ' 旧页保留+分发器');
+      ok(!src.includes('Legacy') && src.includes('pentVueMount'), file + ' 旧页已删只挂Vue');
     }
-    ok(_sb10.pvuePilotCfg().calc === true && _sb10.pvuePilotCfg().dialer === true && _sb10.pvuePilotCfg().guide === true, '10.6三页开关默认开');
-    _sb10.pvuePageToggle('calc', false);
-    ok(_sb10.pvuePilotCfg().calc === false && _sb10.pvuePilotCfg().memo === true, '每页开关独立');
     // 搜索实测：内存只有AI助手，持久化有新增配角 -> 必须搜到
     const sbS = { console, PAPPS: [{ id: 'phone', label: '聊天', icon: '💬' }],
       agents: [{ id: 'bres', name: 'AI助手', avatar: '🤖' }],
@@ -1085,8 +1088,7 @@ function fakeIDB() {
     const _css=fs.readFileSync(path.join(ROOT,'css/style.css'),'utf8');
     ok(_css.includes('.pent-app.show,#app.pent-show{animation:none}'),'App进场无淡入闪色块');
     ok(_loaderSrc.includes("paWeather: [['js/apps/weather.js', 'prWeather'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paMaps: [['js/apps/maps.js', 'prMaps'], ['js/vue/pages-vue.js'"),'天气地图懒加载Vue');
-    for(const [f,l] of [['js/apps/weather.js','prWeatherLegacy'],['js/apps/maps.js','prMapsLegacy']]){const s=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s.includes('function '+l)&&s.includes('PVuePages'),f+'旧页保留+分发器');}
-    ok(_sb10.pvuePilotCfg().weather===true&&_sb10.pvuePilotCfg().maps===true,'天气地图开关默认开');
+    for(const f of ['js/apps/weather.js','js/apps/maps.js']){const s=fs.readFileSync(path.join(ROOT,f),'utf8');ok(!s.includes('Legacy')&&s.includes('pentVueMount'),f+'旧页已删只挂Vue');}
     const _hard=fs.readFileSync(path.join(ROOT,'js/core/hardening.js'),'utf8');
     ok(_hard.includes('reverse:')&&_hard.includes('prevIsLocked'),'10.7五锁状态含AI小手机锁');
     const _rev=fs.readFileSync(path.join(ROOT,'js/apps/reverse.js'),'utf8');
@@ -1096,12 +1098,11 @@ function fakeIDB() {
 
     // v3.7.15 10.6第三批+锁屏恢复+救急页+10.8准备
     ok(_loaderSrc.includes("paClock: [['js/apps/clock.js', 'prClock'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paCalendar: [['js/apps/calendar.js', 'prCal'], ['js/vue/pages-vue.js'"),'时钟日历懒加载Vue');
-    for(const [f,l] of [['js/apps/clock.js','prClockLegacy'],['js/apps/calendar.js','prCalLegacy']]){const s2=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s2.includes('function '+l)&&s2.includes('PVuePages'),f+'旧页保留+分发器');}
-    ok(_sb10.pvuePilotCfg().clock===true&&_sb10.pvuePilotCfg().calendar===true,'时钟日历开关默认开');
+    for(const f of ['js/apps/clock.js','js/apps/calendar.js']){const s2=fs.readFileSync(path.join(ROOT,f),'utf8');ok(!s2.includes('Legacy')&&s2.includes('pentVueMount'),f+'旧页已删只挂Vue');}
     const _vueSrc=['MemoApp.ts','PagesApp.ts','components.ts'].map(f=>fs.readFileSync(path.join(ROOT,'vue-pilot/src',f),'utf8')).join('');
     ok(!_vueSrc.includes('legacyBackButton')&&!_vueSrc.includes('切回旧版'),'Vue页面底部返回旧版入口下架');
     const _setSrc=fs.readFileSync(path.join(ROOT,'js/apps/settings.js'),'utf8');
-    ok(_setSrc.includes('只在这里用开关双向切新旧版')&&_setSrc.includes('pentOpenRescue()'),'设置开关双向切+救急入口');
+    ok(!_setSrc.includes('开关双向切')&&_setSrc.includes('pentOpenRescue()')&&_setSrc.includes('安全模式'),'设置无旧开关+救急安全模式');
     const _shellSrc=fs.readFileSync(path.join(ROOT,'js/desktop/shell.js'),'utf8');
     ok(_shellSrc.includes('_pBeforeLockPage')&&_shellSrc.includes('_pcapturePhonePage')&&_shellSrc.includes('_pRestorePhonePage'),'桌面锁捕获并恢复聊天子页');
     ok(_shellSrc.includes("pentOpenRescue()"),'桌面锁屏救急入口');
@@ -1121,46 +1122,43 @@ function fakeIDB() {
       const sbR={console,setTimeout,clearTimeout,Promise,Date,JSON,Math,Object,Array,String,Number,RegExp,Blob:undefined,URL:{},
         navigator:{userAgent:'test'},location:{},
         document:{getElementById:id=>els[id]||(els[id]=mk()),createElement:()=>mk(),body:{appendChild(){}}},
-        localStorage:{get length(){return Object.keys(store).length},key:i=>Object.keys(store)[i]??null,getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)}}};
+        localStorage:{get length(){return Object.keys(store).length},key:i=>Object.keys(store)[i]??null,getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}}};
       sbR.window=sbR; sbR.PentNative={saveTextFile:(t,name,mime,txt)=>{saved={name,txt};return true}};
       vm.createContext(sbR); vm.runInContext(script,sbR);
       els.pentRescueBtnExport.onclick.call(els.pentRescueBtnExport);
       await new Promise(r=>setTimeout(r,50));
       ok(saved&&!saved.txt.includes('SECRET_VEC')&&!saved.txt.includes('SECRET_API')&&!saved.txt.includes('pin123'),'救急导出不带Key/密码');
       ok(saved&&JSON.parse(saved.txt).checksum&&JSON.parse(saved.txt).v===3,'救急备份v3+校验和兼容导入');
-      els.pentRescueBtnLegacy.onclick.call(els.pentRescueBtnLegacy);
-      const cfg=JSON.parse(store.pent_vue_pilot_cfg);
-      ok(Object.values(cfg).every(v=>v===false)&&Object.keys(cfg).length===29,'救急切旧版二十九开关全关');
+      store.pent_vue_pilot_cfg=JSON.stringify({memo:false});
+      els.pentRescueBtnSafe.onclick.call(els.pentRescueBtnSafe);
+      ok(store.pent_safe_mode==='1'&&!('pent_vue_pilot_cfg' in store),'救急安全模式开启且旧配置清除');
     }
     // v3.7.16 10.6第四+五批 设置/商店/记忆/世界书
     ok(_loaderSrc.includes("paStore: [['js/apps/store.js', 'prStore'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paSettings: [['js/apps/settings.js', 'prSettings']"),'设置商店懒加载Vue');
     ok(_loaderSrc.includes("paMemory: [['js/vue/pages-vue.js'")&&_loaderSrc.includes("paWorldbook: [['js/vue/pages-vue.js'"),'记忆世界书懒加载Vue');
-    for(const [f,l] of [['js/apps/settings.js','prSettingsLegacy'],['js/apps/store.js','prStoreLegacy'],['js/memory.js','prMemoryLegacy'],['js/core/tavern.js','prWorldbookLegacy']]){const s3=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s3.includes(l)&&s3.includes('PVuePages'),f+'旧页保留+分发器');}
-    ok(_sb10.pvuePilotCfg().settings===true&&_sb10.pvuePilotCfg().store===true&&_sb10.pvuePilotCfg().memory===true&&_sb10.pvuePilotCfg().worldbook===true,'四页开关默认开');
-    ok(_setSrc.includes('记忆宫殿 Vue 页')&&_setSrc.includes('世界书 Vue 页'),'设置十二开关双向切');
+    for(const [f,l] of [['js/apps/settings.js','prSettingsContent'],['js/apps/store.js','pentVueMount'],['js/memory.js','prMemoryContent'],['js/core/tavern.js','prWorldbookContent']]){const s3=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s3.includes(l)&&!s3.includes('Legacy'),f+'宿主内容+无旧页');}
+    ok(!_setSrc.includes('记忆宫殿 Vue 页'),'设置无逐页开关');
     // v3.7.17 10.6第六批 桌面/锁屏/相册/文件/音乐/通知/小游戏
     ok(_loaderSrc.includes("paPhotos: [['js/apps/media.js', 'prPhotos'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paFiles: [['js/apps/media.js', 'prFiles'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paMusic: [['js/apps/music.js', 'prMusic'], ['js/vue/pages-vue.js'"),'相册文件音乐懒加载Vue');
     ok(_loaderSrc.includes("paNotify: [['js/vue/pages-vue.js'")&&_loaderSrc.includes("paGames: [['js/vue/pages-vue.js'"),'通知小游戏懒加载Vue');
-    for(const [f,l] of [['js/apps/media.js','prPhotosLegacy'],['js/apps/media.js','prFilesLegacy'],['js/apps/music.js','prMusicLegacy'],['js/notifications.js','prNotifyLegacy'],['js/desktop/shell.js','prGamesLegacy']]){const s4=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s4.includes(l)&&s4.includes('PVuePages'),f+' '+l+'旧页保留+分发器');}
-    ok(_sb10.pvuePilotCfg().desktop===true&&_sb10.pvuePilotCfg().lockscreen===true&&_sb10.pvuePilotCfg().photos===true&&_sb10.pvuePilotCfg().files===true&&_sb10.pvuePilotCfg().music===true&&_sb10.pvuePilotCfg().notify===true&&_sb10.pvuePilotCfg().games===true,'七页开关默认开');
-    ok(Object.keys(_sb10.pvuePilotCfg()).length===29,'二十九开关齐全');
-    ok(_setSrc.includes('桌面 Vue 页')&&_setSrc.includes('锁屏 Vue 页')&&_setSrc.includes('小游戏 Vue 页')&&_setSrc.includes('pvueShellToggle'),'设置桌面锁屏开关双向切');
-    ok(_shellSrc.includes('pvueShellApply')&&_shellSrc.includes('pvueDesktopLegacyRestore')&&_shellSrc.includes('pvueLockLegacyRestore')&&_shellSrc.includes('pdtBindPageDots'),'桌面锁屏Vue应用+旧版恢复+分页点重绑');
+    for(const [f,l] of [['js/apps/media.js','prPhotosContent'],['js/apps/media.js','prFilesContent'],['js/apps/music.js','prMusicContent'],['js/notifications.js','prNotifyContent'],['js/desktop/shell.js','prGamesContent']]){const s4=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s4.includes(l)&&!s4.includes('Legacy'),f+' '+l+'宿主内容');}
+    ok(typeof _sb10.pvuePilotCfg==='undefined','二十九开关已删');
+    ok(!_setSrc.includes('pvueShellToggle'),'设置无桌面锁屏旧开关');
+    ok(_shellSrc.includes('pvueShellApply')&&!_shellSrc.includes('LegacyRestore')&&_shellSrc.includes('pdtBindPageDots'),'桌面锁屏强制Vue+分页点重绑');
     ok(_shellSrc.includes('_pBeforeLockPage')&&_shellSrc.includes('pentOpenRescue()'),'锁屏恢复原页面+救急入口保留');
     // v3.7.18 10.6第七批 剩余非聊天页（聊天最后）
     for(const app of ['paMessages','paForum','paCheck','paReverse','paCottage','paPet','paSurprise','paGroup','paCardShop']) ok(_loaderSrc.includes(app+': [')&&_loaderSrc.includes('js/vue/pages-vue.js'),app+'懒加载Vue');
-    for(const [f,l,host] of [['js/desktop/shell.js','prMessagesLegacy','pvueMessagesHost'],['js/apps/forum.js','prForumLegacy','pvueForumHost'],['js/apps/check.js','prCheckLegacy','pvueCheckHost'],['js/apps/reverse.js','prReverseLegacy','pvueReverseHost'],['js/apps/cottage.js','prCottageLegacy','pvueCottageHost'],['js/core/play-batch1.js','prPetLegacy','pvuePetHost'],['js/core/play-batch2.js','prSurpriseLegacy','pvueSurpriseHost'],['js/core/groupchat.js','prGroupLegacy','pvueGroupHost'],['js/core/tavern.js','prCardShopLegacy','pvueCardShopHost']]){const s5=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s5.includes(l)&&s5.includes(host)&&s5.includes('PVuePages'),f+' '+l+'宿主+分发器');}
-    ok(_sb10.pvuePilotCfg().messages===true&&_sb10.pvuePilotCfg().forum===true&&_sb10.pvuePilotCfg().check===true&&_sb10.pvuePilotCfg().reverse===true&&_sb10.pvuePilotCfg().cottage===true&&_sb10.pvuePilotCfg().pet===true&&_sb10.pvuePilotCfg().surprise===true&&_sb10.pvuePilotCfg().group===true&&_sb10.pvuePilotCfg().cardshop===true,'九页开关默认开');
-    ok(_setSrc.includes('短信 Vue 页')&&_setSrc.includes('论坛 Vue 页')&&_setSrc.includes('查手机 Vue 页')&&_setSrc.includes('AI小手机 Vue 页')&&_setSrc.includes('小屋 Vue 页')&&_setSrc.includes('宠物 Vue 页')&&_setSrc.includes('惊喜 Vue 页')&&_setSrc.includes('群聊 Vue 页')&&_setSrc.includes('角色卡商店 Vue 页'),'设置二十九开关双向切');
-    ok(_shellSrc.includes('onclick="prMessagesLegacy()"')&&!_shellSrc.includes('onclick="prMessages()"'),'短信内部返回走Legacy不卸载Vue');
+    for(const [f,l,host] of [['js/desktop/shell.js','prMessagesContent','pvueMessagesHost'],['js/apps/forum.js','prForumContent','pvueForumHost'],['js/apps/check.js','prCheckContent','pvueCheckHost'],['js/apps/reverse.js','prReverseContent','pvueReverseHost'],['js/apps/cottage.js','prCottageContent','pvueCottageHost'],['js/core/play-batch1.js','prPetContent','pvuePetHost'],['js/core/play-batch2.js','prSurpriseContent','pvueSurpriseHost'],['js/core/groupchat.js','prGroupContent','pvueGroupHost'],['js/core/tavern.js','prCardShopContent','pvueCardShopHost']]){const s5=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s5.includes(l)&&s5.includes(host)&&!s5.includes('Legacy'),f+' '+l+'宿主内容');}
+    ok(!_setSrc.includes('短信 Vue 页'),'设置无二十九开关');
+    ok(_shellSrc.includes('onclick="prMessagesContent()"'),'短信内部返回走宿主内容不卸载Vue');
     const _forumSrc=fs.readFileSync(path.join(ROOT,'js/apps/forum.js'),'utf8');
-    ok(_forumSrc.includes('onclick = prForumLegacy')&&!_forumSrc.includes('onclick = prForum;'),'论坛内部返回走Legacy不卸载Vue');
+    ok(_forumSrc.includes('onclick = prForumContent'),'论坛内部返回走宿主内容');
     const _checkSrc=fs.readFileSync(path.join(ROOT,'js/apps/check.js'),'utf8');
-    ok((_checkSrc.match(/async function prCheckLegacy/g)||[]).length===2&&_checkSrc.includes('onclick=prCheckLegacy()'),'查手机双定义覆盖保留+统计返回Legacy');
+    ok((_checkSrc.match(/async function prCheckContent/g)||[]).length===2&&_checkSrc.includes('onclick=prCheckContent()'),'查手机双定义覆盖保留+统计返回宿主');
     const _surpriseSrc=fs.readFileSync(path.join(ROOT,'js/core/play-batch2.js'),'utf8');
-    ok(!_surpriseSrc.includes('window.prSurprise();'),'惊喜后台刷新走Legacy不误挂载隐藏页');
-    ok(_setSrc.includes('聊天 Vue 页')&&_loaderSrc.includes('chat:!c||c.chat!==false'),'聊天已迁开关默认开');
-    ok(_loaderSrc.includes('itemNeeded')&&_loaderSrc.includes('Vue bundle 坏了不挡旧页'),'bundle故障/切旧版不挡旧页');
+    ok(!_surpriseSrc.includes('window.prSurprise();'),'惊喜后台刷新走宿主不误挂载隐藏页');
+    ok(!_setSrc.includes('聊天 Vue 页')&&!_loaderSrc.includes('pvuePilotCfg'),'聊天已迁且无旧开关');
+    ok(_loaderSrc.includes('pentVueMount')&&_loaderSrc.includes('旧版已下线'),'bundle故障进救急不回旧页');
     // v3.7.19 救急模式同步单HTML版
     ok(_loaderSrc.includes('__pentInlineModules'),'单HTML懒加载内嵌注册表');
     ok(fs.existsSync(path.join(ROOT,'tools/build-single-html.mjs'))&&fs.existsSync(path.join(ROOT,'tests/single-html.mjs')),'单HTML构建+故障模拟测试齐全');
@@ -1171,11 +1169,10 @@ function fakeIDB() {
     ok(_idxSrc.includes("location.href='assets/rescue.html'"),'APK/多文件版独立救急页回退保留');
     // v3.7.21 10.6第八批 聊天页迁Vue（二十九页全迁）
     const _renderSrc=fs.readFileSync(path.join(ROOT,'js/chat/render.js'),'utf8');
-    ok(_renderSrc.includes('function prChatVueEnsure()')&&_renderSrc.includes("window.PVuePages.mount('chat')"),'聊天分发器挂Vue宿主失败走旧页');
-    ok(_shellSrc.includes("if(c.chat&&window.PVuePages)window.PVuePages.mount('chat')"),'启动预载挂聊天宿主不闪现');
-    ok(_loaderSrc.includes("page==='chat'?'聊天'")&&_setSrc.includes("pvueShellToggle(\\'chat\\',this.checked)"),'设置聊天开关双向切');
+    ok(_renderSrc.includes('function prChatVueEnsure()')&&_renderSrc.includes("pentVueMount('chat')"),'聊天分发器挂Vue宿主失败进救急');
+    ok(_shellSrc.includes("pentVueMount('chat')"),'启动预载挂聊天宿主不闪现');
     const _rescueSrc2=fs.readFileSync(path.join(ROOT,'assets/rescue.html'),'utf8');
-    ok(_rescueSrc2.includes('cardshop:false,chat:false'),'救急切旧版含聊天二十九开关');
+    ok(_rescueSrc2.includes('pentRescueBtnSafe')&&!_rescueSrc2.includes('pentRescueBtnLegacy'),'救急安全模式无旧版按钮');
     ok(_idxSrc.includes('id="pageChat"')&&_idxSrc.includes('id="messages"')&&_idxSrc.includes('id="msgInput"'),'聊天骨架保留宿主收养不重建');
     // v3.7.20 帮助页返回/锁屏恢复原位置 + 备份救急显眼入口
     ok(_setSrc.includes('id="pRescueBanner"')&&_setSrc.indexOf('pRescueBanner')<_setSrc.indexOf('帮助与使用说明'),'设置最上方备份救急大横幅');
@@ -1191,7 +1188,8 @@ function fakeIDB() {
       const sbH={console,setTimeout,clearTimeout,requestAnimationFrame:fn=>fn(),
         document:{getElementById:id=>id==='paSettingsB'?body:null,querySelector:sel=>sel==='#paSettings .pa-title'?title:null,querySelectorAll:()=>[]},
         PUI:{sectionTitle:t=>'<h2>'+t+'</h2>',setHTML:(el,html)=>{el.innerHTML=html;return el},button:(t)=>'<button>'+t+'</button>'},
-        PVuePages:{mount(page){if(page!=='settings')return false;body.innerHTML='<button id="pRescueBanner">备份救急</button>设置首页';return true}}};
+        PVuePages:{mount(page){if(page!=='settings')return false;body.innerHTML='<button id="pRescueBanner">备份救急</button>设置首页';return true}},
+        pentVueMount(page){if(page!=='settings')return false;body.innerHTML='<button id="pRescueBanner">备份救急</button>设置首页';return true}};
       sbH.window=sbH; vm.createContext(sbH);
       vm.runInContext(_setSrc,sbH);
       sbH.prHelp();
@@ -1202,6 +1200,192 @@ function fakeIDB() {
       ok(sbH.pSettingsHelpActive()&&body.innerHTML.includes('帮助与使用说明')&&body.scrollTop===1234&&details[1].open===true,'假DOM锁屏解锁停留在帮助原位置');
       ok(sbH.pSettingsBackFromHelp()===true&&!sbH.pSettingsHelpActive()&&body.innerHTML.includes('设置首页')&&body.scrollTop===321&&title.textContent==='设置','假DOM帮助退出回设置并恢复设置滚动');
     }
-  console.log('\nSMOKE ' + pass + '/' + (pass + fail) + (fail ? ' FAILED' : ' OK'));
+    // v3.7.24 UI 布局重置第一批（桌面+聊天精修，全页骨架）
+    const _cssSrc=fs.readFileSync(path.join(ROOT,'css/style.css'),'utf8');
+    const _uiCss=_cssSrc.slice(_cssSrc.indexOf('v3.7.24 UI 布局重置'));
+    ok(_uiCss.length>20000&&_uiCss.includes('.page::before')&&_uiCss.includes('.pent-app::before'),'UI全页骨架装饰层齐全');
+    for(const t of ['moonlight','matcha','pixel','mist','cherry']) ok(_uiCss.includes('data-ptheme="'+t+'"'),'UI五主题装饰 '+t);
+    ok(_uiCss.includes('#pdtwtime')&&_uiCss.includes('.pdock')&&_uiCss.includes('.papp-img'),'UI桌面大时钟/Dock/图标重排');
+    ok(_uiCss.includes('.chat-header')&&_uiCss.includes('.msg-row .bubble')&&_uiCss.includes('.chat-input-area')&&_uiCss.includes('.tab-bar'),'UI聊天顶栏/气泡/输入/底栏重排');
+    ok(_uiCss.includes('pointer-events:none'),'UI装饰层不挡点击');
+    ok(!/\.room-btn[^}]*display:none/.test(_uiCss)&&!/\.search-btn[^}]*display:none/.test(_uiCss),'UI窄屏不隐藏房间/搜索入口');
+    ok(_uiCss.includes('prefers-reduced-motion')&&_uiCss.includes('html.pent-safe-mode'),'UI减少动态/安全模式降级');
+    ok(_setSrc.includes('v4.5.1'),'UI帮助与设置版本同步');
+    ok(_cssSrc.includes('v4.3.2 五主题文字对比度适配')&&_cssSrc.includes('--ink-soft:#47657f')&&_cssSrc.includes('.pn-text,.pn-time{color:var(--ink-soft)!important}'),'五主题对比度适配层');
+    const _mapSrc=fs.readFileSync(path.join(ROOT,'js/apps/maps.js'),'utf8');
+    const _manSrc=fs.readFileSync(path.join(ROOT,'android-shell/AndroidManifest.xml'),'utf8');
+    const _mainSrc=fs.readFileSync(path.join(ROOT,'android-shell/src/com/annluo/pentphone/MainActivity.java'),'utf8');
+    const _idxCspSrc=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+    ok(_mapSrc.includes('https://www.openstreetmap.org/export/embed.html')&&_mapSrc.includes('https://nominatim.openstreetmap.org/search'),'地图图源OSM embed iframe+Nominatim搜索全HTTPS');
+    ok(_manSrc.includes('android.permission.INTERNET'),'地图网络权限INTERNET保留');
+    ok(_mainSrc.includes('setJavaScriptEnabled(true)')&&_mainSrc.includes('MIXED_CONTENT_COMPATIBILITY_MODE'),'WebView JS开+混合内容兼容(地图iframe可加载)');
+    ok(!/http-equiv=["']Content-Security-Policy/i.test(_idxCspSrc),'无CSP meta拦截地图iframe/fetch');
+    ok(_cssSrc.includes('v4.3.1 App顶栏紧凑修复')&&_cssSrc.includes('.pent-app .pa-head>.ptheme-art{position:absolute'),'App顶栏插画绝对定位不撑高');
+    ok(_cssSrc.includes('v4.1 四页桌面')&&_idxSrc.includes('js/core/theme-art.js'),'四页桌面与主题美术层');
+    ok(_cssSrc.includes('v4.0.1 共享歌单顶栏图标对齐')&&_idxSrc.includes('playlist-title-icon'),'共享歌单顶栏图标居中对齐');
+    ok(fs.readFileSync(path.join(ROOT,'js/desktop/cherry.js'),'utf8').includes('pent_cherry_memory_image')&&_setSrc.includes('恢复当前主题默认插画'),'桌面记忆图片相册选择与恢复默认');
+    ok(Object.keys(SPLIT_MANIFEST).length===8&&Object.values(SPLIT_MANIFEST).every(m=>m.parts.every(part=>fs.existsSync(path.join(ROOT,part)))),'v4.5.0大文件拆分清单8组模块齐全');
+    ok(_cssSrc.includes('v4.0.2 全局视觉精修')&&_idxSrc.includes('js/core/icon-polish.js'),'全局精修与功能图标统一');
+    ok(_cssSrc.includes('v4.3.0 一屏适配')&&_cssSrc.includes('grid-template-rows:minmax(0,180fr)'),'桌面一屏弹性网格今日条不被挡');
+    for(const t of ['moonlight','matcha','pixel','mist']) ok(fs.existsSync(path.join(ROOT,'assets/'+t+'-art.webp'))&&_cssSrc.includes(t+'-art.webp'),'原创插画素材 '+t);
+    ok(_cssSrc.includes('v4.0.0 樱桃汽水')&&_idxSrc.includes('js/desktop/cherry.js'),'樱桃概念图桌面聊天重做');
+    // v3.7.25 方案C第0批设计系统地基
+    const _dsCss=_cssSrc.slice(_cssSrc.indexOf('v3.7.25 方案C'));
+    ok(_dsCss.length>4000&&_dsCss.includes('--ds-font-display')&&_dsCss.includes('--ds-motion'),'设计系统字体/动效令牌');
+    for(const t of ['moonlight','matcha','pixel','mist','cherry']) ok(_dsCss.includes('data-ptheme="'+t+'"'),'设计系统五主题语言 '+t);
+    ok(_dsCss.includes('.pds-block--xl')&&_dsCss.includes('.pds-icon')&&_dsCss.includes('.pds-chip')&&_dsCss.includes('.pds-field')&&_dsCss.includes('.pds-menu-item')&&_dsCss.includes('.pds-empty')&&_dsCss.includes('.pds-skeleton'),'设计系统积木/图标/组件规范齐全');
+    ok(_dsCss.includes('prefers-reduced-motion')&&_dsCss.includes('pent-safe-mode'),'设计系统动效降级');
+    const _compSrc=fs.readFileSync(path.join(ROOT,'js/core/components.js'),'utf8');
+    ok(_compSrc.includes('function icon(')&&_compSrc.includes('function block(')&&_compSrc.includes('function chip(')&&_compSrc.includes('function field(')&&_compSrc.includes('function menuItem(')&&_compSrc.includes('function skeleton('),'PUI设计系统组件齐全');
+    const _vueComp=fs.readFileSync(path.join(ROOT,'vue-pilot/src/components.ts'),'utf8');
+    ok(_vueComp.includes('PBlock')&&_vueComp.includes('PChip')&&_vueComp.includes('PField')&&_vueComp.includes('PSkeleton'),'Vue设计系统组件齐全');
+    ok(fs.existsSync(path.join(ROOT,'docs/design-system-c.md')),'设计系统文档存在');
+    // v3.7.26/27 方案C第1+2批 积木桌面锁屏+聊天重设计
+    const _blocksSrc=fs.readFileSync(path.join(ROOT,'js/desktop/blocks.js'),'utf8');
+    ok(_blocksSrc.includes('pent_block_layout')&&_blocksSrc.includes('pblockResize')&&_blocksSrc.includes('pblockToggle')&&_blocksSrc.includes('pblockTray')&&_blocksSrc.includes('pointerdown'),'积木拖动增删调尺寸持久化');
+    ok(_idxSrc.includes('js/desktop/blocks.js')&&_shellSrc.includes("pblockWrap('clock'")&&_shellSrc.includes("pblockWrap('today'")&&_shellSrc.includes('pblockApply()'),'桌面积木接入渲染');
+    ok(_shellSrc.includes('pls-card')&&_shellSrc.includes('pls-orbit'),'锁屏场景卡重设计');
+    ok(_idxSrc.includes('chat-stage-strip')&&_cssSrc.includes('v3.7.27 方案C第2批'),'聊天上下文积木条+内部重设计');
+    {
+      const store={};const sbB={console,PStore:{ls:{getRaw:k=>store[k]||null,setRaw:(k,v)=>{store[k]=v},remove:k=>{delete store[k]}}},document:{querySelectorAll:()=>[]},window:{}};
+      sbB.window=sbB;vm.createContext(sbB);vm.runInContext(_blocksSrc,sbB);
+      sbB.pblockResize('weather',1);sbB.pblockToggle('note');
+      const cfg=JSON.parse(store.pent_block_layout);
+      ok(cfg.weather.size==='l'&&cfg.note.hidden===true,'假数据积木调尺寸/隐藏落盘');
+      sbB.pblockMove('today',-1);const cfg2=JSON.parse(store.pent_block_layout);
+      ok(cfg2.today.order<cfg2.note.order,'假数据积木换位落盘');
+    }
+
+    // v4.0.0 樱桃桌面+聊天彻底重构：真功能 + 全适配槽位
+    {
+      const _cherrySrc=fs.readFileSync(path.join(ROOT,'js/desktop/cherry.js'),'utf8');
+      const _musicSrc=fs.readFileSync(path.join(ROOT,'js/apps/music.js'),'utf8');
+      const _widgetsSrc=fs.readFileSync(path.join(ROOT,'js/core/widgets.js'),'utf8');
+      const _dockSrc=fs.readFileSync(path.join(ROOT,'js/dock.js'),'utf8');
+      ok(_cherrySrc.includes('pent_cherry_home_slots')&&_cherrySrc.includes('pcherryHandleDrop')&&_cherrySrc.includes('pcherryOpenSlotPicker'),'樱桃槽位模型/拖拽/选择器');
+      ok(_cherrySrc.includes('data-cherry-music-seek')&&_musicSrc.includes('function pmusicState')&&_musicSrc.includes('function pseek'),'音乐桌面真播放进度接口');
+      ok(_widgetsSrc.includes('function pwxRealEnabled')&&_widgetsSrc.includes('pent_wx_real_enabled')&&_setSrc.includes('pwxSettingToggle')&&_setSrc.includes('真实天气开关'),'天气真实/虚拟开关设置同步');
+      ok(_cherrySrc.includes('data-cherry-note')&&_cherrySrc.includes("PStore.ls.setRaw('pent_note'"),'便签模块真编辑保存');
+      ok(_cherrySrc.includes('pmemLoad')&&_cherrySrc.includes('pmemNote')&&_cherrySrc.includes('pcherryOpenMemoryPanel'),'记忆真条目与聊天记忆面板');
+      ok(_cherrySrc.includes('data-cherry-alarm-form')&&_cherrySrc.includes('_palArm')&&_cherrySrc.includes('pent_cn')&&_cherrySrc.includes('addTodo'),'闹钟/日历备注/待办真功能');
+      ok(_dockSrc.includes('已卸载 · 选它先装回')&&_dockSrc.includes('pent_folders'),'Dock含已卸载与文件夹全适配');
+      ok(fs.existsSync(path.join(ROOT,'assets/cherry-soda-art.svg'))&&fs.existsSync(path.join(ROOT,'assets/cherry-memory-art.svg')),'樱桃原创美术资源存在');
+      ok(!/data-ptheme="cherry"[^\n]*dashed/.test(_cssSrc),'樱桃无粗虚线残留');
+      ok(!_cherrySrc.includes('Cherry Soda</b>')&&!_cherrySrc.includes('夏日午后</b>'),'樱桃无写死假音乐/假记忆');
+      ok(_shellSrc.includes('v4.2 五主题统一方案C积木桌面')&&!_shellSrc.includes("dataset.ptheme==='cherry'"),'五主题统一积木桌面无旧布局门控');
+      ok(['moonlight','matcha','pixel','mist'].every(t=>_cherrySrc.includes('assets/'+t+'-art.webp')&&fs.existsSync(path.join(ROOT,'assets/'+t+'-art.webp'))),'四主题独立原创素材接入积木桌面');
+      ok(_cssSrc.includes('v4.2 五主题统一方案C积木基础')&&_cssSrc.includes('.pent-app[data-app-kind="letters"]'),'五主题App/弹窗/空状态统一组件层');
+    }
+    // v4.5.1 自定义工坊入口/锁/导入导出 + 星图点击
+    {
+      const _customSrc=fs.readFileSync(path.join(ROOT,'js/features/custom.js'),'utf8');
+      const _enhSrc3=fs.readFileSync(path.join(ROOT,'js/core/enhance.js'),'utf8');
+      const _pagesSrc=fs.readFileSync(path.join(ROOT,'vue-pilot/src/PagesApp.ts'),'utf8');
+      const _palaceSrc=fs.readFileSync(path.join(ROOT,'js/memory/04-palace-ui.js'),'utf8');
+      ok(_customSrc.includes('新建小组件')&&_customSrc.includes('新建 App')&&_customSrc.includes('模板库')&&_customSrc.includes('AI 锁设置'),'工坊首屏四大入口显眼');
+      ok(Object.keys(JSON.parse(JSON.stringify({}))).length===0&&_customSrc.includes('PCUSTOM_TEMPLATES')&&(_customSrc.match(/tid:'[wa]-/g)||[]).length>=17,'工坊模板库17个');
+      ok(_customSrc.includes("progress:'进度条'")&&_customSrc.includes("countdown:'倒计时'")&&_customSrc.includes("diary:'每日日记'")&&_customSrc.includes("goal:'目标进度'"),'小组件/App种类丰富');
+      ok(_pagesSrc.includes("a.id !== 'paCustom'")&&_pagesSrc.includes("!a.id.startsWith('pcustom_')"),'自定义项不进应用商店');
+      ok(_enhSrc3.includes('dynamicNonLockable')&&_enhSrc3.includes('pcustomFindLockable')&&_customSrc.includes('pcustomSetAiLockable'),'自定义逐个AI可锁且默认关');
+      ok(_customSrc.includes('lockSettings')&&_customSrc.includes('pcustomExportOne')&&_customSrc.includes('pcustomImportPack')&&_customSrc.includes('_pcSignature'),'整包单项导入导出含锁设置校验去重');
+      ok(_palaceSrc.includes('pmemStarOpen')&&_palaceSrc.includes('pmemStarDetail')&&_palaceSrc.includes('Math.max(16'),'星图点星打开原文大热区');
+      ok(_setSrc.includes('自定义工坊（入口/模板/锁/导入导出）')&&_setSrc.includes('点按星星（已加大点击热区）'),'帮助写清工坊入口格式锁与星图点击');
+      // 假数据导入去重/锁设置运行时
+      const store={};const sbC={console,PStore:{ls:{getJSON:(k,f)=>store[k]===undefined?f:JSON.parse(store[k]),setJSON:(k,v)=>{store[k]=JSON.stringify(v)},keys:(pre)=>Object.keys(store).filter(k=>k.startsWith(pre))}},document:{getElementById:()=>null},window:{},pSafeHttpUrl:u=>/^https?:\/\//.test(u||'')?u:''};
+      sbC.window=sbC;vm.createContext(sbC);vm.runInContext(_customSrc,sbC);
+      const pack=sbC._pcPack([{id:'w1',name:'喝水',icon:'💧',type:'count',count:2,aiLockable:true}], [{id:'a1',name:'灵感',icon:'💡',type:'note',content:'x',aiLockable:true}]);
+      const r1=sbC.pcustomImportPack(pack), r2=sbC.pcustomImportPack(pack);
+      ok(r1.added===2&&r2.added===0&&r2.skipped===2,'工坊包导入去重运行时');
+      ok(sbC.pcustomApps()[0].aiLockable===true&&sbC.pcustomWidgets()[0].aiLockable===true,'工坊包锁设置导入运行时');
+      let bad=false;try{const bp=JSON.parse(JSON.stringify(pack));bp.apps[0].name='篡改';sbC.pcustomImportPack(bp)}catch(e){bad=true}
+      ok(bad,'工坊包校验和拦截篡改');
+      const _css10=fs.readFileSync(path.join(ROOT,'css/10-style.css'),'utf8');
+      ok(_css10.includes('#pageChat.active{display:flex!important')&&_css10.includes('#pageChat #messages{flex:1 1 auto;min-height:0')&&_css10.includes('.chat-header .info .status'),'聊天输入区固定底部顶栏签名防遮挡');
+      const _smsSrc=fs.readFileSync(path.join(ROOT,'js/desktop/shell/03-messages-games.js'),'utf8');ok((_smsSrc.match(/psms-avatar/g)||[]).length===1&&_smsSrc.includes('短信 · 谁：')&&_smsSrc.includes('· 话题：'),'短信列表无头像标明谁和话题');
+      const _mcpSrc=fs.readFileSync(path.join(ROOT,'js/mcp.js'),'utf8');
+      const _regSrc=fs.readFileSync(path.join(ROOT,'js/desktop/shell/01-registry.js'),'utf8');
+      const _enhSrc4=fs.readFileSync(path.join(ROOT,'js/core/enhance.js'),'utf8');
+      ok(_regSrc.includes("id:'paMcp'")&&_enhSrc4.includes("paMcp: 'MCP 工具（系统应用）'"),'MCP独立App系统应用不可删不可锁');
+      ok(!_mcpSrc.includes('pmcpState.enabled')&&!_mcpSrc.includes('pmcpToggleGlobal')&&_mcpSrc.includes('pmcpServerAvailable')&&_mcpSrc.includes('只设置这一台'),'MCP无总开关逐台单独设置');
+      ok(_setSrc.includes('没有控制全部 MCP 的总开关')&&_setSrc.includes('改一台只影响这一台'),'帮助写清MCP逐台设置');
+      const _toolsSrc=fs.readFileSync(path.join(ROOT,'js/chat/tools.js'),'utf8');
+      const _kbSrc=fs.readFileSync(path.join(ROOT,'js/chat/scroll-btns.js'),'utf8');
+      ok(_kbSrc.includes('visualViewport')&&_kbSrc.includes('isEditable')&&_kbSrc.includes('scrollIntoView')&&_css10.includes('.pent-app,.pent-dt{height:var(--app-h'),'键盘上移覆盖全部输入处');
+      const _playSrc=fs.readFileSync(path.join(ROOT,'js/core/play-batch2.js'),'utf8');
+      ok(_playSrc.includes('callBothAvatarsHTML')&&_playSrc.includes('pagentAvatar(cur().aid)')&&_playSrc.includes('pavApplyAvatar')&&!_playSrc.includes("codeAvatarSVG('moon', agentName()"),'通话双方头像与聊天统一生成头像全局同步');
+      ok(_css10.includes('#paCottageB{overflow-y:auto')&&_css10.includes('padding-bottom:calc(112px'),'小屋可滑底部留白不被导航挡');
+      ok(_toolsSrc.includes('inp.blur()')&&!_toolsSrc.includes("getElementById('msgInput').focus()"),'表情面板不focus输入框并blur去键盘光标');
+      ok(_setSrc.includes('MCP 工具（独立系统 App）')&&_setSrc.includes('自定义小组件/App 默认不进商店'),'帮助写清MCP系统应用与自定义不入商店');
+      const _promptSrc=fs.readFileSync(path.join(ROOT,'js/chat/prompt-api.js'),'utf8');const _sendSrc=fs.readFileSync(path.join(ROOT,'js/chat/send.js'),'utf8');const _moodSrc=fs.readFileSync(path.join(ROOT,'js/features/profile-mood.js'),'utf8');
+      ok(_promptSrc.includes('sigOn:false,innerOn:false')&&_promptSrc.includes('psigRefresh')&&!_moodSrc.includes('想到你就忍不住微笑')&&_css10.includes('white-space:normal!important'),'AI自定义签名默认关不套模板完整显示');
+      ok(_promptSrc.includes('[INNER]')&&_sendSrc.includes('pinnerParse')&&_setSrc.includes('心理活动')&&_setSrc.includes('未复制第三方代码'),'心理活动默认关帮助来源协议备注');
+      ok(['cherry','matcha','mist','moonlight','pixel'].every(t=>_css10.includes('body[data-ptheme="'+t+'"] .toast')),'Toast五主题分别配色对比度');
+      ok(_css10.includes('.back-btn,.pent-app .pa-back,.chat-header .back')&&_css10.includes('place-items:center!important;width:42px'),'全页面返回键统一造型居中');
+    }
+      // v4.6 记忆大改造运行时（假数据）
+      sb5.pmemAdd('g::t', { text: '对方最讨厌香菜，闻到就皱眉', importance: 9, tier: 'must', category: 'preference', pinned: true, why: '禁忌必须避开' });
+      sb5.pmemAdd('g::t', { text: '约好周末一起去海边看日落，带上相机', importance: 8, tier: 'must', category: 'promise', triggerAt: Date.now() - 86400000 });
+      sb5.pmemAdd('g::t', { text: '海边日落那天风很大，对方把外套披给我', importance: 6, tier: 'optional', category: 'event', tags: ['海边'] });
+      const _g = sb5.pmemLoad('g::t');
+      const _pin = _g.find(e => e.pinned), _plan = _g.find(e => e.category === 'promise');
+      ok(_pin && _pin.kind === 'fact' && sb5.pmemDecayFactor(_pin, Date.now() + 86400000 * 3650) === 1, '钉选核心永不衰减+分层归类');
+      ok(_plan && _plan.kind === 'plan' && _plan.status === 'open', '承诺默认未解决计划层');
+      const _pb = sb5.pmemPromptBlock('g::t', '今晚吃什么', { noSerendipity: true });
+      ok(_pb.includes('核心准则') && _pb.includes('香菜') && _pb.includes('今日浮现'), '提示词含钉选核心+触发浮现');
+      ok(_g.some(e => (e.links || []).length > 0) && sb5.pmemBacklinks(_g, _g.find(e => (e.links || []).length).links[0]).length > 0, '双链自动关联+反向链接');
+      sb5.pmemAdd('g::t', { text: '对方的生日是3月5号，要提前准备礼物', importance: 9, tier: 'must', category: 'identity' });
+      sb5.pmemAdd('g::t', { text: '对方的生日是4月9号，要提前准备蛋糕', importance: 9, tier: 'must', category: 'identity' });
+      ok(sb5.pmemLoad('g::t').some(e => (e.conflictWith || []).length > 0), '矛盾检测只标记不覆盖');
+      const _arch = sb5.pmemLoad('g::t').find(e => e.text.includes('外套'));
+      _arch.archived = true; sb5.pmemSave('g::t', sb5.pmemLoad('g::t').map(e => e.id === _arch.id ? _arch : e));
+      ok(!sb5.pmemRecall('g::t', '海边外套', 6).some(e => e.id === _arch.id) && sb5.pmemLoad('g::t').some(e => e.id === _arch.id && e.archived), '归档不召回但不删除可恢复');
+      const _dream = sb5.pmemDreamDigest('g::t');
+      ok(_dream.includes('做梦整理') && sb5.pmemLastDream('g::t').text === _dream, '本地做梦整理小结');
+      ok(sb5.pmemDailyLedger('g::t', 7).length === 7, '每日小账7天');
+      ok(sb5.pmemRecallExplain('g::t', '香菜', 3)[0].parts.total > 0, '试召回可解释得分');
+      const _md = sb5.pmemExportObsidian('g::t');
+      ok(_md.includes('---') && _md.includes('kind:') && _md.includes('[['), '导出Obsidian Markdown双链');
+      ok(sb5.pmemQueryMood('我好难过想哭').valence < 0 && sb5.pmemQueryMood('今天天气') === null, '心境共鸣情绪坐标');
+      ok(!sb5.pmemPromptBlock('other::topic', '香菜', { noSerendipity: true }).includes('香菜'), '话题隔离不串记忆');
+      // v4.6.1 记忆导入导出一键恢复：新字段/校验和/去重/开关
+      const _exp = sb5.pmemExportTopic('g::t');
+      ok(_exp.schema === 3 && _exp.checksum && _exp.settings && _exp.settings.graph, '记忆导出含校验和+开关设置');
+      const _st = {}; const _n1 = sb5.pmemImportData(JSON.parse(JSON.stringify(_exp)), 'restore::t', _st);
+      const _restored = sb5.pmemLoad('restore::t');
+      ok(_n1 > 0 && _restored.some(e => e.pinned && e.why) && _restored.some(e => e.status === 'open' && e.triggerAt)
+        && _restored.some(e => e.archived), '一键恢复新字段钉选/状态/触发/归档/why不丢');
+      const _st2 = {}; sb5.pmemImportData(JSON.parse(JSON.stringify(_exp)), 'restore::t', _st2);
+      ok(_st2.added === 0 && sb5.pmemLoad('restore::t').length === _restored.length, '重复导入去重不灌水');
+      const _bad = JSON.parse(JSON.stringify(_exp)); _bad.memories[0].text = '被改过的内容';
+      ok(sb5.pmemImportData(_bad, 'restore::t', {}) === -2, '校验和不匹配整份拒绝');
+      const _all = sb5.pmemExportAll();
+      ok(_all.checksum && Array.isArray(_all.topics), '导出全部带校验和');
+      // v4.6.1 帮助署名协议 + 酷狗/汽水跳转 + MP4（源码断言）
+      const _fs461 = require('fs');
+      const _set461 = _fs461.readFileSync('js/apps/settings.js', 'utf8');
+      const _mus461 = _fs461.readFileSync('js/apps/music.js', 'utf8');
+      const _pl461 = _fs461.readFileSync('js/features/playlist.js', 'utf8');
+      const _rd461 = _fs461.readFileSync('README.md', 'utf8');
+      ok(['记忆宫殿新功能怎么用','钉选核心（一直记着）','试召回（看它会想起什么）','记忆导入导出（一键恢复）'].every(x => _set461.includes(x)), '帮助写清记忆新功能用法开关');
+      ok(['Ombre Brain','PolyForm Noncommercial','SullyOS','Apache-2.0','LangMem','未复制'].every(x => _set461.includes(x) && _rd461.includes(x)), '帮助/关于/README署名协议齐全');
+      ok(_mus461.includes("type = 'qishui'") && _mus461.includes('无官方内嵌播放器') && _mus461.includes('跳转播放'), '酷狗汽水抖音识别跳转提示');
+      ok(_mus461.includes('m4v') && _mus461.includes('pmVideo') && _pl461.includes('汽水音乐') && _pl461.includes('srcdoc'), 'MP4本地在线视频+歌单直链内嵌');
+      // v4.6.2 一起听开关防闪现：不整页重渲染、内容没变不换DOM、silent不连刷
+      const _pl462 = _fs461.readFileSync('js/features/playlist.js', 'utf8');
+      const _setFn = _pl462.slice(_pl462.indexOf('function plistenSet'), _pl462.indexOf('function plistenApiSet'));
+      ok(!_setFn.includes('renderPlaylistPage') && !_setFn.includes('prMusic'), '一起听开关不整页重渲染歌单/音乐');
+      ok((_setFn.match(/_plistenRefreshBars\(\)/g) || []).length === 1, '一起听开关只刷新陪听条一次');
+      ok(_pl462.includes('wrap.__plistenHtml === html'), '陪听条内容没变不换DOM');
+      ok(_pl462.includes('if (!silent) _plistenRefreshBars();'), 'plistenStop silent不连刷两遍');
+      // v4.6.3 一起听 API 点评开关：默认关、本地/API双套、失败降级、过期守卫、帮助费用说明
+      ok(_pl462.includes('apiOn: c.apiOn === true'), 'API点评默认关');
+      ok(_pl462.includes('function plistenApiSet') && _pl462.includes('plistenApiSet('), '陪听条API点评开关');
+      ok(_pl462.includes('_plistenSetComment') && _pl462.includes('gen !== _plistenApiGen'), 'API点评过期回复不覆盖');
+      ok(_pl462.includes('失败保留本地点评') && _pl462.includes('maxTokens: 120'), 'API点评失败降级本地');
+      ok(_set461.includes('plistenApiOn') && _set461.includes('每次少量 token') && _set461.includes('自动降级本地点评'), '设置开关+帮助费用说明同步');
+      // v4.6.4 帮助全量审计补齐
+      ok(['桌面编辑：积木盒','锁屏解锁回原页面','地图：搜索 / 收藏地点','聊天顶部：话题 / 记忆 / 设置三条'].every(x => _set461.includes(x)), '帮助补齐桌面编辑/锁屏恢复/地图/聊天顶部');
+      ok(['积木盒','S/M/L/XL','恢复默认布局','OpenStreetMap','收藏当前地点'].every(x => _set461.includes(x)), '帮助新卡关键词齐全');
+  console.log('\nSMOKE '  + pass + '/' + (pass + fail) + (fail ? ' FAILED' : ' OK'));
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('  ✗ FAIL: step34 异常 ' + (e && e.stack || e)); process.exit(1); });

@@ -1,7 +1,7 @@
 // 知白故障模拟三场景（假数据，不用真 Key）：
 // 1 Vue 主界面彻底加载失败，独立救急页仍打开并能导出
 // 2 救急备份导出后完整恢复（校验和迁移 + 写入全新存储，逐项对账）
-// 3 新旧页面反复切换不丢不覆盖（二十九开关来回切 + 商店/备忘数据不变）
+// 3 旧配置不生效且反复挂载不丢不覆盖（商店/备忘数据不变）
 import { JSDOM } from '../vue-pilot/node_modules/jsdom/lib/api.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -101,7 +101,7 @@ let exported = null;
   ok(rejected, '场景2 篡改备份校验和拒绝恢复');
 }
 
-// ---------- 场景3：新旧反复切换不丢不覆盖 ----------
+// ---------- 场景3：旧配置不生效+反复挂载不丢不覆盖 ----------
 {
   const dom = new JSDOM('<!DOCTYPE html><body><div id="pdt"></div><div id="pls"></div><div id="paMemoB"></div><div id="paStoreB"></div><div id="paSettingsB"></div><div id="paMemoryB"></div><div id="paWorldbookB"></div><div id="paPhotosB"></div><div id="paFilesB"></div><div id="paMusicB"></div><div id="paNotifyB"></div><div id="paGamesB"></div><div id="paMessagesB"></div><div id="paForumB"></div><div id="paCheckB"></div><div id="paReverseB"></div><div id="paCottageB"></div><div id="paPetB"></div><div id="paSurpriseB"></div><div id="paGroupB"></div><div id="paCardShopB"></div><div id="paCalcB"></div><div id="paDialerB"></div><div id="paGuideB"></div><div id="paWeatherB"></div><div id="paMapsB"></div><div id="paClockB"></div><div id="paCalB"></div><div class="page active" id="pageChat"><div id="messages"><div>旧消息</div></div><textarea id="msgInput">草稿</textarea></div></body>',
     { url: 'https://localhost/', runScripts: 'dangerously' });
@@ -109,7 +109,7 @@ let exported = null;
   const mem = {
     pent_memos: JSON.stringify([{ t: '反复切换备忘', d: 1 }]),
     pent_removed: JSON.stringify(['paMemo']),
-    pent_vue_pilot_cfg: JSON.stringify({}),
+    pent_vue_pilot_cfg: JSON.stringify({ memo:false, chat:false, desktop:false }),
   };
   window.PStore = { ls: {
     getRaw: (k) => (k in mem ? mem[k] : null),
@@ -122,41 +122,33 @@ let exported = null;
   window.PAPPS = [{ id: 'paMemo', icon: '<svg></svg>', label: '备忘录' }, { id: 'paSettings', icon: '<svg></svg>', label: '设置' }];
   window.PGAMES = [];
   window.preinstallApp = () => {}; window.premoveConfirm = () => {};
-  window.prSettingsLegacy = () => { window.document.getElementById('pvueSettingsHost').textContent = '设置旧内容'; };
-  window.prMemoryLegacy = () => { window.document.getElementById('pvueMemoryHost').textContent = '记忆旧内容'; };
-  window.prWorldbookLegacy = () => { window.document.getElementById('pvueWorldbookHost').textContent = '世界书旧内容'; };
+  window.prSettingsContent = () => { window.document.getElementById('pvueSettingsHost').textContent = '设置内容'; };
+  window.prMemoryContent = () => { window.document.getElementById('pvueMemoryHost').textContent = '记忆内容'; };
+  window.prWorldbookContent = () => { window.document.getElementById('pvueWorldbookHost').textContent = '世界书内容'; };
   window.prenderDT = () => { const e = window.document.getElementById('pdtp1'); if (e) e.textContent = '桌面图标'; };
   window.pdtBindPageDots = () => {};
-  window.prPhotosLegacy = async () => { window.document.getElementById('pvuePhotosHost').textContent = '相册旧内容'; };
-  window.prFilesLegacy = async () => { window.document.getElementById('pvueFilesHost').textContent = '文件旧内容'; };
-  window.prMusicLegacy = async () => { window.document.getElementById('pvueMusicHost').textContent = '音乐旧内容'; };
-  window.prNotifyLegacy = () => { window.document.getElementById('pvueNotifyHost').textContent = '通知旧内容'; };
-  window.prGamesLegacy = () => { window.document.getElementById('pvueGamesHost').textContent = '小游戏旧内容'; };
-  window.prMessagesLegacy = () => { window.document.getElementById('pvueMessagesHost').textContent = '短信旧内容'; };
-  window.prForumLegacy = () => { window.document.getElementById('pvueForumHost').textContent = '论坛旧内容'; };
-  window.prCheckLegacy = () => { window.document.getElementById('pvueCheckHost').textContent = '查手机旧内容'; };
-  window.prReverseLegacy = () => { window.document.getElementById('pvueReverseHost').textContent = 'AI小手机旧内容'; };
-  window.prCottageLegacy = () => { window.document.getElementById('pvueCottageHost').textContent = '小屋旧内容'; };
-  window.prPetLegacy = () => { window.document.getElementById('pvuePetHost').textContent = '宠物旧内容'; };
-  window.prSurpriseLegacy = () => { window.document.getElementById('pvueSurpriseHost').textContent = '惊喜旧内容'; };
-  window.prGroupLegacy = () => { window.document.getElementById('pvueGroupHost').textContent = '群聊旧内容'; };
-  window.prCardShopLegacy = () => { window.document.getElementById('pvueCardShopHost').textContent = '角色卡商店旧内容'; };
+  window.prPhotosContent = async () => { window.document.getElementById('pvuePhotosHost').textContent = '相册内容'; };
+  window.prFilesContent = async () => { window.document.getElementById('pvueFilesHost').textContent = '文件内容'; };
+  window.prMusicContent = async () => { window.document.getElementById('pvueMusicHost').textContent = '音乐内容'; };
+  window.prNotifyContent = () => { window.document.getElementById('pvueNotifyHost').textContent = '通知内容'; };
+  window.prGamesContent = () => { window.document.getElementById('pvueGamesHost').textContent = '小游戏内容'; };
+  window.prMessagesContent = () => { window.document.getElementById('pvueMessagesHost').textContent = '短信内容'; };
+  window.prForumContent = () => { window.document.getElementById('pvueForumHost').textContent = '论坛内容'; };
+  window.prCheckContent = () => { window.document.getElementById('pvueCheckHost').textContent = '查手机内容'; };
+  window.prReverseContent = () => { window.document.getElementById('pvueReverseHost').textContent = 'AI小手机内容'; };
+  window.prCottageContent = () => { window.document.getElementById('pvueCottageHost').textContent = '小屋内容'; };
+  window.prPetContent = () => { window.document.getElementById('pvuePetHost').textContent = '宠物内容'; };
+  window.prSurpriseContent = () => { window.document.getElementById('pvueSurpriseHost').textContent = '惊喜内容'; };
+  window.prGroupContent = () => { window.document.getElementById('pvueGroupHost').textContent = '群聊内容'; };
+  window.prCardShopContent = () => { window.document.getElementById('pvueCardShopHost').textContent = '角色卡商店内容'; };
   window.eval(readFileSync(ROOT + 'js/vue/pages-vue.js', 'utf8'));
   const before = JSON.stringify({ m: mem.pent_memos, r: mem.pent_removed });
-  for (let round = 0; round < 5; round++) {
-    const on = round % 2 === 0;
-    window.pvuePilotSet(Object.fromEntries(window.PVuePages.pages.map((page) => [page, on])));
-    if (on) {
-      for (const page of window.PVuePages.pages) { window.PVuePages.mount(page); await tick(); }
-    }
-  }
-  window.pvuePilotSet(Object.fromEntries(window.PVuePages.pages.map((page) => [page, true])));
+  for (let round = 0; round < 5; round++) { for (const page of window.PVuePages.pages) { window.PVuePages.mount(page); await tick(); } }
   window.PVuePages.mount('memo'); await tick();
-  ok(window.document.getElementById('paMemoB').textContent.includes('反复切换备忘'), '场景3 五轮切换后备忘还在');
+  ok(window.document.getElementById('paMemoB').textContent.includes('反复切换备忘'), '场景3 五轮挂载后备忘还在');
   ok(JSON.stringify({ m: mem.pent_memos, r: mem.pent_removed }) === before, '场景3 数据不丢不覆盖（逐字一致）');
-  const cfg = window.pvuePilotCfg();
-  ok(Object.keys(cfg).length === 29 && Object.values(cfg).every((v) => v === true), '场景3 二十九开关切回全开');
-  ok(window.document.getElementById('pdt').textContent.includes('桌面图标') && window.document.getElementById('pls').textContent.includes('点击解锁'), '场景3 App页切换不卸载桌面锁屏shell');
+  ok(typeof window.pvuePilotCfg === 'undefined' && typeof window.pvuePilotSet === 'undefined', '场景3 旧开关接口不存在');
+  ok(window.document.getElementById('pdt').textContent.includes('桌面图标') && window.document.getElementById('pls').textContent.includes('轻触解锁'), '场景3 App页切换不卸载桌面锁屏shell');
 }
 
 // ---------- 场景4：聊天 Vue 宿主收养/放回（草稿/监听/节点不丢） ----------
@@ -179,7 +171,7 @@ let exported = null;
   let heard = 0; inp.addEventListener('input', () => { heard++; });
   const msgNode = window.document.getElementById('messages');
   window.eval(readFileSync(ROOT + 'js/vue/pages-vue.js', 'utf8'));
-  ok(window.PVuePages.pages.includes('chat') && window.pvuePilotCfg().chat === true, '场景4 聊天页已注册开关默认开');
+  ok(window.PVuePages.pages.includes('chat') && typeof window.pvuePilotCfg === 'undefined', '场景4 聊天页已注册且无旧开关');
   ok(window.PVuePages.mount('chat') === true, '场景4 聊天宿主挂载');
   await tick();
   const host = window.document.getElementById('pvueChatHost');
@@ -192,10 +184,10 @@ let exported = null;
   ok(!!window.document.getElementById('pvueChatHost'), '场景4 开其他App不卸载常驻聊天');
   window.PVuePages.unmountPage('chat'); await tick();
   const page = window.document.getElementById('pageChat');
-  ok(!window.document.getElementById('pvueChatHost') && page.contains(inp) && inp.value === '没发出去的草稿', '场景4 切旧版节点原样放回草稿不丢');
+  ok(!window.document.getElementById('pvueChatHost') && page.contains(inp) && inp.value === '没发出去的草稿', '场景4 宿主卸载节点原样放回草稿不丢');
   inp.dispatchEvent(new window.Event('input'));
   ok(heard === 2, '场景4 放回后监听仍在');
-  ok(window.PVuePages.mount('chat') === true && !!window.document.getElementById('pvueChatHost'), '场景4 切回新版重新收养');
+  ok(window.PVuePages.mount('chat') === true && !!window.document.getElementById('pvueChatHost'), '场景4 重新挂载新版收养');
 }
 
 console.log(`\nFAULT-SIM ${pass}/${pass + fail}${fail ? ' FAILED' : ' OK'}`);

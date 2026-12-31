@@ -284,8 +284,8 @@
       '<div style="height:100%;width:' + clamp(v) + '%;background:' + color + ';border-radius:6px"></div></div>' +
       '<b style="width:30px;text-align:right">' + clamp(v) + '</b></div>';
   }
-  window.prPetLegacy = function () {
-    var el = (document.getElementById('pvuePetHost') || document.getElementById('paPetB')); if (!el) return;
+  window.prPetContent = function () {
+    var el = (document.getElementById('pvuePetHost')); if (!el) return;
     var c = cur(), d = petTick(petLoad(c.aid, c.rid), Date.now());
     if (d.bornAt) petSave(c.aid, c.rid, d);
     var h = '';
@@ -339,12 +339,12 @@
     petSave(c.aid, c.rid, d);
     unlock('pet_first');
     toast('🐾 领养成功：' + d.name);
-    window.prPetLegacy();
+    window.prPetContent();
   };
   window.ppetAct = function (act) {
     var c = cur(), r = petAction(c.aid, c.rid, act, Date.now());
     toast(r.ok ? '🐾 ' + r.line : '⚠️ ' + r.err);
-    window.prPetLegacy();
+    window.prPetContent();
   };
 
   window.ppetAiCare = function () {
@@ -353,7 +353,7 @@
     var act = d.sick ? 'heal' : d.hunger < 45 ? 'feed' : d.energy < 35 ? 'sleep' : d.happy < 55 ? 'play' : 'walk';
     var r = petAction(c.aid, c.rid, act, Date.now());
     toast(r.ok ? '🤲 ' + agentName() + '动手啦：' + r.line : '⚠️ ' + r.err);
-    window.prPetLegacy();
+    window.prPetContent();
   };
   window.pplay = { members: members, banterLines: banterLines, parseLines: parseLines,
     groupLoad: groupLoad, groupSave: groupSave, groupLocalLines: groupLocalLines,
@@ -361,4 +361,4 @@
     petAction: petAction, petLevel: petLevel, PET_ACTIONS: PET_ACTIONS };
 })();
 
-window.prPet=function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().pet:true;if(on&&window.PVuePages&&window.PVuePages.mount('pet'))return;}catch(e){}window.prPetLegacy();};
+window.prPet=function(){pentVueMount('pet');};

@@ -1,32 +1,6 @@
 var _pdnum='';
 function _pdEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function _pdHist(){try{var a=JSON.parse(PStore.ls.getRaw('pent_calls')||'[]');return Array.isArray(a)?a.filter(function(c){return c&&typeof c==='object'&&c.num!=null}):[]}catch(e){return[]}}
-function prDialerLegacy(){
-  var hist=_pdHist();
-  var h='<div class="pent-dial-d" id="pdd">'+_pdEsc(_pdnum||'输入号码')+'</div><div class="pent-dial-g">'
-    +['1','2','3','4','5','6','7','8','9','*','0','#'].map(function(n){return '<button onclick="pdp(\''+n+'\')">'+n+'</button>'}).join('')
-    +'</div><div style="display:flex;justify-content:center;align-items:center;gap:28px;margin-top:16px">'
-    +'<span style="width:60px;text-align:center"></span>'
-    +'<div onclick="pdcall()" style="width:60px;height:60px;border-radius:50%;background:#34c759;line-height:60px;font-size:28px;cursor:pointer;text-align:center">📞</div>'
-    +'<div onclick="pdback()" style="width:60px;text-align:center;font-size:24px;cursor:pointer;color:var(--ink-soft)">⌫</div></div>';
-  h+='<div style="display:flex;gap:8px;margin-top:18px"><button class="pent-btn" style="flex:1;padding:12px" onclick="pcallStart(\'voice\')">📞 和它语音通话</button><button class="pent-btn" style="flex:1;padding:12px" onclick="pcallStart(\'video\')">📹 和它视频通话</button></div><div style="font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center">模拟通话，不真拨号</div>';
-  if(hist.length){
-    h+='<div style="margin-top:20px;font-size:14px;font-weight:600">🕘 通话记录</div>';
-    hist.slice(0,20).forEach(function(c,i){
-      var num=String(c.num).replace(/[^0-9*#]/g,'').slice(0,20);
-      var when=isFinite(c.t)?new Date(c.t).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
-      h+='<div class="list-item" onclick="_pdnum=\''+num+'\';prDialer()"><span>📞</span><span style="flex:1">'+_pdEsc(c.num)+'</span>'
-        +'<span style="font-size:11px;color:var(--ink-soft)">'+when+(isFinite(c.dur)&&c.dur?' · '+Math.floor(c.dur)+'秒':'')+'</span>'
-        +'<span onclick="event.stopPropagation();pdelCall('+i+')" style="color:#c0392b;padding:4px">✕</span></div>';
-    });
-    h+='<button class="pent-btn" style="width:100%;margin-top:10px" onclick="pclearCalls()">清空通话记录</button>';
-  }
-  var _pdEl=document.getElementById('paDialerB');if(_pdEl)_pdEl.innerHTML=h;
-}
-function pdp(n){if(_pdnum.length>=20)return;_pdnum+=n;var el=document.getElementById('pdd');if(el)el.textContent=_pdnum}
-function pdback(){_pdnum=_pdnum.slice(0,-1);var el=document.getElementById('pdd');if(el)el.textContent=_pdnum||'输入号码'}
-function pdelCall(i){var a=_pdHist();if(i<0||i>=a.length)return;a.splice(i,1);PStore.ls.setRaw('pent_calls',JSON.stringify(a));prDialer()}
-function pclearCalls(){PStore.ls.remove('pent_calls');prDialer()}
 function pdcall(){
   if(!_pdnum){pnotify({title:'📞 先输入号码',icon:'⚠️'});return}
   var num=_pdnum,start=Date.now();
@@ -48,11 +22,4 @@ function pdcall(){
   };
 }
 
-// ===== 第10.6步 分发器 =====
-function prDialer(){
-  try{
-    var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().dialer:true;
-    if(on&&window.PVuePages&&window.PVuePages.mount('dialer'))return;
-  }catch(e){}
-  prDialerLegacy();
-}
+function prDialer(){pentVueMount('dialer');}

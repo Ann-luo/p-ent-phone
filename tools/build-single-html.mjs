@@ -35,11 +35,18 @@ html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
 });
 must(inlined >= 20, '内联脚本太少: ' + inlined);
 
+// 3.5) 樱桃原创美术资源内联(桌面/记忆插画,单文件不断图)
+for (const art of ['assets/cherry-soda-art.svg', 'assets/cherry-memory-art.svg', 'assets/moonlight-art.webp', 'assets/matcha-art.webp', 'assets/pixel-art.webp', 'assets/mist-art.webp']) {
+  const b64 = readFileSync(join(ROOT, art)).toString('base64');
+  must(html.includes(art), '主题美术资源未被引用 ' + art);
+  html = html.split(art).join('data:image/' + (art.endsWith('.webp') ? 'webp' : 'svg+xml') + ';base64,' + b64);
+}
+
 // 4) 懒加载模块注册表(PLazy 优先从这里注入,不请求相对路径)
 const lazy = [
   'js/apps/calc.js','js/apps/calendar.js','js/apps/check.js','js/apps/clock.js','js/apps/cottage.js',
-  'js/apps/dialer.js','js/apps/forum.js','js/apps/guide.js','js/apps/maps.js','js/apps/media.js',
-  'js/apps/memo.js','js/apps/model-manager.js','js/apps/music.js','js/apps/reverse.js','js/apps/settings.js',
+  'js/apps/dialer.js','js/apps/forum/01-feed.js','js/apps/forum/02-detail.js','js/apps/guide.js','js/apps/maps.js','js/apps/media.js',
+  'js/apps/memo.js','js/apps/model-manager.js','js/apps/music.js','js/apps/reverse/01-core.js','js/apps/reverse/02-pages.js','js/apps/settings.js',
   'js/apps/store.js','js/apps/weather.js',
   'js/games/2048.js','js/games/blackjack.js','js/games/drawguess.js','js/games/flight.js','js/games/gomoku.js',
   'js/games/guess.js','js/games/minesweeper.js','js/games/rps.js','js/games/snake.js',

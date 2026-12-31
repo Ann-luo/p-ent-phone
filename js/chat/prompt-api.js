@@ -26,6 +26,34 @@ function pmultiSet(patch) {
   return c;
 }
 window.pmultiCfg = pmultiCfg; window.pmultiSet = pmultiSet;
+// ── AI 自定义签名 + 心理活动：均默认关 ──
+// 签名开启后按角色人设+当前话题调用一次模型 API 生成并缓存（切角色/话题或点签名才重新生成），会产生少量 token 费用。
+// 心理活动开启后不额外调用 API：同一次回复多输出一句 [INNER]，只多少量输出 token。
+function pchatExtrasCfg(){var d={sigOn:false,innerOn:false};try{var raw=PStore.ls.getRaw('pent_chat_extras');if(raw){var o=JSON.parse(raw);if(o&&typeof o==='object')d=Object.assign(d,o)}}catch(e){}d.sigOn=d.sigOn===true;d.innerOn=d.innerOn===true;return d}
+function pchatExtrasSet(patch){var c=Object.assign(pchatExtrasCfg(),patch||{});try{PStore.ls.setJSON('pent_chat_extras',c)}catch(e){}if(typeof invalidatePromptCache==='function')invalidatePromptCache();if(typeof psigRefresh==='function')psigRefresh(true);if(typeof renderMessages==='function')try{renderMessages(false)}catch(e){}return c}
+var _psigBusy=false;
+function psigCache(){try{return JSON.parse(PStore.ls.getRaw('pent_ai_signature')||'{}')||{}}catch(e){return {}}}
+function psigKey(){try{var c=typeof cur==='function'?cur():{};return (c.aid||'bres')+'::'+(c.rid||'default')}catch(e){return 'bres::default'}}
+function psigRefresh(force){
+  var st=document.getElementById('statusText');if(!st)return;
+  if(!pchatExtrasCfg().sigOn){st.textContent='';st.style.display='none';return}
+  st.style.display='';
+  var key=psigKey(),cache=psigCache();
+  if(cache[key]&&!force){st.textContent=cache[key];return}
+  if(_psigBusy)return;
+  if(typeof pchatCompletion!=='function'){st.textContent='';st.style.display='none';return}
+  _psigBusy=true;st.textContent='正在想签名…';
+  var agent=(typeof getCurrentAgent==='function')?getCurrentAgent():{};
+  var topicName='';try{topicName=(typeof cur==='function'&&cur().room&&cur().room.name)||''}catch(e){}
+  var recent='';try{recent=(messages||[]).slice(-6).map(function(m){return (m.role==='user'?'她':'你')+'：'+String(m.text||'').slice(0,80)}).join('\n')}catch(e){}
+  var sys='你是「'+(agent.name||'AI助手')+'」。人设：'+String(agent.personaTemplate||agent.persona||'').slice(0,1200)+'\n当前话题：'+(topicName||'日常')+'。请按你的人设和这个话题，写一句只属于你此刻的聊天签名，8到28个汉字，像真人微信签名，不要套模板、不要解释、不要引号、不要表情堆砌，只输出签名本身。';
+  pchatCompletion([{role:'system',content:sys},{role:'user',content:recent?('最近聊天：\n'+recent):'写一句此刻的签名。'}],{stream:false,maxTokens:80,temperature:0.9}).then(function(t){
+    var sig=String(t||'').trim().replace(/^["“]|["”]$/g,'').split('\n')[0].slice(0,60);
+    if(sig){var c2=psigCache();c2[key]=sig;try{PStore.ls.setJSON('pent_ai_signature',c2)}catch(e){}if(psigKey()===key){st.textContent=sig;st.style.display=''}}
+    else if(psigKey()===key){st.textContent='';st.style.display='none'}
+  }).catch(function(){if(psigKey()===key){st.textContent='';st.style.display='none'}}).then(function(){_psigBusy=false});
+}
+window.pchatExtrasCfg=pchatExtrasCfg;window.pchatExtrasSet=pchatExtrasSet;window.psigRefresh=psigRefresh;
 
 function buildSystemPrompt() {
   var agent = getCurrentAgent();
@@ -103,6 +131,9 @@ function buildSystemPrompt() {
     prompt += '\n\n【单条回复】每次只发一条完整消息，不要用「|||」拆分。';
   }
 
+  if (pchatExtrasCfg().innerOn) {
+    prompt += '\n\n【心理活动显示】每次回复先输出一行 [INNER]你此刻真实的一句心理活动（15到40字，第一人称，没说出口的那种）[/INNER]，然后再正常回复。心理活动不要重复正文、不要解释规则；正文照常可用 ||| 连发。这只是同一次回复多一句，不另起话题。';
+  }
   var silenceChance = moodValue < 10 ? '可能性不小' : moodValue < 20 ? '偶尔可以' : '基本没必要';
   prompt += '\n\n【沉默的权利】如果你心情很差 / 很累 / 不想说话 / 被气到了，可以只回「[SILENT]」表示不想聊。回了 [SILENT] 就不要再接任何其他文字。今天你这个状态：' + silenceChance + '。如果心情还行就别用。';
 

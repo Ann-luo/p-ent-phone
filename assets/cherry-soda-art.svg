@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="樱桃汽水原创插画">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ec"/><stop offset=".55" stop-color="#ffe8d7"/><stop offset="1" stop-color="#ffd8c8"/>
+    </linearGradient>
+    <linearGradient id="soda" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8a76"/><stop offset=".32" stop-color="#e83b3b"/><stop offset=".72" stop-color="#bd1f2d"/><stop offset="1" stop-color="#8f1424"/>
+    </linearGradient>
+    <radialGradient id="cherry" cx=".32" cy=".25" r=".85">
+      <stop offset="0" stop-color="#ff9a8d"/><stop offset=".28" stop-color="#ef4650"/><stop offset=".68" stop-color="#c51f31"/><stop offset="1" stop-color="#7e1020"/>
+    </radialGradient>
+    <radialGradient id="cherry2" cx=".3" cy=".22" r=".9">
+      <stop offset="0" stop-color="#ffb0a2"/><stop offset=".3" stop-color="#f05257"/><stop offset=".72" stop-color="#c92336"/><stop offset="1" stop-color="#831426"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8fbf62"/><stop offset=".55" stop-color="#4f8a3d"/><stop offset="1" stop-color="#2f6530"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".18" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity=".04"/><stop offset=".82" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <pattern id="gingham" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect width="34" height="34" fill="#fff5ea"/>
+      <rect width="17" height="34" fill="#d63a3a" opacity=".28"/>
+      <rect width="34" height="17" fill="#d63a3a" opacity=".24"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <clipPath id="glassClip">
+      <path d="M286 92h132l-13 238c-1 25-19 42-44 42h-18c-25 0-43-17-44-42z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="520" height="420" fill="url(#bg)"/>
+  <path d="M0 0h520v104c-74 24-128-12-196 8S196 146 126 124 34 92 0 112z" fill="url(#gingham)" opacity=".82"/>
+  <circle cx="74" cy="74" r="42" fill="#fff" opacity=".34"/>
+  <circle cx="462" cy="332" r="76" fill="#ffb59f" opacity=".28"/>
+  <ellipse cx="278" cy="382" rx="190" ry="25" fill="#9c3b32" opacity=".18" filter="url(#soft)"/>
+
+  <!-- striped straw -->
+  <g transform="rotate(13 390 150)">
+    <rect x="376" y="18" width="28" height="230" rx="13" fill="#fff8ef"/>
+    <path d="M376 48l28-18v24l-28 18zM376 104l28-18v24l-28 18zM376 160l28-18v24l-28 18zM376 216l28-18v24l-28 18z" fill="#d63a3a"/>
+    <rect x="376" y="18" width="9" height="230" rx="4" fill="#fff" opacity=".55"/>
+  </g>
+
+  <!-- soda glass -->
+  <path d="M286 92h132l-13 238c-1 25-19 42-44 42h-18c-25 0-43-17-44-42z" fill="#fff" opacity=".38"/>
+  <g clip-path="url(#glassClip)">
+    <path d="M282 138c34-18 58 10 88-2 22-9 38-4 54 4l-14 190c-1 25-19 42-44 42h-18c-25 0-43-17-44-42z" fill="url(#soda)"/>
+    <path d="M282 138c34-18 58 10 88-2 22-9 38-4 54 4l-2 24c-26-12-48 4-76-3-24-6-42-1-62 8z" fill="#ffd9c9" opacity=".72"/>
+    <g fill="#fff" opacity=".72">
+      <circle cx="322" cy="310" r="7"/><circle cx="342" cy="274" r="5"/><circle cx="330" cy="226" r="4"/>
+      <circle cx="368" cy="330" r="9"/><circle cx="382" cy="282" r="5"/><circle cx="374" cy="220" r="7"/>
+      <circle cx="398" cy="318" r="4"/><circle cx="404" cy="252" r="6"/><circle cx="352" cy="184" r="4"/>
+      <circle cx="392" cy="176" r="5"/><circle cx="316" cy="344" r="5"/><circle cx="414" cy="350" r="7"/>
+    </g>
+    <g fill="#fff" opacity=".28">
+      <rect x="302" y="104" width="18" height="248" rx="9" transform="rotate(3 311 228)"/>
+      <rect x="388" y="108" width="10" height="238" rx="5" transform="rotate(-3 393 227)"/>
+    </g>
+    <path d="M286 92h132l-13 238c-1 25-19 42-44 42h-18c-25 0-43-17-44-42z" fill="url(#glass)"/>
+  </g>
+  <path d="M286 92h132l-13 238c-1 25-19 42-44 42h-18c-25 0-43-17-44-42z" fill="none" stroke="#fff" stroke-width="5" opacity=".78"/>
+  <ellipse cx="352" cy="94" rx="66" ry="13" fill="#fff" opacity=".5"/>
+  <ellipse cx="352" cy="94" rx="52" ry="8" fill="#ffb59f" opacity=".42"/>
+
+  <!-- cherries on glass -->
+  <path d="M326 104c-4-34 18-58 48-72M356 108c8-30 30-48 58-58" fill="none" stroke="#47763a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M374 34c28-22 62-20 82 2-20 24-54 28-82-2z" fill="url(#leaf)"/>
+  <path d="M382 38c24-8 48-8 66 0" fill="none" stroke="#d9efb8" stroke-width="3" opacity=".65"/>
+  <circle cx="320" cy="124" r="31" fill="url(#cherry)"/>
+  <circle cx="365" cy="118" r="27" fill="url(#cherry2)"/>
+  <ellipse cx="308" cy="110" rx="10" ry="6" fill="#fff" opacity=".78" transform="rotate(-28 308 110)"/>
+  <ellipse cx="354" cy="105" rx="8" ry="5" fill="#fff" opacity=".72" transform="rotate(-28 354 105)"/>
+
+  <!-- foreground cherries -->
+  <path d="M142 250c10-62 48-104 104-128M190 268c22-54 58-88 104-104" fill="none" stroke="#47763a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M246 122c38-34 88-34 116-4-30 34-80 38-116 4z" fill="url(#leaf)"/>
+  <path d="M258 126c34-13 68-14 94-6" fill="none" stroke="#d9efb8" stroke-width="4" opacity=".65"/>
+  <ellipse cx="145" cy="365" rx="86" ry="18" fill="#8f2d2a" opacity=".16" filter="url(#soft)"/>
+  <circle cx="132" cy="292" r="72" fill="url(#cherry)"/>
+  <circle cx="218" cy="318" r="62" fill="url(#cherry2)"/>
+  <ellipse cx="104" cy="262" rx="24" ry="13" fill="#fff" opacity=".8" transform="rotate(-30 104 262)"/>
+  <ellipse cx="194" cy="292" rx="19" ry="10" fill="#fff" opacity=".72" transform="rotate(-30 194 292)"/>
+  <path d="M82 326c22 24 58 34 92 24" fill="none" stroke="#ffb0a2" stroke-width="7" stroke-linecap="round" opacity=".42"/>
+  <path d="M176 350c20 18 48 24 74 15" fill="none" stroke="#ffb0a2" stroke-width="6" stroke-linecap="round" opacity=".36"/>
+
+  <g fill="#d63a3a" opacity=".72">
+    <path d="M58 150l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
+    <path d="M468 142l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <circle cx="92" cy="196" r="4"/><circle cx="448" cy="214" r="5"/><circle cx="478" cy="270" r="3"/>
+  </g>
+</svg>

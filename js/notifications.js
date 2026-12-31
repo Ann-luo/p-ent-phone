@@ -47,7 +47,9 @@ function _pnSanitize(n, i) {
     time: (isFinite(time) && time > 0) ? time : Date.now(),
     read: n.read === true,
     target: (typeof n.target === 'string' && /^[A-Za-z0-9_]+$/.test(n.target)) ? n.target : '',
-    cat: _pnCatOf(n)
+    cat: _pnCatOf(n),
+    agentId: (typeof n.agentId === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(n.agentId)) ? n.agentId : '',
+    important: n.important === true
   };
 }
 var _pnotifs = [];
@@ -120,23 +122,33 @@ function _pnRefreshOpen() {
 }
 function _pnAfterChange() { _pnotifSave(); _pnUpdateBadge(); _pnRefreshOpen(); }
 
+function pnotifCfg(){try{var c=PStore.ls.getJSON('pent_notif_cfg',{})||{};return{quietOn:c.quietOn===true,quietStart:Math.min(23,Math.max(0,parseInt(c.quietStart,10)||23)),quietEnd:Math.min(23,Math.max(0,parseInt(c.quietEnd,10)||8)),importantOnly:c.importantOnly===true}}catch(e){return{quietOn:false,quietStart:23,quietEnd:8,importantOnly:false}}}
+function pnotifSetCfg(patch){var c=Object.assign(pnotifCfg(),patch||{});try{PStore.ls.setJSON('pent_notif_cfg',c)}catch(e){} _pnRefreshOpen();return c}
+function _pnQuietNow(cfg){if(!cfg.quietOn)return false;var h=new Date().getHours();return cfg.quietStart<=cfg.quietEnd?(h>=cfg.quietStart&&h<cfg.quietEnd):(h>=cfg.quietStart||h<cfg.quietEnd)}
 function pnotify(o) {
   o = o || {};
   var n = _pnSanitize({
     id: 'nt_' + Date.now().toString(36) + '_' + (++_pnSeq) + Math.floor(Math.random() * 1e4).toString(36),
     title: o.title || '通知', text: o.text || '', icon: o.icon || '🔔',
-    time: Date.now(), read: false, target: o.target, cat: _pnCatOf(o)
+    time: Date.now(), read: false, target: o.target, cat: _pnCatOf(o),
+    agentId: o.agentId || ((_pnCatOf(o)==='msg' && typeof activeAgentId!=='undefined') ? activeAgentId : ''),
+    important: o.important===true || _pnCatOf(o)==='msg'
   }, 0);
   _pnotifs.unshift(n);
   _pnotifSave();
   _pnUpdateBadge(); // silent 也更新角标，否则角标与未读数对不上
   _pnRefreshOpen();
-  if (o.silent === true) return n;   // silent：只进列表+角标，不弹横幅、不顶掉当前横幅
+  var _cfg=pnotifCfg();
+  if (o.silent === true || (_pnQuietNow(_cfg) && (_cfg.importantOnly ? !n.important : n.cat!=='msg'))) return n;
   var b = document.getElementById('pnb');
   var titleEl = document.getElementById('pnbtitle');
   var textEl = document.getElementById('pnbtext');
   if (titleEl) titleEl.textContent = (n.icon || '') + ' ' + n.title;
   if (textEl) textEl.textContent = n.text || '';
+  var avEl=document.getElementById('pnbavatar');
+  if(avEl)avEl.innerHTML=(n.agentId&&typeof pavatarHTML==='function')?pavatarHTML((typeof pagentAvatar==='function'?pagentAvatar(n.agentId):'🤖'),'🤖',28):_pnEsc(n.icon||'🔔');
+  var qEl=document.getElementById('pnbquick');
+  if(qEl){qEl.style.display=(n.target==='phone')?'':'none';qEl.onclick=function(e){e.stopPropagation();if(b)b.classList.remove('show');pmarkNotifRead(n.id);if(typeof popenApp==='function')popenApp('phone');setTimeout(function(){var inp=document.getElementById('msgInput');if(inp)inp.focus()},350)}}
   if (b) {
     var gen = ++_pnBannerGen;
     b.classList.add('show');
@@ -211,7 +223,7 @@ function _pnCatLabel(cat) {
 function _pnRowHTML(n) {
   return '<div class="pn-row' + (n.read ? '' : ' unread') + '" data-notif-id="' + _pnEsc(n.id) + '"'
     + (n.target ? ' data-notif-target="' + _pnEsc(n.target) + '"' : '') + '>'
-    + '<span class="pn-icon">' + _pnEsc(n.icon || '🔔') + '</span>'
+    + '<span class="pn-icon">' + ((n.agentId&&typeof pavatarHTML==='function')?pavatarHTML((typeof pagentAvatar==='function'?pagentAvatar(n.agentId):'🤖'),'🤖',24):_pnEsc(n.icon || '🔔')) + '</span>'
     + '<div class="pn-main"><b>' + _pnEsc(n.title) + '</b>'
     + '<div class="pn-text">' + _pnEsc(n.text) + '</div>'
     + '<div class="pn-meta"><span class="pn-cat">' + _pnEsc(_pnCatLabel(n.cat)) + '</span>'
@@ -229,7 +241,8 @@ function _pnTabsHTML() {
     + '<div class="pn-actions">'
     + '<button class="pent-btn" data-notif-act="readAll">全部已读</button>'
     + '<button class="pent-btn" data-notif-act="clearRead">清理已读</button>'
-    + '<button class="pent-btn" data-notif-act="clearAll">清除全部</button></div>';
+    + '<button class="pent-btn" data-notif-act="clearAll">清除全部</button></div>'
+    + (function(){var c=pnotifCfg();return '<details style="margin:8px 0"><summary style="cursor:pointer">🌙 免打扰与重要通知</summary><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px"><label><input type="checkbox" data-notif-cfg="quietOn" '+(c.quietOn?'checked':'')+'> 免打扰</label><label>从 <input type="number" min="0" max="23" value="'+c.quietStart+'" data-notif-cfg="quietStart" style="width:52px"> 点</label><label>到 <input type="number" min="0" max="23" value="'+c.quietEnd+'" data-notif-cfg="quietEnd" style="width:52px"> 点</label><label><input type="checkbox" data-notif-cfg="importantOnly" '+(c.importantOnly?'checked':'')+'> 只弹重要</label></div><div style="font-size:12px;color:var(--ink-soft)">免打扰时系统/互动通知只进列表不弹横幅；消息类仍弹，勾只弹重要后非重要消息也不弹。</div></details>'})();
 }
 function _pnListHTML() {
   var list = _pnotifs.filter(function (n) { return _pnFilter === 'all' || n.cat === _pnFilter; });
@@ -250,6 +263,7 @@ function _pnBind(container) {
       else if (act === 'clearAll') pclearNotifs();
     };
   });
+  container.querySelectorAll('[data-notif-cfg]').forEach(function(el){el.onchange=function(){var k=el.getAttribute('data-notif-cfg');var v=(el.type==='checkbox')?el.checked:parseInt(el.value,10);var patch={};patch[k]=v;pnotifSetCfg(patch)}});
   container.querySelectorAll('[data-notif-del]').forEach(function (el) {
     el.onclick = function (e) { e.stopPropagation(); pdelNotif(el.getAttribute('data-notif-del')); };
   });
@@ -279,8 +293,8 @@ function phideNC() {
   var el = document.getElementById('pnc');
   if (el) el.classList.remove('show');
 }
-function prNotifyLegacy() {
-  var el = document.getElementById('pvueNotifyHost') || document.getElementById('paNotifyB');
+function prNotifyContent() {
+  var el = document.getElementById('pvueNotifyHost');
   if (!el) return;
   el.innerHTML = _pnListHTML();
   _pnBind(el);
@@ -291,4 +305,4 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('DOMContentLoaded', _pnWrapShellBadges);
 }
 
-function prNotify(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().notify:true;if(on&&window.PVuePages&&window.PVuePages.mount('notify'))return;}catch(e){}prNotifyLegacy();}
+function prNotify(){pentVueMount('notify');}

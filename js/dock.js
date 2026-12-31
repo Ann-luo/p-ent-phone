@@ -40,36 +40,62 @@ function pdockSwapMenu(dockId) {
   window._pfJustMenu = true;
   setTimeout(function() { window._pfJustMenu = false; }, 600);
   var ov = document.createElement('div');
+  ov.className = 'pcherry-picker';
   ov.style.cssText = 'position:fixed;inset:0;z-index:9999999;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center';
   ov.onclick = function(e) { if (e.target === ov) ov.remove(); };
   var s = document.createElement('div');
-  s.style.cssText = 'background:#1c1c1e;border-radius:20px 20px 0 0;padding:8px 20px max(20px,env(safe-area-inset-bottom));width:100%;max-width:430px;max-height:70vh;overflow-y:auto';
-  s.innerHTML = '<div style="width:36px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);margin:8px auto 16px"></div><div style="color:#fff;font-size:16px;font-weight:600;text-align:center;margin-bottom:8px">替换 Dock 图标</div><div style="color:#888;font-size:12px;text-align:center;margin-bottom:12px">选择一个 App 替换</div>';
+  s.className = 'pcherry-picker-sheet';
+  s.style.cssText = 'background:#fffaf2;color:#63302e;border-radius:24px 24px 0 0;padding:8px 16px max(20px,env(safe-area-inset-bottom));width:100%;max-width:430px;max-height:74vh;overflow-y:auto;box-sizing:border-box';
+  s.innerHTML = '<div style="width:36px;height:4px;border-radius:2px;background:rgba(99,48,46,.25);margin:8px auto 14px"></div>' +
+    '<div style="font-size:17px;font-weight:800;text-align:center">替换 Dock 图标</div>' +
+    '<div style="color:#a06a64;font-size:12px;text-align:center;margin:6px 0 12px">任意 App / 文件夹都能进 Dock；已卸载的选它会先装回，数据不丢</div>' +
+    '<input data-dock-search placeholder="搜索 App / 文件夹…" style="width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid rgba(214,90,80,.25);border-radius:14px;background:#fff3e6;color:#63302e;font:inherit;margin-bottom:8px">';
   var prot = ['phone','paStore','paSettings'];
   var removed = [];
   try { removed = JSON.parse(PStore.ls.getRaw('pent_removed') || '[]'); } catch(e) {}
   var currentDock = pdockGet();
-  for (var i = 0; i < PAPPS.length; i++) {
-    var app = PAPPS[i];
-    if (removed.indexOf(app.id) >= 0) continue;
-    if (currentDock.indexOf(app.id) >= 0 && app.id !== dockId) continue;
-    (function(a) {
-      var row = document.createElement('div');
-      row.style.cssText = 'display:flex;align-items:center;padding:12px;gap:12px;color:#fff;font-size:15px;cursor:pointer;border-radius:12px';
-      row.innerHTML = '<span class="papp-ico">' + a.icon + '</span><span style="flex:1">' + a.label + '</span>';
-      if (prot.indexOf(a.id) >= 0) row.innerHTML += '<span style="font-size:10px;color:#888">系统</span>';
-      row.onclick = function() {
-        pdockReplace(dockId, a.id);
-        prenderDT();
-        pnotify({ title: '🔧 Dock 已更新', text: a.label, icon: '📱' });
-        ov.remove();
-      };
-      s.appendChild(row);
-    })(app);
-  }
-  var cancel = document.createElement('div');
+  var items = [];
+  try {
+    (JSON.parse(PStore.ls.getRaw('pent_folders') || '[]') || []).forEach(function(f) {
+      if (currentDock.indexOf(f.id) < 0 || f.id === dockId)
+        items.push({ id: f.id, label: f.name, sub: '文件夹', icon: '📁' });
+    });
+  } catch(e) {}
+  PAPPS.forEach(function(a) {
+    if (currentDock.indexOf(a.id) >= 0 && a.id !== dockId) return;
+    items.push({ id: a.id, label: a.label, icon: a.icon,
+      sub: removed.indexOf(a.id) >= 0 ? '已卸载 · 选它先装回' : (prot.indexOf(a.id) >= 0 ? '系统' : 'App') });
+  });
+  items.forEach(function(it) {
+    var row = document.createElement('button');
+    row.type = 'button';
+    row.setAttribute('data-dock-id', it.id);
+    row.style.cssText = 'display:flex;align-items:center;width:100%;box-sizing:border-box;padding:11px 12px;gap:12px;color:#63302e;font:inherit;font-size:15px;cursor:pointer;border:0;border-radius:14px;background:transparent;text-align:left';
+    row.innerHTML = '<span class="papp-ico" style="flex:none;width:34px;height:34px;display:grid;place-items:center">' + it.icon + '</span>' +
+      '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>' +
+      '<span style="font-size:11px;color:#a06a64;flex:none">' + it.sub + '</span>';
+    row.children[1].textContent = it.label;
+    row.title = it.label;
+    row.onclick = function() {
+      if (removed.indexOf(it.id) >= 0 && typeof preinstallApp === 'function') preinstallApp(it.id);
+      pdockReplace(dockId, it.id);
+      prenderDT();
+      pnotify({ title: 'Dock 已更新', text: it.label, icon: '📱' });
+      ov.remove();
+    };
+    s.appendChild(row);
+  });
+  s.addEventListener('input', function(e) {
+    if (!e.target.matches('[data-dock-search]')) return;
+    var kw = e.target.value.trim().toLowerCase();
+    s.querySelectorAll('[data-dock-id]').forEach(function(b) {
+      b.style.display = !kw || b.textContent.toLowerCase().indexOf(kw) >= 0 ? '' : 'none';
+    });
+  });
+  var cancel = document.createElement('button');
+  cancel.type = 'button';
   cancel.textContent = '取消';
-  cancel.style.cssText = 'text-align:center;padding:14px;color:#888;font-size:15px;cursor:pointer;border-radius:12px;margin-top:4px;background:rgba(255,255,255,.05)';
+  cancel.style.cssText = 'width:100%;text-align:center;padding:14px;color:#a06a64;font:inherit;cursor:pointer;border:0;border-radius:14px;margin-top:6px;background:rgba(214,90,80,.08)';
   cancel.onclick = function() { ov.remove(); };
   s.appendChild(cancel);
   ov.appendChild(s);

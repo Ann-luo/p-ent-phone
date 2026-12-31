@@ -405,7 +405,7 @@ function importDiary(input) {
       if (!data.diaryEntries || !Array.isArray(data.diaryEntries)) throw new Error('格式错误');
       var existIds = new Set(diaryEntries.map(function(d) { return d.id; }));
       var newItems = [];
-      data.diaryEntries.slice(0, 10000).forEach(function(d) {
+      data.diaryEntries.slice(0, 20000).forEach(function(d) {
         if (!d || typeof d !== 'object' || typeof d.content !== 'string' || !d.content.trim()) return;
         var id = (typeof d.id === 'string' && d.id) ? d.id.slice(0, 80)
           : 'diary_imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
@@ -413,10 +413,10 @@ function importDiary(input) {
         existIds.add(id);
         var ts = Number(d.timestamp);
         newItems.push({ id: id, timestamp: isFinite(ts) && ts > 0 ? ts : Date.now(),
-          content: d.content.slice(0, 10000), mood: String(d.mood || '').slice(0, 8) });
+          content: d.content.slice(0, 20000), mood: String(d.mood || '').slice(0, 8) });
       });
       diaryEntries = diaryEntries.concat(newItems)
-        .sort(function (a, b) { return (a.timestamp || 0) - (b.timestamp || 0); }).slice(-10000); // 软上限 10000 篇
+        .sort(function (a, b) { return (a.timestamp || 0) - (b.timestamp || 0); }).slice(-20000); // 软上限 20000 篇
       var _cfgNote = '';
       if (data.diaryConfig && typeof data.diaryConfig === 'object') { // 一并恢复日记设置（校验后）
         var _c = data.diaryConfig;
@@ -534,7 +534,7 @@ async function doWriteDiary() {
       _diaryFailCount = 0;
       if (capAid === activeAgentId && capRid === activeRoomId) {
         diaryEntries.push(entry);
-        if (diaryEntries.length > 10000) diaryEntries = diaryEntries.slice(-10000); // 软上限 10000 篇/话题
+        if (diaryEntries.length > 20000) diaryEntries = diaryEntries.slice(-20000); // 软上限 20000 篇/话题
         autoCleanDiary();
         saveData();
         invalidatePromptCache();
@@ -546,7 +546,7 @@ async function doWriteDiary() {
           var rd = (await idbGet(rk)) || { messages: [] };
           rd.diaryEntries = Array.isArray(rd.diaryEntries) ? rd.diaryEntries : [];
           rd.diaryEntries.push(entry);
-          if (rd.diaryEntries.length > 10000) rd.diaryEntries = rd.diaryEntries.slice(-10000);
+          if (rd.diaryEntries.length > 20000) rd.diaryEntries = rd.diaryEntries.slice(-20000);
           await idbPut(rk, rd);
         } catch (e2) {}
       }

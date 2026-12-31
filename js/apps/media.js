@@ -214,8 +214,8 @@ function pcam() {
   };
   inp.click();
 }
-async function prPhotosLegacy() {
-  var el = document.getElementById('pvuePhotosHost') || document.getElementById('paPhotosB'); if (!el) return;
+async function prPhotosContent() {
+  var el = document.getElementById('pvuePhotosHost'); if (!el) return;
   var a = await _pIdbList('pent_photos');
   if (!a) {
     PUI.setHTML(el, '<div style="color:#888;text-align:center;padding:40px">⚠️ 相册读取失败<br>' +
@@ -377,8 +377,8 @@ async function pdelPhoto(id) {
   try { await idbPut('pent_photos', a); } catch (e) { pnotify({ title: '删除失败', icon: '⚠️' }); return; }
   prPhotos();
 }
-async function prFilesLegacy() {
-  var el = document.getElementById('pvueFilesHost') || document.getElementById('paFilesB'); if (!el) return;
+async function prFilesContent() {
+  var el = document.getElementById('pvueFilesHost'); if (!el) return;
   var a = await _pIdbList('pent_files');
   if (!a) {
     PUI.setHTML(el, '<div style="color:#888;text-align:center;padding:40px">⚠️ 文件读取失败<br>' +
@@ -545,5 +545,5 @@ async function pexportFile(f, silent) {
   }
 }
 
-function prPhotos(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().photos:true;if(on&&window.PVuePages&&window.PVuePages.mount('photos'))return window.__pvueHostPromise||Promise.resolve();}catch(e){}return prPhotosLegacy();}
-function prFiles(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().files:true;if(on&&window.PVuePages&&window.PVuePages.mount('files'))return window.__pvueHostPromise||Promise.resolve();}catch(e){}return prFilesLegacy();}
+function prPhotos(){return pentVueMountPromise('photos');}
+function prFiles(){return pentVueMountPromise('files');}

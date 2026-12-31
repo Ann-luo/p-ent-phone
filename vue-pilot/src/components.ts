@@ -116,3 +116,56 @@ export const PInput = defineComponent({
       });
   },
 });
+
+
+// ===== 方案C第0批 设计系统组件（与 PUI.pds-* 同规范）=====
+export const PBlock = defineComponent({
+  name: 'PBlock',
+  props: { size: { type: String, default: 'm' }, tall: { type: Boolean, default: false },
+    onClick: { type: Function as PropType<(e: MouseEvent) => void>, default: undefined } },
+  setup(props, { slots }) {
+    return () => h('section', {
+      class: 'pds-block pds-block--' + (['s','m','l','xl'].includes(props.size) ? props.size : 'm') + (props.tall ? ' pds-block--tall' : ''),
+      onClick: props.onClick,
+    }, slots.default ? slots.default() : []);
+  },
+});
+export const PChip = defineComponent({
+  name: 'PChip',
+  props: { on: { type: Boolean, default: false },
+    onClick: { type: Function as PropType<(e: MouseEvent) => void>, default: undefined } },
+  setup(props, { slots }) {
+    return () => h('button', { type: 'button', class: 'pds-chip' + (props.on ? ' on' : ''), onClick: props.onClick },
+      slots.default ? slots.default() : []);
+  },
+});
+export const PBadge = defineComponent({
+  name: 'PBadge',
+  setup(_, { slots }) { return () => h('span', { class: 'pds-badge' }, slots.default ? slots.default() : []); },
+});
+export const PField = defineComponent({
+  name: 'PField',
+  props: { label: { type: String, required: true }, hint: { type: String, default: '' }, error: { type: String, default: '' } },
+  setup(props, { slots }) {
+    return () => h('label', { class: 'pds-field' }, [
+      h('span', { class: 'pds-field-label' }, props.label),
+      ...(slots.default ? slots.default() : []),
+      props.error ? h('span', { class: 'pds-field-error' }, props.error)
+        : props.hint ? h('span', { class: 'pds-field-hint' }, props.hint) : null,
+    ]);
+  },
+});
+export const PMenuItem = defineComponent({
+  name: 'PMenuItem',
+  props: { danger: { type: Boolean, default: false },
+    onClick: { type: Function as PropType<(e: MouseEvent) => void>, default: undefined } },
+  setup(props, { slots }) {
+    return () => h('div', { class: 'pds-menu-item' + (props.danger ? ' pds-menu-item--danger' : ''),
+      role: 'button', tabindex: 0, onClick: props.onClick }, slots.default ? slots.default() : []);
+  },
+});
+export const PSkeleton = defineComponent({
+  name: 'PSkeleton',
+  props: { h: { type: Number, default: 18 } },
+  setup(props) { return () => h('div', { class: 'pds-skeleton', 'aria-hidden': 'true', style: 'height:' + props.h + 'px' }); },
+});

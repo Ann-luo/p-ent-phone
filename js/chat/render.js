@@ -99,14 +99,8 @@ function switchPage(name) {
 }
 
 var _chatRevealGen = 0;
-// 聊天 Vue 宿主分发：开关开且 bundle 已就绪才同步挂载（常驻幂等，不重挂不闪现）；
-// bundle 没到/挂载失败直接走旧页渲染，聊天永不被 Vue 故障挡住。
-function prChatVueEnsure() {
-  try {
-    var on = (typeof pvuePilotCfg === 'function') ? pvuePilotCfg().chat : true;
-    if (on && window.PVuePages) window.PVuePages.mount('chat');
-  } catch (e) {}
-}
+// 聊天 Vue 宿主（第10.9切流后唯一入口，常驻幂等不闪现）。
+function prChatVueEnsure() { pentVueMount('chat'); }
 function renderPageChat() {
   prChatVueEnsure();
   var gen = ++_chatRevealGen;
@@ -277,9 +271,10 @@ function pjumpToMessage(idx) {
   var total = Array.isArray(messages) ? messages.length : 0;
   if (!total) return null;
   idx = Math.max(0, Math.min(total - 1, idx));
-  _winStart = Math.max(0, idx - 60);
-  _winEnd = Math.min(total, _winStart + 200);
-  if (_winEnd - idx < 60) _winStart = Math.max(0, _winEnd - 200);
+  // 搜索定位只渲染目标附近 120 条，避免长聊天每次跳结果都重建 200 条气泡。
+  _winStart = Math.max(0, idx - 45);
+  _winEnd = Math.min(total, _winStart + 120);
+  if (_winEnd - idx < 45) _winStart = Math.max(0, _winEnd - 120);
   _winFollow = _winEnd >= total;
   renderMessages(false, { focusId: messages[idx].id });
   return document.querySelector('.msg-row[data-msg-id="' + messages[idx].id + '"]');
@@ -408,6 +403,9 @@ function renderMessages(scrollToBottom = true, opts) {
       }
       row.appendChild(bubble);
     }
+    if (msg.role !== 'user' && msg.inner && typeof pchatExtrasCfg === 'function' && pchatExtrasCfg().innerOn) {
+      var _th = document.createElement('div'); _th.className = 'pinner-thought'; _th.textContent = '💭 ' + msg.inner; row.appendChild(_th);
+    }
 
     // Delete overlay (not for red packets / gift cards)
     if (msg.type !== 'red_packet' && msg.type !== 'gift_sent' && msg.type !== 'gift_received') {
@@ -441,7 +439,10 @@ function renderMessages(scrollToBottom = true, opts) {
 
   if (opts.focusId) {
     var focusRow = container.querySelector('.msg-row[data-msg-id="' + opts.focusId + '"]');
-    if (focusRow) focusRow.scrollIntoView({ block: 'center' });
+    if (focusRow) {
+      _winSuppressScrollUntil = Date.now() + 350;
+      container.scrollTop = Math.max(0, focusRow.offsetTop - Math.max(70, (container.clientHeight - focusRow.offsetHeight) / 2));
+    }
   } else if (opts.anchor && anchorId) {
     var anchorRow = container.querySelector('.msg-row[data-msg-id="' + anchorId + '"]');
     if (anchorRow) container.scrollTop = anchorRow.offsetTop - anchorOffset;
@@ -514,6 +515,9 @@ function appendMessageRow(msg) {
     bubble.textContent = msg.text;
   }
   row.appendChild(bubble);
+  if (msg.role !== 'user' && msg.inner && typeof pchatExtrasCfg === 'function' && pchatExtrasCfg().innerOn) {
+    var _th2 = document.createElement('div'); _th2.className = 'pinner-thought'; _th2.textContent = '💭 ' + msg.inner; row.appendChild(_th2);
+  }
 
   // Delete overlay
   row.appendChild(_msgOverlay(msg));

@@ -37,32 +37,6 @@ function pwxClearCache() {
   try { PStore.ls.remove('pent_wx_cache'); } catch (e) {}
   prWeather();
 }
-function prWeatherLegacy() {
-  var el = document.getElementById('paWeatherB'); if (!el) return;
-  var city = (typeof pwxCityGet === 'function') ? pwxCityGet() : (PStore.ls.getRaw('pent_wx_city') || '');
-  var bar = '<div style="display:flex;gap:8px;margin-bottom:6px"><input id="pwxCity" class="pent-inp" style="flex:1" placeholder="所在城市，如 广州（填一次长久保存）" value="' +
-    _pwxEsc(city) + '" oninput="pwxCityInput()" onchange="pwxCitySaveNow()" onblur="pwxCitySaveNow()">' +
-    '<button class="pent-btn" onclick="pwxReal()">🌐 真实天气</button></div>' +
-    '<div id="pwxCityTip" style="font-size:11px;color:#888;margin:0 2px 8px">' +
-    (city ? '✅ 已保存「' + _pwxEsc(city) + '」，重启/更新不丢，AI 按这个城市报天气'
-          : '填一次自动保存，重启/更新不丢；留空按 IP 自动定位（可能不准），填城市最稳') + '</div>';
-  var cache = _pwxCache();
-  if (cache && (cache.city || '') === city) {
-    var age = Date.now() - cache.t;
-    var stale = age > _PWX_TTL;
-    el.innerHTML = bar + cache.html +
-      '<div style="text-align:center;font-size:11px;color:#888">缓存于 ' +
-      _pwxEsc(new Date(cache.t).toLocaleString('zh-CN')) + (stale ? ' · 已过期，正在刷新…' : '') + '</div>';
-    if (stale && !_pwxBusy) pwxReal();
-    return;
-  }
-  var w = pgetWeather();
-  el.innerHTML = bar + '<div style="text-align:center;padding:20px"><div style="font-size:72px">' + _pwxEsc(w.icon) +
-    '</div><div style="font-size:56px;font-weight:200">' + _pwxNum(w.high) + '°</div><div style="color:#aaa;font-size:16px">' +
-    _pwxEsc(w.type) + ' · 最低 ' + _pwxNum(w.low) + '°</div></div><div style="display:flex;justify-content:space-around;padding:16px">' +
-    w.fh + '</div><div style="text-align:center;font-size:11px;color:#555;margin-top:4px">📍 基于当日随机生成</div>' +
-    '<button class="pent-btn" style="width:calc(100% - 24px);margin:8px 12px 0" onclick="pwxReal()">🌐 联网获取真实天气</button>';
-}
 async function pwxReal() {
   if (_pwxBusy) return;
   _pwxBusy = true;
@@ -124,4 +98,4 @@ function pwxIcon(code) {
   return m[code] || '🌤️';
 }
 
-function prWeather(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().weather:true;if(on&&window.PVuePages&&window.PVuePages.mount('weather'))return;}catch(e){}prWeatherLegacy();}
+function prWeather(){pentVueMount('weather');}

@@ -19,7 +19,7 @@ jobs:
         run: |
           npm --prefix vue-pilot run build
           node vue-pilot/test-pilot.mjs
-      - name: Fault, single-HTML and 10.8 full regression
+      - name: Fault, single-HTML and 10.10 full regression
         run: |
           node tests/fault-sim.mjs
           node tests/single-html.mjs

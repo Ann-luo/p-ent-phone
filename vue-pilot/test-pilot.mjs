@@ -29,25 +29,25 @@ window.pcalcEval = (e) => Function('return (' + e + ')')();
 window.pnotify = () => {};
 window.popenApp = () => {};
 let legacy = 0;
-window.prMemoLegacy = () => { legacy++; };
+window.prMemoContent = () => { legacy++; };
 window.prompt = () => '改过的备忘';
 window.prenderDT = () => { const e = window.document.getElementById('pdtp1'); if (e) e.textContent = '桌面图标'; };
 window.pdtBindPageDots = () => {};
-window.prPhotosLegacy = async () => { window.document.getElementById('pvuePhotosHost').textContent = '相册旧内容'; };
-window.prFilesLegacy = async () => { window.document.getElementById('pvueFilesHost').textContent = '文件旧内容'; };
-window.prMusicLegacy = async () => { window.document.getElementById('pvueMusicHost').textContent = '音乐旧内容'; };
-window.prNotifyLegacy = () => { window.document.getElementById('pvueNotifyHost').textContent = '通知旧内容'; };
-window.prGamesLegacy = () => { window.document.getElementById('pvueGamesHost').textContent = '小游戏旧内容'; };
+window.prPhotosContent = async () => { window.document.getElementById('pvuePhotosHost').textContent = '相册内容'; };
+window.prFilesContent = async () => { window.document.getElementById('pvueFilesHost').textContent = '文件内容'; };
+window.prMusicContent = async () => { window.document.getElementById('pvueMusicHost').textContent = '音乐内容'; };
+window.prNotifyContent = () => { window.document.getElementById('pvueNotifyHost').textContent = '通知内容'; };
+window.prGamesContent = () => { window.document.getElementById('pvueGamesHost').textContent = '小游戏内容'; };
 
-window.prMessagesLegacy = () => { window.document.getElementById('pvueMessagesHost').textContent = '短信旧内容'; };
-window.prForumLegacy = () => { window.document.getElementById('pvueForumHost').textContent = '论坛旧内容'; };
-window.prCheckLegacy = () => { window.document.getElementById('pvueCheckHost').textContent = '查手机旧内容'; };
-window.prReverseLegacy = () => { window.document.getElementById('pvueReverseHost').textContent = 'AI小手机旧内容'; };
-window.prCottageLegacy = () => { window.document.getElementById('pvueCottageHost').textContent = '小屋旧内容'; };
-window.prPetLegacy = () => { window.document.getElementById('pvuePetHost').textContent = '宠物旧内容'; };
-window.prSurpriseLegacy = () => { window.document.getElementById('pvueSurpriseHost').textContent = '惊喜旧内容'; };
-window.prGroupLegacy = () => { window.document.getElementById('pvueGroupHost').textContent = '群聊旧内容'; };
-window.prCardShopLegacy = () => { window.document.getElementById('pvueCardShopHost').textContent = '角色卡商店旧内容'; };
+window.prMessagesContent = () => { window.document.getElementById('pvueMessagesHost').textContent = '短信内容'; };
+window.prForumContent = () => { window.document.getElementById('pvueForumHost').textContent = '论坛内容'; };
+window.prCheckContent = () => { window.document.getElementById('pvueCheckHost').textContent = '查手机内容'; };
+window.prReverseContent = () => { window.document.getElementById('pvueReverseHost').textContent = 'AI小手机内容'; };
+window.prCottageContent = () => { window.document.getElementById('pvueCottageHost').textContent = '小屋内容'; };
+window.prPetContent = () => { window.document.getElementById('pvuePetHost').textContent = '宠物内容'; };
+window.prSurpriseContent = () => { window.document.getElementById('pvueSurpriseHost').textContent = '惊喜内容'; };
+window.prGroupContent = () => { window.document.getElementById('pvueGroupHost').textContent = '群聊内容'; };
+window.prCardShopContent = () => { window.document.getElementById('pvueCardShopHost').textContent = '角色卡商店内容'; };
 window.eval(readFileSync(new URL('../js/vue/pages-vue.js', import.meta.url), 'utf8'));
 ok(typeof window.PVueMemoMount === 'function', 'bundle 入口 PVueMemoMount');
 ok(window.PVueMemo.mount() === true, '挂载成功');
@@ -159,29 +159,29 @@ await new Promise((r) => setTimeout(r, 30));
 ok(window.document.getElementById('pdt').textContent.includes('桌面图标'), '桌面旧渲染写入Vue骨架');
 ok(window.PVuePages.mount('lockscreen') === true, '锁屏宿主挂载');
 await new Promise((r) => setTimeout(r, 30));
-ok(window.document.getElementById('pls').textContent.includes('点击解锁') && window.document.getElementById('pls').textContent.includes('救急页'), '锁屏时间/解锁/救急入口渲染');
-for (const [page, text] of [['photos','相册旧内容'],['files','文件旧内容'],['music','音乐旧内容'],['notify','通知旧内容'],['games','小游戏旧内容']]) {
+ok(window.document.getElementById('pls').textContent.includes('轻触解锁') && window.document.getElementById('pls').textContent.includes('救急页'), '锁屏时间/解锁/救急入口渲染');
+for (const [page, text] of [['photos','相册内容'],['files','文件内容'],['music','音乐内容'],['notify','通知内容'],['games','小游戏内容']]) {
   ok(window.PVuePages.mount(page) === true, page + '宿主挂载');
   await new Promise((r) => setTimeout(r, 30));
-  ok(window.document.body.textContent.includes(text), page + '旧内容渲染');
+  ok(window.document.body.textContent.includes(text), page + '内容渲染');
 }
-ok(window.document.getElementById('pdt').textContent.includes('桌面图标') && window.document.getElementById('pls').textContent.includes('点击解锁'), 'App页切换不卸载桌面锁屏shell');
+ok(window.document.getElementById('pdt').textContent.includes('桌面图标') && window.document.getElementById('pls').textContent.includes('轻触解锁'), 'App页切换不卸载桌面锁屏shell');
 // ── 10.6第七批 剩余非聊天页宿主（聊天最后）──
-for (const [page, text] of [['messages','短信旧内容'],['forum','论坛旧内容'],['check','查手机旧内容'],['reverse','AI小手机旧内容'],['cottage','小屋旧内容'],['pet','宠物旧内容'],['surprise','惊喜旧内容'],['group','群聊旧内容'],['cardshop','角色卡商店旧内容']]) {
+for (const [page, text] of [['messages','短信内容'],['forum','论坛内容'],['check','查手机内容'],['reverse','AI小手机内容'],['cottage','小屋内容'],['pet','宠物内容'],['surprise','惊喜内容'],['group','群聊内容'],['cardshop','角色卡商店内容']]) {
   ok(window.PVuePages.pages.includes(page), 'PVuePages含' + page);
   ok(window.PVuePages.mount(page) === true, page + '宿主挂载');
   await new Promise((r) => setTimeout(r, 30));
-  ok(window.document.body.textContent.includes(text), page + '旧内容渲染');
+  ok(window.document.body.textContent.includes(text), page + '内容渲染');
 }
 for (const host of ['pvueMessagesHost','pvueForumHost','pvueCheckHost','pvueReverseHost']) {
   window.PVuePages.mount(host.replace('pvue','').replace('Host','').toLowerCase());
   await new Promise((r) => setTimeout(r, 20));
   ok(window.document.getElementById(host).style.height === '100%', host + '全高宿主');
 }
-// 内部 Legacy 重渲染不卸载 Vue 宿主
+// 内部 Content 重渲染不卸载 Vue 宿主
 window.PVuePages.mount('messages');
 await new Promise((r) => setTimeout(r, 20));
-window.prMessagesLegacy();
+window.prMessagesContent();
 ok(!!window.document.getElementById('pvueMessagesHost'), '内部重渲染保留Vue宿主');
 ok(window.PVuePages.pages.includes('chat') && window.PVuePages.pages.length===29, '聊天已迁二十九页全迁');
 window.PVuePages.unmountPage('desktop');

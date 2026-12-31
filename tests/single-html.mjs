@@ -1,6 +1,6 @@
 // 单文件 HTML 救急故障模拟(假数据,不用真 Key):
 // 构建单 HTML -> #rescue 独立入口直达救急(主程序在假环境报错也不挡)
-// -> 数据检测/救急备份剥Key/切旧版/脱敏诊断/关闭重开 -> 内嵌懒加载模块可用
+// -> 数据检测/救急备份剥Key/安全模式/脱敏诊断/关闭重开 -> 内嵌懒加载模块可用
 process.on('unhandledRejection', () => {}); // 主程序假环境报错=故障模拟本身,不许拖垮救急
 import { JSDOM, VirtualConsole } from '../vue-pilot/node_modules/jsdom/lib/api.js';
 import { readFileSync, mkdtempSync } from 'node:fs';
@@ -29,7 +29,7 @@ await tick(300);
 const overlay = w.document.getElementById('pentRescueOverlay');
 ok(!!overlay && overlay.style.display === 'block', '#rescue独立入口直达救急页');
 ok(w.__pentRescueEmbedded === true && typeof w.pentOpenRescue === 'function', '内嵌模式+统一入口函数');
-ok(Object.keys(w.__pentInlineModules || {}).length === 27, '内嵌懒加载模块27个');
+ok(Object.keys(w.__pentInlineModules || {}).length === 29, '内嵌懒加载模块29个');
 
 w.localStorage.setItem('pent_memos', JSON.stringify([{ t: '单文件救急', d: 1 }]));
 w.localStorage.setItem('pent_memvec_cfg', JSON.stringify({ key: 'SECRET_VEC' }));
@@ -43,9 +43,9 @@ await tick(200);
 ok(!!saved && saved.txt.includes('单文件救急') && !saved.txt.includes('SECRET_VEC'), '救急备份导出且不带Key');
 ok(!!saved && JSON.parse(saved.txt).v === 3 && !!JSON.parse(saved.txt).checksum, '救急备份v3+校验和兼容导入');
 
-w.document.getElementById('pentRescueBtnLegacy').click();
-const cfg = JSON.parse(w.localStorage.getItem('pent_vue_pilot_cfg'));
-ok(Object.keys(cfg).length === 29 && Object.values(cfg).every((v) => v === false), '切旧版二十九开关全关');
+w.localStorage.setItem('pent_vue_pilot_cfg', JSON.stringify({memo:false}));
+w.document.getElementById('pentRescueBtnSafe').click();
+ok(w.localStorage.getItem('pent_safe_mode') === '1' && w.localStorage.getItem('pent_vue_pilot_cfg') === null, '安全模式开启且旧配置清除');
 
 let diag = '';
 Object.defineProperty(w.navigator, 'clipboard', { value: { writeText: async (t) => { diag = t; } }, configurable: true });

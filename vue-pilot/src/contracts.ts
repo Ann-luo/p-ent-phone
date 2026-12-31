@@ -1,43 +1,10 @@
 // ===== 第10.1步 契约类型：只描述既有数据，不改键名/字段含义 =====
 
-/** 备忘录既有结构：pent_memos 数组元素（旧页与 Vue 页共用同一份数据） */
+/** 备忘录既有结构：pent_memos 数组元素（Vue 页既有数据结构） */
 export interface MemoItem {
   t: string;
   d: number;
   pin?: boolean;
-}
-
-/** Vue 试点开关：pent_vue_pilot_cfg，新增普通键，旧版备份导入不受影响 */
-export interface VuePilotCfg {
-  memo: boolean;
-  calc: boolean;
-  dialer: boolean;
-  guide: boolean;
-  weather: boolean;
-  maps: boolean;
-  clock: boolean;
-  calendar: boolean;
-  settings: boolean;
-  store: boolean;
-  memory: boolean;
-  worldbook: boolean;
-  desktop: boolean;
-  lockscreen: boolean;
-  photos: boolean;
-  files: boolean;
-  music: boolean;
-  notify: boolean;
-  games: boolean;
-  messages: boolean;
-  forum: boolean;
-  check: boolean;
-  reverse: boolean;
-  cottage: boolean;
-  pet: boolean;
-  surprise: boolean;
-  group: boolean;
-  cardshop: boolean;
-  chat: boolean;
 }
 
 export interface AlarmItem { t: string }
@@ -66,33 +33,24 @@ export interface PStoreLike {
 declare global {
   interface Window {
     PStore?: PStoreLike;
-    /** 旧页入口（js/apps/memo.js 保留），开关关/加载失败时回退 */
-    prMemoLegacy?: () => void;
-    prCalcLegacy?: () => void;
-    prDialerLegacy?: () => void;
-    prGuideLegacy?: () => void;
-    prWeatherLegacy?: () => void;
-    prMapsLegacy?: () => void;
-    prClockLegacy?: () => void;
-    prCalLegacy?: (y?: number, m?: number) => void;
-    prSettingsLegacy?: () => void;
-    prStoreLegacy?: () => void;
-    prMemoryLegacy?: () => void;
-    prWorldbookLegacy?: () => void;
-    prPhotosLegacy?: () => Promise<void>;
-    prFilesLegacy?: () => Promise<void>;
-    prMusicLegacy?: () => Promise<void>;
-    prNotifyLegacy?: () => void;
-    prGamesLegacy?: () => void;
-    prMessagesLegacy?: () => Promise<void> | void;
-    prForumLegacy?: () => Promise<void> | void;
-    prCheckLegacy?: () => Promise<void> | void;
-    prReverseLegacy?: () => Promise<void> | void;
-    prCottageLegacy?: () => Promise<void> | void;
-    prPetLegacy?: () => Promise<void> | void;
-    prSurpriseLegacy?: () => Promise<void> | void;
-    prGroupLegacy?: () => Promise<void> | void;
-    prCardShopLegacy?: () => Promise<void> | void;
+    /** Vue 宿主页现行内容渲染入口（旧页分发已删除） */
+    prSettingsContent?: () => void;
+    prMemoryContent?: () => void;
+    prWorldbookContent?: () => void;
+    prPhotosContent?: () => Promise<void>;
+    prFilesContent?: () => Promise<void>;
+    prMusicContent?: () => Promise<void>;
+    prNotifyContent?: () => void;
+    prGamesContent?: () => void;
+    prMessagesContent?: () => Promise<void> | void;
+    prForumContent?: () => Promise<void> | void;
+    prCheckContent?: () => Promise<void> | void;
+    prReverseContent?: () => Promise<void> | void;
+    prCottageContent?: () => Promise<void> | void;
+    prPetContent?: () => Promise<void> | void;
+    prSurpriseContent?: () => Promise<void> | void;
+    prGroupContent?: () => Promise<void> | void;
+    prCardShopContent?: () => Promise<void> | void;
 
     prenderDT?: () => void;
     pdtBindPageDots?: () => void;
@@ -138,7 +96,7 @@ declare global {
     popenApp?: (id: string) => void;
     pnotify?: (o: { title: string; text?: string; icon?: string }) => void;
     _pdnum?: string;
-    /** Vue 试点挂载入口（loader 入口检查用，必须是函数） */
+    /** Vue 挂载入口（loader 入口检查用，必须是函数） */
     PVueMemoMount?: () => boolean;
     PVueMemo?: { mount: () => boolean; unmount: () => void; version: string };
     PVuePages?: {
@@ -148,8 +106,6 @@ declare global {
       version: string;
       pages: string[];
     };
-    pvuePilotCfg?: () => VuePilotCfg;
-    pvuePilotSet?: (patch: Partial<VuePilotCfg>) => void;
   }
 }
 
@@ -157,6 +113,5 @@ export const MEMO_KEY = 'pent_memos';
 export const CALC_HIST_KEY = 'pent_calc_hist';
 export const CALLS_KEY = 'pent_calls';
 export const PLACES_KEY = 'pent_places';
-export const PILOT_CFG_KEY = 'pent_vue_pilot_cfg';
 export const ALARMS_KEY = 'pent_alarms';
 export const CAL_NOTES_KEY = 'pent_cn';

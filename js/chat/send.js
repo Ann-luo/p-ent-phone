@@ -88,6 +88,7 @@ var GAME_PROMPTS = {
 // data=null 表示 mutateRoomData 判定仍是当前话题、改全局 messages；
 // 否则改原话题落盘数据。按 id 找占位：找不到就补插（切走又切回时
 // 占位可能不在新加载的 messages 里），绝不用 pop() 误删别人的消息。
+function pinnerParse(text){var inner='';var clean=String(text||'').replace(/\[INNER\]([\s\S]*?)\[\/INNER\]/gi,function(m,g){if(!inner)inner=String(g||'').trim().slice(0,120);return ''}).trim();return {inner:inner,cleanText:clean}}
 function _applyReplyParts(data, aiMsg, parts, mark) {
   var list = data ? (Array.isArray(data.messages) ? data.messages : (data.messages = [])) : messages;
   var idx = -1;
@@ -97,7 +98,7 @@ function _applyReplyParts(data, aiMsg, parts, mark) {
     return;
   }
   var first = list[idx] || aiMsg;
-  first.text = parts[0];
+  first.text = parts[0]; if (mark && mark.inner) first.inner = mark.inner;
   delete first._pending;
   if (mark && mark.offline) { first.offline = true; first.excludeFromContext = true; }
   else { delete first.offline; delete first.excludeFromContext; }
@@ -318,7 +319,7 @@ function sendMsg(text) {
     var displayText = aiMsg.text;
     var sepIdx = displayText.indexOf('|||');
     if (sepIdx !== -1) displayText = displayText.substring(0, sepIdx);
-    displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').replace(/\[CALL:(voice|video)\]/gi, '').replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '');
+    displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').replace(/\[CALL:(voice|video)\]/gi, '').replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '').replace(/\[INNER\][\s\S]*?(\[\/INNER\]|$)/gi, '');
     if (typeof pmirrorDraft === 'function') pmirrorDraft(displayText);
     updateBubbleText(aiMsgId, displayText);
     scrollChatToBottom();
@@ -409,6 +410,7 @@ function sendMsg(text) {
     } else {
       fullText = fullText.replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '').trim();
     }
+    var _innerRes = pinnerParse(fullText); fullText = _innerRes.cleanText; var _innerText = (typeof pchatExtrasCfg==='function'&&pchatExtrasCfg().innerOn)?_innerRes.inner:''; if (_innerText) aiMsg.inner=_innerText;
     var _mcfg = (typeof pmultiCfg === 'function') ? pmultiCfg() : { on: true, max: 5, pace: 'natural' };
     var parts = psplitReplyParts(fullText, _mcfg);
     if (!parts.length) parts = [fullText];
@@ -418,7 +420,7 @@ function sendMsg(text) {
       else if (typeof pmirrorCancel === 'function') pmirrorCancel();
       // 当前话题：第一段立即上屏，其余段延迟逐条出现；
       // 延迟期间若切走，剩余段落回原话题而不是串进新话题。
-      _applyReplyParts(null, aiMsg, [parts[0]], { offline: offline });
+      _applyReplyParts(null, aiMsg, [parts[0]], { offline: offline, inner: _innerText });
       updateBubbleText(aiMsgId, parts[0]);
       saveData();
       if (!offline) {
@@ -444,7 +446,7 @@ function sendMsg(text) {
             }
           } else if (typeof mutateRoomData === 'function') {
             mutateRoomData(topic.agentId, topic.roomId, function (data) {
-              _applyReplyParts(data, aiMsg, parts.slice(0, idx + 1), { offline: offline });
+              _applyReplyParts(data, aiMsg, parts.slice(0, idx + 1), { offline: offline, inner: _innerText });
             }).catch(function () {});
           }
           _delivered = Math.max(_delivered, idx + 1);
@@ -474,7 +476,7 @@ function sendMsg(text) {
     // 日记/红包等依赖当前全局状态的副作用跳过，避免串话；记忆提炼带话题落回。
     if (typeof mutateRoomData === 'function') {
       mutateRoomData(topic.agentId, topic.roomId, function (data) {
-        _applyReplyParts(data, aiMsg, parts, { offline: offline });
+        _applyReplyParts(data, aiMsg, parts, { offline: offline, inner: _innerText });
       }).then(function () {
         if (sameRoom()) renderMessages(false);
       }).catch(function () {});

@@ -9,7 +9,16 @@
   <!-- ═══════════════════════════════════════════════════════════════ -->
   <!--  SECTION 1: CSS 样式                                            -->
   <!-- ═══════════════════════════════════════════════════════════════ -->
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/01-style.css">
+  <link rel="stylesheet" href="css/02-style.css">
+  <link rel="stylesheet" href="css/03-style.css">
+  <link rel="stylesheet" href="css/04-style.css">
+  <link rel="stylesheet" href="css/05-style.css">
+  <link rel="stylesheet" href="css/06-style.css">
+  <link rel="stylesheet" href="css/07-style.css">
+  <link rel="stylesheet" href="css/08-style.css">
+  <link rel="stylesheet" href="css/09-style.css">
+  <link rel="stylesheet" href="css/10-style.css">
   <style>
     /* 开场动画（冷启动）：封面放大版，轻触或 3 秒自动进入锁屏 */
     #pentSplash{position:fixed;inset:0;z-index:100000000;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:#f3e9cf;background:radial-gradient(120% 70% at 85% 0%,#27436e 0%,#101f42 45%,#081630 100%);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .45s ease,transform .45s ease}
@@ -41,12 +50,22 @@
   }catch(e){}
   location.href='assets/rescue.html'; return false;};
   window.addEventListener('hashchange',function(){try{ if(/(^|#)rescue\b/.test(location.hash||'')) window.pentOpenRescue(); }catch(e){}});
+  try{localStorage.removeItem('pent_vue_pilot_cfg')}catch(e){}
+  window.__pentSafeMode=false;
+  try{window.__pentSafeMode=localStorage.getItem('pent_safe_mode')==='1'}catch(e){}
+  if(window.__pentSafeMode){
+    document.documentElement.classList.add('pent-safe-mode');
+    var ss=document.createElement('style');
+    ss.textContent='.pent-safe-mode *, .pent-safe-mode *::before, .pent-safe-mode *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.pent-safe-mode #pentSplash{display:none!important}';
+    document.head.appendChild(ss);
+  }
+  window.pentExitSafeMode=function(){try{localStorage.removeItem('pent_safe_mode')}catch(e){}location.reload()};
   window.addEventListener('error',function(e){try{localStorage.setItem('pent_rescue_last_error',String((e&&e.message)||'未知错误').slice(0,300))}catch(x){}});
   setTimeout(function(){try{
     if(window.__pentBooted)return;
     var d=document.createElement('div');
     d.style.cssText='position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));z-index:2147483647;background:#101f42;color:#f7ecd2;border:1px solid #e8c87a;border-radius:16px;padding:16px;font-family:sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5)';
-    d.innerHTML='<div style="font-size:16px;font-weight:700;margin-bottom:6px">🛟 小手机好像没启动起来</div><div style="font-size:13px;line-height:1.6;opacity:.85;margin-bottom:12px">别慌，数据一般还在。去救急页先导出备份（不带 Key），再切旧版或重启。</div>';
+    d.innerHTML='<div style="font-size:16px;font-weight:700;margin-bottom:6px">🛟 小手机好像没启动起来</div><div style="font-size:13px;line-height:1.6;opacity:.85;margin-bottom:12px">别慌，数据一般还在。去救急页先导出备份（不带 Key），再安全模式重启或普通重启。</div>';
     var b=document.createElement('button');b.textContent='打开救急页';
     b.style.cssText='display:block;width:100%;min-height:48px;border:none;border-radius:12px;background:#e8c87a;color:#2a1a52;font-size:16px;font-weight:700;cursor:pointer';
     b.onclick=function(){window.pentOpenRescue()};
@@ -127,9 +146,15 @@
         <button class="menu-btn" onclick="toggleSettings()">⋯</button>
       </div>
 
+      <div class="chat-stage-strip" aria-label="聊天上下文">
+        <button type="button" onclick="showRoomList()"><span>话题</span><b>切换话题</b></button>
+        <button type="button" onclick="if(typeof pcherryOpenMemoryPanel==='function')pcherryOpenMemoryPanel();else toggleSearch()"><span>记忆</span><b>点看记忆</b></button>
+        <button type="button" onclick="toggleSettings()"><span>设置</span><b>聊天设置</b></button>
+      </div>
+
       <!-- Search Bar -->
       <div class="search-bar-wrap" id="searchBarWrap">
-        <input id="searchInput" type="text" placeholder="搜索聊天记录…" oninput="doSearch()" onkeydown="if(event.key==='Enter')searchJump(1)">
+        <input id="searchInput" type="text" placeholder="搜索聊天记录…" oninput="doSearch()" oncompositionend="doSearch(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch(true)}">
         <span class="search-nav" id="searchNav"></span>
         <button class="search-close" onclick="toggleSearch()">✕</button>
       </div>
@@ -186,7 +211,7 @@
       <!-- Input Area -->
       <div class="chat-input-area" id="inputArea">
         <button class="plus-btn" onclick="togglePlusMenu()" aria-label="更多功能">➕</button>
-        <button class="emoji-btn" id="emojiToggle" onclick="toggleEmoji()" aria-label="表情">😊</button>
+        <button class="emoji-btn" id="emojiToggle" onclick="toggleEmoji(event)" aria-label="表情">😊</button>
         <textarea id="msgInput" rows="1" placeholder="说点什么…（回车换行，点右边发送）" autocomplete="off" maxlength="10000" enterkeyhint="enter" aria-label="消息输入框，长按空输入框切换语音"></textarea>
         <button class="voice-hold-btn" id="voiceHoldBtn" type="button" hidden aria-label="按住说话，松开发送，上滑取消">🎤 按住 说话</button>
         <button class="emoji-btn" id="voiceKbBtn" type="button" hidden onclick="exitVoiceMode()" aria-label="切回键盘输入" title="切回键盘">⌨️</button>
@@ -382,8 +407,8 @@
     <!-- ===== PLAYLIST PAGE ===== -->
     <div class="page" id="pagePlaylist">
       <div class="playlist-header">
-        <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2>🎵 共享歌单</h2>
+        <span class="back-btn" role="button" aria-label="返回聊天" onclick="switchPage('chat')">‹</span>
+        <h2><span class="playlist-title-icon" aria-hidden="true">🎵</span><span>共享歌单</span></h2>
         <button class="pl-header-btn" onclick="exportPlaylist()" title="导出歌单">📤</button>
         <button class="pl-header-btn" onclick="triggerFileInput('importPlaylistInput')" title="导入歌单">📥</button>
         <input type="file" id="importPlaylistInput" class="file-input-hidden" accept="application/json,.json" onchange="importPlaylist(this)">
@@ -963,10 +988,14 @@
 <script src="js/notifications.js"></script>
 <script src="js/export.js"></script>
 <script src="js/theme.js"></script>
-<script src="js/memory.js"></script>
+<script src="js/memory/01-core.js"></script>
+<script src="js/memory/02-recall.js"></script>
+<script src="js/memory/03-extract.js"></script>
+<script src="js/memory/04-palace-ui.js"></script>
 <script src="js/apps/wallet.js"></script>
 <script src="js/apps/note.js"></script>
-<script src="js/core/state.js"></script>
+<script src="js/core/state/01-agents-rooms.js"></script>
+<script src="js/core/state/02-topics-settings.js"></script>
 <script src="js/chat/render.js"></script>
 <script src="js/chat/prompt-api.js"></script>
 <script src="js/chat/send.js"></script>
@@ -975,14 +1004,23 @@
 <script src="js/features/playlist.js"></script>
 <script src="js/features/wallet.js"></script>
 <script src="js/features/diary.js"></script>
-<script src="js/features/moments.js"></script>
+<script src="js/features/moments/01-feed.js"></script>
+<script src="js/features/moments/02-editor.js"></script>
 <script src="js/features/avatar.js"></script>
-<script src="js/chat/extras.js"></script>
+<script src="js/features/custom.js"></script>
+<script src="js/chat/extras/01-tools.js"></script>
+<script src="js/chat/extras/02-voice-schedule.js"></script>
 <script src="js/features/profile-mood.js"></script>
 <script src="js/desktop/lock.js"></script>
 <script src="js/settings/settings.js"></script>
 <script src="js/core/init.js"></script>
-<script src="js/desktop/shell.js"></script>
+<script src="js/desktop/blocks.js"></script>
+<script src="js/desktop/cherry.js"></script>
+<script src="js/core/icon-polish.js"></script>
+<script src="js/core/theme-art.js"></script>
+<script src="js/desktop/shell/01-registry.js"></script>
+<script src="js/desktop/shell/02-desktop-backup.js"></script>
+<script src="js/desktop/shell/03-messages-games.js"></script>
 
 <!-- ===== GAME PANEL ===== -->
 <div class="settings-overlay" id="gamePanel" onclick="hideGamePanel()">
@@ -1008,7 +1046,7 @@
   </div>
 </div>
 
-<div class="pent-nb" id="pnb"><b id="pnbtitle"></b><div style="font-size:12px;color:#aaa" id="pnbtext"></div></div>
+<div class="pent-nb" id="pnb"><span id="pnbavatar"></span><b id="pnbtitle"></b><div style="font-size:12px;color:#aaa" id="pnbtext"></div><button id="pnbquick" class="pent-btn" style="display:none;margin-top:8px;padding:6px 12px">回一句</button></div>
 <div class="pent-nc" id="pnc" onclick="if(event.target===this)phideNC()"><div class="pnc-head"><span>通知中心</span><div><span onclick="pclearNotifs()" style="cursor:pointer;font-size:12px;color:#007aff;margin-right:12px">清除全部</span><span onclick="phideNC()" style="cursor:pointer;font-size:22px;opacity:.5">✕</span></div></div><div class="pnc-list" id="pnclist"></div><div style="text-align:center;padding:16px;color:#007aff;cursor:pointer;font-size:15px" onclick="phideNC()">关闭</div></div>
 <div class="pent-app" id="paPhotos"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">相册</span></div><div class="pa-body" id="paPhotosB"></div></div>
 <div class="pent-app" id="paFiles"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">文件</span></div><div class="pa-body" id="paFilesB"></div></div>
@@ -1032,9 +1070,11 @@
 <div class="pent-app" id="paPet"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">宠物</span></div><div class="pa-body" id="paPetB"></div></div>
 <div class="pent-app" id="paGroup"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">群聊</span></div><div class="pa-body" id="paGroupB"></div></div>
 <div class="pent-app" id="paSurprise"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">惊喜</span></div><div class="pa-body" id="paSurpriseB"></div></div>
+<div class="pent-app" id="paCustom"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">自定义工坊</span></div><div class="pa-body" id="paCustomB"></div></div>
 <div class="pent-app" id="paCardShop"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">角色卡商店</span></div><div class="pa-body" id="paCardShopB"></div></div>
 <div class="pent-app" id="paGuide"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">新手小本本</span></div><div class="pa-body" id="paGuideB"></div></div>
 <div class="pent-app" id="paWorldbook"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">世界书</span></div><div class="pa-body" id="paWorldbookB"></div></div>
+<div class="pent-app" id="paMcp"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">MCP 工具</span></div><div class="pa-body" id="paMcpB"></div></div>
 <div class="pent-app" id="paMemory"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">记忆宫殿</span></div><div class="pa-body" id="paMemoryB"></div></div>
 
 <div class="pnavbar" id="pnavbar"><button onclick="pcloseApp()" title="返回">▷</button><button onclick="_pgoHome()" title="桌面">○</button><button onclick="pshowNC()" title="通知">▢</button></div>

@@ -17,25 +17,47 @@
 
 
 
-// ── 键盘弹起内容上移（像微信）：visualViewport 实时高度驱动 --app-h，
-// .phone 随之变矮，输入框贴键盘上方、消息区收缩而不是被遮住；
-// 原本贴在底部附近时自动滚到底，正在翻历史则不打扰。
+// ── 键盘弹起界面上移（像微信）：全部输入处统一 ──
+// visualViewport 实时高度驱动 --app-h/--kb-h：聊天 .phone、短信/群聊/论坛/
+// 设置等 .pent-app、桌面、弹窗都随可见区变矮，底部输入栏贴键盘上方而不是被盖住；
+// 任意 input/textarea/select/contenteditable 聚焦后滚到可见区（聊天滚消息底）。
 (function () {
   var prevH = 0;
   function msgEl() { return document.getElementById('messages'); }
   function nearBottom(m) { return m && (m.scrollHeight - m.scrollTop - m.clientHeight < 240); }
+  function isEditable(el) {
+    return !!el && (el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' ||
+      (el.tagName === 'INPUT' && !/^(checkbox|radio|button|submit|reset|file|color|range|hidden)$/i.test(el.type || 'text')) ||
+      el.isContentEditable);
+  }
+  function reveal(el) {
+    if (!isEditable(el) || document.activeElement !== el) return;
+    if (el.id === 'msgInput') {
+      var m = msgEl(); if (m) m.scrollTop = m.scrollHeight;
+      return;
+    }
+    try { el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' }); }
+    catch (e) { try { el.scrollIntoView(false); } catch (x) {} }
+  }
   function applyH() {
     var vv = window.visualViewport;
     var h = vv ? vv.height : window.innerHeight;
     if (!h) return;
     var m = msgEl();
     var wasNear = nearBottom(m);
-    var shrank = prevH && (prevH - h > 100);
+    var shrank = prevH && (prevH - h > 80);
     prevH = h;
+    var kb = Math.max(0, Math.round(window.innerHeight - h - (vv ? vv.offsetTop || 0 : 0)));
     document.documentElement.style.setProperty('--app-h', Math.round(h) + 'px');
+    document.documentElement.style.setProperty('--kb-h', kb + 'px');
+    document.body.classList.toggle('pkb-open', kb > 80);
     if (shrank && m && wasNear) {
       requestAnimationFrame(function () { m.scrollTop = m.scrollHeight; });
       setTimeout(function () { m.scrollTop = m.scrollHeight; }, 90);
+    }
+    if (shrank && isEditable(document.activeElement)) {
+      var el = document.activeElement;
+      [90, 320].forEach(function (ms) { setTimeout(function () { reveal(el); }, ms); });
     }
   }
   if (window.visualViewport) {
@@ -45,12 +67,13 @@
   window.addEventListener('resize', applyH);
   window.addEventListener('orientationchange', function () { setTimeout(applyH, 120); });
   applyH();
-  // 点输入框聚焦后，等键盘动画走完再把最新消息带回可见区
+  // 全部输入处：聚焦后等键盘动画，再把输入框带回可见区
   document.addEventListener('focusin', function (e) {
-    if (!e.target || e.target.id !== 'msgInput') return;
-    var m = msgEl(); if (!m) return;
-    [120, 350].forEach(function (ms) {
-      setTimeout(function () { applyH(); m.scrollTop = m.scrollHeight; }, ms);
+    if (!isEditable(e.target)) return;
+    var el = e.target;
+    [120, 350, 600].forEach(function (ms) {
+      setTimeout(function () { applyH(); reveal(el); }, ms);
     });
   });
+  window.__pentKeyboard = { applyH: applyH, reveal: reveal, isEditable: isEditable };
 })();

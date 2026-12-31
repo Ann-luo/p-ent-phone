@@ -1,13 +1,14 @@
-// 第10.8步全量回归专项（假数据，不用真 Key）
-// 覆盖：29 页逐页挂载、29 开关逐个双向、五主题运行时、五锁状态、
-// 聊天话题数据隔离、备份 v1/v2/v3/加密/救急恢复、救急切旧版。
+// 第10.10步全量回归专项（假数据，不用真 Key）
+// 覆盖：29 页逐页挂载、旧开关已删除、五主题运行时、五锁状态、
+// 聊天话题数据隔离、备份 v1/v2/v3/加密/救急恢复、救急安全模式。
 import { JSDOM } from '../vue-pilot/node_modules/jsdom/lib/api.js';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const read = (p) => readFileSync(ROOT + p, 'utf8');
+const SPLIT_MANIFEST = JSON.parse(readFileSync(ROOT + 'docs/module-split-manifest.json', 'utf8'));
+const read = (p) => SPLIT_MANIFEST[p] ? SPLIT_MANIFEST[p].parts.map((part) => readFileSync(ROOT + part, 'utf8')).join('') : readFileSync(ROOT + p, 'utf8');
 let pass = 0, fail = 0;
 const ok = (c, n) => { c ? pass++ : fail++; console.log((c ? '  ✓ ' : '  ✗ FAIL: ') + n); };
 const tick = (ms = 25) => new Promise((r) => setTimeout(r, ms));
@@ -51,7 +52,7 @@ const HOSTS = {
     pent_alarms: JSON.stringify([{ t: '07:30', on: true }]),
     pent_cn: JSON.stringify({ [dayKey]: '全量日历备注' }),
     pent_removed: JSON.stringify(['paMemo']),
-    pent_vue_pilot_cfg: JSON.stringify({}),
+    pent_vue_pilot_cfg: JSON.stringify({ memo:false, chat:false }),
   };
   const seedBefore = JSON.stringify(mem);
   window.PStore = { ls: {
@@ -76,13 +77,13 @@ const HOSTS = {
   window.prenderDT = () => { const e = window.document.getElementById('pdtp1'); if (e) e.textContent = '桌面图标'; };
   window.pdtBindPageDots = () => {};
   const legacyText = {
-    Settings:'设置旧内容', Memory:'记忆旧内容', Worldbook:'世界书旧内容', Photos:'相册旧内容',
-    Files:'文件旧内容', Music:'音乐旧内容', Notify:'通知旧内容', Games:'小游戏旧内容',
-    Messages:'短信旧内容', Forum:'论坛旧内容', Check:'查手机旧内容', Reverse:'AI小手机旧内容',
-    Cottage:'小屋旧内容', Pet:'宠物旧内容', Surprise:'惊喜旧内容', Group:'群聊旧内容', CardShop:'角色卡商店旧内容',
+    Settings:'设置内容', Memory:'记忆内容', Worldbook:'世界书内容', Photos:'相册内容',
+    Files:'文件内容', Music:'音乐内容', Notify:'通知内容', Games:'小游戏内容',
+    Messages:'短信内容', Forum:'论坛内容', Check:'查手机内容', Reverse:'AI小手机内容',
+    Cottage:'小屋内容', Pet:'宠物内容', Surprise:'惊喜内容', Group:'群聊内容', CardShop:'角色卡商店内容',
   };
   for (const [name, text] of Object.entries(legacyText)) {
-    window['pr' + name + 'Legacy'] = () => {
+    window['pr' + name + 'Content'] = () => {
       const host = window.document.getElementById('pvue' + name + 'Host');
       if (host) host.textContent = text;
     };
@@ -90,16 +91,15 @@ const HOSTS = {
   window.eval(read('js/vue/pages-vue.js'));
 
   ok(JSON.stringify(window.PVuePages.pages) === JSON.stringify(PAGES), '29 页注册表齐全且顺序稳定');
-  const cfg0 = window.pvuePilotCfg();
-  ok(Object.keys(cfg0).length === 29 && PAGES.every((p) => cfg0[p] === true), '29 开关默认全开');
+  ok(typeof window.pvuePilotCfg === 'undefined' && typeof window.pvuePilotSet === 'undefined', '旧版开关接口已删除');
 
   const markers = {
     memo:'全量备忘', calc:'2+3', dialer:'10086', guide:'新手小本本', weather:'广州晴', maps:'海傍站',
-    clock:'07:30', calendar:'全量日历备注', settings:'设置旧内容', store:'应用商店', memory:'记忆旧内容',
-    worldbook:'世界书旧内容', desktop:'桌面图标', lockscreen:'点击解锁', photos:'相册旧内容', files:'文件旧内容',
-    music:'音乐旧内容', notify:'通知旧内容', games:'小游戏旧内容', messages:'短信旧内容', forum:'论坛旧内容',
-    check:'查手机旧内容', reverse:'AI小手机旧内容', cottage:'小屋旧内容', pet:'宠物旧内容',
-    surprise:'惊喜旧内容', group:'群聊旧内容', cardshop:'角色卡商店旧内容', chat:'话题A旧消息',
+    clock:'07:30', calendar:'全量日历备注', settings:'设置内容', store:'应用商店', memory:'记忆内容',
+    worldbook:'世界书内容', desktop:'桌面图标', lockscreen:'轻触解锁', photos:'相册内容', files:'文件内容',
+    music:'音乐内容', notify:'通知内容', games:'小游戏内容', messages:'短信内容', forum:'论坛内容',
+    check:'查手机内容', reverse:'AI小手机内容', cottage:'小屋内容', pet:'宠物内容',
+    surprise:'惊喜内容', group:'群聊内容', cardshop:'角色卡商店内容', chat:'话题A旧消息',
   };
   for (const page of PAGES) {
     const mounted = window.PVuePages.mount(page);
@@ -115,35 +115,17 @@ const HOSTS = {
     ok(![...el.querySelectorAll('button')].some((b) => b.textContent.includes('切回旧版')), `页面无返回旧版入口 ${page}`);
   }
   ok(window.document.getElementById('pdt').textContent.includes('桌面图标')
-    && window.document.getElementById('pls').textContent.includes('点击解锁')
+    && window.document.getElementById('pls').textContent.includes('轻触解锁')
     && window.document.getElementById('msgInput').value === '草稿不丢',
     '29 页轮挂后桌面/锁屏/聊天常驻不卸载、草稿不丢');
 
-  // 每个开关单独关再开，其他开关和业务数据不受影响
-  for (const page of PAGES) {
-    window.pvuePilotSet({ [page]: false });
-    const off = window.pvuePilotCfg();
-    const onlyOff = off[page] === false && PAGES.filter((p) => p !== page).every((p) => off[p] === true);
-    window.pvuePilotSet({ [page]: true });
-    ok(onlyOff && window.pvuePilotCfg()[page] === true, `开关逐个双向 ${page}`);
-  }
-  const allOff = Object.fromEntries(PAGES.map((p) => [p, false]));
-  const allOn = Object.fromEntries(PAGES.map((p) => [p, true]));
-  window.pvuePilotSet(allOff);
-  ok(PAGES.every((p) => window.pvuePilotCfg()[p] === false), '29 开关可全关（救急切旧版口径）');
-  window.pvuePilotSet(allOn);
-  ok(PAGES.every((p) => window.pvuePilotCfg()[p] === true), '29 开关可全开（切回新版）');
-  const after = { ...mem }; delete after.pent_vue_pilot_cfg;
-  const before = JSON.parse(seedBefore); delete before.pent_vue_pilot_cfg;
-  ok(JSON.stringify(after) === JSON.stringify(before), '逐页挂载+开关轮换不改业务数据');
-
+  ok(JSON.stringify(mem) === seedBefore, '逐页挂载不改业务数据，旧配置键不生效');
+  ok(window.PVuePages.mount('memo') === true && window.PVuePages.mount('chat') === true, '旧配置全关也强制挂载新版');
   window.PVuePages.unmountPage('chat'); await tick();
   ok(!window.document.getElementById('pvueChatHost')
     && window.document.getElementById('pageChat').contains(window.document.getElementById('msgInput'))
-    && window.document.getElementById('msgInput').value === '草稿不丢', '聊天切旧版节点放回且草稿不丢');
-  window.PVuePages.unmountPage('desktop'); window.PVuePages.unmountPage('lockscreen'); await tick();
-  ok(!window.document.getElementById('pdt').textContent.includes('桌面图标')
-    && !window.document.getElementById('pls').textContent.includes('点击解锁'), '桌面/锁屏可单独卸载回旧版');
+    && window.document.getElementById('msgInput').value === '草稿不丢', '聊天宿主卸载节点放回且草稿不丢（非旧版）');
+  ok(window.PVuePages.mount('chat') === true, '聊天可重新挂载新版');
 }
 
 // ---------- B. 五主题运行时切换 ----------
@@ -274,13 +256,11 @@ const HOSTS = {
 {
   const rescue = read('assets/rescue.html');
   ok(!/<script src=|<link /.test(rescue), '救急页零外部依赖');
-  for (const id of ['pentRescueBtnExport','pentRescueBtnLegacy','pentRescueBtnRestart','pentRescueBtnDiag']) {
+  for (const id of ['pentRescueBtnExport','pentRescueBtnSafe','pentRescueBtnRestart','pentRescueBtnDiag']) {
     ok(rescue.includes(id), '救急核心按钮 ' + id);
   }
-  const cfgMatch = rescue.match(/pent_vue_pilot_cfg[^;]*?(\{[^}]+\})/);
-  ok(!!cfgMatch && PAGES.every((p) => cfgMatch[1].includes(p + ':false')),
-    '救急切旧版明确关满 29 开关');
+  ok(rescue.includes('pent_safe_mode') && !rescue.includes('pentRescueBtnLegacy'), '救急安全模式且无旧版入口');
 }
 
-console.log(`\nFULL-REGRESSION-10.8 ${pass}/${pass + fail}${fail ? ' FAILED' : ' OK'}`);
+console.log(`\nFULL-REGRESSION-10.10 ${pass}/${pass + fail}${fail ? ' FAILED' : ' OK'}`);
 process.exit(fail ? 1 : 0);
