@@ -202,7 +202,8 @@ async function psmsNewChat() {
   });
 }
 
-async function psmsOpenChat(aid, rid, keepOffset) {
+async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
+  var sameThread=!!keepOffset && _psmsAgentId===aid && _psmsRoomId===rid && _psmsView==='chat';
   var seq = ++_psmsViewSeq;
   var el = (document.getElementById('pvueMessagesHost'));
   if (!el) return;
@@ -214,6 +215,13 @@ async function psmsOpenChat(aid, rid, keepOffset) {
   var msgs = await psmsGetMsgs(aid, rid);
   if (seq !== _psmsViewSeq || !_psmsViewing(aid, rid)) return;
   _psmsMarkRead(aid, rid);
+  // Background reply may rerender while the keyboard remains open. Keep the
+  // current thread's draft, focus and reading anchor, not another thread's.
+  var oldList=sameThread?document.getElementById('psmsList'):null;
+  var oldInp=sameThread?document.getElementById('psmsInp'):null;
+  var savedAnchor=oldList&&window.__pentKeyboard?window.__pentKeyboard.capture(oldList):null;
+  var draft=oldInp?oldInp.value:'',hadFocus=oldInp&&document.activeElement===oldInp;
+  var selStart=oldInp?oldInp.selectionStart:null,selEnd=oldInp?oldInp.selectionEnd:null;
   _psmsHasMore = msgs.length > _psmsOffset;
   var show = msgs.slice(Math.max(0, msgs.length - _psmsOffset));
   var h = '<div style="display:flex;flex-direction:column;height:100%">';
@@ -247,7 +255,7 @@ async function psmsOpenChat(aid, rid, keepOffset) {
         '</span>' : '') + '</span></div>';
   }
   h += '</div>';
-  h += '<div style="display:flex;gap:8px;padding:8px;padding-bottom:50px;border-top:1px solid var(--line);flex-shrink:0">' +
+  h += '<div class="af-chat-composer" style="display:flex;gap:8px;padding:8px;padding-bottom:50px;border-top:1px solid var(--line);flex-shrink:0">' +
     '<input id="psmsInp" class="pent-inp" style="flex:1" placeholder="输入短信…" onkeydown="if(event.key===\'Enter\')psmsSendMsg()">' +
     '<button class="pent-btn" onclick="psmsSendMsg()">发送</button></div></div>';
   el.innerHTML = h;
@@ -257,10 +265,16 @@ async function psmsOpenChat(aid, rid, keepOffset) {
       if (mid && confirm('删除这条消息？')) psmsDelMsg(mid);
     };
   });
-  setTimeout(function () {
-    var lst = document.getElementById('psmsList');
-    if (lst) lst.scrollTop = lst.scrollHeight;
-  }, 100);
+  var lst = document.getElementById('psmsList'), newInp=document.getElementById('psmsInp');
+  if(newInp&&sameThread){newInp.value=draft;if(hadFocus){try{newInp.focus({preventScroll:true});newInp.setSelectionRange(selStart,selEnd)}catch(e){}}}
+  if(lst){
+    if(savedAnchor&&!forceTail&&window.__pentKeyboard)window.__pentKeyboard.restore(lst,savedAnchor);
+    else{lst.scrollTop=lst.scrollHeight;if(window.__pentKeyboard)window.__pentKeyboard.note(lst,true)}
+    requestAnimationFrame(function(){
+      if(seq!==_psmsViewSeq||document.getElementById('psmsList')!==lst)return;
+      if(!savedAnchor||forceTail){lst.scrollTop=lst.scrollHeight;if(window.__pentKeyboard)window.__pentKeyboard.note(lst,true)}
+    });
+  }
 }
 
 async function psmsSendMsg() {
@@ -281,7 +295,7 @@ async function psmsSendMsg() {
     pnotify({ title: '📱 短信保存失败', text: (e && e.message) || '存储出错', icon: '⚠️' });
     return;
   }
-  if (_psmsViewing(aid, rid)) psmsOpenChat(aid, rid, true);
+  if (_psmsViewing(aid, rid)) psmsOpenChat(aid, rid, true, true);
   psmsUpdateAllContext();
   try {
     if (typeof pmemRememberCommand === 'function') pmemRememberCommand(pmemConv(aid, rid), t);

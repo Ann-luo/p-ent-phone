@@ -234,7 +234,7 @@ function _winAttach(container) {
     container.querySelectorAll('.delete-overlay.show').forEach(function (el) { el.classList.remove('show'); });
   }, { passive: true });
   container.addEventListener('scroll', function () {
-    if (Date.now() < _winSuppressScrollUntil) return;
+    if (Date.now() < _winSuppressScrollUntil || (window.__pentKeyboard&&window.__pentKeyboard.isAdjusting(container))) return;
     // 聊天页隐藏时 scrollTop 会被浏览器归零，不能误判成「滑到顶部」去加载更早消息
     var page = document.getElementById('pageChat');
     if (!container.clientHeight || (page && !page.classList.contains('active'))) return;
@@ -289,6 +289,7 @@ function _winPinBottom(container) {
     if (!container.clientHeight || (page && !page.classList.contains('active'))) return;
     _winSuppressScrollUntil = Date.now() + 220;
     container.scrollTop = container.scrollHeight;
+    if(window.__pentKeyboard)window.__pentKeyboard.note(container,true);
   }
   _winSuppressScrollUntil = Date.now() + 520;
   container.scrollTop = container.scrollHeight;

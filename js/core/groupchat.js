@@ -432,6 +432,8 @@
     var body = document.getElementById('pgroupChatBody');
     if (!body || document.getElementById('pgroupChatOv') == null) return;
     if (document.getElementById('pgroupChatOv').dataset.gid !== gid) return;
+    var scroller = document.getElementById('pgroupChatOvBody') || body;
+    var before = body.children.length && window.__pentKeyboard ? window.__pentKeyboard.capture(scroller) : null;
     body.innerHTML = g.msgs.slice(-100).map(function (x) {
       if (x.sys) return '<div style="text-align:center;font-size:11.5px;opacity:.6;margin:8px 0">' + esc(x.text) + '</div>';
       var ownerTag = (!x.mine && g.owner === x.key) ? ' 👑群主' : '';
@@ -442,7 +444,8 @@
           : 'background:var(--cream-card,#fff);color:var(--ink,#333);border:1px solid var(--border-color,#e8e8e8);border-bottom-left-radius:4px') +
         '">' + esc(x.text) + '</div></div>';
     }).join('') || '<div style="text-align:center;opacity:.7;padding:26px">群里静悄悄，发句话热闹一下</div>';
-    body.scrollTop = body.scrollHeight;
+    if (before && window.__pentKeyboard) window.__pentKeyboard.restore(scroller,before);
+    else scroller.scrollTop = scroller.scrollHeight;
   }
   window.pgroupChat = function (gid) {
     var g = getGroup(gid); if (!g) { renderList(); return; }

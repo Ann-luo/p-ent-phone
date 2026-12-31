@@ -356,6 +356,10 @@ function pforumRender() {
       var p = posts.find(function (x) { return x.id === pidAtRender; });
       if (!p) { prForumContent(); return; }
       var draftText = pfRestoreDraft(p.id);
+      var oldBody=document.getElementById('pforumPostBody'),oldInp=document.getElementById('pforumReplyInp');
+      var samePost=oldBody&&oldBody.dataset.postId===p.id;
+      var oldAnchor=samePost&&window.__pentKeyboard?window.__pentKeyboard.capture(oldBody):null;
+      var replyFocused=samePost&&oldInp&&document.activeElement===oldInp;
       el.style.overflowY = 'hidden'; // 帖内自带滚动区，输入栏固定
       PUI.setHTML(el, '', 'forum-post:' + p.id);
       var ctn = document.createElement('div');
@@ -392,6 +396,7 @@ function pforumRender() {
       ctn.appendChild(hd);
 
       var body = document.createElement('div');
+      body.id = 'pforumPostBody';body.dataset.postId=p.id;
       body.style.cssText = 'flex:1;overflow-y:auto;padding:12px;min-height:0';
       body.innerHTML = '<div style="font-size:18px;font-weight:600;color:#fff;margin-bottom:6px">'
         + pfBadges(p) + pfEsc(p.title) + '</div>'
@@ -453,6 +458,7 @@ function pforumRender() {
       ctn.appendChild(body);
 
       var ft = document.createElement('div');
+      ft.className='af-chat-composer';
       ft.style.cssText = 'display:flex;gap:8px;padding:8px;padding-bottom:50px;flex-shrink:0;border-top:1px solid rgba(255,255,255,.08);align-items:center';
       var cancelBtn = document.createElement('span');
       cancelBtn.id = 'pforumCancelBtn'; cancelBtn.textContent = '✕';
@@ -477,6 +483,8 @@ function pforumRender() {
       ft.appendChild(cancelBtn); ft.appendChild(inp); ft.appendChild(btn);
       ctn.appendChild(ft);
       el.appendChild(ctn);
+      if(replyFocused){try{inp.focus({preventScroll:true})}catch(e){}}
+      if(oldAnchor&&window.__pentKeyboard)window.__pentKeyboard.restore(body,oldAnchor);
     });
   }
 }

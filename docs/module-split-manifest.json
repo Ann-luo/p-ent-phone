@@ -14,10 +14,11 @@
       "css/11-app-refinement.css",
       "css/12-theme-artistry.css",
       "css/13-desktop-artistry.css",
-      "css/14-compact-desktop.css"
+      "css/14-compact-desktop.css",
+      "css/15-keyboard-anchor.css"
     ],
-    "sha256": "743a0527437bb6845fbc91f7ec4664aba9cbdd00e4c63558e0100e3d41003334",
-    "lines": 5356
+    "sha256": "35cd143b42963504d0fb025246c3c34289ad85f92f7b15ad92cc7b2c9dc97dc9",
+    "lines": 5382
   },
   "js/memory.js": {
     "parts": [
@@ -35,8 +36,8 @@
       "js/desktop/shell/02-desktop-backup.js",
       "js/desktop/shell/03-messages-games.js"
     ],
-    "sha256": "d10ecb7685bd8ac888b21d0e8a21e586b9bd15b5899464c94add187aa4851ed7",
-    "lines": 1407
+    "sha256": "ab6151dedaf9d22de1027163cc856824dae0260a585dd5cc46f3909c5d059a18",
+    "lines": 1421
   },
   "js/core/state.js": {
     "parts": [
@@ -51,8 +52,8 @@
       "js/apps/forum/01-feed.js",
       "js/apps/forum/02-detail.js"
     ],
-    "sha256": "fe9da28115af7b6c4388bd67527e5ee253cfd80e2403522a3187a8e0291e4907",
-    "lines": 939
+    "sha256": "93a698a44f1b000c1400e57d054833500868990c0367525d31a5b4d12967c91c",
+    "lines": 946
   },
   "js/apps/reverse.js": {
     "parts": [

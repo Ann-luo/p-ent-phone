@@ -1,0 +1,26 @@
+/* v4.6.7: keep the composer above the soft keyboard and give the scrollable
+   message region the remaining flex height. Do not change normal layout. */
+#messages,#psmsList,#pgroupChatOvBody,#pcallLog,#pforumPostBody{min-height:0!important;overflow-anchor:none;overscroll-behavior-y:contain}
+#psmsList,#pforumPostBody,#pgroupChatOvBody{flex:1 1 0!important;overflow-y:auto!important}
+#pvueMessagesHost,#pvueForumHost{min-height:0!important}
+body.pkb-open :is(#paMessages,#paForum) .pa-body{padding-bottom:8px!important;overflow-y:hidden!important}
+body.pkb-open :is(#paMessages,#paForum) .af-chat-composer{padding-bottom:8px!important;min-height:0}
+body.pkb-open #pgroupChatOv>div:first-child{height:100%!important;max-height:var(--app-h)}
+#pgroupChatOv>div:first-child>div:first-child,#pgroupChatOv>div:first-child>div:last-child{flex-shrink:0}
+body.pkb-open #pgroupChatOv>div:first-child>div:last-child{padding:6px 9px!important}
+#pgroupInp,#psmsInp,#pcallInput,#pforumReplyInp{min-width:0!important}
+#pcallLog{flex:1 1 0!important}
+body.pkb-open #pcallOv{padding:8px 10px!important;overflow:hidden}
+body.pkb-open #pcallOv>div:nth-child(2){display:none}
+body.pkb-open #pcallOv>div:nth-child(3){font-size:17px!important;margin-top:3px!important}
+body.pkb-open #pcallOv>div:nth-child(6){margin-top:4px!important;flex-shrink:0}
+body.pkb-open #pcallOv>div:nth-child(7){margin-top:4px!important;gap:4px!important;flex-shrink:0}
+body.pkb-open #pcallOv>div:nth-child(8){margin-top:4px!important;width:38px!important;height:38px!important;line-height:38px!important;font-size:17px!important;flex-shrink:0}
+body.pkb-open #pcallOv>div:last-child{display:none}
+body.pkb-open #pcallLog{margin-top:5px!important}
+#pforumPostBody{min-width:0}
+/* Main chat already virtualizes 120 normal / at most 400 message rows.
+   WebView content-visibility auto can replace row heights with estimates during
+   IME resizing, destroying the physical reading anchor. Keep only this bounded
+   message window laid out; other lists retain lazy content visibility. */
+#messages .msg-row{content-visibility:visible!important;contain-intrinsic-size:none!important}

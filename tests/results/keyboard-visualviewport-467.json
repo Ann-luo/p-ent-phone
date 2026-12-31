@@ -1,0 +1,105 @@
+{
+  "results": [
+    [
+      true,
+      "matcha visualViewport shrink tail"
+    ],
+    [
+      true,
+      "matcha keyboard detected"
+    ],
+    [
+      true,
+      "matcha visualViewport expand tail"
+    ],
+    [
+      true,
+      "matcha visualViewport history on shrink"
+    ],
+    [
+      true,
+      "matcha visualViewport history blur then close"
+    ],
+    [
+      true,
+      "moonlight visualViewport shrink tail"
+    ],
+    [
+      true,
+      "moonlight keyboard detected"
+    ],
+    [
+      true,
+      "moonlight visualViewport expand tail"
+    ],
+    [
+      true,
+      "moonlight visualViewport history on shrink"
+    ],
+    [
+      true,
+      "moonlight visualViewport history blur then close"
+    ],
+    [
+      true,
+      "pixel visualViewport shrink tail"
+    ],
+    [
+      true,
+      "pixel keyboard detected"
+    ],
+    [
+      true,
+      "pixel visualViewport expand tail"
+    ],
+    [
+      true,
+      "pixel visualViewport history on shrink"
+    ],
+    [
+      true,
+      "pixel visualViewport history blur then close"
+    ],
+    [
+      true,
+      "mist visualViewport shrink tail"
+    ],
+    [
+      true,
+      "mist keyboard detected"
+    ],
+    [
+      true,
+      "mist visualViewport expand tail"
+    ],
+    [
+      true,
+      "mist visualViewport history on shrink"
+    ],
+    [
+      true,
+      "mist visualViewport history blur then close"
+    ],
+    [
+      true,
+      "cherry visualViewport shrink tail"
+    ],
+    [
+      true,
+      "cherry keyboard detected"
+    ],
+    [
+      true,
+      "cherry visualViewport expand tail"
+    ],
+    [
+      true,
+      "cherry visualViewport history on shrink"
+    ],
+    [
+      true,
+      "cherry visualViewport history blur then close"
+    ]
+  ],
+  "fail": []
+}

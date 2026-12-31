@@ -1,0 +1,145 @@
+{
+  "results": [
+    [
+      true,
+      "main bottom while keyboard opening {'top': 14119, 'height': 87, 'total': 14206, 'gap': 0}"
+    ],
+    [
+      true,
+      "main input visible with keyboard"
+    ],
+    [
+      true,
+      "main bottom on close with focus retained {'top': 13814, 'height': 392, 'total': 14206, 'gap': 0}"
+    ],
+    [
+      true,
+      "main history anchor while opening [{'top': 5802, 'height': 392, 'total': 14206, 'gap': 8012}, {'top': 5802, 'height': 87, 'total': 14206, 'gap': 8317}]"
+    ],
+    [
+      true,
+      "main history anchor after close [{'top': 5802, 'height': 392, 'total': 14206, 'gap': 8012}, {'top': 5802, 'height': 392, 'total': 14206, 'gap': 8012}]"
+    ],
+    [
+      true,
+      "main manual history while keyboard open retained"
+    ],
+    [
+      true,
+      "main earlier window stays earlier"
+    ],
+    [
+      true,
+      "sms bottom while keyboard opening {'top': 4290, 'height': 160, 'total': 4450, 'gap': 0}"
+    ],
+    [
+      true,
+      "sms input visible with keyboard"
+    ],
+    [
+      true,
+      "sms bottom on close with focus retained {'top': 4002, 'height': 448, 'total': 4450, 'gap': 0}"
+    ],
+    [
+      true,
+      "sms history anchor while opening [{'top': 1681, 'height': 448, 'total': 4450, 'gap': 2321}, {'top': 1681, 'height': 160, 'total': 4450, 'gap': 2609}]"
+    ],
+    [
+      true,
+      "sms history anchor after close [{'top': 1681, 'height': 448, 'total': 4450, 'gap': 2321}, {'top': 1681, 'height': 448, 'total': 4450, 'gap': 2321}]"
+    ],
+    [
+      true,
+      "SMS refresh keeps draft"
+    ],
+    [
+      true,
+      "SMS refresh retains history anchor"
+    ],
+    [
+      true,
+      "SMS refresh keeps keyboard focus"
+    ],
+    [
+      true,
+      "group bottom while keyboard opening {'top': 3821, 'height': 238, 'total': 4059, 'gap': 0}"
+    ],
+    [
+      true,
+      "group input visible with keyboard"
+    ],
+    [
+      true,
+      "group bottom on close with focus retained {'top': 3496, 'height': 563, 'total': 4059, 'gap': 0}"
+    ],
+    [
+      true,
+      "group history anchor while opening [{'top': 1468, 'height': 563, 'total': 4059, 'gap': 2028}, {'top': 1468, 'height': 238, 'total': 4059, 'gap': 2353}]"
+    ],
+    [
+      true,
+      "group history anchor after close [{'top': 1468, 'height': 563, 'total': 4059, 'gap': 2028}, {'top': 1468, 'height': 563, 'total': 4059, 'gap': 2028}]"
+    ],
+    [
+      true,
+      "call bottom while keyboard opening {'top': 1716, 'height': 168, 'total': 1884, 'gap': 0}"
+    ],
+    [
+      true,
+      "call input visible with keyboard"
+    ],
+    [
+      true,
+      "call bottom on close with focus retained {'top': 1560, 'height': 324, 'total': 1884, 'gap': 0}"
+    ],
+    [
+      true,
+      "call history anchor while opening [{'top': 655, 'height': 324, 'total': 1884, 'gap': 905}, {'top': 655, 'height': 168, 'total': 1884, 'gap': 1061}]"
+    ],
+    [
+      true,
+      "call history anchor after close [{'top': 655, 'height': 324, 'total': 1884, 'gap': 905}, {'top': 655, 'height': 324, 'total': 1884, 'gap': 905}]"
+    ],
+    [
+      true,
+      "forum bottom while keyboard opening {'top': 4617, 'height': 204, 'total': 4821, 'gap': 0}"
+    ],
+    [
+      true,
+      "forum input visible with keyboard"
+    ],
+    [
+      true,
+      "forum bottom on close with focus retained {'top': 4329, 'height': 492, 'total': 4821, 'gap': 0}"
+    ],
+    [
+      true,
+      "forum history anchor while opening [{'top': 1818, 'height': 492, 'total': 4821, 'gap': 2511}, {'top': 1818, 'height': 204, 'total': 4821, 'gap': 2799}]"
+    ],
+    [
+      true,
+      "forum history anchor after close [{'top': 1818, 'height': 492, 'total': 4821, 'gap': 2511}, {'top': 1818, 'height': 492, 'total': 4821, 'gap': 2511}]"
+    ],
+    [
+      true,
+      "cottage input shown above keyboard"
+    ],
+    [
+      true,
+      "cottage input stays mounted"
+    ],
+    [
+      true,
+      "moments comment input above keyboard"
+    ],
+    [
+      true,
+      "moments comment draft retained after close"
+    ],
+    [
+      true,
+      "no page JS errors []"
+    ]
+  ],
+  "fail": []
+}
