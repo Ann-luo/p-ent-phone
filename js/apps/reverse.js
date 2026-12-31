@@ -210,8 +210,8 @@ function prevMergeItems(oldItems, newItems) {
   return out.sort(function (a, b) { return (b.time || 0) - (a.time || 0); }).slice(0, 6);
 }
 
-async function prReverse() {
-  var el = document.getElementById('paReverseB'); if (!el) return;
+async function prReverseLegacy() {
+  var el = (document.getElementById('pvueReverseHost') || document.getElementById('paReverseB')); if (!el) return;
   el.style.overflow = 'hidden';
   _prevUnlockedKey = ''; _prevPinInput = ''; // 退出再进入：重新触发密码锁
   _prevAid = activeAgentId; _prevRid = activeRoomId; _prevApp = null;
@@ -861,3 +861,7 @@ async function prevCounterpartChat(useModel) {
   } finally { _prevCpBusy = false; }
 }
 
+
+window.prevIsLocked=function(){return !!_prevPhone&&_prevUnlockedKey!==_prevAid+'::'+_prevRid};
+
+function prReverse(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().reverse:true;if(on&&window.PVuePages&&window.PVuePages.mount('reverse'))return window.__pvueHostPromise||Promise.resolve();}catch(e){}return prReverseLegacy();}

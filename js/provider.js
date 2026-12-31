@@ -43,6 +43,34 @@ function psyncGlobals() {
     if (typeof modelName !== 'undefined') modelName = activeModelId;
   }
 }
+// 第6步 Key 系统密钥库: 安卓版渠道 Key 存 Keystore, 落盘配置里清空;
+// HTML 版无密钥库, 保留本机明文(帮助明说别在公用电脑填)。
+function _pvault() {
+  return (typeof PKeyVault !== 'undefined' && PKeyVault.available()) ? PKeyVault : null;
+}
+async function _pvaultReady() {
+  var v = _pvault();
+  if (v) { try { await v.ready(); } catch (e) {} }
+  return v;
+}
+// 读配置后: 明文 Key 迁进密钥库; 空 Key 从密钥库补回内存。
+// 返回 true 表示落盘配置里还有明文需要重写 scrub。
+function _pvaultHydrate() {
+  var v = _pvault();
+  if (!v) return false;
+  var scrub = false;
+  providerConfigs.forEach(function (c) {
+    if (c.apiKey) {
+      if (v.set('provider:' + c.id, c.apiKey)) scrub = true;
+      // 密钥库写失败: 明文留在配置里兜底, 不丢 Key
+    } else {
+      var k = v.get('provider:' + c.id);
+      if (k) c.apiKey = k;
+    }
+  });
+  return scrub;
+}
+
 function pmigrateConfigs(list, activeId) {
   var kept = [];
   (list || []).forEach(function (c) {
@@ -67,6 +95,7 @@ function pmigrateConfigs(list, activeId) {
   return kept;
 }
 async function pinit() {
+  await _pvaultReady();
   var gs;
   try {
     gs = await idbGet('global_settings');
@@ -98,6 +127,7 @@ async function pinit() {
     activeProviderId = pgetById(gs.activeProviderId) ? gs.activeProviderId : providerConfigs[0].id;
     var act = pgetActive();
     activeModelId = (act && act.model) || '';
+    if (_pvaultHydrate() || (gs.apiKey && _pvault())) await psave();
   } else if (gs && (gs.apiKey || gs.modelName)) {
     // 老版本单 Key 迁移
     providerConfigs = [{ id: 'ch_default', name: '我的渠道', format: 'openai', apiKey: gs.apiKey || '', baseUrl: gs.apiKey ? 'https://api.deepseek.com/v1' : '', model: gs.modelName || '', customModels: [] }];
@@ -128,12 +158,27 @@ async function psave() {
     }
     return false;
   }
+  await _pvaultReady();
+  var _vault = _pvault();
+  var _cfgsToSave = providerConfigs;
+  var _topKey = (pgetActive() && pgetActive().apiKey) || '';
+  if (_vault) {
+    // Key 先进密钥库, 成功才在落盘副本里清空; 写失败的渠道保留明文兜底
+    _cfgsToSave = providerConfigs.map(function (c) {
+      var copy = Object.assign({}, c);
+      if (!c.apiKey) { _vault.remove('provider:' + c.id); }
+      else if (_vault.set('provider:' + c.id, c.apiKey)) copy.apiKey = '';
+      return copy;
+    });
+    var _actCopy = _cfgsToSave.find(function (c) { return c.id === activeProviderId; });
+    if (_actCopy && !_actCopy.apiKey) _topKey = '';
+  }
   var toSave = Object.assign({}, _pGsExtra, {
-    apiKey: (pgetActive() && pgetActive().apiKey) || '',
+    apiKey: _topKey,
     modelName: activeModelId,
     temperature: (typeof temperature !== 'undefined' ? temperature : 0.92),
     topP: (typeof topP !== 'undefined' ? topP : 1.0),
-    providerConfigs: providerConfigs,
+    providerConfigs: _cfgsToSave,
     activeProviderId: activeProviderId,
     activeModelId: activeModelId
   });
@@ -175,6 +220,7 @@ function paddChannel(name, format) {
 }
 function pdelChannel(id) {
   if (providerConfigs.length <= 1) return false;
+  var _v = _pvault(); if (_v) _v.remove('provider:' + id);
   providerConfigs = providerConfigs.filter(function (c) { return c.id !== id; });
   if (activeProviderId === id) { activeProviderId = providerConfigs[0].id; activeModelId = providerConfigs[0].model || ''; }
   psyncGlobals(); psave();

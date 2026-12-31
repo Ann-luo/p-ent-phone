@@ -2,7 +2,7 @@ var _pmemoQ='';
 function _pmemoEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function pmemoAll(){try{var a=PStore.ls.getJSON('pent_memos',[]);return Array.isArray(a)?a.filter(function(m){return m&&typeof m==='object'&&typeof m.t==='string'}):[]}catch(e){return[]}}
 function pmemoSave(a){PStore.ls.setJSON('pent_memos',a)}
-function prMemo(){
+function prMemoLegacy(){
   var a=pmemoAll();
   var sorted=a.map(function(m,i){return{m:m,i:i}}).sort(function(x,y){return (y.m.pin?1:0)-(x.m.pin?1:0)||y.m.d-x.m.d});
   var el=document.getElementById('paMemoB');
@@ -23,3 +23,12 @@ function pdelMemo(i){var a=pmemoAll();a.splice(i,1);pmemoSave(a);prMemo()}
 function ppinMemo(i){var a=pmemoAll();if(a[i])a[i].pin=!a[i].pin;pmemoSave(a);prMemo()}
 function peditMemo(i){var a=pmemoAll();if(!a[i])return;var v=prompt('编辑备忘录：',a[i].t);if(v===null)return;
   if(v.trim()){a[i].t=v.trim();a[i].d=Date.now();pmemoSave(a)}prMemo()}
+
+// ===== 第10.4步 分发器：开关开且 Vue bundle 就绪走试点页，否则旧页 =====
+function prMemo(){
+  try{
+    var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().memo:true;
+    if(on&&window.PVueMemo&&typeof window.PVueMemo.mount==='function'&&window.PVueMemo.mount())return;
+  }catch(e){}
+  prMemoLegacy();
+}

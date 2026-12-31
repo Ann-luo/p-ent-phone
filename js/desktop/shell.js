@@ -7,11 +7,16 @@ document.body.appendChild(_pdt);
 // Desktop click-to-unlock lock screen
 var _plsLocked=true;
 var _pBeforeLock=null; // Track which app was open before lock
+var _pBeforeLockPage=null; // 锁前聊天子页(一起听/我的等),解锁恢复原页不跳聊天
+function _pcapturePhonePage(){var pages=['chat','moments','diary','timeline','profile','todo','playlist','wallet'];try{if(typeof PRouter!=='undefined'){var r=PRouter.current();if(r&&r.indexOf('phone:')===0&&pages.indexOf(r.slice(6))!==-1)return r.slice(6)}}catch(e){}try{var tab=document.querySelector('.tab-item.active');if(tab&&tab.dataset&&pages.indexOf(tab.dataset.page)!==-1)return tab.dataset.page}catch(e){}try{var map={pageChat:'chat',pageMoments:'moments',pageDiary:'diary',pageTimeline:'timeline',pageProfile:'profile',pageTodo:'todo',pagePlaylist:'playlist',pageWallet:'wallet'};var act=document.querySelector('.page.active');if(act&&map[act.id])return map[act.id]}catch(e){}return 'chat'}
 var _plsGen=0; // 解锁动画代次：重新上锁作废旧定时器，免得锁屏闪一下被旧回调藏掉
-function plsLockShow(saveState){_plsGen++;var wasLocked=_plsLocked;_plsLocked=true;if(typeof PRouter!=='undefined')PRouter.go('lock');if(!wasLocked){if(saveState===false){_pBeforeLock=null}else{_pBeforeLock=_pcurApp}}_pls.classList.remove('unlocking');_pls.style.display='flex';_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});document.getElementById('pnavbar').classList.remove('show')}
-function plsUnlock(){if(!_plsLocked)return;if(window.__pentSplashGuardUntil&&Date.now()<window.__pentSplashGuardUntil)return;if(window.pwlIsLocked&&window.pwlIsLocked())return;_plsLocked=false;var gen=++_plsGen;var _pend=window._pPendingAfterDesktop||null;window._pPendingAfterDesktop=null;if(_pend)_pBeforeLock=_pend;var back=_pBeforeLock;_pBeforeLock=null;if(typeof PRouter!=='undefined')PRouter.go(back==='phone'?'phone:chat':(back?'app:'+back:'desktop'));_pls.classList.add('unlocking');setTimeout(function(){if(gen!==_plsGen||_plsLocked)return;_pls.style.display='none';if(back&&back.indexOf('pgame_')!==0){popenApp(back)}else{_pdt.classList.add('show')}},400)}
+function plsLockShow(saveState){try{if(_pcurApp==='paSettings'&&typeof pSettingsCaptureView==='function')pSettingsCaptureView()}catch(e){}_plsGen++;var wasLocked=_plsLocked;_plsLocked=true;if(typeof PRouter!=='undefined')PRouter.go('lock');if(!wasLocked){if(saveState===false){_pBeforeLock=null;_pBeforeLockPage=null}else{_pBeforeLock=_pcurApp;_pBeforeLockPage=(_pcurApp==='phone')?_pcapturePhonePage():null}}_pls.classList.remove('unlocking');_pls.classList.remove('pls-hidden');_pls.style.display='flex';_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});document.getElementById('pnavbar').classList.remove('show')}
+function plsUnlock(){if(!_plsLocked)return;if(window.__pentSplashGuardUntil&&Date.now()<window.__pentSplashGuardUntil)return;if(window.pwlIsLocked&&window.pwlIsLocked())return;_plsLocked=false;var gen=++_plsGen;var _pend=window._pPendingAfterDesktop||null;window._pPendingAfterDesktop=null;if(_pend){_pBeforeLock=_pend;_pBeforeLockPage=null}var back=_pBeforeLock;var backPage=_pBeforeLockPage;_pBeforeLock=null;_pBeforeLockPage=null;if(back==='phone')window._pRestorePhonePage=backPage||'chat';if(typeof PRouter!=='undefined')PRouter.go(back==='phone'?'phone:'+(backPage||'chat'):(back?'app:'+back:'desktop'));/* 解锁空白修复：先把桌面/App 垫到锁屏下面再滑动，动画期间不露空白底 */_pdt.classList.add('show');if(typeof pdtUpdateWidgets==='function')pdtUpdateWidgets();if(back&&back.indexOf('pgame_')!==0){try{popenApp(back)}catch(e){}}/* 紧急修复 v3.7.4：.pent-ls 的 display:flex!important 会压过内联 display:none，
+   旧版动画后移除 unlocking 就弹回锁屏且 _plsLocked 已为 false，后续点击全失效。
+   改为同步硬隐藏，不依赖动画/定时器，点击必解锁且不闪。 */
+_pls.classList.remove('unlocking');_pls.classList.add('pls-hidden');_pls.style.display='none'}
 var _pls=document.createElement('div');_pls.id='pls';_pls.className='pent-ls';
-_pls.innerHTML='<div class="pls-time" id="plstime"></div><div class="pls-date" id="plsdate"></div><div class="pls-hint">点击解锁</div>';
+_pls.innerHTML='<div class="pls-time" id="plstime"></div><div class="pls-date" id="plsdate"></div><div class="pls-hint">点击解锁</div><button type="button" onclick="event.stopPropagation();pentOpenRescue()" style="margin-top:22px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer">🛟 出问题了？救急页</button>';
 _pls.onclick=function(){plsUnlock()};
 document.body.appendChild(_pls);
 function _pBackgroundLock(){if(window.pentLockGuard&&pentLockGuard.active())return;try{if(typeof lockArm==='function')lockArm()}catch(e){}if(!_plsLocked)plsLockShow()}document.addEventListener('visibilitychange',function(){if(document.hidden)_pBackgroundLock()});window.addEventListener('pagehide',_pBackgroundLock);
@@ -60,12 +65,13 @@ function _pBackFallback(){
   if(_pcurApp==='paPhotos'&&typeof _pPhotoSel!=='undefined'&&_pPhotoSel){pphotoExitSelect();return true}
   if(_pcurApp==='paFiles'&&typeof _pFileSel!=='undefined'&&_pFileSel){pfileExitSelect();return true}
   if(_pcurApp==='paForum'&&typeof _pforumView!=='undefined'){
-    if(document.getElementById('pfTitle')){if(_pforumBoard)pforumOpenBoard(_pforumBoard);else prForum();return true}
-    if(document.querySelector('[id^="pforumTog_"]')){prForum();return true}
+    if(document.getElementById('pfTitle')){if(_pforumBoard)pforumOpenBoard(_pforumBoard);else prForumLegacy();return true}
+    if(document.querySelector('[id^="pforumTog_"]')){prForumLegacy();return true}
     if(_pforumView==='post'){_pforumView='posts';_pforumPost=null;pforumRender();return true}
     if(_pforumView==='posts'){_pforumView='boards';_pforumBoard=null;pforumRender();return true}
   }
-  if(_pcurApp==='paMessages'&&typeof _psmsView!=='undefined'&&_psmsView!=='list'){prMessages();return true}
+  if(_pcurApp==='paMessages'&&typeof _psmsView!=='undefined'&&_psmsView!=='list'){prMessagesLegacy();return true}
+  if(_pcurApp==='paSettings'&&typeof pSettingsBackFromHelp==='function'&&pSettingsBackFromHelp())return true;
   if(_pcurApp==='paSettings'&&(document.getElementById('pmSelect2')||document.getElementById('pmcpEnabled'))){prSettings();return true}
   // 5) 聊天 子页 → 聊天页；聊天页/App → 桌面
   var appEl=document.getElementById('app');
@@ -108,9 +114,9 @@ function pstoreClick(id,label){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_
 function premoveConfirm(id,label){var prot=['phone','paStore','paSettings','paNotify','camera','paMemory','paWorldbook'];if(prot.indexOf(id)>=0){pnotify({title:'无法删除',text:label+' 是系统核心应用',icon:'🔒'});return}if(confirm('确定删除 '+label+'？可以在商店重新下载。')){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}if(r.indexOf(id)<0)r.push(id);PStore.ls.setRaw('pent_removed',JSON.stringify(r));prenderDT();if(typeof prStore==='function')prStore();pnotify({title:'已删除',text:label,icon:'🗑️'})}}function preinstallApp(id){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}r=r.filter(function(x){return x!==id});PStore.ls.setRaw('pent_removed',JSON.stringify(r));prenderDT();var a=PAPPS.find(function(x){return x.id===id});pnotify({title:'已安装',text:a?a.label:id,icon:'📥'});prStore()}
 var _pcurApp=null;
 function popenApp(id){if(window.pwlIsLocked&&window.pwlIsLocked()){if(window.pwlOpenTarget)window.pwlOpenTarget(id);return}if(_plsLocked){window._pPendingAfterDesktop=id;return}if(typeof PLazy!=='undefined'&&PLazy.needsLoad(id)){PLazy.loadApp(id).then(function(){_popenAppNow(id)}).catch(function(e){if(typeof pnotify==='function')pnotify({title:'打开失败',text:e.message,icon:'⚠️'})});return}_popenAppNow(id)}
-function _popenAppNow(id){if(_pcurApp==='phone'&&id!=='phone'){try{if(typeof lockArm==='function')lockArm()}catch(e){}}if(_pcurApp==='paReverse'&&id!=='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();if(typeof PRouter!=='undefined'&&id!=='camera'&&!(id&&id.indexOf('pgame_')===0))PRouter.go(id==='phone'?'phone:chat':'app:'+id);if(id==='phone'){if(typeof lockConfig!=='undefined'&&lockConfig.enabled&&typeof lockActive!=='undefined'&&!lockActive&&typeof lockNow==='function'&&lockNow()){_pcurApp='phone'}else{_pcurApp='phone';_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});document.getElementById('app').classList.add('pent-show');document.getElementById('pnavbar').classList.remove('show');if(typeof phealChatPage==='function')phealChatPage('chat');if(typeof renderPageChat==='function')renderPageChat()}}else if(id==='camera'){pcam()}else if(id&&id.indexOf('pgame_')===0){popenGame(id)}else{_pcurApp=id;_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){if(p.id!==id)p.classList.remove('show')});var _appEl=document.getElementById('app');if(_appEl)_appEl.classList.remove('pent-show');document.getElementById(id).classList.add('show');document.getElementById('pnavbar').classList.add('show');if(id==='paPhotos')prPhotos();else if(id==='paFiles')prFiles();else if(id==='paMusic')prMusic();else if(id==='paMemo')prMemo();else if(id==='paCalendar')prCal();else if(id==='paClock')prClock();else if(id==='paCalc')prCalc();else if(id==='paWeather')prWeather();else if(id==='paNotify')prNotify();else if(id==='paSettings')prSettings();else if(id==='paStore')prStore();else if(id==='paDialer')prDialer();else if(id==='paMessages')prMessages();else if(id==='paGames')prGames();else if(id==='paCheck')prCheck();else if(id==='paReverse')prReverse();else if(id==='paForum')prForum();else if(id==='paMaps')prMaps();else if(id==='paMemory')prMemoryManager();else if(id==='paCottage')prCottage();else if(id==='paPet')prPet();else if(id==='paSurprise')prSurprise();else if(id==='paGroup')prGroup();else if(id==='paWorldbook')prWorldbook();else if(id==='paCardShop')prCardShop();else if(id==='paGuide')prGuide()}}
-function pcloseApp(){if(_pcurApp==='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();if(typeof PRouter!=='undefined')PRouter.go('desktop');if(_pcurApp==='phone'){try{if(typeof lockNow==='function')lockNow()}catch(e){}_pcurApp=null;document.getElementById('app').classList.remove('pent-show');document.getElementById('pnavbar').classList.remove('show');_pdt.classList.add('show')}else{_pcurApp=null;document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});_pdt.classList.add('show');document.getElementById('pnavbar').classList.remove('show')}}
-function _pgoHome(){if(typeof window.prevRelock==='function')window.prevRelock();try{if(typeof lockArm==='function')lockArm()}catch(e){}if(typeof PRouter!=='undefined')PRouter.go('desktop');_pcurApp=null;document.getElementById('app').classList.remove('pent-show');document.getElementById('pnavbar').classList.remove('show');_pdt.classList.add('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')})}
+function _popenAppNow(id){if(_pcurApp==='paSettings'&&id!=='paSettings'&&typeof pSettingsClearSubpage==='function')pSettingsClearSubpage();if(_pcurApp==='phone'&&id!=='phone'){try{if(typeof lockArm==='function')lockArm()}catch(e){}}if(_pcurApp==='paReverse'&&id!=='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();var _restorePage=(id==='phone')?(window._pRestorePhonePage||null):null;if(typeof PRouter!=='undefined'&&id!=='camera'&&!(id&&id.indexOf('pgame_')===0))PRouter.go(id==='phone'?'phone:'+(_restorePage||'chat'):'app:'+id);if(id==='phone'){if(typeof lockConfig!=='undefined'&&lockConfig.enabled&&typeof lockActive!=='undefined'&&!lockActive&&typeof lockNow==='function'&&lockNow()){_pcurApp='phone'}else{_pcurApp='phone';_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});try{var _pm=document.getElementById('messages');if(_pm)_pm.classList.add('pent-positioning')}catch(e){}document.getElementById('app').classList.add('pent-show');document.getElementById('pnavbar').classList.remove('show');if(typeof phealChatPage==='function')phealChatPage(_restorePage||'chat');if(typeof lockActive!=='undefined'&&lockActive){/* 聊天锁还挡着:保留待恢复子页,unlockScreen 解锁后恢复 */}else{window._pRestorePhonePage=null;if(_restorePage&&_restorePage!=='chat'&&typeof switchPage==='function')switchPage(_restorePage);else if(typeof renderPageChat==='function')renderPageChat()}}}else if(id==='camera'){pcam()}else if(id&&id.indexOf('pgame_')===0){popenGame(id)}else{_pcurApp=id;_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){if(p.id!==id)p.classList.remove('show')});var _appEl=document.getElementById('app');if(_appEl)_appEl.classList.remove('pent-show');document.getElementById(id).classList.add('show');document.getElementById('pnavbar').classList.add('show');if(id==='paPhotos')prPhotos();else if(id==='paFiles')prFiles();else if(id==='paMusic')prMusic();else if(id==='paMemo')prMemo();else if(id==='paCalendar')prCal();else if(id==='paClock')prClock();else if(id==='paCalc')prCalc();else if(id==='paWeather')prWeather();else if(id==='paNotify')prNotify();else if(id==='paSettings')prSettings();else if(id==='paStore')prStore();else if(id==='paDialer')prDialer();else if(id==='paMessages')prMessages();else if(id==='paGames')prGames();else if(id==='paCheck')prCheck();else if(id==='paReverse')prReverse();else if(id==='paForum')prForum();else if(id==='paMaps')prMaps();else if(id==='paMemory')prMemoryManager();else if(id==='paCottage')prCottage();else if(id==='paPet')prPet();else if(id==='paSurprise')prSurprise();else if(id==='paGroup')prGroup();else if(id==='paWorldbook')prWorldbook();else if(id==='paCardShop')prCardShop();else if(id==='paGuide')prGuide()}}
+function pcloseApp(){if(_pcurApp==='paSettings'&&typeof pSettingsBackFromHelp==='function'&&pSettingsBackFromHelp())return;if(_pcurApp==='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();if(typeof PRouter!=='undefined')PRouter.go('desktop');if(_pcurApp==='phone'){try{if(typeof lockNow==='function')lockNow()}catch(e){}_pcurApp=null;document.getElementById('app').classList.remove('pent-show');document.getElementById('pnavbar').classList.remove('show');_pdt.classList.add('show')}else{_pcurApp=null;document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});_pdt.classList.add('show');document.getElementById('pnavbar').classList.remove('show')}}
+function _pgoHome(){if(typeof pSettingsClearSubpage==='function')pSettingsClearSubpage();if(typeof window.prevRelock==='function')window.prevRelock();try{if(typeof lockArm==='function')lockArm()}catch(e){}if(typeof PRouter!=='undefined')PRouter.go('desktop');_pcurApp=null;document.getElementById('app').classList.remove('pent-show');document.getElementById('pnavbar').classList.remove('show');_pdt.classList.add('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')})}
 // 聊天页返回桌面改走标题栏左上角 ‹（index.html .chat-header .back → _pgoHome），不再用悬浮小屋钮
 // Notifications
 
@@ -143,7 +149,26 @@ function delAl(i){_pAlarms.splice(i,1);if(typeof _palSave==='function')_palSave(
 
 async function pdtUpdateWidgets(){try{var n=new Date();var h=n.getHours().toString().padStart(2,'0');var m=n.getMinutes().toString().padStart(2,'0');var te=document.getElementById('pdtwtime');var _ts=h+':'+m;if(te&&te.textContent!==_ts)te.textContent=_ts;var de=document.getElementById('pdtwdate');if(de){var dw=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];var dm=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];var _ds=dw[n.getDay()]+'<br><b>'+n.getDate()+'</b> '+dm[n.getMonth()];if(de._pdtV!==_ds){de._pdtV=_ds;de.innerHTML=_ds}}var ge=document.getElementById('pdtwgreet');if(ge){var hh=n.getHours();var _gs=hh<5?'GOOD NIGHT':hh<12?'GOOD MORNING':hh<18?'GOOD AFTERNOON':'GOOD EVENING';if(ge.textContent!==_gs)ge.textContent=_gs}var ye=document.getElementById('pdtwyear');if(ye&&ye.textContent!=n.getFullYear())ye.textContent=n.getFullYear();var we=document.getElementById('pdtwweather');if(we&&typeof pgetWeather==='function'){var w2=pgetWeather();var _ws='<div class="pdt-w-icon">'+w2.icon+'</div><div class="pdt-w-temp">'+w2.high+'°</div>';if(we._pdtV!==_ws){we._pdtV=_ws;we.innerHTML=_ws}}var ce=document.getElementById('pdtwcal');if(ce){var ds2=['日','一','二','三','四','五','六'];var _cs='<div style="font-size:15px;font-weight:600">'+(n.getMonth()+1)+'月'+n.getDate()+'日</div><div style="font-size:11px;color:rgba(255,255,255,.7)">周'+ds2[n.getDay()]+'</div>';if(ce._pdtV!==_cs){ce._pdtV=_cs;ce.innerHTML=_cs}}var tod=document.getElementById('pdtwtodo');if(tod){var tcount=0;try{var trk='room_'+activeAgentId+'_'+activeRoomId;var trd=await idbGet(trk);if(trd&&trd.todos){tcount=trd.todos.filter(function(t){return !t.done}).length}}catch(e){}var _tos='<div style="font-size:22px;font-weight:200">'+tcount+'</div><div style="font-size:11px;color:rgba(255,255,255,.7)">待办</div>';if(tod._pdtV!==_tos){tod._pdtV=_tos;tod.innerHTML=_tos}}var _md=document.getElementById('pdtmiddate');if(_md){var _dw=['日','一','二','三','四','五','六'];var _qs=['慢慢来，也是一种前进。','把今天过好，就是很好的计划。','先完成，再完美。','休息一下，也没关系。','小步子，也能走很远。','好奇心是最好的导航。','愿今天有好消息。'];var _mv=(n.getMonth()+1)+'月'+n.getDate()+'日 · 周'+_dw[n.getDay()]+'|'+_qs[n.getDay()]+'|'+((typeof pmottoGet==='function')?pmottoGet():'')+'|'+(typeof tcount==='number'?tcount:0)+'|'+((typeof trd!=='undefined'&&trd&&trd.memoryStore)?trd.memoryStore.length:0);if(_md._pdtV!==_mv){_md._pdtV=_mv;_md.textContent=(n.getMonth()+1)+'月'+n.getDate()+'日 · 周'+_dw[n.getDay()];var _mq=document.getElementById('pdtmidquote');if(_mq)_mq.textContent=(typeof pmottoGet==='function'&&pmottoGet())?pmottoGet():((typeof pannText==='function'&&pannText())?pannText():_qs[n.getDay()]);var _ms=document.getElementById('pdtmidsum');if(_ms){var _mm=(typeof trd!=='undefined'&&trd&&trd.memoryStore)?trd.memoryStore.length:0;_ms.textContent='待办 '+(typeof tcount==='number'?tcount:0)+(_mm?' · 记忆 '+_mm:'')}}}}catch(e){}}
 function popenTodo(){if(typeof PRouter!=='undefined')PRouter.go('phone:todo');if(typeof lockConfig!=='undefined'&&lockConfig.enabled&&typeof lockActive!=='undefined'&&!lockActive&&typeof lockNow==='function'&&lockNow()){return}_pdt.classList.remove('show');document.getElementById('app').classList.add('pent-show');document.getElementById('pnavbar').classList.remove('show');if(typeof phealChatPage==='function')phealChatPage('todo');if(typeof switchPage==='function')setTimeout(function(){switchPage('todo')},100)}
-function psearch(q){var res=document.getElementById('pdtsearchres');q=(q||'').trim();if(!q){res.innerHTML='';res.style.display='none';return}var results=[];for(var i=0;i<PAPPS.length;i++){var a=PAPPS[i];if(a.label.indexOf(q)>=0||a.id.indexOf(q)>=0||(a.id==='phone'&&'聊天 phone'.indexOf(q)>=0)||(a.id==='paDialer'&&'电话 dialer'.indexOf(q)>=0))results.push({type:'app',icon:a.icon,label:a.label,id:a.id})}for(var f=0;f<(agents||[]).length;f++){var ag=agents[f];if(ag.name.indexOf(q)>=0)results.push({type:'agent',icon:ag.avatar,label:ag.name+' · 聊天',id:ag.id})}var h='';for(var j=0;j<results.length&&j<20;j++){var r=results[j];h+='<div data-type="'+psmsEsc(r.type)+'" data-id="'+psmsEsc(r.id)+'" onclick="psearchGo(this)"><span style="font-size:22px">'+(r.type==='agent'?pavatarHTML(r.icon,'🤖',22):r.icon)+'</span><span style="flex:1">'+psmsEsc(r.label)+'</span><span style="font-size:11px;color:#888">'+(r.type==='app'?'App':r.type==='agent'?'联系人':'')+'</span></div>'}if(!h)h+='<div style="color:#888;text-align:center;padding:16px">无结果</div>';res.innerHTML=h;res.style.display='block'}
+function _psearchAgents(){
+  // 桌面搜索每次合并内存 agents 与持久化 pent_agents_list：新增/导入角色后
+  // 即使内存列表被旧快照覆盖或还没刷新，也能搜到；同 id 以内存版为准。
+  var byId={}, out=[];
+  function add(list){
+    (Array.isArray(list)?list:[]).forEach(function(ag){
+      if(!ag||ag.id==null||!String(ag.name||'').trim())return;
+      var id=String(ag.id);
+      if(byId[id])return;
+      byId[id]=1;out.push(ag);
+    });
+  }
+  try{add(typeof agents!=='undefined'?agents:[])}catch(e){}
+  try{add(PStore.ls.getJSON('pent_agents_list',[]))}catch(e){}
+  return out;
+}
+function _psearchNorm(t){return String(t==null?'':t).trim().toLowerCase().replace(/\s+/g,'')}
+function psearch(q){var res=document.getElementById('pdtsearchres');if(!res)return;var raw=(q||'').trim();q=_psearchNorm(raw);if(!q){res.innerHTML='';res.style.display='none';return}var appResults=[],agentResults=[];for(var i=0;i<PAPPS.length;i++){var a=PAPPS[i];if(_psearchNorm(a.label).indexOf(q)>=0||_psearchNorm(a.id).indexOf(q)>=0||(a.id==='phone'&&'聊天phone'.indexOf(q)>=0)||(a.id==='paDialer'&&'电话dialer'.indexOf(q)>=0))appResults.push({type:'app',icon:a.icon,label:a.label,id:a.id})}var _ags=_psearchAgents();for(var f=0;f<_ags.length;f++){var ag=_ags[f];var nm=String(ag.name||'').trim();if(_psearchNorm(nm).indexOf(q)>=0)agentResults.push({type:'agent',icon:ag.avatar||'🤖',label:nm+' · 聊天',id:String(ag.id)})}
+  // 联系人优先且单独留名额，避免 App 结果把新增角色挤出前 20 条
+  var results=agentResults.concat(appResults);var h='';for(var j=0;j<results.length&&j<20;j++){var r=results[j];h+='<div data-type="'+psmsEsc(r.type)+'" data-id="'+psmsEsc(r.id)+'" onclick="psearchGo(this)"><span style="font-size:22px">'+(r.type==='agent'?pavatarHTML(r.icon,'🤖',22):r.icon)+'</span><span style="flex:1">'+psmsEsc(r.label)+'</span><span style="font-size:11px;color:#888">'+(r.type==='app'?'App':r.type==='agent'?'联系人':'')+'</span></div>'}if(!h)h+='<div style="color:#888;text-align:center;padding:16px">无结果</div>';res.innerHTML=h;res.style.display='block'}
 function psearchGo(el){var t=el.getAttribute('data-type');var id=el.getAttribute('data-id');var res=document.getElementById('pdtsearchres');res.innerHTML='';res.style.display='none';var inp=document.getElementById('pdtsearchInp');if(inp)inp.value='';if(t==='app'){popenApp(id)}else if(t==='agent'){popenApp('phone');setTimeout(function(){if(typeof switchAgent==='function')switchAgent(id)},150)}}
 document.addEventListener('click',function(e){var res=document.getElementById('pdtsearchres');var inp=document.getElementById('pdtsearchInp');if(res&&inp&&e.target!==res&&!res.contains(e.target)&&e.target!==inp){res.style.display='none'}})
 
@@ -165,6 +190,7 @@ function _pbackupSecrets(data) {
     var gs = data && data.idb && data.idb.global_settings;
     if (gs && typeof gs === 'object') {
       var hasKey = !!gs.apiKey ||
+        (Array.isArray(gs.providerConfigs) && gs.providerConfigs.some(function (c) { return c && c.apiKey; })) ||
         (Array.isArray(gs.channels) && gs.channels.some(function (c) { return c && c.apiKey; })) ||
         (Array.isArray(gs.providers) && gs.providers.some(function (c) { return c && c.apiKey; }));
       if (hasKey) found.push('AI 渠道 API Key');
@@ -180,6 +206,8 @@ function _pbackupSecrets(data) {
         String(data.ls[k]).indexOf('userLetter') !== -1;
     });
     if (hasPrivate) found.push('AI 小手机偷图/时光胶囊信件等私人内容');
+    var vecRaw = data && data.ls && data.ls.pent_memvec_cfg;
+    if (typeof vecRaw === 'string' && /"key"\s*:\s*"[^"]+"/.test(vecRaw)) found.push('向量检索 embedding Key');
     var mcpRaw = data && data.ls && data.ls.pent_mcp_v1;
     if (typeof mcpRaw === 'string' && /"apiKey"\s*:\s*"[^"]+"/.test(mcpRaw)) found.push('MCP 服务器密钥');
     else if (typeof mcpRaw === 'string' && /authorization/i.test(mcpRaw)) found.push('MCP 请求头（含可能的密钥）');
@@ -226,17 +254,54 @@ async function pbackup() {
         }
       }
     }
+    // 第5+6步: 备份一律不带 Key(渠道/MCP/向量/生图/语音), 先剥再盖校验和
+    var _stripped = [];
+    if (typeof PKeyVault !== 'undefined' && PKeyVault.stripBackupSecrets) {
+      var _sr = PKeyVault.stripBackupSecrets(data);
+      data = _sr.data; _stripped = _sr.stripped;
+    }
     if (typeof phard !== 'undefined') phard.stampBackup(data);
     var secrets = _pbackupSecrets(data);
     if (secrets.length && !confirm(
       '⚠️ 这份备份包含敏感信息：' + secrets.join('、') + '\n\n' +
-      '拿到备份文件的人就能用你的密钥。请只保存在自己手里，不要发给他人、不要传到公开网盘/群聊。\n\n确定继续导出？')) {
+      '请只保存在自己手里，不要发给他人、不要传到公开网盘/群聊。\n\n确定继续导出？')) {
       pnotify({ title: '已取消导出', icon: '💾' });
       return;
     }
-    var json = JSON.stringify(data);
-    var fname = 'pent_backup_' + new Date().toISOString().slice(0, 10) + '.json';
-    var note = (skipped.length ? '（相册/文件/音乐体积大未打包，恢复时不会动它们）' : '') + flushWarn;
+    // 第5步: 可选密码加密。留空=普通备份兼容旧版; 设了密码忘了找不回来。
+    var _pw = prompt(
+      '给这份备份设密码吗？\n\n' +
+      '· 留空直接确定 = 普通备份（没加密，旧版也能导入）\n' +
+      '· 填了密码 = 加密备份，导入时要输这个密码\n' +
+      '⚠️ 密码忘了备份就打不开、找不回来，请记牢。\n' +
+      '备份不含任何 API Key，换手机导入后重新填 Key。', '');
+    if (_pw === null) { pnotify({ title: '已取消导出', icon: '💾' }); return; }
+    var json, fname;
+    if (_pw) {
+      var _pw2 = prompt('再输一次密码确认（两次要一样）：', '');
+      if (_pw2 === null) { pnotify({ title: '已取消导出', icon: '💾' }); return; }
+      if (_pw2 !== _pw) {
+        pnotify({ title: '❌ 两次密码不一样', text: '已取消导出，数据没动。重新导出再设。', icon: '⚠️' });
+        return;
+      }
+      if (typeof PKeyVault === 'undefined' || !PKeyVault.cryptoAvailable()) {
+        pnotify({ title: '❌ 当前环境不支持加密', text: '可以改用普通备份（留空密码），或换个浏览器/App 再导出。', icon: '⚠️' });
+        return;
+      }
+      if (JSON.stringify(data).length > 45 * 1024 * 1024) {
+        pnotify({ title: '❌ 备份太大', text: '加密后会超过导入上限 64MB。这次请改用普通备份（留空密码），或先清理旧话题再加密导出。', icon: '⚠️' });
+        return;
+      }
+      var _enc = await PKeyVault.encryptBackup(data, _pw);
+      json = JSON.stringify(_enc);
+      fname = 'pent_backup_enc_' + new Date().toISOString().slice(0, 10) + '.json';
+    } else {
+      json = JSON.stringify(data);
+      fname = 'pent_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+    }
+    var note = (skipped.length ? '（相册/文件/音乐体积大未打包，恢复时不会动它们）' : '') +
+      (_pw ? '（已加密，导入要输密码）' : '') +
+      (_stripped.length ? '（不含 Key，换机重新填）' : '') + flushWarn;
     var saved = false;
     if (typeof saveFileToDevice === 'function') {
       try { saved = saveFileToDevice(fname, json, 'application/json;charset=utf-8'); } catch (e) { saved = false; }
@@ -424,8 +489,14 @@ async function pbackupDrill() {
         data.idb[row.key] = cp;
       } else data.idb[row.key] = row.value;
     });
+    var _drillStripped = [];
+    if (typeof PKeyVault !== 'undefined' && PKeyVault.stripBackupSecrets) {
+      var _dsr = PKeyVault.stripBackupSecrets(data);
+      data = _dsr.data; _drillStripped = _dsr.stripped;
+    }
     if (typeof phard !== 'undefined') phard.stampBackup(data);
-    lines.push('① 导出收集：设置 ' + data.counts.ls + ' 项、数据 ' + data.counts.idb + ' 项');
+    lines.push('① 导出收集：设置 ' + data.counts.ls + ' 项、数据 ' + data.counts.idb + ' 项' +
+      (_drillStripped.length ? '（已剥离 Key：' + _drillStripped.join('、') + '）' : '（不含 Key）'));
     var json = JSON.stringify(data);
     lines.push('② 序列化：' + (json.length / 1024).toFixed(0) + ' KB，校验和 ' + data.checksum);
     var parsed = JSON.parse(json);
@@ -443,6 +514,25 @@ async function pbackupDrill() {
       (prep.skipped ? '，跳过 ' + prep.skipped + ' 项（相册/文件/音乐未打包，恢复不动它们）' : ''));
     lines.push('⑤ 失败回滚：导入写入失败会整份回滚到导入前（已有机制，演练未触发）');
     var pass = okLs && okIdb;
+    if (typeof PKeyVault !== 'undefined' && PKeyVault.cryptoAvailable()) {
+      try {
+        var _probe = { v: 3, ls: { pent_theme: 'matcha' }, idb: {}, t: Date.now() };
+        var _env = await PKeyVault.encryptBackup(_probe, '演练密码-drill');
+        var _back = await PKeyVault.decryptBackup(_env, '演练密码-drill');
+        var _wrongRejected = false;
+        try { await PKeyVault.decryptBackup(_env, '错密码'); }
+        catch (e3) { _wrongRejected = true; }
+        var _encOk = _back.ls.pent_theme === 'matcha' && _wrongRejected;
+        lines.push('⑥ 加密备份：设密码加密→解密还原 ' + (_back.ls.pent_theme === 'matcha' ? '✓' : '✗') +
+          '，错密码拒绝 ' + (_wrongRejected ? '✓' : '✗'));
+        pass = pass && _encOk;
+      } catch (e4) {
+        lines.push('⑥ 加密备份：演练失败（' + ((e4 && e4.message) || e4) + '）');
+        pass = false;
+      }
+    } else {
+      lines.push('⑥ 加密备份：当前环境不支持 WebCrypto，只能导普通备份');
+    }
     alert((pass ? '✅ 恢复演练通过\n\n' : '⚠️ 恢复演练有异常\n\n') + lines.join('\n') +
       '\n\n演练全程只读，不会改动你的数据。真换机时：导出备份 → 新机导入即可。');
     return { pass: pass, lines: lines };
@@ -473,6 +563,14 @@ function prestore() {
     r.onload = async function (e) {
       try {
         var data = JSON.parse(e.target.result);
+        if (typeof PKeyVault !== 'undefined' && PKeyVault.isEncryptedBackup(data)) {
+          var _ipw = prompt('这份备份设了密码，请输入密码导入：\n（密码不对不会覆盖你现在的数据）', '');
+          if (_ipw === null) {
+            pnotify({ title: '已取消导入', icon: '📥' });
+            return;
+          }
+          data = await PKeyVault.decryptBackup(data, _ipw);
+        }
         var res = await _prestoreApply(data);
         if (res.cancelled) {
           pnotify({ title: '已取消导入', icon: '📥' });
@@ -619,9 +717,9 @@ function _psmsViewing(aid, rid) {
   return _psmsView === 'chat' && _psmsAgentId === aid && _psmsRoomId === rid;
 }
 
-async function prMessages() {
+async function prMessagesLegacy() {
   var seq = ++_psmsViewSeq;
-  var el = document.getElementById('paMessagesB');
+  var el = (document.getElementById('pvueMessagesHost') || document.getElementById('paMessagesB'));
   if (!el) return;
   el.style.overflow = '';
   _psmsView = 'list'; _psmsAgentId = null; _psmsRoomId = null;
@@ -669,10 +767,11 @@ async function prMessages() {
   });
 }
 
+function prMessages(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().messages:true;if(on&&window.PVuePages&&window.PVuePages.mount('messages'))return window.__pvueHostPromise||Promise.resolve();}catch(e){}return prMessagesLegacy();}
 async function psmsNewChat() {
   ++_psmsViewSeq;
   _psmsView = 'new';
-  var el = document.getElementById('paMessagesB');
+  var el = (document.getElementById('pvueMessagesHost') || document.getElementById('paMessagesB'));
   var list = (agents || []);
   var h = '<div style="padding:12px"><div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:12px">新建短信对话</div>';
   for (var i = 0; i < list.length; i++) {
@@ -686,7 +785,7 @@ async function psmsNewChat() {
     }
     h += '</div>';
   }
-  h += '<button class="pent-btn" style="width:calc(100% - 24px);margin:0 12px" onclick="prMessages()">← 返回列表</button></div>';
+  h += '<button class="pent-btn" style="width:calc(100% - 24px);margin:0 12px" onclick="prMessagesLegacy()">← 返回列表</button></div>';
   el.innerHTML = h;
   el.querySelectorAll('[data-psms-open]').forEach(function (node) {
     node.onclick = function () {
@@ -698,7 +797,7 @@ async function psmsNewChat() {
 
 async function psmsOpenChat(aid, rid, keepOffset) {
   var seq = ++_psmsViewSeq;
-  var el = document.getElementById('paMessagesB');
+  var el = (document.getElementById('pvueMessagesHost') || document.getElementById('paMessagesB'));
   if (!el) return;
   el.style.overflow = 'hidden';
   _psmsAgentId = aid; _psmsRoomId = rid; _psmsView = 'chat';
@@ -712,7 +811,7 @@ async function psmsOpenChat(aid, rid, keepOffset) {
   var show = msgs.slice(Math.max(0, msgs.length - _psmsOffset));
   var h = '<div style="display:flex;flex-direction:column;height:100%">';
   h += '<div style="display:flex;align-items:center;padding:8px 12px;gap:8px;border-bottom:1px solid var(--line);flex-shrink:0">' +
-    '<span onclick="prMessages()" style="cursor:pointer;font-size:22px">‹</span>' +
+    '<span onclick="prMessagesLegacy()" style="cursor:pointer;font-size:22px">‹</span>' +
     '<span style="font-size:28px">' + pavatarHTML(pagentAvatar(ag.id), '🤖', 24) + '</span>' +
     '<div style="flex:1"><div style="font-size:15px;color:var(--ink)">' + psmsEsc(ag.name) + '</div>' +
     '<div style="font-size:11px;color:var(--ink-soft)">' + psmsEsc(rn) + '</div></div></div>';
@@ -955,7 +1054,7 @@ async function psmsDelMsg(id) {
 }
 async function psmsOpenSettings() {
   var seq = ++_psmsViewSeq;
-  var el = document.getElementById('paMessagesB');
+  var el = (document.getElementById('pvueMessagesHost') || document.getElementById('paMessagesB'));
   _psmsView = 'settings';
   var cfg = await psmsGetCfg();
   if (seq !== _psmsViewSeq) return;
@@ -982,7 +1081,7 @@ async function psmsOpenSettings() {
     '<span style="color:#aaa">点 至</span>' +
     '<input type="number" id="psmsQEnd" value="' + psmsEsc(cfg.quietEnd) + '" min="0" max="23" class="pent-inp" style="width:50px;text-align:center" onchange="psmsCfgSet(\'quietEnd\',parseInt(this.value))">' +
     '<span style="color:#aaa">点</span></div>';
-  h += '<button class="pent-btn" style="width:100%;margin-top:12px" onclick="prMessages()">← 返回列表</button></div>';
+  h += '<button class="pent-btn" style="width:100%;margin-top:12px" onclick="prMessagesLegacy()">← 返回列表</button></div>';
   el.innerHTML = h;
   el.querySelectorAll('[data-psms-toggle]').forEach(function (node) {
     node.onclick = function () { psmsToggleAgent(node.getAttribute('data-psms-toggle')); };
@@ -1162,8 +1261,56 @@ if(typeof papplyTheme==='function'){try{papplyTheme()}catch(e){}}; /* theme vars
 // ===== STANDALONE GAMES =====
 var PGAMES=[{id:"pgame_2048",icon:"🔢",name:"2048",desc:"滑动合并数字，凑出2048"},{id:"pgame_gomoku",icon:"⚫",name:"五子棋",desc:"15路棋盘，对战AI"},{id:"pgame_guess",icon:"🎯",name:"猜数字",desc:"1-100之间猜"},{id:"pgame_rps",icon:"✊",name:"石头剪刀布",desc:"三局两胜vs AI"},{id:"pgame_bj",icon:"🃏",name:"21点",desc:"经典扑克"},{id:"pgame_snake",icon:"🐍",name:"贪吃蛇",desc:"控制蛇吃食物，越长越快"},{id:"pgame_minesweeper",icon:"💣",name:"扫雷",desc:"避开地雷，翻开所有格子"},{id:"pgame_drawguess",icon:"🎨",name:"你画我猜",desc:"它画你猜 / 你画它猜，本地词库"},{id:"pgame_flight",icon:"🛩️",name:"飞行棋",desc:"简版赛道，撞机送回起点"}];
 function popenGame(gid){try{if(gid==="pgame_2048")pgame2048();else if(gid==="pgame_gomoku")pgamegomoku();else if(gid==="pgame_guess")pgameguess();else if(gid==="pgame_rps")pgamerps();else if(gid==="pgame_bj")pgamebj();else if(gid==="pgame_snake")pgamesnake();else if(gid==="pgame_minesweeper")pgameminesweeper();else if(gid==="pgame_drawguess")pgameDrawGuess();else if(gid==="pgame_flight")pgameFlight()}catch(e){pnotify({title:'游戏打开失败',text:e.message,icon:'⚠️'})}}
-function prGames(){var el=document.getElementById("paGamesB");var rem=[];try{rem=JSON.parse(PStore.ls.getRaw("pent_removed")||"[]")}catch(e){}var h="<div style=padding:12px;color:#fff;font-size:15px;text-align:center;margin-bottom:8px>已安装的小游戏</div>";var inst=PGAMES.filter(function(g){return rem.indexOf(g.id)<0});if(inst.length===0){h+="<div style=color:#888;text-align:center;padding:40px>🎮<br>还没有安装游戏<br><span style=font-size:12px>去商店下载吧</span></div>"}else{for(var i=0;i<inst.length;i++){var g=inst[i];h+="<div class=list-item style=display:flex;align-items:center;gap:12px;cursor:pointer><span style=font-size:28px>"+g.icon+"</span><div style=flex:1><div style=font-size:15px;color:#fff>"+g.name+"</div><div style=font-size:12px;color:#888>"+g.desc+"</div></div><span style=color:var(--accent)>▶ 开始</span></div>"}}PUI.setHTML(el,h,'games');var items=el.querySelectorAll(".list-item");for(var j=0;j<items.length;j++){(function(gid){items[j].onclick=function(){popenGame(gid)}})(inst[j].id)}}
+function prGamesLegacy(){var el=document.getElementById("pvueGamesHost")||document.getElementById("paGamesB");var rem=[];try{rem=JSON.parse(PStore.ls.getRaw("pent_removed")||"[]")}catch(e){}var h="<div style=padding:12px;color:#fff;font-size:15px;text-align:center;margin-bottom:8px>已安装的小游戏</div>";var inst=PGAMES.filter(function(g){return rem.indexOf(g.id)<0});if(inst.length===0){h+="<div style=color:#888;text-align:center;padding:40px>🎮<br>还没有安装游戏<br><span style=font-size:12px>去商店下载吧</span></div>"}else{for(var i=0;i<inst.length;i++){var g=inst[i];h+="<div class=list-item style=display:flex;align-items:center;gap:12px;cursor:pointer><span style=font-size:28px>"+g.icon+"</span><div style=flex:1><div style=font-size:15px;color:#fff>"+g.name+"</div><div style=font-size:12px;color:#888>"+g.desc+"</div></div><span style=color:var(--accent)>▶ 开始</span></div>"}}PUI.setHTML(el,h,'games');var items=el.querySelectorAll(".list-item");for(var j=0;j<items.length;j++){(function(gid){items[j].onclick=function(){popenGame(gid)}})(inst[j].id)}}
 
 
 
 
+
+
+function prGames(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().games:true;if(on&&window.PVuePages&&window.PVuePages.mount('games'))return;}catch(e){}prGamesLegacy();}
+// ===== 10.6 第六批：桌面/锁屏 Vue 宿主应用与旧版恢复（聊天最后）=====
+function pdtBindPageDots(){
+  var pages=document.getElementById('pdtpages');
+  if(!pages||pages._pdtDotsBound)return;
+  pages._pdtDotsBound=true;
+  var ticking=false;
+  pages.addEventListener('scroll',function(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(function(){ticking=false;if(typeof pdtRenderDots==='function')pdtRenderDots()});
+  },{passive:true});
+}
+function pvueDesktopLegacyRestore(){
+  if(!_pdt)return;
+  _pdt.innerHTML='<div class="pdt-pages" id="pdtpages"><div class="pdt-page" id="pdtp1"></div><div class="pdt-page" id="pdtp2"></div><div class="pdt-page" id="pdtp3"></div><div class="pdt-page" id="pdtp4"></div></div><div style="text-align:center;color:#fff;font-size:10px" id="pdtdots"></div><div class="pdock" id="pdock"></div><div class="pdt-editbar" id="pdteditbar" aria-hidden="true"><span id="pdteditbtn" onclick="pdtToggleEdit()">✓ 完成</span><span onclick="pdtCycleTheme()">🎨 主题</span><span onclick="ppickWP()">🖼️ 壁纸</span></div>';
+  prenderDT();
+  pdtBindPageDots();
+}
+function pvueLockLegacyRestore(){
+  if(!_pls)return;
+  _pls.innerHTML='<div class="pls-time" id="plstime"></div><div class="pls-date" id="plsdate"></div><div class="pls-hint">点击解锁</div><button type="button" onclick="event.stopPropagation();pentOpenRescue()" style="margin-top:22px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer">🛟 出问题了？救急页</button>';
+  if(typeof ptick==='function')ptick();
+}
+var _pvueShellTimer=null,_pvueShellTries=0;
+function pvueShellApply(force){
+  var cfg=(typeof pvuePilotCfg==='function')?pvuePilotCfg():{desktop:true,lockscreen:true,chat:true};
+  if(!cfg.desktop&&!cfg.lockscreen&&!cfg.chat)return;
+  // 桌面正在编辑/搜索时不重建骨架，避免打断；稍后重试，锁屏/隐藏桌面不受影响
+  if(!force&&cfg.desktop&&_pdt&&_pdt.classList.contains('show')){
+    var inp=document.getElementById('pdtsearchInp');
+    var res=document.getElementById('pdtsearchres');
+    if(_pEditMode||(inp&&inp.value)||(res&&res.style.display==='block')){
+      if(_pvueShellTries++<20){clearTimeout(_pvueShellTimer);_pvueShellTimer=setTimeout(function(){pvueShellApply(false)},1000);}
+      return;
+    }
+  }
+  _pvueShellTries=0;
+  if(typeof PLazy==='undefined')return;
+  PLazy.load('js/vue/pages-vue.js','PVueMemoMount').then(function(){
+    var c=(typeof pvuePilotCfg==='function')?pvuePilotCfg():cfg;
+    if(c.desktop&&window.PVuePages&&!window.PVuePages.mount('desktop'))pvueDesktopLegacyRestore();
+    if(c.lockscreen&&window.PVuePages&&!window.PVuePages.mount('lockscreen'))pvueLockLegacyRestore();
+    if(c.chat&&window.PVuePages)window.PVuePages.mount('chat'); // 失败自动留旧聊天页
+  }).catch(function(){/* bundle 加载失败：旧桌面/锁屏原样保留，救急页仍可用 */});
+}
+setTimeout(function(){pvueShellApply(false)},0);

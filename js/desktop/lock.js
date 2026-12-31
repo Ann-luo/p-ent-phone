@@ -38,7 +38,7 @@ function _lsConfigured() {
 }
 // 尝试冷却：连续错 5 次锁 30 秒，之后翻倍（上限 5 分钟）
 function _lsFailState() {
-  try { return JSON.parse(localStorage.getItem('pent_desklock_fail') || '{}') || {}; } catch (e) { return {}; }
+  try { return PStore.ls.getJSON('pent_desklock_fail', {}) || {}; } catch (e) { return {}; }
 }
 function _lsCooldownLeft() {
   return Math.max(0, Math.ceil(((_lsFailState().until || 0) - Date.now()) / 1000));
@@ -46,10 +46,10 @@ function _lsCooldownLeft() {
 function _lsFailHit() {
   var st = _lsFailState(); st.n = (st.n || 0) + 1; var wait = 0;
   if (st.n >= 5) { wait = Math.min(300, 30 * Math.pow(2, st.n - 5)); st.until = Date.now() + wait * 1000; }
-  try { localStorage.setItem('pent_desklock_fail', JSON.stringify(st)); } catch (e) {}
+  try { PStore.ls.setJSON('pent_desklock_fail', st); } catch (e) {}
   return wait;
 }
-function _lsFailReset() { try { localStorage.removeItem('pent_desklock_fail'); } catch (e) {} }
+function _lsFailReset() { try { PStore.ls.remove('pent_desklock_fail'); } catch (e) {} }
 function _lsEl(id) { return document.getElementById(id); }
 function _lsSave() { if (typeof saveData === 'function') saveData(); }
 function renderLockScreen() {
@@ -205,8 +205,15 @@ function unlockScreen() {
       && typeof _pdt !== 'undefined') {
     _pdt.classList.remove('show');
     var appEl = _lsEl('app'); if (appEl) appEl.classList.add('pent-show');
-    if (typeof phealChatPage === 'function') phealChatPage('chat');
-    if (typeof renderPageChat === 'function') renderPageChat(); // 解锁进聊天默认最新
+    // 恢复锁前子页(一起听/我的等),不跳聊天;无记录才回聊天
+    var _page = window._pRestorePhonePage || null;
+    if (!_page) { try { var _r = (typeof PRouter !== 'undefined') ? PRouter.current() : ''; if (_r && _r.indexOf('phone:') === 0) _page = _r.slice(6); } catch (e) {} }
+    if (!_page) { try { var _tab = document.querySelector('.tab-item.active'); if (_tab && _tab.dataset) _page = _tab.dataset.page; } catch (e) {} }
+    if (!_page || ['chat','moments','diary','timeline','profile','todo','playlist','wallet'].indexOf(_page) === -1) _page = 'chat';
+    window._pRestorePhonePage = null;
+    if (typeof phealChatPage === 'function') phealChatPage(_page);
+    if (_page !== 'chat' && typeof switchPage === 'function') switchPage(_page);
+    else if (typeof renderPageChat === 'function') renderPageChat();
   }
   var ls = _lsEl('lockScreen');
   if (!ls) { startLockTimer(); return; }

@@ -4,8 +4,8 @@
 // 群聊记录 pent_group_<角色>_<话题> 话题隔离、进备份。全部有上限/冷却防刷。
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function lsGet(k, d) { try { if (typeof PStore !== 'undefined') { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; } var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-  function lsSet(k, v) { try { if (typeof PStore !== 'undefined') PStore.ls.setJSON(k, v); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsGet(k, d) { try { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { PStore.ls.setJSON(k, v); } catch (e) {} }
   function cur() { return { aid: (typeof activeAgentId !== 'undefined' && activeAgentId) || 'bres', rid: (typeof activeRoomId !== 'undefined' && activeRoomId) || 'default' }; }
   function toast(t) { if (typeof showToast === 'function') showToast(t); }
   function memAdd(aid, rid, text, tags) { try { if (typeof pmemAdd === 'function' && typeof pmemConv === 'function') pmemAdd(pmemConv(aid, rid), { text: text, tier: 'optional', category: 'event', importance: 6, source: 'play', confidence: 0.95, tags: tags || [] }); } catch (e) {} }
@@ -284,8 +284,8 @@
       '<div style="height:100%;width:' + clamp(v) + '%;background:' + color + ';border-radius:6px"></div></div>' +
       '<b style="width:30px;text-align:right">' + clamp(v) + '</b></div>';
   }
-  window.prPet = function () {
-    var el = document.getElementById('paPetB'); if (!el) return;
+  window.prPetLegacy = function () {
+    var el = (document.getElementById('pvuePetHost') || document.getElementById('paPetB')); if (!el) return;
     var c = cur(), d = petTick(petLoad(c.aid, c.rid), Date.now());
     if (d.bornAt) petSave(c.aid, c.rid, d);
     var h = '';
@@ -339,12 +339,12 @@
     petSave(c.aid, c.rid, d);
     unlock('pet_first');
     toast('🐾 领养成功：' + d.name);
-    window.prPet();
+    window.prPetLegacy();
   };
   window.ppetAct = function (act) {
     var c = cur(), r = petAction(c.aid, c.rid, act, Date.now());
     toast(r.ok ? '🐾 ' + r.line : '⚠️ ' + r.err);
-    window.prPet();
+    window.prPetLegacy();
   };
 
   window.ppetAiCare = function () {
@@ -353,10 +353,12 @@
     var act = d.sick ? 'heal' : d.hunger < 45 ? 'feed' : d.energy < 35 ? 'sleep' : d.happy < 55 ? 'play' : 'walk';
     var r = petAction(c.aid, c.rid, act, Date.now());
     toast(r.ok ? '🤲 ' + agentName() + '动手啦：' + r.line : '⚠️ ' + r.err);
-    window.prPet();
+    window.prPetLegacy();
   };
   window.pplay = { members: members, banterLines: banterLines, parseLines: parseLines,
     groupLoad: groupLoad, groupSave: groupSave, groupLocalLines: groupLocalLines,
     SPECIES: SPECIES, petLoad: petLoad, petSave: petSave, petTick: petTick,
     petAction: petAction, petLevel: petLevel, PET_ACTIONS: PET_ACTIONS };
 })();
+
+window.prPet=function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().pet:true;if(on&&window.PVuePages&&window.PVuePages.mount('pet'))return;}catch(e){}window.prPetLegacy();};

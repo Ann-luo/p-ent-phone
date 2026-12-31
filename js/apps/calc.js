@@ -9,7 +9,7 @@ function _pcalcHist() {
     return Array.isArray(h) ? h.filter(function (x) { return x && typeof x === 'object'; }) : [];
   } catch (e) { return []; }
 }
-function prCalc() {
+function prCalcLegacy() {
   var hist = _pcalcHist();
   var el = document.getElementById('paCalcB'); if (!el) return;
   el.innerHTML = '<div class="pent-calc-d" id="pcd">0</div><div class="pent-calc-g">'
@@ -81,4 +81,13 @@ function pcp(k) {
     } catch (e) { d.textContent = '错误'; _pce = ''; }
   }
   else { if (_pce.length >= 40) return; _pce += k; d.textContent = _pce; }
+}
+
+// ===== 第10.6步 分发器：开关开且 Vue bundle 就绪走新页，否则旧页 =====
+function prCalc(){
+  try{
+    var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().calc:true;
+    if(on&&window.PVuePages&&window.PVuePages.mount('calc'))return;
+  }catch(e){}
+  prCalcLegacy();
 }

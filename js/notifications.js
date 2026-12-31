@@ -279,8 +279,8 @@ function phideNC() {
   var el = document.getElementById('pnc');
   if (el) el.classList.remove('show');
 }
-function prNotify() {
-  var el = document.getElementById('paNotifyB');
+function prNotifyLegacy() {
+  var el = document.getElementById('pvueNotifyHost') || document.getElementById('paNotifyB');
   if (!el) return;
   el.innerHTML = _pnListHTML();
   _pnBind(el);
@@ -290,3 +290,5 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   // shell.js 在本文件之后加载并覆盖 pupdateBadges，DOM 就绪时再包装校准
   document.addEventListener('DOMContentLoaded', _pnWrapShellBadges);
 }
+
+function prNotify(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().notify:true;if(on&&window.PVuePages&&window.PVuePages.mount('notify'))return;}catch(e){}prNotifyLegacy();}

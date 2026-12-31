@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>小手机救急页</title>
+<style>
+  .pent-rescue *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body.pent-rescue{margin:0;}
+  .pent-rescue{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#101f42;color:#f7ecd2;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+  .pent-rescue h1{font-size:24px;margin:8px 0 6px;letter-spacing:2px}
+  .pent-rescue .sub{color:rgba(247,236,210,.75);font-size:13px;line-height:1.7;margin-bottom:18px}
+  .pent-rescue .card{background:rgba(255,255,255,.07);border:1px solid rgba(232,200,122,.35);border-radius:16px;padding:16px;margin-bottom:14px}
+  .pent-rescue button{display:block;width:100%;min-height:52px;margin:0 0 10px;border:none;border-radius:14px;background:#e8c87a;color:#2a1a52;font-size:16px;font-weight:700;cursor:pointer;padding:12px}
+  .pent-rescue button.ghost{background:rgba(255,255,255,.1);color:#f7ecd2;border:1px solid rgba(255,255,255,.25);font-weight:600}
+  .pent-rescue button:active{opacity:.75}
+  .pent-rescue button:disabled{opacity:.5}
+  .pent-rescue .note{font-size:12px;color:rgba(247,236,210,.65);line-height:1.7}
+  .pent-rescue #pentRescueMsg{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;background:rgba(0,0,0,.25);border-radius:12px;padding:12px;min-height:44px}
+  .pent-rescue #pentRescueStatus{font-size:13px;line-height:1.8;color:rgba(247,236,210,.9)}
+</style>
+</head>
+<body class="pent-rescue">
+<h1>🛟 小手机救急页</h1>
+<div class="sub">这一页是独立的，不依赖小手机主界面。主界面打不开、卡死、白屏时，先在这里把备份导出来，再切旧版或重启。导出不带任何 API Key。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进这里。</div>
+
+<div class="card">
+  <div id="pentRescueStatus">正在看数据还在不在…</div>
+</div>
+
+<div class="card">
+  <button id="pentRescueBtnExport">💾 一键导出救急备份（不带 Key）</button>
+  <button id="pentRescueBtnLegacy" class="ghost">↩️ 切回旧版页面（关掉全部 Vue 新页）</button>
+  <button id="pentRescueBtnRestart" class="ghost">🔄 重启小手机（回到主界面）</button>
+  <button id="pentRescueBtnDiag" class="ghost">📋 复制诊断信息（不含聊天内容和 Key）</button>
+  <button id="pentRescueBtnClose" class="ghost" style="display:none">✕ 关闭救急页（回到小手机）</button>
+  <div class="note">切旧版只关新写法页面，数据同一份不丢；之后在设置里能再打开。重启只是重新打开主界面，不删数据。</div>
+</div>
+
+<div id="pentRescueMsg">准备好了。先点「一键导出救急备份」最稳妥。</div>
+
+<script>
+(function(){
+  'use strict';
+  var msg=document.getElementById('pentRescueMsg'), statusEl=document.getElementById('pentRescueStatus');
+  var overlay=document.getElementById('pentRescueOverlay');
+  var embedded=!!overlay; // 单 HTML 版内嵌时有外层 overlay;独立页没有
+  window.__pentRescueEmbedded=embedded;
+  function say(t){ msg.textContent=t; }
+  function lsKeys(){ var ks=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k) ks.push(k); } }catch(e){} return ks; }
+  function isDataKey(k){ return /^(pent_|bles_|agent_|rooms_)/.test(k); }
+  function refreshStatus(){
+    var ks=lsKeys().filter(isDataKey), bytes=0;
+    ks.forEach(function(k){ try{ bytes+=(localStorage.getItem(k)||'').length; }catch(e){} });
+    var err=''; try{ err=localStorage.getItem('pent_rescue_last_error')||''; }catch(e){}
+    statusEl.textContent='本地数据：'+ks.length+' 项，约 '+(bytes/1024).toFixed(0)+' KB'
+      +(ks.length?'（数据还在）':'（没读到数据：可能还没用过，或浏览器把数据隔开了）')
+      +(err?'\n上次主界面报错：'+err.slice(0,200):'');
+    statusEl.style.whiteSpace='pre-wrap';
+  }
+  // 深剥密钥：任何层级的 apiKey/ttsKey/sttKey/key(仅配置类)/headers 一律清空
+  function stripSecrets(v,depth){
+    if(!v||typeof v!=='object'||depth>12) return v;
+    if(Array.isArray(v)){ v.forEach(function(x){stripSecrets(x,depth+1)}); return v; }
+    Object.keys(v).forEach(function(k){
+      if(k==='apiKey'||k==='ttsKey'||k==='sttKey'){ if(v[k]) v[k]=''; }
+      else if(k==='headers'&&v[k]&&typeof v[k]==='object'){ v[k]={}; }
+      else stripSecrets(v[k],depth+1);
+    });
+    return v;
+  }
+  function stripLsValue(k,raw){
+    // 配置类键里的 key 字段单独剥（向量/生图等用裸 key 字段）
+    if(/pent_(memvec_cfg|imgapi_cfg|mcp_v1|enhance_cfg)/.test(k)||/provider|model/i.test(k)){
+      try{ var o=JSON.parse(raw); stripSecrets(o,0);
+        (function deep(x,d){ if(!x||typeof x!=='object'||d>12)return;
+          if(Array.isArray(x)){x.forEach(function(y){deep(y,d+1)});return;}
+          Object.keys(x).forEach(function(kk){ if(kk==='key'&&typeof x[kk]==='string'&&x[kk]) x[kk]=''; else deep(x[kk],d+1); });
+        })(o,0);
+        return JSON.stringify(o);
+      }catch(e){ return raw; }
+    }
+    return raw;
+  }
+  function checksum(str){
+    var h1=0x811c9dc5,h2=0x01000193;
+    for(var i=0;i<str.length;i++){ h1=Math.imul(h1^str.charCodeAt(i),0x01000193)>>>0; h2=(Math.imul(h2,31)+str.charCodeAt(i))>>>0; }
+    return h1.toString(16)+'-'+h2.toString(16)+'-'+str.length;
+  }
+  function readIdb(){
+    return new Promise(function(resolve){
+      var out={}, done=false;
+      function fin(note){ if(!done){ done=true; resolve({idb:out,note:note||''}); } }
+      try{
+        if(!window.indexedDB){ fin('这个环境没有 IndexedDB，聊天大库没导进来'); return; }
+        var req=indexedDB.open('pent_db_v1',1);
+        var timer=setTimeout(function(){ fin('IndexedDB 打开超时，聊天大库没导进来'); },6000);
+        req.onerror=function(){ clearTimeout(timer); fin('IndexedDB 打开失败，聊天大库没导进来'); };
+        req.onblocked=function(){ clearTimeout(timer); fin('IndexedDB 被占着，聊天大库没导进来'); };
+        req.onsuccess=function(){
+          clearTimeout(timer);
+          try{
+            var db=req.result;
+            if(!db.objectStoreNames.contains('data')){ db.close(); fin('IndexedDB 是空的'); return; }
+            var tx=db.transaction('data','readonly'), store=tx.objectStore('data');
+            var all=store.getAll ? store.getAll() : null;
+            if(all){ all.onsuccess=function(){ (all.result||[]).forEach(function(r){ if(r&&r.key) out[r.key]=r.value; }); db.close(); fin(''); };
+                     all.onerror=function(){ db.close(); fin('IndexedDB 读取失败，聊天大库没导进来'); }; }
+            else { var cur=store.openCursor();
+              cur.onsuccess=function(){ var c=cur.result; if(c){ if(c.value&&c.value.key) out[c.value.key]=c.value.value; c.continue(); } else { db.close(); fin(''); } };
+              cur.onerror=function(){ db.close(); fin('IndexedDB 读取失败，聊天大库没导进来'); };
+            }
+          }catch(e){ fin('IndexedDB 读取出错，聊天大库没导进来'); }
+        };
+      }catch(e){ fin('IndexedDB 打开出错，聊天大库没导进来'); }
+    });
+  }
+  function download(json,fname){
+    // 安卓壳原生桥优先（WebView 里 blob 下载会静默失败）
+    try{
+      if(window.PentNative&&PentNative.saveTextFile){
+        if(PentNative.saveTextFile(window.__pentBridgeToken||'',fname,'application/json;charset=utf-8',json)) return 'native';
+      }
+    }catch(e){}
+    try{
+      var blob=new Blob([json],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a'); a.href=url; a.download=fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); },3000);
+      return 'browser';
+    }catch(e){ return ''; }
+  }
+  var busy=false;
+  document.getElementById('pentRescueBtnExport').onclick=function(){
+    if(busy) return; busy=true;
+    var btn=this; btn.disabled=true; say('正在打包备份…数据多的话要等几秒，别关这一页。');
+    var data={v:3,schema:3,app:'p-ent-phone',appVersion:'rescue',t:Date.now(),ls:{},idb:{}};
+    try{
+      lsKeys().forEach(function(k){
+        if(!isDataKey(k)) return;
+        if(k.indexOf('pent_aiphone_lock_')===0) return;
+        if(k.indexOf('pent_memvec_')===0&&k!=='pent_memvec_cfg') return;
+        if(k==='pent_wp'||k==='pent_ls_wp') return;
+        var v=null; try{ v=localStorage.getItem(k); }catch(e){}
+        if(v!==null) data.ls[k]=stripLsValue(k,v);
+      });
+    }catch(e){}
+    readIdb().then(function(r){
+      Object.keys(r.idb).forEach(function(k){
+        var v=r.idb[k];
+        if(k==='pent_photos'||k==='pent_files'||k==='pent_music'){ data.idb[k]={_skip:true,count:Array.isArray(v)?v.length:0}; return; }
+        try{ v=JSON.parse(JSON.stringify(v)); }catch(e){}
+        if(k.indexOf('pent_revphone_')===0&&v&&v.lock){ delete v.lock.pin; delete v.lock.hint; }
+        data.idb[k]=stripSecrets(v,0);
+      });
+      data.counts={ls:Object.keys(data.ls).length,idb:Object.keys(data.idb).length};
+      data.checksum=checksum(JSON.stringify({ls:data.ls,idb:data.idb}));
+      var json; try{ json=JSON.stringify(data); }
+      catch(e){ busy=false; btn.disabled=false; say('导出失败：数据打包时出错了（'+(e.message||e)+'）。\n别慌，数据还在这台设备上没动。先点「复制诊断信息」发给侍从看看，或重启小手机再从设置里导。'); return; }
+      var d=new Date(), pad=function(n){return (n<10?'0':'')+n};
+      var fname='p-ent-phone-rescue-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+      var how=download(json,fname);
+      busy=false; btn.disabled=false;
+      if(how){
+        say('✅ 救急备份已导出：'+fname+'（约 '+(json.length/1024).toFixed(0)+' KB，本地 '+data.counts.ls+' 项 + 大库 '+data.counts.idb+' 项，不含任何 API Key）。'
+          +(r.note?'\n⚠️ 注意：'+r.note+'，这份备份可能不完整，能进主界面后请再从设置导一份完整的。':'')
+          +'\n备份含聊天记忆等私人内容，只存自己手里，别发给他人。'
+          +(how==='browser'?'\n如果没看到下载，检查浏览器下载列表；还不行就换个浏览器打开这一页再导。':'\n在手机「下载」文件夹里找它。'));
+      }else{
+        say('导出失败：这个环境不让下载文件。\n数据还在这台设备上没动。可以先点「切回旧版页面」再重启小手机，从设置里导出；或点「复制诊断信息」发给侍从。');
+      }
+    }).catch(function(e){
+      busy=false; btn.disabled=false;
+      say('导出失败：'+(e&&e.message?e.message:e)+'\n数据还在这台设备上没动。先点「复制诊断信息」发给侍从看看。');
+    });
+  };
+  document.getElementById('pentRescueBtnLegacy').onclick=function(){
+    try{
+      localStorage.setItem('pent_vue_pilot_cfg',JSON.stringify({memo:false,calc:false,dialer:false,guide:false,weather:false,maps:false,clock:false,calendar:false,settings:false,store:false,memory:false,worldbook:false,desktop:false,lockscreen:false,photos:false,files:false,music:false,notify:false,games:false,messages:false,forum:false,check:false,reverse:false,cottage:false,pet:false,surprise:false,group:false,cardshop:false,chat:false}));
+      say('✅ 已切回旧版页面：桌面/锁屏和全部已迁页面都用旧写法，数据同一份不丢。\n现在点「重启小手机」回去看看；想换回新版，去设置里把开关打开就行。');
+    }catch(e){
+      say('切旧版失败：浏览器不让写本地数据（'+(e.message||e)+'）。\n先导出备份，再重启小手机试试。');
+    }
+  };
+  document.getElementById('pentRescueBtnRestart').onclick=function(){
+    say('正在回到小手机主界面…');
+    if(embedded){
+      // 单文件版:去掉 #rescue 后整页重载,数据同一份
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+      location.reload(); return;
+    }
+    try{ location.href='../index.html'; }catch(e){ location.reload(); }
+  };
+  document.getElementById('pentRescueBtnDiag').onclick=function(){
+    var ks=lsKeys().filter(isDataKey), err='';
+    try{ err=localStorage.getItem('pent_rescue_last_error')||'（无）'; }catch(e){}
+    var txt='p-ent-phone 救急诊断\n时间：'+new Date().toLocaleString()
+      +'\n本地数据项：'+ks.length
+      +'\nIndexedDB：'+(window.indexedDB?'有':'无')
+      +'\n原生桥：'+(window.PentNative?'有':'无')
+      +'\n救急入口：'+(embedded?'单HTML内嵌(#rescue)':'独立救急页')
+      +'\n上次主界面报错：'+String(err).slice(0,300)
+      +'\n设备：'+navigator.userAgent;
+    function done(ok){ say(ok?'✅ 诊断信息已复制，粘贴发给侍从就行（不含聊天内容和 Key）。':'复制失败，手动抄这段发给侍从：\n'+txt); }
+    try{
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)}); }
+      else done(false);
+    }catch(e){ done(false); }
+  };
+  window.__pentRescueRefresh=refreshStatus;
+  var closeBtn=document.getElementById('pentRescueBtnClose');
+  if(embedded&&closeBtn){
+    closeBtn.style.display='block';
+    closeBtn.onclick=function(){
+      overlay.style.display='none';
+      try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){ try{location.hash='';}catch(x){} }
+    };
+    if(/(^|#)rescue\b/.test(location.hash||'')) overlay.style.display='block';
+  }
+  refreshStatus();
+})();
+</script>
+</body>
+</html>

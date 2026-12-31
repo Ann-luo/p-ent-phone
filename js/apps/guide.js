@@ -1,5 +1,5 @@
 // 新手小本本：桌面独立 App，可删（商店下载/重装回来），内容与设置→帮助同步要点。
-function prGuide() {
+function prGuideLegacy() {
   var el = document.getElementById('paGuideB'); if (!el) return;
   function card(t, b) {
     return '<div style="background:var(--cream-card);border:1px solid var(--border-color);border-radius:16px;padding:12px 14px;margin:6px 12px;line-height:1.65;font-size:14px;color:var(--ink)"><div style="font-weight:700;margin-bottom:4px">' + t + '</div><div style="color:var(--ink-soft)">' + b + '</div></div>';
@@ -30,4 +30,13 @@ function prGuide() {
   h += '<div style="height:48px"></div>';
   el.innerHTML = h;
   try { el.scrollTop = 0; } catch (e) {}
+}
+
+// ===== 第10.6步 分发器 =====
+function prGuide(){
+  try{
+    var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().guide:true;
+    if(on&&window.PVuePages&&window.PVuePages.mount('guide'))return;
+  }catch(e){}
+  prGuideLegacy();
 }

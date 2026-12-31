@@ -8,6 +8,9 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.net.Uri;
@@ -33,10 +36,16 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+
+import java.nio.charset.StandardCharsets;
+import java.security.KeyStore;
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.GCMParameterSpec;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -447,6 +456,108 @@ public class MainActivity extends Activity {
             }
         }
 
+
+
+        // ── Key 系统密钥库（重构第6步）──────────────────────────
+        // API Key 用 Android Keystore 里的 AES-256-GCM 密钥加密后存
+        // 私有 SharedPreferences；明文只在 JS 内存里短暂存在供发请求，
+        // 不落 localStorage/IndexedDB、不进备份。卸载即全清，换机重填。
+        private static final String KV_ALIAS = "pent_keyvault_v1";
+        private static final String KV_PREFS = "pent_keyvault";
+
+        private SecretKey kvKey() throws Exception {
+            KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+            ks.load(null);
+            if (ks.containsAlias(KV_ALIAS)) {
+                return ((KeyStore.SecretKeyEntry) ks.getEntry(KV_ALIAS, null)).getSecretKey();
+            }
+            KeyGenerator kg = KeyGenerator.getInstance(
+                    KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+            kg.init(new KeyGenParameterSpec.Builder(KV_ALIAS,
+                    KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                    .setKeySize(256)
+                    .build());
+            return kg.generateKey();
+        }
+
+        private boolean kvNameOk(String name) {
+            return name != null && name.length() >= 1 && name.length() <= 120
+                    && name.matches("[A-Za-z0-9_.:\\-]+");
+        }
+
+        @JavascriptInterface
+        public boolean keystorePut(String token, String name, String value) {
+            if (!tokenOk(token) || !kvNameOk(name)) return false;
+            String v = value == null ? "" : value;
+            if (v.length() > 20000) return false;
+            try {
+                return kvPutOnce(name, v);
+            } catch (Exception e) {
+                // 旧密钥失效: 删别名重建再试一次(旧密文反正已解不开)
+                try {
+                    KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+                    ks.load(null);
+                    if (ks.containsAlias(KV_ALIAS)) ks.deleteEntry(KV_ALIAS);
+                    return kvPutOnce(name, v);
+                } catch (Exception e2) {
+                    return false;
+                }
+            }
+        }
+
+        private boolean kvPutOnce(String name, String v) throws Exception {
+            {
+                Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+                c.init(Cipher.ENCRYPT_MODE, kvKey());
+                byte[] iv = c.getIV();
+                byte[] cipher = c.doFinal(v.getBytes(StandardCharsets.UTF_8));
+                byte[] blob = new byte[iv.length + cipher.length];
+                System.arraycopy(iv, 0, blob, 0, iv.length);
+                System.arraycopy(cipher, 0, blob, iv.length, cipher.length);
+                SharedPreferences sp = getSharedPreferences(KV_PREFS, MODE_PRIVATE);
+                return sp.edit()
+                        .putString(name, iv.length + ":" +
+                                Base64.encodeToString(blob, Base64.NO_WRAP))
+                        .commit();
+            }
+        }
+
+        /** 返回 "OK:<明文>" / "EMPTY" / "ERR:<原因>"，JS 据此说人话。 */
+        @JavascriptInterface
+        public String keystoreGet(String token, String name) {
+            if (!tokenOk(token) || !kvNameOk(name)) return "ERR:bad-request";
+            try {
+                SharedPreferences sp = getSharedPreferences(KV_PREFS, MODE_PRIVATE);
+                String stored = sp.getString(name, null);
+                if (stored == null) return "EMPTY";
+                int colon = stored.indexOf(':');
+                int ivLen = Integer.parseInt(stored.substring(0, colon));
+                byte[] blob = Base64.decode(stored.substring(colon + 1), Base64.NO_WRAP);
+                if (ivLen < 8 || ivLen > 32 || blob.length <= ivLen) return "ERR:corrupt";
+                byte[] iv = new byte[ivLen];
+                System.arraycopy(blob, 0, iv, 0, ivLen);
+                Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
+                c.init(Cipher.DECRYPT_MODE, kvKey(), new GCMParameterSpec(128, iv));
+                byte[] plain = c.doFinal(blob, ivLen, blob.length - ivLen);
+                return "OK:" + new String(plain, StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                // 密钥失效（卸载重装/系统重置后旧密文解不开）等
+                return "ERR:" + e.getClass().getSimpleName();
+            }
+        }
+
+        @JavascriptInterface
+        public boolean keystoreDelete(String token, String name) {
+            if (!tokenOk(token) || !kvNameOk(name)) return false;
+            try {
+                SharedPreferences sp = getSharedPreferences(KV_PREFS, MODE_PRIVATE);
+                return sp.edit().remove(name).commit();
+            } catch (Exception e) {
+                return false;
+            }
+        }
 
         // ── In-app update: GitHub Release APK -> system installer ──
         @JavascriptInterface

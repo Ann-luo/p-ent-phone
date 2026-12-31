@@ -1,0 +1,1 @@
+{"dependencies":{"vue":"^3.5.13"},"description":"Vue 3 + TypeScript 渐进迁移试点（第10.1-10.4步）：备忘录页，旧页保留可回退","devDependencies":{"esbuild":"^0.24.2","jsdom":"^31.3.0","typescript":"^5.7.2"},"name":"p-ent-phone-vue-pilot","private":true,"scripts":{"build":"tsc --noEmit && node build.mjs","typecheck":"tsc --noEmit"},"version":"0.1.0"}

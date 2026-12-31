@@ -10,15 +10,37 @@
     backupRemindOn: true, backupDays: 7, lastBackupAt: 0, lastRemindAt: 0,
     gameCloud: false, sysNotifyOn: true
   };
+  function _vault() {
+    return (typeof PKeyVault !== 'undefined' && PKeyVault.available()) ? PKeyVault : null;
+  }
   function cfg() {
     var c = {};
     try { c = PStore.ls.getJSON(KEY, {}) || {}; } catch (e) {}
     var o = {}; for (var k in DEF) o[k] = c[k] !== undefined ? c[k] : DEF[k];
+    var v = _vault();
+    if (v) {
+      if (!o.ttsKey) o.ttsKey = v.get('voice:ttsKey') || '';
+      if (!o.sttKey) o.sttKey = v.get('voice:sttKey') || '';
+    }
     return o;
   }
   function saveCfg(patch) {
     var c = cfg(); for (var k in patch) c[k] = patch[k];
-    try { PStore.ls.setJSON(KEY, c); } catch (e) {}
+    var toSave = {}; for (var k2 in c) toSave[k2] = c[k2];
+    var v = _vault();
+    if (v && !v.tokenReady()) {
+      // token 还没注入: 密钥字段保持 ls 原样, 防空值覆盖旧明文
+      var _old = {};
+      try { _old = PStore.ls.getJSON(KEY, {}) || {}; } catch (e) {}
+      toSave.ttsKey = _old.ttsKey || ''; toSave.sttKey = _old.sttKey || '';
+    } else if (v) {
+      // 第6步: 语音 Key 进系统密钥库, 落盘清空(写失败保留明文兜底)
+      ['ttsKey', 'sttKey'].forEach(function (f) {
+        if (!c[f]) v.remove('voice:' + f);
+        else if (v.set('voice:' + f, c[f])) toSave[f] = '';
+      });
+    }
+    try { PStore.ls.setJSON(KEY, toSave); } catch (e) {}
     return c;
   }
   function toast(t) { if (typeof showToast === 'function') showToast(t); }
@@ -528,6 +550,11 @@
     if (!appId || NON_LOCKABLE[appId]) return false;
     var c = lockCfg();
     return !!(c.aiEnabled && c.locked[appId]);
+  };
+  // 五锁状态表用：当前话题只要有任一应用被 AI 锁住即为 true。
+  window.penhAnyAppLocked = function () {
+    var c = lockCfg();
+    return !!(c.aiEnabled && Object.keys(c.locked).length);
   };
   function topicLabel() {
     var a = '', r = '';

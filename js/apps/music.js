@@ -63,8 +63,8 @@ function _pmEmbedSrc(t) {
 function _pmReadFail() {
   pnotify({ title: '读取失败', text: '音乐数据没读出来，已取消操作（不会覆盖原数据）', icon: '⚠️' });
 }
-async function prMusic() {
-  var el = document.getElementById('paMusicB'); if (!el) return;
+async function prMusicLegacy() {
+  var el = document.getElementById('pvueMusicHost') || document.getElementById('paMusicB'); if (!el) return;
   var a = await _pmList();
   if (!a) {
     PUI.setHTML(el, '<div style="color:#888;text-align:center;padding:40px">⚠️ 音乐读取失败<br>' +
@@ -284,13 +284,13 @@ async function pplayTrack(id) {
   if (typeof window.plistenStart === 'function') window.plistenStart(t.name || '未知歌曲', 'music');
 }
 function pmMode() {
-  try { var m = localStorage.getItem('pent_music_mode'); return (m === 'shuffle' || m === 'loop1') ? m : 'seq'; } catch (e) { return 'seq'; }
+  try { var m = PStore.ls.getRaw('pent_music_mode'); return (m === 'shuffle' || m === 'loop1') ? m : 'seq'; } catch (e) { return 'seq'; }
 }
 function pmModeLabel() { return { seq: '➡️ 顺序', shuffle: '🔀 随机', loop1: '🔂 单曲' }[pmMode()]; }
 function pmCycleMode() {
   var order = ['seq', 'shuffle', 'loop1'];
   var next = order[(order.indexOf(pmMode()) + 1) % 3];
-  try { localStorage.setItem('pent_music_mode', next); } catch (e) {}
+  try { PStore.ls.setRaw('pent_music_mode', next); } catch (e) {}
   var b = document.getElementById('pmModeBtn'); if (b) b.textContent = pmModeLabel();
   if (typeof showToast === 'function') showToast('播放模式：' + pmModeLabel());
 }
@@ -370,3 +370,5 @@ function prenderPlayer() {
     if (i >= 0 && el2) el2.textContent = '▶ ' + (a[i].name || '');
   });
 }
+
+function prMusic(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().music:true;if(on&&window.PVuePages&&window.PVuePages.mount('music'))return window.__pvueHostPromise||Promise.resolve();}catch(e){}return prMusicLegacy();}

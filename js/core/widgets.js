@@ -292,8 +292,8 @@ function pannText(now) {
 }
 
 // ── 自定义寄语（桌面小组件+锁屏，设置里随便写，空=每日一句）──
-function pmottoGet(){try{return (typeof PStore!=='undefined'?PStore.ls.getRaw('pent_motto'):localStorage.getItem('pent_motto'))||''}catch(e){return ''}}
-function pmottoSet(v){v=String(v||'').trim().slice(0,80);try{if(typeof PStore!=='undefined')PStore.ls.setRaw('pent_motto',v);else localStorage.setItem('pent_motto',v)}catch(e){}pmottoApply();if(typeof pdtUpdateWidgets==='function')pdtUpdateWidgets();return v}
+function pmottoGet(){try{return PStore.ls.getRaw('pent_motto')||''}catch(e){return ''}}
+function pmottoSet(v){v=String(v||'').trim().slice(0,80);try{PStore.ls.setRaw('pent_motto',v)}catch(e){}pmottoApply();if(typeof pdtUpdateWidgets==='function')pdtUpdateWidgets();return v}
 function pmottoApply(){var el=document.getElementById('lsMotto');if(el)el.textContent=pmottoGet()}
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',pmottoApply);
 setTimeout(function(){try{pmottoApply()}catch(e){}},800);

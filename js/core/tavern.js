@@ -9,8 +9,8 @@
   var MAX_BOOKS = 100, MAX_ENTRIES = 2000, MAX_CONTENT = 20000, PROMPT_BUDGET = 6000, SCAN_MSGS = 20;
 
   function esc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function lsGet(k, d) { try { if (typeof PStore !== 'undefined') { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; } var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-  function lsSet(k, v) { try { if (typeof PStore !== 'undefined') PStore.ls.setJSON(k, v); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsGet(k, d) { try { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { PStore.ls.setJSON(k, v); } catch (e) {} }
   function toast(t) { if (typeof showToast === 'function') showToast(t); }
   // 重复导入提示：2 秒 toast 从文件选择回来很容易错过，改醒目弹窗，点「知道啦」才关
   function dupNotice(msg) {
@@ -86,7 +86,7 @@
   var _booksCacheRaw = null, _booksCache = null;
   function loadBooks() {
     var raw = null;
-    try { raw = (typeof PStore !== 'undefined') ? PStore.ls.getRaw(BOOKS_KEY) : localStorage.getItem(BOOKS_KEY); } catch (e) {}
+    try { raw = PStore.ls.getRaw(BOOKS_KEY); } catch (e) {}
     if (raw !== null && raw === _booksCacheRaw && _booksCache) return JSON.parse(JSON.stringify(_booksCache));
     var v = lsGet(BOOKS_KEY, []);
     _booksCache = (Array.isArray(v) ? v : []).slice(0, MAX_BOOKS).map(normBook);
@@ -571,7 +571,7 @@
   }
   function presetBookInstalled(p) { return findDupBook(normBook(p.book)); }
   function renderCardShop() {
-    var el = document.getElementById('paCardShopB'); if (!el) return;
+    var el = (document.getElementById('pvueCardShopHost') || document.getElementById('paCardShopB')); if (!el) return;
     var h = '<div style="padding:14px 16px 32px;color:var(--ink)">';
     h += '<div style="' + cardStyle() + ';margin-top:0"><b style="font-size:16px">🃏 角色卡商店</b>' +
       '<div style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:6px">内置原创预设，看心情上架。点「一键导入」就进你的角色列表/世界书，不用找文件；重复导入不会建副本。商店 App 本身可锁可删（吃醋剧情自便），删掉不影响已导入的角色和世界书，应用商店里能装回来。</div></div>';
@@ -592,7 +592,8 @@
     h += '<div style="font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px">预设都是原创成年角色。导入后和自己导的卡一样：能聊天、能导出酒馆卡、删角色不影响商店；世界书能在世界书 App 里改条目。</div></div>';
     if (typeof PUI !== 'undefined' && PUI.setHTML) PUI.setHTML(el, h, 'cardshop'); else el.innerHTML = h;
   }
-  window.prCardShop = renderCardShop;
+  window.prCardShopLegacy = renderCardShop;
+  window.prCardShop = function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().cardshop:true;if(on&&window.PVuePages&&window.PVuePages.mount('cardshop'))return;}catch(e){}renderCardShop();};
   window.ptavernPresetCard = function (id) {
     var p = PRESET_CARDS.find(function (x) { return x.id === id; }); if (!p) return;
     var done = presetCardInstalled(p);
@@ -617,7 +618,7 @@
   function inputStyle() { return 'width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border-color);background:var(--cream-card);color:var(--ink);box-sizing:border-box'; }
   function render() {
     cleanupFakeAgents();
-    var el = document.getElementById('paWorldbookB'); if (!el) return;
+    var el = document.getElementById('pvueWorldbookHost') || document.getElementById('paWorldbookB'); if (!el) return;
     var c = cur(), books = loadBooks(), bind = loadBind();
     var agentBound = Array.isArray(bind[c.aid]) ? bind[c.aid] : [];
     var topicKey = c.aid + '__' + c.rid;
@@ -683,7 +684,8 @@
     h += '</div>';
     if (typeof PUI !== 'undefined' && PUI.setHTML) PUI.setHTML(el, h, 'worldbook'); else el.innerHTML = h;
   }
-  window.prWorldbook = render;
+  window.prWorldbookLegacy = render;
+  window.prWorldbook = function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().worldbook:true;if(on&&window.PVuePages&&window.PVuePages.mount('worldbook'))return;}catch(e){}render();};
   window.ptavernToggleBook = function (id) { _openBook = _openBook === id ? '' : id; _editEntry = ''; render(); };
   window.ptavernBind = function (scope, bookId, on) {
     var c = cur(), bind = loadBind();

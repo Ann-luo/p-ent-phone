@@ -10,7 +10,7 @@ function _pmapSaved() {
 function _pmapArg(t) {
   return encodeURIComponent(String(t)).replace(/'/g, '%27').replace(/"/g, '%22');
 }
-function prMaps() {
+function prMapsLegacy() {
   var el = document.getElementById('paMapsB'); if (!el) return;
   var saved = _pmapSaved();
   var q = PStore.ls.getRaw('pent_map_q') || '广州';
@@ -82,3 +82,5 @@ function pmapDelPlace(i) {
   PStore.ls.setRaw('pent_places', JSON.stringify(saved));
   prMaps();
 }
+
+function prMaps(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().maps:true;if(on&&window.PVuePages&&window.PVuePages.mount('maps'))return;}catch(e){}prMapsLegacy();}

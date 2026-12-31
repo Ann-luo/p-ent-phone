@@ -48,10 +48,37 @@ function pmcpLoad() {
         });
     }
   } catch (e) {}
+  _pmcpHydrate();
   return pmcpState;
 }
+function _pmcpVault() {
+  return (typeof PKeyVault !== 'undefined' && PKeyVault.available()) ? PKeyVault : null;
+}
 function pmcpSave() {
-  try { PStore.ls.setJSON(PMCP_KEY, pmcpState); } catch (e) {}
+  var v = _pmcpVault();
+  if (!v || !v.tokenReady()) {
+    // 无密钥库或 token 还没注入: 不动密钥库, 也不拿空值覆盖 ls 旧明文
+    if (v && !v.tokenReady()) return;
+    try { PStore.ls.setJSON(PMCP_KEY, pmcpState); } catch (e) {}
+    return;
+  }
+  // 第6步: 密钥/请求头进系统密钥库, 落盘副本清空(写失败保留明文兜底)
+  var copy = JSON.parse(JSON.stringify(pmcpState));
+  copy.servers.forEach(function (srv) {
+    ['apiKey', 'headers'].forEach(function (f) {
+      if (!srv[f]) v.remove('mcp:' + srv.id + ':' + f);
+      else if (v.set('mcp:' + srv.id + ':' + f, srv[f])) srv[f] = '';
+    });
+  });
+  try { PStore.ls.setJSON(PMCP_KEY, copy); } catch (e) {}
+}
+function _pmcpHydrate() {
+  var v = _pmcpVault(); if (!v) return;
+  pmcpState.servers.forEach(function (srv) {
+    ['apiKey', 'headers'].forEach(function (f) {
+      if (!srv[f]) { var k = v.get('mcp:' + srv.id + ':' + f); if (k) srv[f] = k; }
+    });
+  });
 }
 function pmcpEsc(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
@@ -416,6 +443,8 @@ function pmcpAddServer() {
 function pmcpDelServer(id) {
   var s = pmcpServer(id); if (!s) return;
   if (!confirm('删除 MCP 服务器「' + (s.name || '') + '」？')) return;
+  var _v = _pmcpVault();
+  if (_v) { _v.remove('mcp:' + id + ':apiKey'); _v.remove('mcp:' + id + ':headers'); }
   pmcpState.servers = pmcpState.servers.filter(function (x) { return x.id !== id; });
   delete _pmcpSessions[id];
   if (_pmcpEditId === id) _pmcpEditId = null;
@@ -452,3 +481,9 @@ async function pmcpFetchUI(id, btn, keepEdit) {
   prMcpManager(keepEdit ? id : _pmcpEditId);
 }
 pmcpLoad();
+// token 注入晚于脚本: 就绪后重新读一遍(旧明文已迁密钥库, 这里补回内存)
+try {
+  if (typeof PKeyVault !== 'undefined' && PKeyVault.available()) {
+    PKeyVault.ready().then(function (ok) { if (ok) pmcpLoad(); });
+  }
+} catch (e) {}

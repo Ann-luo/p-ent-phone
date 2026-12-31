@@ -30,7 +30,7 @@ function pcalSelParts() {
   return { y: +p[0], m: (+p[1]) - 1, d: +p[2] };
 }
 
-function prCal(y, m) {
+function prCalLegacy(y, m) {
   var today = new Date();
   _calSel = pcalValidKey(_calSel) || pcalKey(today.getFullYear(), today.getMonth(), today.getDate());
   if (y === undefined) {
@@ -216,3 +216,6 @@ function pannDelete(id) {
   pannSave(list);
   prCal(_calY, _calM);
 }
+
+// 第10.6第三批分发器：设置开关双向切，Vue挂载失败回旧页；页面内不再放返回旧版入口。
+function prCal(y,m){if(isFinite(y)&&isFinite(m)){var nd=new Date(Math.min(2100,Math.max(1970,Math.floor(y))),Math.floor(m),1);_calY=nd.getFullYear();_calM=nd.getMonth();}try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().calendar:true;if(on&&window.PVuePages&&window.PVuePages.mount('calendar'))return;}catch(e){}prCalLegacy(y,m);}

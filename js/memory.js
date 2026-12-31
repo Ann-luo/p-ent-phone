@@ -63,6 +63,31 @@ function pmemCurrentConv() {
 function pmemKey(conv) { return 'pent_mem3_' + conv; }
 function pmemQuarantineKey(conv) { return 'pent_mem4_quarantine_' + conv; }
 function pmemCursorKey(conv, source) { return 'pent_mem4_cursor_' + conv + '::' + source; }
+// 第7步：记忆优化开关（默认开）。关掉后不自动合并近重复/纠正、不做多样性重排，
+// 原始记忆一条条独立留着；同 id 更新（导入同一条）仍合并，防重复灌水。
+function pmemOptCfg() { try { var c = PStore.ls.getJSON('pent_memopt_cfg', null) || {}; return { on: c.on !== false }; } catch (e) { return { on: true }; } }
+function pmemOptToggle(on) { try { PStore.ls.setJSON('pent_memopt_cfg', { on: !!on }); } catch (e) {} if (typeof showToast === 'function') showToast(on ? '🧠 记忆优化已开：自动合并/纠正留痕/多样性召回' : '🧠 记忆优化已关：原始记忆独立保留，不自动合并'); }
+// 原始不删：合并/纠正前把被吸收的原文快照归档（每话题最近200份），可查可恢复依据。
+function pmemArchiveKey(conv) { return 'pent_mem4_archive_' + conv; }
+function _pmemArchive(conv, items, reason) {
+  if (!items || !items.length) return 0;
+  try {
+    var cur = PStore.ls.getJSON(pmemArchiveKey(conv), []) || [];
+    if (!Array.isArray(cur)) cur = [];
+    var seen = {}; cur.forEach(function (x) { seen[x.id + '|' + _pmemHash(x.text)] = 1; });
+    var added = 0;
+    items.forEach(function (ev) {
+      if (!ev || !ev.text) return;
+      var k = ev.id + '|' + _pmemHash(ev.text);
+      if (seen[k]) return; seen[k] = 1;
+      cur.push({ id: ev.id, text: ev.text, category: ev.category, tier: ev.tier, time: ev.time, reason: reason || 'merge', at: Date.now() });
+      added++;
+    });
+    PStore.ls.setJSON(pmemArchiveKey(conv), cur.slice(-200));
+    return added;
+  } catch (e) { return 0; }
+}
+function pmemArchiveList(conv) { try { var a = PStore.ls.getJSON(pmemArchiveKey(conv || pmemCurrentConv()), []) || []; return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 
 // ── 基础校验/归一化 ────────────────────────────────────────────────
 function _pmemNum(v, def, lo, hi) {
@@ -186,7 +211,7 @@ function pmemNormalize(ev, now) {
     if (et) evidence = [{ text: et, source: source, at: time }];
   }
   var revisions = [];
-  if (Array.isArray(ev.revisions)) ev.revisions.slice(-3).forEach(function (r) {
+  if (Array.isArray(ev.revisions)) ev.revisions.slice(-5).forEach(function (r) {
     if (r && r.text) revisions.push({ text: _pmemStr(r.text, PMEM_TEXT_MAX),
       at: _pmemTime(r.at, time, now), source: _pmemStr(r.source, 40) });
   });
@@ -400,7 +425,7 @@ function _pmemMergeIntoEvent(keeper, other, opts) {
   var now = opts.now || Date.now();
   if (opts.preferText === 'incoming' && other.text && other.text !== keeper.text) {
     keeper.revisions = (keeper.revisions || []).concat(
-      [{ text: keeper.text, at: now, source: other.source }]).slice(-3);
+      [{ text: keeper.text, at: now, source: other.source }]).slice(-5);
     keeper.text = other.text;
   } else if (opts.preferText === 'longer' && other.text.length > keeper.text.length
       && pmemSimilarity(keeper.text, other.text) > 0.9) {
@@ -450,7 +475,7 @@ function _pmemMergeIntoEvent(keeper, other, opts) {
     if (e && e.text && !evSeen[e.text] && evidence.length < 5) { evSeen[e.text] = 1; evidence.push(e); }
   });
   keeper.evidence = evidence;
-  keeper.revisions = (keeper.revisions || []).concat(other.revisions || []).slice(-3);
+  keeper.revisions = (keeper.revisions || []).concat(other.revisions || []).slice(-5);
   return keeper;
 }
 // 在 list 里加入一条（纯内存，不落盘）：近重复合并、纠正更新文本。
@@ -477,17 +502,19 @@ function _pmemAddToList(list, evRaw, now) {
   var isCorrection = !!(evRaw.corrects || evRaw.replaces);
   var target = null;
   var sameId = evRaw.id ? list.find(function (e) { return e.id === incoming.id; }) : null;
+  var optOn = pmemOptCfg().on;
   if (sameId) target = sameId;
-  else if (best && bestSim > 0.85) target = best;
-  else if (isCorrection && correctTarget && correctSim > 0.3) target = correctTarget;
+  else if (optOn && best && bestSim > 0.85) target = best;
+  else if (optOn && isCorrection && correctTarget && correctSim > 0.05) target = correctTarget; // 搬家/换工作类纠正共享词少，阈值放低但须同类别
   if (target) {
+    var _snapshot = JSON.parse(JSON.stringify(target));
     var authoritative = isCorrection || incoming.source === 'explicit' || incoming.source === 'manual'
       || (incoming.confidence || 0) >= (target.confidence || 0);
     _pmemMergeIntoEvent(target, incoming, {
       now: now, touch: true,
       preferText: authoritative ? 'incoming' : 'longer'
     });
-    return { item: target, added: false, merged: true };
+    return { item: target, added: false, merged: true, archived: [_snapshot, incoming] };
   }
   list.push(incoming);
   return { item: incoming, added: true, merged: false };
@@ -498,6 +525,7 @@ function pmemAdd(conv, ev) {
   var list = pmemLoad(conv);
   var r = _pmemAddToList(list, ev, Date.now());
   if (!r) return null;
+  if (r.archived) _pmemArchive(conv, r.archived, 'merge');
   list = _pmemTrimByValue(list, PMEM_CAP);
   if (!pmemSave(conv, list)) return null;   // 落盘失败不假装记下了
   return r.item;
@@ -508,7 +536,7 @@ function _pmemConsolidateList(list, now) {
   now = now || Date.now();
   var items = list.slice().sort(function (a, b) { return _pmemValue(b, now) - _pmemValue(a, now); });
   var sets = items.map(function (e) { return _pmemTokenSet(e.text + ' ' + (e.tags || []).join(' ')); });
-  var absorbed = {}, out = [], merged = 0;
+  var absorbed = {}, out = [], merged = 0, archived = [];
   items.forEach(function (keeper, i) {
     if (absorbed[i]) return;
     items.forEach(function (other, j) {
@@ -519,6 +547,7 @@ function _pmemConsolidateList(list, now) {
         || keeper.category === 'daily' || other.category === 'daily';
       var hit = catOk && (sim >= 0.78 || (sim >= 0.65 && sharedTag && keeper.category === other.category));
       if (hit) {
+        archived.push(JSON.parse(JSON.stringify(other)));
         _pmemMergeIntoEvent(keeper, other, { now: now, consolidate: true, addRecall: true, preferText: 'longer' });
         absorbed[j] = 1; merged++;
       }
@@ -526,14 +555,16 @@ function _pmemConsolidateList(list, now) {
     out.push(keeper);
   });
   out.sort(function (a, b) { return (a.time || 0) - (b.time || 0); });
-  return { list: out, merged: merged };
+  return { list: out, merged: merged, archived: archived };
 }
 // 手动/自动巩固入口。返回 {before, after, merged, ok}。
 function pmemConsolidate(conv) {
   conv = conv || pmemCurrentConv();
+  if (!pmemOptCfg().on) return { before: pmemLoad(conv).length, after: pmemLoad(conv).length, merged: 0, ok: false, off: true };
   var list = pmemLoad(conv);
   var r = _pmemConsolidateList(list, Date.now());
   if (!r.merged) return { before: list.length, after: list.length, merged: 0, ok: true };
+  if (r.archived) _pmemArchive(conv, r.archived, 'consolidate');
   var ok = pmemSave(conv, r.list);
   return { before: list.length, after: ok ? r.list.length : list.length,
     merged: ok ? r.merged : 0, ok: ok };
@@ -542,8 +573,10 @@ function pmemConsolidateUI() {
   var r = pmemConsolidate(_pmemConvSel || pmemCurrentConv());
   prMemoryManager();
   if (typeof pnotify === 'function') {
-    pnotify(r.ok
-      ? { title: '🧩 整理完成', text: r.merged ? ('合并了 ' + r.merged + ' 条相似记忆，还剩 ' + r.after + ' 条') : '没有需要合并的相似记忆', icon: '✅' }
+    pnotify(r.off
+      ? { title: '🧠 记忆优化已关', text: '先在设置里打开记忆优化，再整理合并；原始记忆都还在', icon: 'ℹ️' }
+      : r.ok
+      ? { title: '🧩 整理完成', text: r.merged ? ('合并了 ' + r.merged + ' 条相似记忆（原文已归档），还剩 ' + r.after + ' 条') : '没有需要合并的相似记忆', icon: '✅' }
       : { title: '❌ 整理失败', text: '保存失败，记忆未改动', icon: '⚠️' });
   }
 }
@@ -558,16 +591,32 @@ var PMEM_VEC_CANDIDATES = 120;   // 每话题最多给多少条建向量（按�
 var PMEM_VEC_BATCH = 48;         // 一次最多补多少条，防一次烧太多
 var _pmemVecSimCache = {};       // conv -> {qh, sims:{id:sim}, at}
 var _pmemVecInflight = {};
+function _pmemVecVault() {
+  return (typeof PKeyVault !== 'undefined' && PKeyVault.available()) ? PKeyVault : null;
+}
 function pmemVecCfg() {
   var c = null;
-  try { c = JSON.parse(localStorage.getItem(PMEM_VEC_KEY) || 'null'); } catch (e) {}
+  try { c = PStore.ls.getJSON(PMEM_VEC_KEY, null); } catch (e) {}
   c = (c && typeof c === 'object') ? c : {};
-  return { on: !!c.on, base: _pmemStr(c.base, 300).trim(), key: _pmemStr(c.key, 300).trim(),
+  var key = _pmemStr(c.key, 300).trim();
+  var v = _pmemVecVault();
+  if (!key && v) key = v.get('memvec:key') || '';
+  return { on: !!c.on, base: _pmemStr(c.base, 300).trim(), key: key,
     model: _pmemStr(c.model, 120).trim() || 'text-embedding-3-small' };
 }
 function pmemVecSaveCfg(patch) {
   var c = pmemVecCfg(); for (var k in patch) c[k] = patch[k];
-  try { localStorage.setItem(PMEM_VEC_KEY, JSON.stringify(c)); } catch (e) {}
+  var toSave = { on: c.on, base: c.base, key: c.key, model: c.model };
+  var v = _pmemVecVault();
+  if (v && !v.tokenReady()) {
+    var _oldRaw = null;
+    try { _oldRaw = PStore.ls.getJSON(PMEM_VEC_KEY, null); } catch (e) {}
+    toSave.key = (_oldRaw && _oldRaw.key) || '';
+  } else if (v) {
+    if (!c.key) v.remove('memvec:key');
+    else if (v.set('memvec:key', c.key)) toSave.key = '';
+  }
+  try { PStore.ls.setJSON(PMEM_VEC_KEY, toSave); } catch (e) {}
   _pmemVecSimCache = {};
   return c;
 }
@@ -611,13 +660,13 @@ function pmemVecDequantize(q) {
 function _pmemVecStoreKey(conv) { return 'pent_memvec_' + conv; }
 function _pmemVecLoadStore(conv) {
   try {
-    var s = JSON.parse(localStorage.getItem(_pmemVecStoreKey(conv)) || 'null');
+    var s = PStore.ls.getJSON(_pmemVecStoreKey(conv), null);
     if (s && typeof s === 'object' && s.items && typeof s.items === 'object') return s;
   } catch (e) {}
   return { model: '', dim: 0, items: {} };
 }
 function _pmemVecSaveStore(conv, store) {
-  try { localStorage.setItem(_pmemVecStoreKey(conv), JSON.stringify(store)); return true; }
+  try { PStore.ls.setJSON(_pmemVecStoreKey(conv), store); return true; }
   catch (e) { return false; }
 }
 async function _pmemVecEmbed(texts) {
@@ -766,12 +815,8 @@ async function pmemVecTestUI() {
 function pmemVecClearUI() {
   var n = 0;
   try {
-    var keys = [];
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      if (k && k.indexOf('pent_memvec_') === 0 && k !== PMEM_VEC_KEY) keys.push(k);
-    }
-    keys.forEach(function (k) { localStorage.removeItem(k); n++; });
+    var keys = PStore.ls.keys('pent_memvec_').filter(function (k) { return k !== PMEM_VEC_KEY; });
+    keys.forEach(function (k) { PStore.ls.remove(k); n++; });
   } catch (e) {}
   _pmemVecSimCache = {};
   if (typeof showToast === 'function') showToast('🧹 已清 ' + n + ' 个话题的向量缓存，记忆本身没动');
@@ -833,6 +878,7 @@ function pmemFlushRecall(conv, now) {
 function pmemRecall(conv, query, limit, opts) {
   opts = opts || {};
   conv = conv || pmemCurrentConv();
+  if (typeof conv !== 'string' || conv.indexOf('::') < 0) return []; // 串话题防护：只认 房间::话题
   var list = pmemLoad(conv);
   if (!list.length) return [];
   var now = opts.now || Date.now(), q = pmemTokens(query);
@@ -853,9 +899,18 @@ function pmemRecall(conv, query, limit, opts) {
       coreUsed++;
     }
     if (x.s <= 0.08) return;
-    // 同一轮不重复注入近乎相同的记忆。
+    // 同一轮不重复注入近乎相同的记忆；优化开时再做多样性重排：
+    // 与已选越像扣分越多，同类别最多3条，防一个话题挤满上下文。
     var dup = picked.some(function (p) { return pmemSimilarity(p.ev.text, x.ev.text) > 0.8; });
-    if (!dup) picked.push(x);
+    if (dup) return;
+    if (pmemOptCfg().on && picked.length) {
+      var maxSim = Math.max.apply(null, picked.map(function (p) { return pmemSimilarity(p.ev.text, x.ev.text); }));
+      var sameCat = picked.filter(function (p) { return p.ev.category === x.ev.category; }).length;
+      if (sameCat >= 3 && x.relevance < 0.5) return;
+      x._mmr = x.s - maxSim * 0.12;
+      if (x._mmr <= 0.05 && x.relevance < 0.5) return;
+    }
+    picked.push(x);
   });
   var evs = picked.map(function (x) { return x.ev; });
   if (evs.length) {
@@ -908,7 +963,7 @@ function pmemRememberCommand(conv, userText) {
 // 用户自定义必须记关键词/规则（设置→AI 主动记），提炼时一并遵守
 function _pmemCustomMustPrompt() {
   try {
-    var c = JSON.parse(localStorage.getItem('pent_automem_cfg') || 'null') || {};
+    var c = PStore.ls.getJSON('pent_automem_cfg', null) || {};
     var out = '';
     var kws = String(c.keywords || '').split(/[,，、;；\s]+/).filter(function (x) { return x.trim().length >= 2; }).slice(0, 30);
     if (kws.length) out += '对方自定义必须记：出现「' + kws.join('、') + '」相关内容必须记（tier=must）。';
@@ -1261,8 +1316,8 @@ function _pmemFiltered(list, now) {
   };
   return out.sort(by[_pmemSort] || by.time);
 }
-function prMemoryManager() {
-  var el = document.getElementById('paMemoryB') || document.getElementById('paSettingsB'); if (!el) return;
+function prMemoryLegacy() {
+  var el = document.getElementById('pvueMemoryHost') || document.getElementById('paMemoryB') || document.getElementById('paSettingsB'); if (!el) return;
   var convs = pmemConversations();
   if (!_pmemConvSel || !convs.some(function (c) { return c.conv === _pmemConvSel; })) {
     _pmemConvSel = pmemCurrentConv();
@@ -1604,3 +1659,5 @@ function pmemRemoveFlat(conv, key) {
     pmemSave(conv, pmemLoad(conv).filter(function (e) { return e.id !== id; }));
   } catch (e) {}
 }
+
+function prMemoryManager(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().memory:true;if(on&&window.PVuePages&&window.PVuePages.mount('memory'))return;}catch(e){}prMemoryLegacy();}

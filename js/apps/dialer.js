@@ -1,7 +1,7 @@
 var _pdnum='';
 function _pdEsc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function _pdHist(){try{var a=JSON.parse(PStore.ls.getRaw('pent_calls')||'[]');return Array.isArray(a)?a.filter(function(c){return c&&typeof c==='object'&&c.num!=null}):[]}catch(e){return[]}}
-function prDialer(){
+function prDialerLegacy(){
   var hist=_pdHist();
   var h='<div class="pent-dial-d" id="pdd">'+_pdEsc(_pdnum||'输入号码')+'</div><div class="pent-dial-g">'
     +['1','2','3','4','5','6','7','8','9','*','0','#'].map(function(n){return '<button onclick="pdp(\''+n+'\')">'+n+'</button>'}).join('')
@@ -46,4 +46,13 @@ function pdcall(){
     a.unshift({num:num,t:start,dur:dur});try{PStore.ls.setRaw('pent_calls',JSON.stringify(a.slice(0,50)))}catch(e){}
     _pdnum='';prDialer();pnotify({title:'📞 通话结束',text:num+' · '+dur+'秒',icon:'📞'});
   };
+}
+
+// ===== 第10.6步 分发器 =====
+function prDialer(){
+  try{
+    var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().dialer:true;
+    if(on&&window.PVuePages&&window.PVuePages.mount('dialer'))return;
+  }catch(e){}
+  prDialerLegacy();
 }

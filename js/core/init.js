@@ -198,6 +198,7 @@ try {
   var _loadOk = false;
   try { _loadOk = await loadData({ restoreRoom: true }); } catch (e) { _loadOk = false; }
   _dataReady = true;
+  window.__pentBooted = true; // 救急看门狗:主界面已启动,不弹救急入口
   if (!_loadOk) showToast('数据读取失败，已暂停保存防覆盖，请重启再试 ⚠️');
   if (typeof phealChatPage === 'function') phealChatPage();
   updateChatHeader();

@@ -12,6 +12,9 @@ function ok(cond, name) {
   if (cond) { pass++; console.log('  ✓ ' + name); }
   else { fail++; console.log('  ✗ FAIL: ' + name); }
 }
+// 重构第2步起业务代码统一走 PStore：vm 沙盒同真机顺序先载 store.js
+const STORE_SRC = fs.readFileSync(path.join(ROOT, 'js/core/store.js'), 'utf8');
+function loadStore(sb) { vm.runInContext(STORE_SRC, sb); }
 
 // ── 1. 全 JS 语法 ─────────────────────────────────────────────
 console.log('[syntax]');
@@ -57,11 +60,14 @@ const sandbox = {
   localStorage: {
     getItem: k => (k in store ? store[k] : null),
     setItem: (k, v) => { store[k] = String(v); },
-    removeItem: k => { delete store[k]; }
+    removeItem: k => { delete store[k]; },
+    key: i => Object.keys(store)[i] ?? null,
+    get length() { return Object.keys(store).length; }
   }
 };
 sandbox.window = sandbox;
 vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/core/store.js'), 'utf8'), sandbox);
 vm.runInContext(hard, sandbox);
 const phard = sandbox.phard;
 ok(!!phard, 'phard 加载');
@@ -145,7 +151,7 @@ sb2.window = sb2; sb2.activeAgentId = 'a1'; sb2.activeRoomId = 'r1';
 sb2.agents = [{ id: 'a1', name: '沈执' }, { id: 'a2', name: '阿梨' }];
 sb2.getAgentName = () => '沈执'; sb2.userProfile = { name: '安染' };
 vm.createContext(sb2);
-vm.runInContext(playSrc, sb2);
+loadStore(sb2); vm.runInContext(playSrc, sb2);
 const pplay = sb2.pplay;
 ok(!!pplay, 'pplay 加载');
 ok(pplay.members().length === 4 && pplay.members()[0].name === '沈执', '群成员=当前角色+其他角色+NPC补齐');
@@ -205,7 +211,7 @@ const sb4 = { console, localStorage: {
 sb4.window = sb4; sb4.activeAgentId = 'a1'; sb4.activeRoomId = 'r1';
 sb4.getAgentName = () => '沈执'; sb4.userProfile = { name: '安染' };
 vm.createContext(sb4);
-vm.runInContext(play2Src, sb4);
+loadStore(sb4); vm.runInContext(play2Src, sb4);
 const p2 = sb4.pplay2;
 ok(!!p2, 'pplay2 加载');
 const song = p2.localSong('熬夜', '沈执', '安染', 'seed1');
@@ -351,7 +357,7 @@ sb5.PStore = { ls: { getRaw: k => (k in memStore ? memStore[k] : null),
   getJSON: (k, d) => { try { return k in memStore ? JSON.parse(memStore[k]) : d; } catch (e) { return d; } },
   setJSON: (k, v) => { memStore[k] = JSON.stringify(v); } } };
 vm.createContext(sb5);
-vm.runInContext(memSrc, sb5);
+loadStore(sb5); vm.runInContext(memSrc, sb5);
 ok(sb5.pmemVecCfg().on === false && !sb5.pmemVecReady(), '向量检索默认关/没填不就绪（降级本地）');
 ok(Math.abs(sb5.pmemVecCosine([1,0],[1,0]) - 1) < 1e-9 && sb5.pmemVecCosine([1,0],[0,1]) === 0, '余弦相似度正确');
 const _qv = sb5.pmemVecDequantize(sb5.pmemVecQuantize([0.5,-0.25,0.125,0,0.9,-0.9,0.01,0.02]));
@@ -388,7 +394,7 @@ sb6.agents = [{ id: 'a1', name: '沈执', personaTemplate: '病娇' }, { id: 'a2
 sb6.rooms = { a1: [{ id: 'r1', name: '日常' }, { id: 'r2', name: '平行' }], a2: [{ id: 'r1', name: '日常' }] };
 sb6.activeAgentId = 'a1'; sb6.activeRoomId = 'r1'; sb6.userProfile = { name: '安染' };
 vm.createContext(sb6);
-vm.runInContext(gcSrc, sb6);
+loadStore(sb6); vm.runInContext(gcSrc, sb6);
 const gc = sb6.pgroupChatLib;
 ok(gc.allMembers().length === 3, '群成员按智能体×话题为单位');
 const _g = gc.normGroup({ id: 'g1', name: '修罗场', owner: 'me',
@@ -476,12 +482,12 @@ ok(sb5._pmemFilterDate === '', '非法日期筛选被拒绝不崩日历');
 // ── 19. v3.5.10 打开聊天默认最新（不留在最早）──────────────────
 console.log('[v3510-chat-latest]');
 const renderSrc = fs.readFileSync(path.join(ROOT, 'js/chat/render.js'), 'utf8');
-ok(shell.includes("phealChatPage('chat');if(typeof renderPageChat==='function')renderPageChat()"), '桌面点进聊天App会重渲染并钉到最新');
+ok(shell.includes("phealChatPage(_restorePage||'chat')")&&shell.includes("switchPage(_restorePage)"), '桌面进聊天恢复子页/无记录回聊天重渲染');
 ok(renderSrc.includes("renderMessages(true, { latest: true })") && !renderSrc.includes('setTimeout(function () {\n    try { renderMessages(true); }'), '打开聊天同步渲染最新窗口（不先露最早位置）');
 ok(renderSrc.includes('opts.latest') && renderSrc.includes('_winEnd = total; _winStart = Math.max(0, total - RENDER_LIMIT)'), '滑动窗口尾部对齐最新一条');
 ok(renderSrc.includes('!container.clientHeight') && renderSrc.includes("page.classList.contains('active')"), '隐藏时滚动归零不误加载更早消息');
 const lockSrc = fs.readFileSync(path.join(ROOT, 'js/desktop/lock.js'), 'utf8');
-ok(lockSrc.includes("phealChatPage('chat')") && lockSrc.includes('renderPageChat()'), '解锁进聊天默认最新');
+ok(lockSrc.includes('phealChatPage(_page)') && lockSrc.includes('renderPageChat()'), '解锁恢复原页面/聊天页钉最新');
 const initSrc = fs.readFileSync(path.join(ROOT, 'js/core/init.js'), 'utf8');
 ok(initSrc.includes('pmsgWindowState().follow') && initSrc.includes('_winPinBottom(box)'), '回前台跟随最新时复钉、翻历史不打扰');
 ok(settings.includes('打开默认显示最新消息并滚到底') && settings.includes('往上滑加载更早消息'), '帮助页同步打开聊天默认最新');
@@ -545,7 +551,24 @@ ok(helpSrc.includes('③聊天锁') && helpSrc.includes('⑤AI 锁应用'), '帮
 ok(shellSrc.includes('pwlOpenTarget(id);return'), '整机锁着时打开App排队不绕过');
 ok(shellSrc.includes('if(_plsLocked){window._pPendingAfterDesktop=id;return}'), '桌面锁着时打开App排队不绕过');
 ok(deskLockSrc.includes('function forgotLockPassword() {\n  if (_lsUpperLocked()) return;'), '上层锁未过时不许重置聊天锁');
-ok(helpSrc.includes('v3.7.2'), '设置页脚版本同步3.7.2');
+ok(helpSrc.includes('v'+vName), '设置页脚版本同步Manifest');
+const cssSrc9 = fs.readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+ok(cssSrc9.includes('#app.pent-show{animation:none!important') && cssSrc9.includes('body.pent-noflash .msg-row'), '聊天进场无淡入闪现');
+const renderSrc10 = fs.readFileSync(path.join(ROOT, 'js/chat/render.js'), 'utf8');
+ok(renderSrc10.includes("classList.add('pent-noflash')") && renderSrc10.includes("classList.remove('pent-noflash')"), '首屏渲染期间抑制消息淡入');
+ok(cssSrc9.includes('#messages.pent-positioning{visibility:hidden!important}'), '聊天定位前消息区隐藏不闪最早对话框');
+ok(renderSrc10.includes("classList.add('pent-positioning')") && renderSrc10.includes('pinAndReveal') && renderSrc10.includes('box.scrollTop=box.scrollHeight'), '渲染前藏消息区、钉到底两帧后露出');
+ok(shellSrc.includes("classList.add('pent-positioning')"), '桌面点进聊天显示前先藏消息区');
+ok(cssSrc9.includes('重构第9步：主题组件收口') && cssSrc9.includes('--p-accent-grad') && cssSrc9.includes('--p-btn-h:44px'), '第9步语义令牌+按钮高度');
+ok(['moonlight','matcha','pixel','mist','cherry'].every(t => cssSrc9.includes('body[data-ptheme="'+t+'"]')), '五主题齐全');
+ok(cssSrc9.includes('.tab-bar,.pnavbar') && cssSrc9.includes('.chat-header,.moments-header') && cssSrc9.includes('text-overflow:ellipsis'), 'Tab/顶栏统一+长标题省略不裁切');
+(function(){ // 对比度：正文/次要对卡片底 ≥4.5，按钮字对强调色 ≥4.5（最终色值，与CSS对比度轮一致）
+  const T={moonlight:['#16294d','#f2e7cd','#c3cfe4','#e8c87a','#2a2110'],matcha:['#fdfcf2','#3f4630','#5c6647','#4d6836','#fdfcf2'],pixel:['#33205f','#f3e3bd','#d3c2f2','#e8c87a','#3a2a10'],mist:['#fbfdfe','#2c4a66','#3f5f7a','#3f6d92','#fbfdfe'],cherry:['#fffaf2','#63302e','#864a44','#c22e2e','#fff6ec']};
+  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  ok(Object.values(T).every(t=>cr(t[1],t[0])>=4.5&&cr(t[2],t[0])>=4.5&&cr(t[4],t[3])>=4.5),'五主题对比度正文/次要/按钮≥4.5:1');
+})();
+
 
 
 // ── 21. v3.6.0 酒馆角色卡 + 世界书 App + 歌细化 ──
@@ -568,7 +591,7 @@ const sbT = { console, setInterval: () => 0, clearInterval: () => {}, TextEncode
   activeAgentId: 'a1', activeRoomId: 'r1' };
 sbT.window = sbT; sbT.globalThis = sbT;
 vm.createContext(sbT);
-vm.runInContext(tavSrc, sbT);
+loadStore(sbT); vm.runInContext(tavSrc, sbT);
 const T = sbT.ptavern;
 const cardV2 = { spec: 'chara_card_v2', spec_version: '2.0', data: { name: '沈执', description: '{{char}}是病娇', personality: '占有欲强', scenario: '雨夜', first_mes: '你来了，{{user}}', mes_example: '<START>\n{{char}}: 嗯', system_prompt: '', post_history_instructions: '保持人设', tags: ['病娇'],
   character_book: { name: '沈执书', entries: [
@@ -613,7 +636,7 @@ ok(_wbEl.innerHTML.includes('id="ptvKeys"') && _wbEl.innerHTML.includes('保存�
 ok(index.includes('__pentSplashGuardUntil') && index.includes("addEventListener('touchend'"), '开场轻触不穿透锁屏（幽灵点击保护窗）');
 ok(index.includes('#pentSplash.ps-out{opacity:0;transform:scale(1.04);pointer-events:auto}'), '开场淡出期间继续挡点击');
 ok(shellSrc.includes('Date.now()<window.__pentSplashGuardUntil'), '锁屏忽略开场保护窗内的点击');
-ok(shellSrc.includes('gen!==_plsGen||_plsLocked'), '重新上锁作废旧解锁定时器（锁屏不被藏掉）');
+ok(!shellSrc.includes('gen!==_plsGen'), '解锁不再依赖旧定时器（v3.7.4 同步硬隐藏）');
 ok(shellSrc.includes('function plsUnlock(){if(!_plsLocked)return;'), '重复解锁调用直接忽略');
 
 // ── 23. v3.6.3 文件选择不算切后台（导入不被锁屏吞）──
@@ -628,7 +651,7 @@ ok((aiSrc.match(/pentLockGuard\.active\(\)\) return/g) || []).length >= 2, 'AI�
 ok(mainJava.includes("pentLockGuard.begin('file')") && mainJava.includes("pentLockGuard.begin('camera')") && mainJava.includes('pentLockGuard.returned()'), '原生文件选择/相机开守卫、回来续护');
 // 纯逻辑：vm 加载 hardening 验证守卫状态机
 const sbG = { console, setTimeout, clearTimeout, localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } };
-sbG.window = sbG; vm.createContext(sbG); vm.runInContext(hard, sbG);
+sbG.window = sbG; vm.createContext(sbG); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js/core/store.js'), 'utf8'), sbG); vm.runInContext(hard, sbG);
 ok(sbG.pentLockGuard.active() === false, '守卫默认关（自己切后台照常上锁）');
 sbG.pentLockGuard.begin('file');
 ok(sbG.pentLockGuard.active() === true, '点导入开守卫');
@@ -716,7 +739,7 @@ const guideSrc = fs.readFileSync(path.join(ROOT, 'js/apps/guide.js'), 'utf8');
 const loaderSrc = fs.readFileSync(path.join(ROOT, 'js/core/loader.js'), 'utf8');
 ok(index.includes('id="paGuide"') && index.includes('id="paGuideB"'), '新手小本本容器已注册');
 ok(shellSrc.includes("id:'paGuide'") && shellSrc.includes("label:'新手小本本'") && shellSrc.includes("id==='paGuide')prGuide()"), '桌面图标+打开分发新手小本本');
-ok(loaderSrc.includes("paGuide: [['js/apps/guide.js', 'prGuide']]"), '新手小本本懒加载接线');
+ok(loaderSrc.includes("paGuide: [['js/apps/guide.js', 'prGuide'], ['js/vue/pages-vue.js'"), '新手小本本懒加载接线');
 ok(!storeSrc2.includes('paGuide') && !enhSrc2.includes('paGuide') && !shellSrc.includes("'paWorldbook','paGuide'"), '新手小本本不在系统保护名单（可删/可锁/可卸载，商店按PAPPS下载回来）');
 ok(guideSrc.includes('备注：还有个「帮助」') && guideSrc.includes('设置 → ❓ 帮助与使用说明') && guideSrc.includes('商店') && guideSrc.includes('下载'), '小本本备注完整帮助+可删可下载说明');
 ok(helpSrc.includes('桌面有独立 App「新手小本本」') && helpSrc.includes('备注：设置里这个「帮助」是完整版'), '帮助同步小本本桌面位置+备注');
@@ -733,5 +756,452 @@ const _fm = shellSrc.slice(shellSrc.indexOf('function pfolderMenu'), shellSrc.in
 ok(!_fm.includes('premoveConfirm') && !_fm.includes('删除 App'), '长按菜单不加删除App（只文件夹）');
 ok(storeSrc2.includes('premoveConfirm(a.id,a.label)'), '应用商店仍是卸载入口');
 
-console.log('\nSMOKE ' + pass + '/' + (pass + fail) + (fail ? ' FAILED' : ' OK'));
-process.exit(fail ? 1 : 0);
+
+// ── 29. v3.7.3 解锁空白 + 镜像输入框本地模拟 ──
+console.log('[unlock-mirror]');
+const _unlockFn = shellSrc.slice(shellSrc.indexOf('function plsUnlock'), shellSrc.indexOf('var _pls=document.createElement'));
+ok(_unlockFn.indexOf("popenApp(back)") < _unlockFn.indexOf("_pls.classList.add('pls-hidden')") && _unlockFn.indexOf("_pdt.classList.add('show')") < _unlockFn.indexOf("_pls.classList.add('pls-hidden')"), '解锁先垫桌面/App再硬隐藏锁屏（不露空白不闪回）');
+ok(!_unlockFn.includes('setTimeout') && !_unlockFn.includes("classList.add('unlocking')"), '解锁同步完成，不靠动画定时器');
+const _cssSrc = fs.readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+ok(_cssSrc.includes('#pls.pls-hidden{display:none!important'), 'pls-hidden 压过 display:flex!important');
+ok(shellSrc.includes("_pls.classList.remove('pls-hidden')"), '重新上锁移除 pls-hidden');
+const mirrorSrc = fs.readFileSync(path.join(ROOT, 'js/chat/mirror.js'), 'utf8');
+const mirrorSendSrc = fs.readFileSync(path.join(ROOT, 'js/chat/send.js'), 'utf8');
+ok(index.includes('id="pmirrorBar"') && index.includes('js/chat/mirror.js'), '镜像草稿条+模块已注册');
+ok(mirrorSendSrc.includes('pmirrorStart()') && sendSrc.includes('pmirrorDraft(displayText)') && sendSrc.includes('pmirrorFinish(parts[0])') && sendSrc.includes('pmirrorCancel()'), '发送链路接镜像开始/草稿/发送/取消');
+ok(helpSrc.includes('镜像输入框（本地模拟）') && helpSrc.includes('2046945334-oss/mirror-typing') && helpSrc.includes('CC BY-NC 4.0'), '设置开关+帮助署名同步');
+ok(!/fetch\s*\(|XMLHttpRequest|WebSocket/.test(mirrorSrc), '镜像模块不联网');
+const _mEls = {};
+function _mEl(id){ if(!_mEls[id]) _mEls[id]={id,hidden:true,textContent:'',classList:{_s:new Set(),add(c){this._s.add(c)},remove(c){this._s.delete(c)},toggle(c,on){on?this._s.add(c):this._s.delete(c)},contains(c){return this._s.has(c)}},_h:{},addEventListener(ev,fn){this._h[ev]=fn}}; return _mEls[id]; }
+const _mStore={};
+const sbM={console,setTimeout,clearTimeout,localStorage:{getItem:k=>_mStore[k]??null,setItem:(k,v)=>{_mStore[k]=String(v)},removeItem:k=>{delete _mStore[k]}},document:{readyState:'complete',getElementById:_mEl,addEventListener(){}}};
+sbM.window=sbM; vm.createContext(sbM); loadStore(sbM); vm.runInContext(mirrorSrc,sbM);
+ok(sbM.pmirrorCfg().on===false && sbM.pmirrorStart()===false && _mEl('pmirrorBar').hidden, '镜像默认关且不启动');
+sbM.pmirrorSet(true); ok(sbM.pmirrorStart()===true && !_mEl('pmirrorBar').hidden, '开启后草稿条显示');
+sbM.pmirrorDraft('<img src=x onerror=alert(1)> 你好');
+ok(_mEl('pmirrorText').textContent.includes('<img') && _mEl('pmirrorStatus').textContent==='打字中', '草稿用 textContent 显示（不执行HTML）');
+sbM.pmirrorDraft('改好的你好');
+ok(_mEl('pmirrorStatus').textContent==='改稿中', '草稿改写显示改稿中');
+_mEl('pmirrorBar')._h.click();
+ok(sbM.pmirrorState().expanded && sbM.pmirrorState().viewed, '点按展开并记已查看（仅内存）');
+sbM.pmirrorFinish('改好的你好');
+ok(_mEl('pmirrorStatus').textContent==='已发送', '完成显示已发送');
+sbM.pmirrorCancel();
+ok(_mEl('pmirrorBar').hidden && _mEl('pmirrorText').textContent==='' && !JSON.stringify(_mStore).includes('改好的你好'), '取消清草稿且轨迹不持久化');
+sbM.pmirrorSet(false); ok(sbM.pmirrorCfg().on===false, '镜像开关可关并落盘配置');
+
+// ── 重构第2步：业务代码不直连 localStorage/indexedDB，统一走 PStore ──
+console.log('[step2-store]');
+const directLs = jsFiles.filter(f => !f.endsWith(path.join('core', 'store.js')))
+  .filter(f => /localStorage\./.test(fs.readFileSync(f, 'utf8')));
+ok(directLs.length === 0, '业务代码零直连 localStorage' + (directLs.length ? '，残留：' + directLs.map(f => path.relative(ROOT, f)).join(',') : ''));
+const directIdb = jsFiles.filter(f => !f.endsWith(path.join('core', 'store.js')))
+  .filter(f => /indexedDB\./.test(fs.readFileSync(f, 'utf8')));
+ok(directIdb.length === 0, '业务代码零直连 indexedDB');
+ok(refs[0] === 'js/core/store.js', 'store.js 首个外链加载（PStore 先于一切业务代码）');
+// PStore 假数据往返：键名不变、JSON/原始/列键/删除与旧直连等价
+sandbox.PStore.ls.setJSON('pent_step2_probe', { a: 1 });
+sandbox.PStore.ls.setRaw('pent_step2_raw', 'shuffle');
+ok(store['pent_step2_probe'] === '{"a":1}' && sandbox.PStore.ls.getJSON('pent_step2_probe', null).a === 1, 'PStore JSON 往返键名不变');
+ok(sandbox.PStore.ls.getRaw('pent_step2_raw') === 'shuffle' && sandbox.PStore.ls.keys('pent_step2_').length === 2, 'PStore 原始值+列键');
+sandbox.PStore.ls.remove('pent_step2_probe'); sandbox.PStore.ls.remove('pent_step2_raw');
+ok(!('pent_step2_probe' in store) && sandbox.PStore.ls.getJSON('pent_step2_probe', 'fb') === 'fb', 'PStore 删除+缺失回退');
+// 备份密钥检测补漏（源码断言，同既有风格）
+const shellBackupSrc = fs.readFileSync(path.join(ROOT, 'js/desktop/shell.js'), 'utf8');
+ok(shellBackupSrc.includes('gs.providerConfigs') && shellBackupSrc.includes('pent_memvec_cfg'), '备份密钥检测含 providerConfigs 与向量 Key');
+
+
+// ── 重构第3+4步：IndexedDB 双写影子 + 核心分批迁移 ──
+console.log('[step34-dual]');
+function fakeIDB() {
+  const data = new Map(); let failPut = false;
+  function req(result) { const r = { result }; queueMicrotask(() => r.onsuccess && r.onsuccess({ target: r })); return r; }
+  const db = { objectStoreNames: { contains: () => true }, close() {},
+    transaction() { const tx = { error: null,
+      objectStore() { return {
+        get: k => req(data.has(k) ? { key: k, value: data.get(k) } : undefined),
+        getAll: () => req([...data.entries()].map(([key, value]) => ({ key, value }))),
+        put: en => { if (failPut) { tx.error = new Error('fake idb put fail'); queueMicrotask(() => tx.onabort && tx.onabort()); }
+                     else { data.set(en.key, en.value); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); } return {}; },
+        delete: k => { data.delete(k); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); return {}; }
+      }; } };
+      return tx; } };
+  return { data, setFailPut: v => { failPut = v; },
+    indexedDB: { open() { const r = { result: db }; queueMicrotask(() => r.onsuccess && r.onsuccess({ target: r })); return r; } } };
+}
+(async () => {
+  const fidb = fakeIDB(); const dls = { pent_anniversaries: '[{"id":1}]', 'pent_mem3_a::r': '{"items":[1]}' };
+  const sbD = { console, setTimeout, clearTimeout, indexedDB: fidb.indexedDB,
+    localStorage: { getItem: k => (k in dls ? dls[k] : null), setItem: (k, v) => { dls[k] = String(v); },
+      removeItem: k => delete dls[k], key: i => Object.keys(dls)[i] ?? null,
+      get length() { return Object.keys(dls).length; } } };
+  sbD.window = sbD; vm.createContext(sbD); loadStore(sbD);
+  const D = sbD.PStore.dual;
+  ok(D.batchOf('pent_theme') === 'A设置' && D.batchOf('pent_memos') === 'B日常' && D.batchOf('pent_mem3_a::r') === 'C核心' && D.batchOf('pent_tavern_books') === 'C核心', '分批分类 A设置/B日常/C核心');
+  ok(D.batchOf('pent_mcp_v1') === null && D.batchOf('pent_memvec_cfg') === null && D.batchOf('pent_wholelock') === null && D.batchOf('pent_wp') === null && D.batchOf('pent_mem3_extract_a') === null, '含Key/锁/壁纸/提炼标记不双写');
+  ok(D.enabled() === true, '双写默认开');
+  // 回填已有核心数据（第4步迁移：旧数据保留+影子补齐+对账计数）
+  let st = await D.reconcile();
+  ok(st.counts.reshadowed === 2 && fidb.data.get('dual:pent_anniversaries').raw === dls.pent_anniversaries && fidb.data.has('dual:pent_mem3_a::r') && dls.pent_anniversaries, '已有数据分批回填影子且旧数据保留');
+  ok(st.batches['B日常'].reshadowed === 1 && st.batches['C核心'].reshadowed === 1, '对账按批计数');
+  st = await D.reconcile();
+  ok(st.counts.ok === 2 && st.counts.reshadowed === 0, '二次对账全一致');
+  // 写入双写 + 非样本不写
+  sbD.PStore.ls.setJSON('pent_memos', [{ t: '买牛奶', d: 1 }]);
+  sbD.PStore.ls.setRaw('pent_mcp_v1', '{"key":"x"}');
+  await D.flush();
+  ok(fidb.data.get('dual:pent_memos').raw === dls.pent_memos && !fidb.data.has('dual:pent_mcp_v1'), '样本写入双写影子、含Key不写');
+  // 删除墓碑不复活
+  sbD.PStore.ls.setRaw('pent_note', '便签'); await D.flush();
+  sbD.PStore.ls.remove('pent_note'); await D.flush();
+  ok(fidb.data.get('dual:pent_note').deleted === true, '删除写墓碑');
+  st = await D.reconcile();
+  ok(!('pent_note' in dls), '墓碑对账不复活已删便签');
+  // 模拟强杀/清缓存丢 ls：从影子恢复
+  delete dls.pent_memos; delete dls['pent_mem3_a::r'];
+  st = await D.reconcile();
+  ok(st.counts.restored === 2 && JSON.parse(dls.pent_memos)[0].t === '买牛奶' && dls['pent_mem3_a::r'], 'ls丢失从影子恢复备忘+记忆宫殿');
+  // 影子被篡改/过期：ls 赢补影子
+  fidb.data.set('dual:pent_memos', { raw: '旧的', hash: 'x', ts: 0 });
+  st = await D.reconcile();
+  ok(fidb.data.get('dual:pent_memos').raw === dls.pent_memos, '影子过期以ls为准补影子');
+  // IDB 写失败：ls 主写不受影响
+  fidb.setFailPut(true);
+  sbD.PStore.ls.setJSON('pent_alarms', [{ h: 7 }]); await D.flush();
+  ok(dls.pent_alarms === '[{"h":7}]', 'IDB失败ls主写照常成功');
+  fidb.setFailPut(false);
+  st = await D.reconcile();
+  ok(fidb.data.get('dual:pent_alarms').raw === dls.pent_alarms, 'IDB恢复后对账自愈补影子');
+  // 开关关：停双写+对账跳过；关期间删除，再开不复活
+  await D.setEnabled(false);
+  sbD.PStore.ls.setRaw('pent_motto', '关着写的'); await D.flush();
+  ok(!fidb.data.has('dual:pent_motto'), '关开关停双写');
+  st = await D.reconcile();
+  ok(st.skipped === true, '关开关对账跳过');
+  delete dls.pent_anniversaries;
+  await D.setEnabled(true);
+  ok(!('pent_anniversaries' in dls) && fidb.data.get('dual:pent_anniversaries').deleted === true, '再开按现状回填、关期间删的不复活');
+  ok(fidb.data.get('dual:pent_motto').raw === '关着写的', '再开回填关期间写的数据');
+  ok(helpSrc.includes('存储双写（重构第3+4步）') && helpSrc.includes('pdualToggle'), '设置开关+帮助同步双写');
+
+  // ── 重构第5+6步：备份加密 + Key 系统密钥库 ──
+  console.log('[step56-keyvault]');
+  {
+    const kvSrc = fs.readFileSync(path.join(ROOT, 'js/core/keyvault.js'), 'utf8');
+    const shellSrc2 = fs.readFileSync(path.join(ROOT, 'js/desktop/shell.js'), 'utf8');
+    const javaSrc = fs.readFileSync(path.join(ROOT, 'android-shell/src/com/annluo/pentphone/MainActivity.java'), 'utf8');
+    const provSrc = fs.readFileSync(path.join(ROOT, 'js/provider.js'), 'utf8');
+    ok(javaSrc.includes('AndroidKeyStore') && javaSrc.includes('keystorePut') && javaSrc.includes('AES/GCM/NoPadding'), '安卓 Keystore AES-GCM 桥');
+    ok(index.includes('js/core/keyvault.js') && index.indexOf('keyvault.js') < index.indexOf('js/provider.js'), 'keyvault 在 provider 之前加载');
+    ok(shellSrc2.includes('encryptBackup') && shellSrc2.includes('decryptBackup') && shellSrc2.includes('密码忘了'), '导出设密码/导入解密接线');
+    ok(provSrc.includes("_vault.set('provider:'") && provSrc.includes('copy.apiKey'), '渠道 Key 进密钥库落盘清空');
+    ok(helpSrc.includes('备份加密与 Key 密钥库（重构第5+6步）') && helpSrc.includes('公用电脑'), '帮助同步加密/密钥库/HTML版说明');
+
+    // 假原生桥 + 假 ls（含旧明文 Key）+ Node WebCrypto
+    const vaultStore = {};
+    const kls = {
+      pent_mcp_v1: JSON.stringify({ enabled: true, servers: [{ id: 's1', name: 'x', apiKey: 'mcp-secret-1', headers: 'Authorization: Bearer h1' }] }),
+      pent_memvec_cfg: JSON.stringify({ on: true, base: 'https://x', key: 'vec-secret-1', model: 'm' }),
+      pent_imgapi_cfg: JSON.stringify({ base: 'https://x', key: 'img-secret-1', model: 'm' }),
+      pent_enhance_cfg: JSON.stringify({ ttsKey: 'tts-secret-1', sttKey: 'stt-secret-1' })
+    };
+    let brokenNotify = '';
+    const sbK = { console, setTimeout, clearTimeout, setInterval, clearInterval,
+      crypto: require('crypto').webcrypto, TextEncoder, TextDecoder, btoa, atob,
+      __pentBridgeToken: 'tok',
+      PentNative: {
+        keystorePut: (t, n, v) => { if (t !== 'tok') return false; vaultStore[n] = v; return true; },
+        keystoreGet: (t, n) => {
+          if (t !== 'tok') return 'ERR:bad';
+          if (n === 'provider:broken') return 'ERR:InvalidKeyException';
+          return (n in vaultStore) ? 'OK:' + vaultStore[n] : 'EMPTY';
+        },
+        keystoreDelete: (t, n) => { delete vaultStore[n]; return true; }
+      },
+      pnotify: o => { brokenNotify = (o.title || '') + (o.text || ''); },
+      localStorage: { getItem: k => (k in kls ? kls[k] : null), setItem: (k, v) => { kls[k] = String(v); },
+        removeItem: k => delete kls[k], key: i => Object.keys(kls)[i] ?? null,
+        get length() { return Object.keys(kls).length; } } };
+    sbK.window = sbK; vm.createContext(sbK);
+    loadStore(sbK);
+    vm.runInContext(kvSrc, sbK);
+    vm.runInContext(hard, sbK);
+    const KV = sbK.PKeyVault;
+    ok(KV.available() === true && KV.cryptoAvailable() === true, '密钥库桥+WebCrypto 可用');
+    await KV.ready();
+    // 旧明文迁移：进密钥库 + ls 清空
+    KV.migrateLegacy();
+    ok(vaultStore['mcp:s1:apiKey'] === 'mcp-secret-1' && vaultStore['memvec:key'] === 'vec-secret-1' &&
+       vaultStore['imgapi:key'] === 'img-secret-1' && vaultStore['voice:ttsKey'] === 'tts-secret-1', '旧明文 Key 迁进密钥库');
+    ok(!kls.pent_mcp_v1.includes('mcp-secret-1') && !kls.pent_memvec_cfg.includes('vec-secret-1') &&
+       !kls.pent_imgapi_cfg.includes('img-secret-1') && !kls.pent_enhance_cfg.includes('tts-secret-1'), '迁移后 ls 明文清空');
+    ok(KV.get('memvec:key') === 'vec-secret-1' && KV.get('不存在') === '', '密钥库读回/不存在为空');
+    ok(KV.set('provider:ch1', 'sk-fake-1') && KV.get('provider:ch1') === 'sk-fake-1', '密钥库写读往返');
+    KV.remove('provider:ch1');
+    ok(KV.get('provider:ch1') === '', '密钥库删除');
+    // 失效说人话
+    ok(KV.get('provider:broken') === '' && KV.broken() === true && /重新填/.test(brokenNotify) && /聊天和记忆都还在/.test(brokenNotify), '密钥库失效人话提示重新填');
+    // 备份剥 Key（全字段）
+    const dirty = { v: 3, ls: {
+        pent_mcp_v1: JSON.stringify({ servers: [{ id: 's1', apiKey: 'A', headers: 'Authorization: B' }] }),
+        pent_memvec_cfg: JSON.stringify({ key: 'C' }), pent_imgapi_cfg: JSON.stringify({ key: 'D' }),
+        pent_enhance_cfg: JSON.stringify({ ttsKey: 'E', sttKey: 'F' }), pent_theme: 'matcha' },
+      idb: { global_settings: { apiKey: 'G', providerConfigs: [{ id: 'c1', apiKey: 'H' }] } } };
+    const stripped = KV.stripBackupSecrets(dirty);
+    const strippedJson = JSON.stringify(stripped.data);
+    ok(!/"[A-H]"/.test(strippedJson) && stripped.data.ls.pent_theme === 'matcha' && stripped.stripped.length === 5, '备份剥离全部 Key 且保留普通数据');
+    ok(dirty.idb.global_settings.apiKey === 'G', '剥离不改原数据（深拷贝）');
+    // 旧备份（含 Key+校验和）导入迁移：先验和再剥
+    const oldBackup = sbK.phard.stampBackup(JSON.parse(JSON.stringify(dirty)));
+    const migOld = sbK.phard.migrateBackup(JSON.parse(JSON.stringify(oldBackup)));
+    ok(!JSON.stringify(migOld.data).includes('"H"') && migOld.notes.some(n => /剥离备份里的密钥/.test(n)), '旧备份导入剥 Key 并提示重填');
+    // 加密往返 + 错密码 + 篡改
+    const plain = { v: 3, ls: { pent_theme: 'matcha' }, idb: { global_settings: { providerConfigs: [{ id: 'c1', apiKey: '' }] } }, t: 1 };
+    const env = await KV.encryptBackup(plain, '正确密码-pw');
+    ok(KV.isEncryptedBackup(env) && !JSON.stringify(env).includes('matcha'), '加密信封不露明文');
+    const back = await KV.decryptBackup(env, '正确密码-pw');
+    ok(back.ls.pent_theme === 'matcha', '加密备份解密还原');
+    let wrongRejected = false;
+    try { await KV.decryptBackup(env, '错密码'); } catch (e) { wrongRejected = /密码不对/.test(e.message); }
+    ok(wrongRejected, '错密码拒绝解密（不覆盖）');
+    const tamperedEnv = JSON.parse(JSON.stringify(env));
+    tamperedEnv.enc.data = (tamperedEnv.enc.data[0] === 'A' ? 'B' : 'A') + tamperedEnv.enc.data.slice(1);
+    let tamperRejected2 = false;
+    try { await KV.decryptBackup(tamperedEnv, '正确密码-pw'); } catch (e) { tamperRejected2 = /被改过|密码不对/.test(e.message); }
+    ok(tamperRejected2, '篡改密文拒绝解密');
+    let noPwRejected = false;
+    try { await KV.decryptBackup(env, ''); } catch (e) { noPwRejected = /请输入密码/.test(e.message); }
+    ok(noPwRejected, '加密备份无密码拒绝');
+    // 普通备份兼容：未加密对象不被误判
+    ok(KV.isEncryptedBackup(plain) === false, '普通备份不误判加密（兼容旧版）');
+    const corruptStrip = KV.stripBackupSecrets({ ls: { pent_mcp_v1: '{坏掉含secret-xyz' }, idb: { room_x: { nested: [{ apiKey: 'deep-secret' }] } } });
+    ok(!JSON.stringify(corruptStrip.data).includes('secret-xyz') && !JSON.stringify(corruptStrip.data).includes('deep-secret'), '损坏配置丢弃+深层apiKey兜底剥离');
+    ok(KV.tokenReady() === true, 'token 就绪标记');
+  }
+
+  // ── 重构第7+8步：记忆优化开关/归档/串话题 + 五锁状态表 ──
+  console.log('[step78]');
+  ok(sb5.pmemOptCfg().on === true, '记忆优化默认开');
+  sb5.pmemAdd('b::r1', { text: '对方住在广州天河区', importance: 8, tier: 'must', category: 'identity' });
+  sb5.pmemAdd('b::r1', { text: '对方现在搬到深圳南山区住了', importance: 8, tier: 'must', category: 'identity', corrects: true });
+  const _bList = sb5.pmemLoad('b::r1');
+  ok(_bList.length === 1 && _bList[0].text.includes('深圳') && _bList[0].revisions.length >= 1, '纠正合并+旧说法留痕');
+  ok(sb5.pmemArchiveList('b::r1').some(x => x.text.includes('广州')), '合并前原文归档不删');
+  sb5.pmemOptToggle(false);
+  ok(sb5.pmemOptCfg().on === false, '记忆优化可关');
+  sb5.pmemAdd('b::r1', { text: '对方住在广州天河区附近', importance: 8, tier: 'must', category: 'identity' });
+  ok(sb5.pmemLoad('b::r1').length === 2, '关优化后近重复独立保留不自动合并');
+  ok(sb5.pmemConsolidate('b::r1').off === true && sb5.pmemLoad('b::r1').length === 2, '关优化后整理巩固拒绝且原始不删');
+  sb5.pmemOptToggle(true);
+  ok(sb5.pmemRecall('没有分隔符', '广州', 6).length === 0, '串话题防护：非法conv不召回');
+  ok(sb5.pmemRecall('b::r2', '深圳', 6).length === 0, '串话题防护：别的话题记忆不串');
+  const _lockState = sandbox.pentLockState ? sandbox.pentLockState() : null;
+  ok(_lockState && 'whole' in _lockState && 'desktop' in _lockState && 'chat' in _lockState && 'reverse' in _lockState && 'app' in _lockState && 'guard' in _lockState, '五锁状态统一查询含AI锁应用');
+  const _mirSrc = fs.readFileSync(path.join(ROOT, 'js/chat/mirror.js'), 'utf8');
+  ok(!/fetch\(|XMLHttpRequest/.test(_mirSrc), '镜像仍本地模拟不联网不抢跑自主版');
+
+  // ── 重构第10.1-10.4步：Vue3+TS试点（契约/脚手架/适配/备忘录试点页）──
+  console.log('[step10]');
+  const _vueBundle = path.join(ROOT, 'js/vue/pages-vue.js');
+  ok(fs.existsSync(_vueBundle) && fs.statSync(_vueBundle).size <= 180 * 1024, 'Vue bundle存在且≤180KB预算');
+  const _loaderSrc = fs.readFileSync(path.join(ROOT, 'js/core/loader.js'), 'utf8');
+  ok(_loaderSrc.includes("paMemo: [['js/apps/memo.js', 'prMemo'], ['js/vue/pages-vue.js', 'PVueMemoMount']]"), '备忘录懒加载Vue bundle（首屏不解析）');
+  ok(!index.includes('pages-vue.js'), 'index首屏不引Vue bundle');
+  const _memoSrc = fs.readFileSync(path.join(ROOT, 'js/apps/memo.js'), 'utf8');
+  ok(_memoSrc.includes('function prMemoLegacy()') && _memoSrc.includes('function prMemo()'), '旧页保留+分发器');
+  const _adapterSrc = fs.readFileSync(path.join(ROOT, 'vue-pilot/src/adapter.ts'), 'utf8');
+  ok(!/localStorage\.|indexedDB\./.test(_adapterSrc) && _adapterSrc.includes('PStore'), '适配层只走PStore不直连存储');
+  ok(fs.existsSync(path.join(ROOT, 'docs/vue-migration-contracts.md')) && fs.existsSync(path.join(ROOT, 'vue-pilot/src/contracts.ts')), '10.1契约文档+类型');
+  const _setSrc10 = fs.readFileSync(path.join(ROOT, 'js/apps/settings.js'), 'utf8');
+  ok(_setSrc10.includes('pvuePilotToggle') && _setSrc10.includes('pvuePageToggle') && _setSrc10.includes('Vue 渐进迁移'), '设置开关+帮助同步');
+  // 开关/分发逻辑（假数据）
+  const _sb10 = { console, localStorage: (() => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, key: i => Object.keys(m)[i] ?? null, get length() { return Object.keys(m).length; } }; })() };
+  _sb10.window = _sb10; _sb10.document = { addEventListener() {}, readyState: 'complete', getElementById: () => null, head: { appendChild() {} }, createElement: () => ({}) };
+  vm.createContext(_sb10); loadStore(_sb10);
+  vm.runInContext(_loaderSrc, _sb10);
+  ok(_sb10.pvuePilotCfg().memo === true, '试点开关默认开');
+  _sb10.pvuePilotSet({ memo: false });
+  ok(_sb10.pvuePilotCfg().memo === false, '试点开关可关');
+  let _legacyHit = 0, _vueHit = 0;
+  _sb10.PUI = { setHTML() { _legacyHit++; } };
+  vm.runInContext(_memoSrc, _sb10);
+  _sb10.PVueMemo = { mount() { _vueHit++; return true; } };
+  _sb10.prMemo();
+  ok(_vueHit === 0 && _legacyHit === 1, '关开关走旧页');
+  _sb10.pvuePilotSet({ memo: true });
+  _sb10.prMemo();
+  ok(_vueHit === 1, '开开关走Vue试点页');
+  _sb10.PVueMemo = { mount() { return false; } };
+  _sb10.prMemo();
+  ok(_legacyHit === 2, 'Vue挂载失败自动回旧页');
+
+  // ── 角色搜索修复 + 第10.5/10.6步 ──
+  console.log('[search+step106]');
+  {
+    const shellSrc3 = fs.readFileSync(path.join(ROOT, 'js/desktop/shell.js'), 'utf8');
+    ok(shellSrc3.includes('_psearchAgents') && shellSrc3.includes("getJSON('pent_agents_list'"), '桌面搜索合并持久化角色列表');
+    ok(shellSrc3.includes('agentResults.concat(appResults)'), '联系人优先不被App挤掉');
+    const compSrc = fs.readFileSync(path.join(ROOT, 'vue-pilot/src/components.ts'), 'utf8');
+    ok(['PButton','PCard','PListItem','PEmpty','PSectionTitle','PInput'].every(n => compSrc.includes('export const ' + n)), '10.5 Vue组件库齐全');
+    ok(_loaderSrc.includes("paCalc: [['js/apps/calc.js', 'prCalc'], ['js/vue/pages-vue.js'") &&
+       _loaderSrc.includes("paDialer: [['js/apps/dialer.js', 'prDialer'], ['js/vue/pages-vue.js'") &&
+       _loaderSrc.includes("paGuide: [['js/apps/guide.js', 'prGuide'], ['js/vue/pages-vue.js'"), '10.6三页懒加载Vue bundle');
+    for (const [file, legacy] of [['js/apps/calc.js','prCalcLegacy'],['js/apps/dialer.js','prDialerLegacy'],['js/apps/guide.js','prGuideLegacy']]) {
+      const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      ok(src.includes('function ' + legacy) && src.includes('PVuePages'), file + ' 旧页保留+分发器');
+    }
+    ok(_sb10.pvuePilotCfg().calc === true && _sb10.pvuePilotCfg().dialer === true && _sb10.pvuePilotCfg().guide === true, '10.6三页开关默认开');
+    _sb10.pvuePageToggle('calc', false);
+    ok(_sb10.pvuePilotCfg().calc === false && _sb10.pvuePilotCfg().memo === true, '每页开关独立');
+    // 搜索实测：内存只有AI助手，持久化有新增配角 -> 必须搜到
+    const sbS = { console, PAPPS: [{ id: 'phone', label: '聊天', icon: '💬' }],
+      agents: [{ id: 'bres', name: 'AI助手', avatar: '🤖' }],
+      psmsEsc: t => String(t), pavatarHTML: () => '🤖',
+      localStorage: (() => { const m = { pent_agents_list: JSON.stringify([
+        { id: 'bres', name: 'AI助手', avatar: '🤖' },
+        { id: 'agent_x1', name: '小配角 Lily', avatar: '🌸' }]) };
+        return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); },
+          removeItem: k => { delete m[k]; }, key: i => Object.keys(m)[i] ?? null,
+          get length() { return Object.keys(m).length; } }; })() };
+    const resEl = { innerHTML: '', style: {} };
+    sbS.window = sbS;
+    sbS.document = { addEventListener() {}, readyState: 'complete',
+      getElementById: id => (id === 'pdtsearchres' ? resEl : null),
+      head: { appendChild() {} }, createElement: () => ({}) };
+    vm.createContext(sbS); loadStore(sbS);
+    // 只抽 psearch 相关函数段执行（shell 全文件依赖桌面 DOM）
+    const seg = shellSrc3.slice(shellSrc3.indexOf('function _psearchAgents'), shellSrc3.indexOf('function psearchGo'));
+    vm.runInContext(seg, sbS);
+    sbS.psearch('小配角');
+    ok(resEl.innerHTML.includes('小配角 Lily · 聊天'), '新增配角可搜索（内存缺失靠持久化补齐）');
+    sbS.psearch('lily');
+    ok(resEl.innerHTML.includes('小配角'), '英文名大小写不敏感搜索');
+    sbS.psearch('AI助手');
+    ok(resEl.innerHTML.includes('AI助手 · 聊天'), 'AI助手仍可搜索');
+    sbS.psearch('不存在的人');
+    ok(resEl.innerHTML.includes('无结果'), '无匹配显示无结果');
+  }
+    // v3.7.14 闪色块+10.6第二批+10.7
+    const _css=fs.readFileSync(path.join(ROOT,'css/style.css'),'utf8');
+    ok(_css.includes('.pent-app.show,#app.pent-show{animation:none}'),'App进场无淡入闪色块');
+    ok(_loaderSrc.includes("paWeather: [['js/apps/weather.js', 'prWeather'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paMaps: [['js/apps/maps.js', 'prMaps'], ['js/vue/pages-vue.js'"),'天气地图懒加载Vue');
+    for(const [f,l] of [['js/apps/weather.js','prWeatherLegacy'],['js/apps/maps.js','prMapsLegacy']]){const s=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s.includes('function '+l)&&s.includes('PVuePages'),f+'旧页保留+分发器');}
+    ok(_sb10.pvuePilotCfg().weather===true&&_sb10.pvuePilotCfg().maps===true,'天气地图开关默认开');
+    const _hard=fs.readFileSync(path.join(ROOT,'js/core/hardening.js'),'utf8');
+    ok(_hard.includes('reverse:')&&_hard.includes('prevIsLocked'),'10.7五锁状态含AI小手机锁');
+    const _rev=fs.readFileSync(path.join(ROOT,'js/apps/reverse.js'),'utf8');
+    ok(_rev.includes('window.prevIsLocked'),'AI小手机锁状态可查');
+    const _prov=fs.readFileSync(path.join(ROOT,'js/provider.js'),'utf8');
+    ok(_prov.includes('timeoutMs')&&_prov.includes('TimeoutError'),'10.7 API超时对齐');
+
+    // v3.7.15 10.6第三批+锁屏恢复+救急页+10.8准备
+    ok(_loaderSrc.includes("paClock: [['js/apps/clock.js', 'prClock'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paCalendar: [['js/apps/calendar.js', 'prCal'], ['js/vue/pages-vue.js'"),'时钟日历懒加载Vue');
+    for(const [f,l] of [['js/apps/clock.js','prClockLegacy'],['js/apps/calendar.js','prCalLegacy']]){const s2=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s2.includes('function '+l)&&s2.includes('PVuePages'),f+'旧页保留+分发器');}
+    ok(_sb10.pvuePilotCfg().clock===true&&_sb10.pvuePilotCfg().calendar===true,'时钟日历开关默认开');
+    const _vueSrc=['MemoApp.ts','PagesApp.ts','components.ts'].map(f=>fs.readFileSync(path.join(ROOT,'vue-pilot/src',f),'utf8')).join('');
+    ok(!_vueSrc.includes('legacyBackButton')&&!_vueSrc.includes('切回旧版'),'Vue页面底部返回旧版入口下架');
+    const _setSrc=fs.readFileSync(path.join(ROOT,'js/apps/settings.js'),'utf8');
+    ok(_setSrc.includes('只在这里用开关双向切新旧版')&&_setSrc.includes('pentOpenRescue()'),'设置开关双向切+救急入口');
+    const _shellSrc=fs.readFileSync(path.join(ROOT,'js/desktop/shell.js'),'utf8');
+    ok(_shellSrc.includes('_pBeforeLockPage')&&_shellSrc.includes('_pcapturePhonePage')&&_shellSrc.includes('_pRestorePhonePage'),'桌面锁捕获并恢复聊天子页');
+    ok(_shellSrc.includes("pentOpenRescue()"),'桌面锁屏救急入口');
+    const _lockSrc=fs.readFileSync(path.join(ROOT,'js/desktop/lock.js'),'utf8');
+    ok(_lockSrc.includes('_pRestorePhonePage')&&_lockSrc.includes("switchPage(_page)"),'聊天锁解锁恢复原页面不跳聊天');
+    const _idxSrc=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
+    ok(_idxSrc.includes('__pentBooted')&&_idxSrc.includes('pentOpenRescue')&&_idxSrc.includes('#rescue'),'独立救急看门狗+聊天锁屏入口+#rescue独立入口');
+    ok(fs.existsSync(path.join(ROOT,'docs/vue-regression-10.8.md')),'10.8回归准备文档');
+    // 救急页独立运行:假DOM/localStorage,导出剥Key+切旧版
+    {
+      const rescue=fs.readFileSync(path.join(ROOT,'assets/rescue.html'),'utf8');
+      ok(!/<script src=|<link /.test(rescue),'救急页零外部依赖独立');
+      const script=rescue.match(/<script>([\s\S]*)<\/script>/)[1];
+      const els={}; const mk=()=>({textContent:'',style:{},disabled:false,onclick:null});
+      const store={pent_memos:'[{"t":"hi"}]',pent_memvec_cfg:JSON.stringify({key:'SECRET_VEC'}),pent_provider_cfg:JSON.stringify({apiKey:'SECRET_API'}),pent_aiphone_lock_x:'pin123'};
+      let saved=null;
+      const sbR={console,setTimeout,clearTimeout,Promise,Date,JSON,Math,Object,Array,String,Number,RegExp,Blob:undefined,URL:{},
+        navigator:{userAgent:'test'},location:{},
+        document:{getElementById:id=>els[id]||(els[id]=mk()),createElement:()=>mk(),body:{appendChild(){}}},
+        localStorage:{get length(){return Object.keys(store).length},key:i=>Object.keys(store)[i]??null,getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)}}};
+      sbR.window=sbR; sbR.PentNative={saveTextFile:(t,name,mime,txt)=>{saved={name,txt};return true}};
+      vm.createContext(sbR); vm.runInContext(script,sbR);
+      els.pentRescueBtnExport.onclick.call(els.pentRescueBtnExport);
+      await new Promise(r=>setTimeout(r,50));
+      ok(saved&&!saved.txt.includes('SECRET_VEC')&&!saved.txt.includes('SECRET_API')&&!saved.txt.includes('pin123'),'救急导出不带Key/密码');
+      ok(saved&&JSON.parse(saved.txt).checksum&&JSON.parse(saved.txt).v===3,'救急备份v3+校验和兼容导入');
+      els.pentRescueBtnLegacy.onclick.call(els.pentRescueBtnLegacy);
+      const cfg=JSON.parse(store.pent_vue_pilot_cfg);
+      ok(Object.values(cfg).every(v=>v===false)&&Object.keys(cfg).length===29,'救急切旧版二十九开关全关');
+    }
+    // v3.7.16 10.6第四+五批 设置/商店/记忆/世界书
+    ok(_loaderSrc.includes("paStore: [['js/apps/store.js', 'prStore'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paSettings: [['js/apps/settings.js', 'prSettings']"),'设置商店懒加载Vue');
+    ok(_loaderSrc.includes("paMemory: [['js/vue/pages-vue.js'")&&_loaderSrc.includes("paWorldbook: [['js/vue/pages-vue.js'"),'记忆世界书懒加载Vue');
+    for(const [f,l] of [['js/apps/settings.js','prSettingsLegacy'],['js/apps/store.js','prStoreLegacy'],['js/memory.js','prMemoryLegacy'],['js/core/tavern.js','prWorldbookLegacy']]){const s3=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s3.includes(l)&&s3.includes('PVuePages'),f+'旧页保留+分发器');}
+    ok(_sb10.pvuePilotCfg().settings===true&&_sb10.pvuePilotCfg().store===true&&_sb10.pvuePilotCfg().memory===true&&_sb10.pvuePilotCfg().worldbook===true,'四页开关默认开');
+    ok(_setSrc.includes('记忆宫殿 Vue 页')&&_setSrc.includes('世界书 Vue 页'),'设置十二开关双向切');
+    // v3.7.17 10.6第六批 桌面/锁屏/相册/文件/音乐/通知/小游戏
+    ok(_loaderSrc.includes("paPhotos: [['js/apps/media.js', 'prPhotos'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paFiles: [['js/apps/media.js', 'prFiles'], ['js/vue/pages-vue.js'")&&_loaderSrc.includes("paMusic: [['js/apps/music.js', 'prMusic'], ['js/vue/pages-vue.js'"),'相册文件音乐懒加载Vue');
+    ok(_loaderSrc.includes("paNotify: [['js/vue/pages-vue.js'")&&_loaderSrc.includes("paGames: [['js/vue/pages-vue.js'"),'通知小游戏懒加载Vue');
+    for(const [f,l] of [['js/apps/media.js','prPhotosLegacy'],['js/apps/media.js','prFilesLegacy'],['js/apps/music.js','prMusicLegacy'],['js/notifications.js','prNotifyLegacy'],['js/desktop/shell.js','prGamesLegacy']]){const s4=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s4.includes(l)&&s4.includes('PVuePages'),f+' '+l+'旧页保留+分发器');}
+    ok(_sb10.pvuePilotCfg().desktop===true&&_sb10.pvuePilotCfg().lockscreen===true&&_sb10.pvuePilotCfg().photos===true&&_sb10.pvuePilotCfg().files===true&&_sb10.pvuePilotCfg().music===true&&_sb10.pvuePilotCfg().notify===true&&_sb10.pvuePilotCfg().games===true,'七页开关默认开');
+    ok(Object.keys(_sb10.pvuePilotCfg()).length===29,'二十九开关齐全');
+    ok(_setSrc.includes('桌面 Vue 页')&&_setSrc.includes('锁屏 Vue 页')&&_setSrc.includes('小游戏 Vue 页')&&_setSrc.includes('pvueShellToggle'),'设置桌面锁屏开关双向切');
+    ok(_shellSrc.includes('pvueShellApply')&&_shellSrc.includes('pvueDesktopLegacyRestore')&&_shellSrc.includes('pvueLockLegacyRestore')&&_shellSrc.includes('pdtBindPageDots'),'桌面锁屏Vue应用+旧版恢复+分页点重绑');
+    ok(_shellSrc.includes('_pBeforeLockPage')&&_shellSrc.includes('pentOpenRescue()'),'锁屏恢复原页面+救急入口保留');
+    // v3.7.18 10.6第七批 剩余非聊天页（聊天最后）
+    for(const app of ['paMessages','paForum','paCheck','paReverse','paCottage','paPet','paSurprise','paGroup','paCardShop']) ok(_loaderSrc.includes(app+': [')&&_loaderSrc.includes('js/vue/pages-vue.js'),app+'懒加载Vue');
+    for(const [f,l,host] of [['js/desktop/shell.js','prMessagesLegacy','pvueMessagesHost'],['js/apps/forum.js','prForumLegacy','pvueForumHost'],['js/apps/check.js','prCheckLegacy','pvueCheckHost'],['js/apps/reverse.js','prReverseLegacy','pvueReverseHost'],['js/apps/cottage.js','prCottageLegacy','pvueCottageHost'],['js/core/play-batch1.js','prPetLegacy','pvuePetHost'],['js/core/play-batch2.js','prSurpriseLegacy','pvueSurpriseHost'],['js/core/groupchat.js','prGroupLegacy','pvueGroupHost'],['js/core/tavern.js','prCardShopLegacy','pvueCardShopHost']]){const s5=fs.readFileSync(path.join(ROOT,f),'utf8');ok(s5.includes(l)&&s5.includes(host)&&s5.includes('PVuePages'),f+' '+l+'宿主+分发器');}
+    ok(_sb10.pvuePilotCfg().messages===true&&_sb10.pvuePilotCfg().forum===true&&_sb10.pvuePilotCfg().check===true&&_sb10.pvuePilotCfg().reverse===true&&_sb10.pvuePilotCfg().cottage===true&&_sb10.pvuePilotCfg().pet===true&&_sb10.pvuePilotCfg().surprise===true&&_sb10.pvuePilotCfg().group===true&&_sb10.pvuePilotCfg().cardshop===true,'九页开关默认开');
+    ok(_setSrc.includes('短信 Vue 页')&&_setSrc.includes('论坛 Vue 页')&&_setSrc.includes('查手机 Vue 页')&&_setSrc.includes('AI小手机 Vue 页')&&_setSrc.includes('小屋 Vue 页')&&_setSrc.includes('宠物 Vue 页')&&_setSrc.includes('惊喜 Vue 页')&&_setSrc.includes('群聊 Vue 页')&&_setSrc.includes('角色卡商店 Vue 页'),'设置二十九开关双向切');
+    ok(_shellSrc.includes('onclick="prMessagesLegacy()"')&&!_shellSrc.includes('onclick="prMessages()"'),'短信内部返回走Legacy不卸载Vue');
+    const _forumSrc=fs.readFileSync(path.join(ROOT,'js/apps/forum.js'),'utf8');
+    ok(_forumSrc.includes('onclick = prForumLegacy')&&!_forumSrc.includes('onclick = prForum;'),'论坛内部返回走Legacy不卸载Vue');
+    const _checkSrc=fs.readFileSync(path.join(ROOT,'js/apps/check.js'),'utf8');
+    ok((_checkSrc.match(/async function prCheckLegacy/g)||[]).length===2&&_checkSrc.includes('onclick=prCheckLegacy()'),'查手机双定义覆盖保留+统计返回Legacy');
+    const _surpriseSrc=fs.readFileSync(path.join(ROOT,'js/core/play-batch2.js'),'utf8');
+    ok(!_surpriseSrc.includes('window.prSurprise();'),'惊喜后台刷新走Legacy不误挂载隐藏页');
+    ok(_setSrc.includes('聊天 Vue 页')&&_loaderSrc.includes('chat:!c||c.chat!==false'),'聊天已迁开关默认开');
+    ok(_loaderSrc.includes('itemNeeded')&&_loaderSrc.includes('Vue bundle 坏了不挡旧页'),'bundle故障/切旧版不挡旧页');
+    // v3.7.19 救急模式同步单HTML版
+    ok(_loaderSrc.includes('__pentInlineModules'),'单HTML懒加载内嵌注册表');
+    ok(fs.existsSync(path.join(ROOT,'tools/build-single-html.mjs'))&&fs.existsSync(path.join(ROOT,'tests/single-html.mjs')),'单HTML构建+故障模拟测试齐全');
+    const _buildSrc=fs.readFileSync(path.join(ROOT,'tools/build-single-html.mjs'),'utf8');
+    ok(_buildSrc.includes('pentRescueOverlay')&&_buildSrc.includes('assets/rescue.html'),'单HTML构建内嵌同一份救急页');
+    ok(_setSrc.includes('#rescue'),'设置/帮助写明单文件#rescue入口');
+    ok(fs.existsSync(path.join(ROOT,'tools/check-rescue.mjs'))&&_buildSrc.includes('check-rescue.mjs'),'救援防丢检查接入单HTML构建');
+    ok(_idxSrc.includes("location.href='assets/rescue.html'"),'APK/多文件版独立救急页回退保留');
+    // v3.7.21 10.6第八批 聊天页迁Vue（二十九页全迁）
+    const _renderSrc=fs.readFileSync(path.join(ROOT,'js/chat/render.js'),'utf8');
+    ok(_renderSrc.includes('function prChatVueEnsure()')&&_renderSrc.includes("window.PVuePages.mount('chat')"),'聊天分发器挂Vue宿主失败走旧页');
+    ok(_shellSrc.includes("if(c.chat&&window.PVuePages)window.PVuePages.mount('chat')"),'启动预载挂聊天宿主不闪现');
+    ok(_loaderSrc.includes("page==='chat'?'聊天'")&&_setSrc.includes("pvueShellToggle(\\'chat\\',this.checked)"),'设置聊天开关双向切');
+    const _rescueSrc2=fs.readFileSync(path.join(ROOT,'assets/rescue.html'),'utf8');
+    ok(_rescueSrc2.includes('cardshop:false,chat:false'),'救急切旧版含聊天二十九开关');
+    ok(_idxSrc.includes('id="pageChat"')&&_idxSrc.includes('id="messages"')&&_idxSrc.includes('id="msgInput"'),'聊天骨架保留宿主收养不重建');
+    // v3.7.20 帮助页返回/锁屏恢复原位置 + 备份救急显眼入口
+    ok(_setSrc.includes('id="pRescueBanner"')&&_setSrc.indexOf('pRescueBanner')<_setSrc.indexOf('帮助与使用说明'),'设置最上方备份救急大横幅');
+    ok(_setSrc.includes('id="pHelpRescueBanner"')&&_setSrc.indexOf('pHelpRescueBanner')<_setSrc.indexOf('第一次用，照着做'),'帮助开头备份救急醒目入口');
+    ok(_shellSrc.includes("function pcloseApp(){if(_pcurApp==='paSettings'&&typeof pSettingsBackFromHelp==='function'&&pSettingsBackFromHelp())return;"),'帮助页顶栏/底栏退出先回设置不回桌面');
+    ok(_shellSrc.includes("if(_pcurApp==='paSettings'&&typeof pSettingsBackFromHelp==='function'&&pSettingsBackFromHelp())return true;"),'安卓返回帮助页先回设置');
+    ok(_shellSrc.includes("if(_pcurApp==='paSettings'&&typeof pSettingsCaptureView==='function')pSettingsCaptureView()"),'锁屏前捕获帮助滚动位置');
+    ok(_setSrc.includes('function pSettingsRestoreView()')&&_setSrc.includes('if(pSettingsRestoreView())return;'),'解锁重开设置恢复帮助不跳设置首页');
+    {
+      const details=[{open:false,addEventListener(){}},{open:false,addEventListener(){}}];
+      const body={innerHTML:'',scrollTop:321,onscroll:null,querySelectorAll(sel){return sel==='details'?details:[]}};
+      const title={textContent:'设置'};
+      const sbH={console,setTimeout,clearTimeout,requestAnimationFrame:fn=>fn(),
+        document:{getElementById:id=>id==='paSettingsB'?body:null,querySelector:sel=>sel==='#paSettings .pa-title'?title:null,querySelectorAll:()=>[]},
+        PUI:{sectionTitle:t=>'<h2>'+t+'</h2>',setHTML:(el,html)=>{el.innerHTML=html;return el},button:(t)=>'<button>'+t+'</button>'},
+        PVuePages:{mount(page){if(page!=='settings')return false;body.innerHTML='<button id="pRescueBanner">备份救急</button>设置首页';return true}}};
+      sbH.window=sbH; vm.createContext(sbH);
+      vm.runInContext(_setSrc,sbH);
+      sbH.prHelp();
+      ok(sbH.pSettingsHelpActive()&&body.innerHTML.includes('pHelpRescueBanner')&&body.scrollTop===0&&title.textContent==='帮助与使用说明','假DOM打开帮助在顶部且救急入口醒目');
+      body.scrollTop=1234; details[1].open=true; sbH.pSettingsCaptureView();
+      body.innerHTML='锁屏后待恢复'; body.scrollTop=0; details[1].open=false;
+      sbH.prSettings(); // 模拟桌面锁解锁 popenApp('paSettings') -> prSettings()
+      ok(sbH.pSettingsHelpActive()&&body.innerHTML.includes('帮助与使用说明')&&body.scrollTop===1234&&details[1].open===true,'假DOM锁屏解锁停留在帮助原位置');
+      ok(sbH.pSettingsBackFromHelp()===true&&!sbH.pSettingsHelpActive()&&body.innerHTML.includes('设置首页')&&body.scrollTop===321&&title.textContent==='设置','假DOM帮助退出回设置并恢复设置滚动');
+    }
+  console.log('\nSMOKE ' + pass + '/' + (pass + fail) + (fail ? ' FAILED' : ' OK'));
+  process.exit(fail ? 1 : 0);
+})().catch(e => { console.log('  ✗ FAIL: step34 异常 ' + (e && e.stack || e)); process.exit(1); });

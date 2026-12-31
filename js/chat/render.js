@@ -98,7 +98,22 @@ function switchPage(name) {
   });
 }
 
+var _chatRevealGen = 0;
+// 聊天 Vue 宿主分发：开关开且 bundle 已就绪才同步挂载（常驻幂等，不重挂不闪现）；
+// bundle 没到/挂载失败直接走旧页渲染，聊天永不被 Vue 故障挡住。
+function prChatVueEnsure() {
+  try {
+    var on = (typeof pvuePilotCfg === 'function') ? pvuePilotCfg().chat : true;
+    if (on && window.PVuePages) window.PVuePages.mount('chat');
+  } catch (e) {}
+}
 function renderPageChat() {
+  prChatVueEnsure();
+  var gen = ++_chatRevealGen;
+  var box = document.getElementById('messages');
+  // 先藏消息区再渲染/定位：首帧 scrollTop 还在顶部时会闪现最早对话框，
+  // 钉到底并过两帧后才露出，用户第一眼只看到最新消息。
+  try{document.body.classList.add('pent-noflash');if(box)box.classList.add('pent-positioning')}catch(e){}
   presetMsgWindow(); // 打开/回到聊天默认看最新内容（滚到底），不留在最早/历史位置
   try { if (typeof updateAvatars === 'function') updateAvatars(); } catch (e) {}
   try { if (typeof updateCharacterStatus === 'function') updateCharacterStatus(); } catch (e) {}
@@ -110,6 +125,22 @@ function renderPageChat() {
     phealChatPage('chat');
   }
   try { if (typeof renderQuickReplies === 'function') renderQuickReplies(); } catch (e) {}
+  var revealed = false;
+  function pinAndReveal() {
+    if (gen !== _chatRevealGen || revealed) return; // 兜底定时器不许在露出后把用户拽回底部
+    revealed = true;
+    try {
+      var m = document.getElementById('messages');
+      if (m) { void m.offsetHeight; m.scrollTop = m.scrollHeight; }
+    } catch (e) {}
+    try{document.body.classList.remove('pent-noflash');var m2=document.getElementById('messages');if(m2)m2.classList.remove('pent-positioning')}catch(e){}
+  }
+  try{
+    // 强制布局后先钉一次底，再等两帧（字体/气泡高度定版）复钉才露出
+    if(box){void box.offsetHeight;box.scrollTop=box.scrollHeight}
+    requestAnimationFrame(function(){requestAnimationFrame(pinAndReveal)});
+    setTimeout(pinAndReveal,400);
+  }catch(e){pinAndReveal()}
 }
 
 

@@ -42,7 +42,7 @@ function _pcStopSwRaf() {
   if (_pcSw.raf != null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(_pcSw.raf);
   _pcSw.raf = null;
 }
-function prClock() {
+function prClockLegacy() {
   var el = document.getElementById('paClockB'); if (!el) return;
   el.innerHTML = '<div style="font-size:52px;font-weight:200;text-align:center;padding:20px 0 10px;color:#fff" id="pclk"></div>' +
     '<div style="display:flex;gap:6px;justify-content:center;padding:0 16px 12px" id="pctabs">' +
@@ -195,3 +195,6 @@ function palarmPopup(t) {
     var pr = a.play(); if (pr && pr.catch) pr.catch(function () {});
   } catch (e) {}
 }
+
+// 第10.6第三批分发器：设置开关双向切，Vue挂载失败回旧页；页面内不再放返回旧版入口。
+function prClock(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().clock:true;if(on&&window.PVuePages&&window.PVuePages.mount('clock'))return;}catch(e){}prClockLegacy();}

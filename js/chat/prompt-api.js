@@ -8,7 +8,7 @@
 function pmultiCfg() {
   var d = { on: true, max: 5, pace: 'natural' };
   try {
-    var raw = (typeof PStore !== 'undefined') ? PStore.ls.getRaw('pent_multi_msg') : localStorage.getItem('pent_multi_msg');
+    var raw = PStore.ls.getRaw('pent_multi_msg');
     if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') d = Object.assign(d, o); }
   } catch (e) {}
   d.on = d.on !== false;
@@ -20,8 +20,7 @@ function pmultiSet(patch) {
   var c = Object.assign(pmultiCfg(), patch || {});
   c.max = Math.max(2, Math.min(6, parseInt(c.max, 10) || 5));
   try {
-    if (typeof PStore !== 'undefined') PStore.ls.setRaw('pent_multi_msg', JSON.stringify(c));
-    else localStorage.setItem('pent_multi_msg', JSON.stringify(c));
+    PStore.ls.setJSON('pent_multi_msg', c);
   } catch (e) {}
   if (typeof invalidatePromptCache === 'function') invalidatePromptCache();
   return c;

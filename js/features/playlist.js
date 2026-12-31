@@ -250,11 +250,11 @@ function importPlaylist(input) {
 
 // ===== 一起听（本地陪听，不烧 API）=====
 function plistenCfg() {
-  try { var c = JSON.parse(localStorage.getItem('pent_listen_together') || '{}'); return { on: !!c.on }; }
+  try { var c = PStore.ls.getJSON('pent_listen_together', {}) || {}; return { on: !!c.on }; }
   catch (e) { return { on: false }; }
 }
 function plistenSet(on) {
-  try { localStorage.setItem('pent_listen_together', JSON.stringify({ on: !!on })); } catch (e) {}
+  try { PStore.ls.setJSON('pent_listen_together', { on: !!on }); } catch (e) {}
   if (!on) plistenStop(true);
   if (typeof renderPlaylistPage === 'function') renderPlaylistPage();
   if (typeof window.prMusic === 'function' && document.getElementById('pageAppMusic')) { try { window.prMusic(); } catch (e) {} }

@@ -1,14 +1,26 @@
-name: CI smoke
+name: CI regression
 on:
   push:
   pull_request:
 jobs:
-  smoke:
+  regression:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Install Vue pilot dependencies
+        run: npm --prefix vue-pilot ci
       - name: Core-chain smoke tests
         run: node tests/smoke.js
+      - name: Vue build and page tests
+        run: |
+          npm --prefix vue-pilot run build
+          node vue-pilot/test-pilot.mjs
+      - name: Fault, single-HTML and 10.8 full regression
+        run: |
+          node tests/fault-sim.mjs
+          node tests/single-html.mjs
+          node tests/full-regression.mjs
+          node tools/check-rescue.mjs

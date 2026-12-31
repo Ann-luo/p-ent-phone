@@ -28,6 +28,35 @@
     @keyframes psPulse{0%,100%{opacity:.35}50%{opacity:.9}}
     @media (prefers-reduced-motion:reduce){#pentSplash *,#pentSplash{animation:none!important;transition:none!important}}
   </style>
+<script>
+/* 独立救急看门狗:不依赖主界面框架。主脚本崩了/没启动起来时,
+   8 秒后弹出救急入口;正常启动(init.js 置 __pentBooted)则不打扰。
+   报错只记一句话到本地,救急页诊断用,不含聊天内容。 */
+(function(){try{
+  // 救急入口统一走这里:单 HTML 版有内嵌 overlay 就直接打开(不依赖 Vue/主程序),
+  // 多文件/APK 版没有 overlay,跳独立救急页。#rescue 是单文件版独立入口。
+  window.pentOpenRescue=function(){try{
+    var o=document.getElementById('pentRescueOverlay');
+    if(o){ o.style.display='block'; if(window.__pentRescueRefresh)window.__pentRescueRefresh(); return true; }
+  }catch(e){}
+  location.href='assets/rescue.html'; return false;};
+  window.addEventListener('hashchange',function(){try{ if(/(^|#)rescue\b/.test(location.hash||'')) window.pentOpenRescue(); }catch(e){}});
+  window.addEventListener('error',function(e){try{localStorage.setItem('pent_rescue_last_error',String((e&&e.message)||'未知错误').slice(0,300))}catch(x){}});
+  setTimeout(function(){try{
+    if(window.__pentBooted)return;
+    var d=document.createElement('div');
+    d.style.cssText='position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));z-index:2147483647;background:#101f42;color:#f7ecd2;border:1px solid #e8c87a;border-radius:16px;padding:16px;font-family:sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5)';
+    d.innerHTML='<div style="font-size:16px;font-weight:700;margin-bottom:6px">🛟 小手机好像没启动起来</div><div style="font-size:13px;line-height:1.6;opacity:.85;margin-bottom:12px">别慌，数据一般还在。去救急页先导出备份（不带 Key），再切旧版或重启。</div>';
+    var b=document.createElement('button');b.textContent='打开救急页';
+    b.style.cssText='display:block;width:100%;min-height:48px;border:none;border-radius:12px;background:#e8c87a;color:#2a1a52;font-size:16px;font-weight:700;cursor:pointer';
+    b.onclick=function(){window.pentOpenRescue()};
+    var c=document.createElement('button');c.textContent='不用，我再等等';
+    c.style.cssText='display:block;width:100%;min-height:40px;margin-top:8px;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:transparent;color:#f7ecd2;font-size:14px;cursor:pointer';
+    c.onclick=function(){d.remove()};
+    d.appendChild(b);d.appendChild(c);document.body.appendChild(d);
+  }catch(x){}},8000);
+}catch(x){}})();
+</script>
 </head>
 <body>
 <div id="pentSplash" role="button" aria-label="轻触进入小手机">
@@ -117,6 +146,7 @@
         <button onclick="var m=document.getElementById('messages');m.scrollTop=m.scrollHeight;" style="width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.35);color:#fff;font-size:12px;cursor:pointer;">⬇</button>
       </div>
       <script src="js/core/store.js"></script>
+<script src="js/core/keyvault.js"></script>
 <script src="js/core/router.js"></script>
 <script src="js/core/components.js"></script>
 <script src="js/core/loader.js"></script>
@@ -151,6 +181,7 @@
       <!-- Quick Replies -->
       <div class="quick-replies" id="quickReplies"></div>
 
+      <div id="pmirrorBar" class="pmirror-bar" hidden role="button" aria-label="镜像输入框草稿，点按展开或收起，长按临时查看"><span class="pmirror-dot"></span><span id="pmirrorStatus" class="pmirror-status">打字中</span><span id="pmirrorText" class="pmirror-text"></span><span id="pmirrorHint" class="pmirror-hint">点按展开 · 长按偷看</span></div>
       <div id="quoteBar" style="display:none;align-items:center;padding:6px 12px;background:#f5f5f5;font-size:12px;border-top:1px solid #e0e0e0;gap:8px;"></div>
       <!-- Input Area -->
       <div class="chat-input-area" id="inputArea">
@@ -451,6 +482,7 @@
         <div class="ls-tap-icon">🔓</div>
         <span>点击解锁</span>
       </div>
+      <button type="button" onclick="event.stopPropagation();pentOpenRescue()" style="margin-top:18px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer">🛟 出问题了？救急页</button>
 
       <!-- PIN mode -->
       <div class="ls-pin-section" id="lsPinSection" style="display:none;">
@@ -938,6 +970,7 @@
 <script src="js/chat/render.js"></script>
 <script src="js/chat/prompt-api.js"></script>
 <script src="js/chat/send.js"></script>
+<script src="js/chat/mirror.js"></script>
 <script src="js/chat/tools.js"></script>
 <script src="js/features/playlist.js"></script>
 <script src="js/features/wallet.js"></script>

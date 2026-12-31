@@ -148,7 +148,7 @@
 
   // 尝试冷却：连续错 5 次锁 30 秒，之后翻倍（上限 5 分钟），重启 App 不清零
   function failState() {
-    try { return JSON.parse(localStorage.getItem('pent_wholelock_fail') || '{}') || {}; } catch (e) { return {}; }
+    try { return PStore.ls.getJSON('pent_wholelock_fail', {}) || {}; } catch (e) { return {}; }
   }
   function cooldownLeft() {
     return Math.max(0, Math.ceil(((failState().until || 0) - Date.now()) / 1000));
@@ -156,10 +156,10 @@
   function failHit() {
     var st = failState(); st.n = (st.n || 0) + 1; var wait = 0;
     if (st.n >= 5) { wait = Math.min(300, 30 * Math.pow(2, st.n - 5)); st.until = Date.now() + wait * 1000; }
-    try { localStorage.setItem('pent_wholelock_fail', JSON.stringify(st)); } catch (e) {}
+    try { PStore.ls.setJSON('pent_wholelock_fail', st); } catch (e) {}
     return wait;
   }
-  function failReset() { try { localStorage.removeItem('pent_wholelock_fail'); } catch (e) {} }
+  function failReset() { try { PStore.ls.remove('pent_wholelock_fail'); } catch (e) {} }
   function tryUnlock(val) {
     var c = cfg();
     var cd = cooldownLeft();

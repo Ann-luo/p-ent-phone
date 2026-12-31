@@ -243,9 +243,9 @@ function pfRestoreDraft(pid) {
   return d ? d.text : '';
 }
 
-function prForum() {
+function prForumLegacy() {
   pfSaveDraft(); pfResetReply();
-  var el = document.getElementById('paForumB');
+  var el = (document.getElementById('pvueForumHost') || document.getElementById('paForumB'));
   if (el) el.style.overflowY = 'auto'; // 列表可滚动（旧版 hidden 后从不恢复）
   _pforumView = 'boards'; _pforumBoard = null; _pforumPost = null;
   pforumRender();
@@ -253,7 +253,7 @@ function prForum() {
 function pforumOpenBoard(bid) {
   pfSaveDraft(); pfResetReply();
   _pforumBoard = bid; _pforumView = 'posts'; _pforumPost = null;
-  var el = document.getElementById('paForumB');
+  var el = (document.getElementById('pvueForumHost') || document.getElementById('paForumB'));
   if (el) el.style.overflowY = 'auto';
   pforumRender();
 }
@@ -275,7 +275,7 @@ function pforumOpenPost(pid, opts) {
 function pfSetSort(v) { _pfSort = v === 'new' ? 'new' : 'hot'; pforumRender(); }
 
 function pforumRender() {
-  var el = document.getElementById('paForumB');
+  var el = (document.getElementById('pvueForumHost') || document.getElementById('paForumB'));
   if (!el) return;
   if (_pforumView === 'boards') {
     el.style.overflowY = 'auto';
@@ -337,7 +337,7 @@ function pforumRender() {
       });
       if (total > 60) h += '<div style="color:#888;text-align:center;padding:12px;font-size:12px">仅显示前 60 帖（共 ' + total + ' 帖）</div>';
       PUI.setHTML(el, h + '<div style="height:60px"></div>', 'forum-posts:' + boardAtRender + ':' + _pfSort);
-      el.querySelector('[data-pf-back]').onclick = prForum;
+      el.querySelector('[data-pf-back]').onclick = prForumLegacy;
       el.querySelector('[data-pf-new]').onclick = pforumNewPost;
       el.querySelectorAll('[data-pf-sort]').forEach(function (s) {
         s.onclick = function () { pfSetSort(s.getAttribute('data-pf-sort')); };
@@ -354,7 +354,7 @@ function pforumRender() {
     pforumGetPosts().then(function (posts) {
       if (_pforumView !== 'post' || _pforumPost !== pidAtRender) return;
       var p = posts.find(function (x) { return x.id === pidAtRender; });
-      if (!p) { prForum(); return; }
+      if (!p) { prForumLegacy(); return; }
       var draftText = pfRestoreDraft(p.id);
       el.style.overflowY = 'hidden'; // 帖内自带滚动区，输入栏固定
       PUI.setHTML(el, '', 'forum-post:' + p.id);
@@ -526,7 +526,7 @@ async function pfTogglePin(pid) {
 }
 
 function pforumNewPost() {
-  var el = document.getElementById('paForumB');
+  var el = (document.getElementById('pvueForumHost') || document.getElementById('paForumB'));
   if (!el) return;
   el.style.overflowY = 'auto';
   if (_pfNewDraft.board !== _pforumBoard) { _pfNewDraft = { title: '', content: '', board: _pforumBoard }; _pfImg = null; }
@@ -804,7 +804,7 @@ async function pforumDelReply2(postId, replyIdOrIdx) {
 }
 
 async function pforumSettings() {
-  var el = document.getElementById('paForumB');
+  var el = (document.getElementById('pvueForumHost') || document.getElementById('paForumB'));
   if (!el) return;
   el.style.overflowY = 'auto';
   var cfg = await pforumGetCfg();
@@ -834,8 +834,8 @@ async function pforumSettings() {
     + '<div style="font-size:12px;color:#888">尝试过（包括决定不发/失败）也要等满间隔；连续失败会自动退避，不会每30秒重试烧 API。</div>'
     + '<button class="pent-btn" style="width:100%;margin-top:12px" data-pf-back2>← 返回</button></div>';
   el.innerHTML = h;
-  el.querySelector('[data-pf-back]').onclick = prForum;
-  el.querySelector('[data-pf-back2]').onclick = prForum;
+  el.querySelector('[data-pf-back]').onclick = prForumLegacy;
+  el.querySelector('[data-pf-back2]').onclick = prForumLegacy;
   el.querySelectorAll('[data-pf-toggle]').forEach(function (row) {
     row.onclick = function () { pforumToggle(row.getAttribute('data-pf-toggle'), row); };
   });
@@ -934,3 +934,5 @@ async function checkForumProactive() {
 }
 var pforumCfgCache = null;
 (async function () { try { pforumCfgCache = await pforumGetCfg(); } catch (e) {} })();
+
+function prForum(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().forum:true;if(on&&window.PVuePages&&window.PVuePages.mount('forum'))return;}catch(e){}prForumLegacy();}

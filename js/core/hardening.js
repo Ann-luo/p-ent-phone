@@ -2,7 +2,7 @@
 // 纯逻辑尽量无 DOM 依赖，tests/smoke.js 可在 Node 里直接加载验证。
 (function (global) {
   'use strict';
-  var APP_VERSION = '3.7.2';
+  var APP_VERSION = '3.7.22';
   var BACKUP_SCHEMA = 3;
 
   // ── 内部触发守卫：文件选择/相机等系统界面不算切后台 ──────────────
@@ -26,6 +26,20 @@
   function guardActive() { return Date.now() < _guardUntil || _guardWentHidden; }
   global.pentLockGuard = { begin: guardBegin, returned: guardReturned, active: guardActive,
     _state: function () { return { until: _guardUntil, wentHidden: _guardWentHidden }; } };
+  // 第8步五锁状态表（只读收口）：整App/桌面/聊天/AI小手机/AI锁应用 + 系统界面守卫。
+  // 各锁仍各自上锁（整App最外、桌面次之、聊天/AI小手机在内），这里只统一查询，
+  // 防叠弹判断各写一份。文件选择/相机期间 guard=true，三处后台上锁全部跳过。
+  global.pentLockState = function () {
+    function safe(fn) { try { return !!fn(); } catch (e) { return false; } }
+    return {
+      whole: safe(function () { return global.pwlIsLocked && global.pwlIsLocked(); }),
+      desktop: safe(function () { return typeof _plsLocked !== 'undefined' && _plsLocked; }),
+      chat: safe(function () { return typeof lockActive !== 'undefined' && lockActive; }),
+      reverse: safe(function () { return global.prevIsLocked && global.prevIsLocked(); }),
+      app: safe(function () { return global.penhAnyAppLocked && global.penhAnyAppLocked(); }),
+      guard: guardActive()
+    };
+  };
   if (typeof document !== 'undefined' && document.addEventListener) {
     // 点任何文件输入（含包着它的 label）先开守卫，赶在系统界面打开前
     document.addEventListener('click', function (e) {
@@ -56,25 +70,10 @@
   }
 
   function lsGet(key) {
-    try {
-      if (typeof PStore !== 'undefined' && PStore.ls && PStore.ls.getJSON) return PStore.ls.getJSON(key, null);
-    } catch (e) {}
-    try {
-      if (typeof localStorage !== 'undefined') {
-        var raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : null;
-      }
-    } catch (e2) {}
-    return null;
+    try { return PStore.ls.getJSON(key, null); } catch (e) { return null; }
   }
   function lsSet(key, val) {
-    try {
-      if (typeof PStore !== 'undefined' && PStore.ls && PStore.ls.setJSON) { PStore.ls.setJSON(key, val); return true; }
-    } catch (e) {}
-    try {
-      if (typeof localStorage !== 'undefined') { localStorage.setItem(key, JSON.stringify(val)); return true; }
-    } catch (e2) {}
-    return false;
+    try { PStore.ls.setJSON(key, val); return true; } catch (e) { return false; }
   }
 
   // ── Token 硬预算 ──────────────────────────────────────────────
@@ -273,6 +272,9 @@
     if (!data.idb || typeof data.idb !== 'object' || Array.isArray(data.idb)) data.idb = {};
     if (v === 1) notes.push('v1 旧备份已迁移到 v' + BACKUP_SCHEMA);
     if (v === 2) notes.push('v2 备份已迁移到 v' + BACKUP_SCHEMA);
+    // 先验校验和(对原始内容), 再剥离: 剥完再验会把旧备份误判损坏
+    if (data.checksum && data.checksum !== backupChecksum(data))
+      throw new Error('备份校验和不匹配，文件可能损坏或被改过，已拒绝导入');
     // 迁移清洗：AI 小手机密码任何版本都不许随备份进来
     Object.keys(data.ls).forEach(function (k) {
       if (k.indexOf('pent_aiphone_lock_') === 0) { delete data.ls[k]; notes.push('已剥离 AI 小手机密码键'); }
@@ -285,8 +287,15 @@
         delete val.lock.pin; delete val.lock.hint;
       }
     });
-    if (data.checksum && data.checksum !== backupChecksum(data))
-      throw new Error('备份校验和不匹配，文件可能损坏或被改过，已拒绝导入');
+    // 第5+6步: 备份不带 Key。旧备份里的渠道/MCP/向量/生图/语音 Key
+    // 一律剥离不导入, 换机后重新填(安卓版填完进系统密钥库)。
+    if (typeof PKeyVault !== 'undefined' && PKeyVault.stripBackupSecrets) {
+      var _strip = PKeyVault.stripBackupSecrets(data);
+      data = _strip.data;
+      if (_strip.stripped.length) {
+        notes.push('已剥离备份里的密钥（' + _strip.stripped.join('、') + '），导入后请重新填 Key');
+      }
+    }
     data.v = BACKUP_SCHEMA;
     data.schema = BACKUP_SCHEMA;
     data.app = data.app || 'p-ent-phone';

@@ -310,6 +310,7 @@ function sendMsg(text) {
     userTextRaw: msgText,
   };
 
+  if (typeof pmirrorStart === 'function') pmirrorStart();
   callDeepSeek(effectiveMsg, function(token) {
     aiMsg.text += token;
     if (!stillCurrent()) return;   // 已切走：只累积文本，不碰新话题 DOM
@@ -318,6 +319,7 @@ function sendMsg(text) {
     var sepIdx = displayText.indexOf('|||');
     if (sepIdx !== -1) displayText = displayText.substring(0, sepIdx);
     displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').replace(/\[CALL:(voice|video)\]/gi, '').replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '');
+    if (typeof pmirrorDraft === 'function') pmirrorDraft(displayText);
     updateBubbleText(aiMsgId, displayText);
     scrollChatToBottom();
   }, callOpts).then(function(fullReply) {
@@ -339,6 +341,7 @@ function sendMsg(text) {
           _removeMsgById(data, aiMsgId);
         }).catch(function () {});
       }
+      if (typeof pmirrorCancel === 'function') pmirrorCancel();
       if (here) showToast(getAgentName() + '暂时无法回复…请检查 API Key 是否正确');
       return;
     }
@@ -391,6 +394,7 @@ function sendMsg(text) {
           _removeMsgById(data, aiMsgId);
         }).catch(function () {});
       }
+      if (typeof pmirrorCancel === 'function') pmirrorCancel();
       if (here) showSilentReply(seq, topic);
       return;
     }
@@ -410,6 +414,8 @@ function sendMsg(text) {
     if (!parts.length) parts = [fullText];
 
     if (here) {
+      if (typeof pmirrorFinish === 'function' && !callOpts.aborted) pmirrorFinish(parts[0]);
+      else if (typeof pmirrorCancel === 'function') pmirrorCancel();
       // 当前话题：第一段立即上屏，其余段延迟逐条出现；
       // 延迟期间若切走，剩余段落回原话题而不是串进新话题。
       _applyReplyParts(null, aiMsg, [parts[0]], { offline: offline });
@@ -463,6 +469,7 @@ function sendMsg(text) {
       return;
     }
 
+    if (typeof pmirrorCancel === 'function') pmirrorCancel();
     // 已切走（或切走又切回、代次已变）：整份回复落回原话题，不碰当前 UI。
     // 日记/红包等依赖当前全局状态的副作用跳过，避免串话；记忆提炼带话题落回。
     if (typeof mutateRoomData === 'function') {
@@ -489,6 +496,7 @@ function sendMsg(text) {
         _removeMsgById(data, aiMsgId);
       }).catch(function () {});
     }
+    if (typeof pmirrorCancel === 'function') pmirrorCancel();
     if (here) showToast(getAgentName() + '暂时无法回复…请稍后再试');
   });
 }

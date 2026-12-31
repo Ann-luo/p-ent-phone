@@ -4,7 +4,7 @@
 
 给 AI 聊天加一整台手机：锁屏、多页桌面、20+ 个 App、9 个小游戏、AI 论坛、短信、记忆宫殿、像素小屋，还有酒馆角色卡兼容与世界书。点 Phone 图标进入完整 AI 聊天；每个「房间 → 话题」是一个独立世界，同位体互不串话。
 
-**v3.7.2**（versionCode 62）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
+**v3.7.22**（versionCode 82）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
 
 > [!WARNING]
 > **使用前请先读 [《免责声明与使用协议》](DISCLAIMER.md)。**
@@ -12,8 +12,8 @@
 
 ## 📦 下载
 
-- **APK（安卓，正式签名）**：[GitHub Releases](https://github.com/Ann-luo/p-ent-phone/releases) —— 最新 [v3.7.2](https://github.com/Ann-luo/p-ent-phone/releases/tag/v3.7.2)（versionCode 62，`minSdk 24 / targetSdk 34`），附 `.sha256`
-- **HTML 单文件（免安装试玩）**：[p-ent-phone.html](https://github.com/Ann-luo/p-ent-phone/releases/download/v3.7.2/p-ent-phone.html) —— 浏览器直接打开就能逛界面；正式玩请下 APK
+- **APK（安卓，正式签名）**：[GitHub Releases](https://github.com/Ann-luo/p-ent-phone/releases) —— 最新 [v3.7.22](https://github.com/Ann-luo/p-ent-phone/releases/tag/v3.7.22)（versionCode 82，`minSdk 24 / targetSdk 34`），附 `.sha256`
+- **HTML 单文件（免安装试玩）**：[p-ent-phone.html](https://github.com/Ann-luo/p-ent-phone/releases/download/v3.7.22/p-ent-phone.html) —— 浏览器直接打开就能逛界面；正式玩请下 APK
 - **源码**：本仓库 `Code → Download ZIP` 或 `git clone`
 
 > HTML 版的数据存在浏览器的 localStorage / IndexedDB，和 APK 数据不互通；模型 API 受浏览器 CORS 限制，部分渠道可能连不上；通知、应用内更新等原生功能网页版用不了。**它是「免安装先逛界面」，不是全功能免安装版。**
@@ -22,7 +22,9 @@
 
 ## ✨ 功能总览
 
-- 📱 **HTML 单文件版**：CSS、JS、图标全内联，浏览器双击打开即用（`file://` 可用），和 APK 同一份 v3.7.2 源码打包
+- 📱 **HTML 单文件版**：CSS、JS、图标、懒加载模块和救急页全内联，浏览器双击打开即用（`file://` 可用），和 APK 同一份 v3.7.22 源码打包
+- 🧩 **Vue 3 + TypeScript 渐进迁移**：29 个界面接入 Vue，懒加载、默认开启；设置里每页可单独关回旧版，救急页可一键全关。界面、数据、备份、包名与旧版兼容
+- 🛟 **救急模式**：独立救急页不依赖 Vue 和主程序；HTML 单文件版在文件名后加 `#rescue` 直达，白屏也能导出不带 Key 的备份、一键切回旧版、重启、复制脱敏诊断
 - 🃏 **角色卡商店**：内置原创预设角色（温柔姐姐/毒舌损友/清冷学长）与预设世界书（现代都市/校园时光/奇幻王国），一键导入；商店可锁可删
 - 📚 **世界书 / 酒馆角色卡兼容**：桌面「世界书」App（系统应用），导入 SillyTavern V1/V2/V3 角色卡（JSON / PNG），按角色或话题加载世界书（详见下方）
 - 📒 **新手小本本**：桌面的新手引导 App，基础操作、配模型、五锁、备份、烧钱提醒和常见问题；可删，商店能装回来
@@ -114,7 +116,8 @@
 - **删 App 统一走商店卸载**：长按图标只排序 / 建文件夹，不删 App；帮助页和更新日志文案已同步
 
 ### 📦 导入导出
-- 全量备份导出/导入恢复（JSON，含记忆/渠道配置等，媒体大文件占位跳过不覆盖清空）
+- 全量备份导出/导入恢复（JSON，含记忆/渠道配置等，媒体大文件占位跳过不覆盖清空）；可设密码加密（留空是普通备份，兼容旧版；密码忘了找不回来，错密码或篡改拒绝导入）
+- 备份不再带任何 API Key；换机后重新填。安卓版渠道/MCP/向量/生图/语音 Key 进系统 Keystore（AES-GCM）加密保存，不明文落盘；HTML/浏览器版 Key 存在浏览器本地，别在公用电脑填 Key
 - 相册、记忆宫殿（按话题/全部）各自可导出导入
 
 ### 其他 App 与游戏
@@ -131,11 +134,16 @@
 - **安装未知应用 REQUEST_INSTALL_PACKAGES**（安卓 8+）：仅应用内更新时用——用户手动点「检查更新 → 下载并安装」才下载 APK，校验包名/版本后交给系统安装器；首次需在系统设置允许本应用安装未知应用，不自动安装
 - 文件/照片选择走系统选择器——不需要存储、定位、通讯录等任何其他权限
 
-## 🆕 v3.6–v3.7 新增
+## 🆕 v3.6–v3.7.22 新增
 - **酒馆角色卡兼容 + 世界书 App（v3.6.0）**：V1/V2/V3 JSON 与 PNG 卡导入导出、独立世界书管理、按角色/话题加载、关键词触发注入；歌功能细化（导出/删除/上限/分页）
 - **导入与锁屏修复（v3.6.1–v3.6.7）**：世界书加条目不再没反应；修锁屏开场幽灵点击和旧定时器误藏；打开文件/相机不再触发锁屏吞导入；五种锁捋顺；修世界书误认角色卡、自动清理误建残留、导入去重、重复导入改醒目弹窗
 - **角色卡商店 + 新手小本本（v3.7.0–v3.7.2）**：3 个原创预设角色 + 3 本预设世界书一键导入；新手小本本上桌面（可删，商店可装回），修小本本底部跳转被旧页盖住；删 App 统一去商店卸载，长按不再删 App
-- **HTML 单文件（v3.7.2 同日）**：CSS/JS/图标内联成一个 `p-ent-phone.html`（约 1.9MB），浏览器 `file://` 直接打开，免安装逛界面
+- **交互修复（v3.7.3–v3.7.4）**：修解锁空白过渡和解锁后闪现/点不动；新增本地模拟版镜像输入框（设置 → 聊天回复，默认关，不额外烧 API、不保存轨迹）
+- **存储与密钥（v3.7.5–v3.7.7）**：业务代码统一走存储层；IndexedDB 双写影子、启动自动对账、原数据丢了从影子恢复；备份可设密码加密、不再包含任何 Key；安卓系统密钥库（Keystore AES-GCM）保存 API Key
+- **记忆与主题（v3.7.8–v3.7.9）**：记忆优化开关（默认开，关掉不自动合并/纠正，合并前原文归档保留）；五主题统一语义变量、对比度逐主题核查、触控区 ≥44px
+- **Vue 3 + TypeScript 渐进迁移（v3.7.12–v3.7.22）**：从备忘录试点到二十九页全部接入（宿主接管挂载，既有渲染/逻辑渐进复用，聊天页最后迁）；Vue bundle 懒加载、首屏不解析，设置里每页独立开关可双向切回旧版；修复桌面搜索、聊天闪现、锁屏恢复、帮助返回等问题，第 10.8 步全量回归通过
+- **救急模式（v3.7.15–v3.7.20）**：独立 `assets/rescue.html` 不依赖主程序；主页崩了也能导出不含 Key 的救急备份、切回旧版、重启、复制脱敏诊断；设置最上方和帮助开头有醒目入口
+- **HTML 单文件（v3.7.2 首次，v3.7.19 增强）**：CSS、44 个常驻脚本、27 个懒加载模块、图标和救急页内联成一个 `p-ent-phone.html`（约 2.1 MB），浏览器 `file://` 直接打开，免安装逛界面
 
 ## 🆕 v3.2 新增
 - **整 App 锁**：进 App 输密码、切后台回来再输，开关默认关；密码类型可选数字 PIN / 图案 / 文字密码；设置安全问题+答案，忘了可答对重置；系统通知点进来先过锁、解锁后再进目标 App；密码与答案只存哈希
@@ -154,7 +162,8 @@
 ## 🚀 使用
 
 ### 浏览器
-- **HTML 单文件版**：下载 Release 里的 `p-ent-phone.html`，双击用浏览器打开即可；CSS、JS、图标全部内联，没有本地文件依赖。适合先看界面 / 体验本地功能；模型 API 受浏览器 CORS 限制，通知与应用内更新等原生功能用不了，数据也不和 APK 互通
+- **HTML 单文件版**：下载 Release 里的 `p-ent-phone.html`，双击用浏览器打开即可；CSS、JS、图标、懒加载模块和救急页全部内联，没有本地文件依赖。适合先看界面 / 体验本地功能；模型 API 受浏览器 CORS 限制，通知与应用内更新等原生功能用不了，数据也不和 APK 互通。主界面异常时在地址后加 `#rescue` 进入救急页
+- **自己打 HTML 单文件**：在源码目录运行 `node tools/build-single-html.mjs [输出路径]`；脚本先做救急页防丢检查，再内联全部资源并自检无外部脚本/样式引用
 - **源码版**：直接用浏览器打开 `index.html`（经典 script 标签，`file://` 兼容，离线可用；要整个源码目录一起）
 
 ### Android APK
@@ -171,21 +180,23 @@
 ---
 
 ## 🛠 技术栈
-- **纯前端**：HTML + CSS + JavaScript，零依赖，模块化拆分 + 按需加载（打开哪个 App 加载哪个，首屏更快）
+- **前端**：HTML + CSS + JavaScript，运行时零第三方依赖；模块化拆分 + 按需加载（打开哪个 App 加载哪个，首屏更快）
+- **Vue 渐进迁移**：部分页面用 Vue 3 + TypeScript 重写，其余由 Vue 宿主接管挂载并复用既有渲染；esbuild 打成单个懒加载 IIFE bundle（预算 ≤180KB，目标 es2017），旧页保留可回退
 - **存储**：IndexedDB（`pent_db_v1`）+ localStorage，统一状态层 `PStore`；数据全本地，清除数据会丢失，请定期备份
-- **架构**：状态层 / 路由层（PRouter）/ 组件层（PUI）/ 按需加载（PLazy）
+- **架构**：状态层 / 路由层（PRouter）/ 组件层（PUI）/ 按需加载（PLazy）；安卓原生桥 `PentNative`（系统密钥库、保存文件等）
 
 ## 📁 文件结构
 ```
 p-ent-phone/
-├── index.html              ← 页面结构（约 1000 行，开场动画一小段内联脚本）
+├── index.html              ← 页面结构（约 920 行，无内联脚本）
 ├── css/style.css           ← 所有样式（5 主题）
 ├── js/
-│   ├── core/               ← 状态层 store/state、路由 router、组件 components、按需加载 loader、常驻 widgets、五锁 wholelock、世界书/角色卡 tavern、语音/体检/应用锁 enhance、初始化 init
-│   ├── chat/               ← 消息渲染/发送/提示词/工具
+│   ├── core/               ← 状态层 store/state、路由 router、组件 components、按需加载 loader、常驻 widgets、五锁 wholelock、世界书/角色卡 tavern、密钥库 keyvault、语音/体检/应用锁 enhance、初始化 init
+│   ├── chat/               ← 消息渲染/发送/提示词/工具、本地模拟镜像输入 mirror
 │   ├── desktop/            ← 桌面 shell、锁屏 lock
 │   ├── features/           ← 朋友圈/日记/钱包/歌单/头像/心情
 │   ├── settings/           ← 设置页
+│   ├── vue/pages-vue.js    ← Vue 3 + TypeScript 构建产物（源在 vue-pilot/src，勿手改）
 │   ├── memory.js           ← 长期记忆（房间→话题隔离、100 条分级提炼）+ 记忆宫殿 App
 │   ├── provider.js         ← 三格式模型接入 + 拉模型 + 工具调用适配
 │   ├── mcp.js              ← MCP 客户端（远程 Streamable HTTP）
@@ -193,9 +204,12 @@ p-ent-phone/
 │   ├── apps/               ← 各 App（论坛 forum、查手机 check、反查 reverse、小屋 cottage、相册/文件 media、新手小本本 guide 等，按需加载）
 │   └── games/              ← 9 个游戏（按需加载）
 ├── android-shell/          ← Android 打包壳（Manifest/图标/原生桥）
-├── assets/                 ← 图标素材
-├── tests/smoke.js          ← 冒烟回归（296 项；GitHub Actions 每次 push/PR 跑）
-├── .github/workflows/ci.yml
+├── assets/                 ← 图标素材、独立救急页 rescue.html
+├── tools/build-single-html.mjs ← HTML 单文件构建（先跑 check-rescue.mjs）
+├── vue-pilot/              ← Vue 3 + TypeScript 源码、构建配置与页面测试
+├── docs/                   ← Vue 迁移契约、第 10.8 步全量回归记录
+├── tests/                  ← 冒烟 493 项、fault-sim 24 项、single-html 15 项、full-regression 129 项
+├── .github/workflows/ci.yml ← CI：冒烟 + Vue 构建/测试 + 故障模拟 + 单 HTML + 全量回归 + 救急防丢
 ├── README.md
 ├── DISCLAIMER.md           ← 免责声明与使用协议（使用前必读）
 └── LICENSE (CC BY-NC 4.0)

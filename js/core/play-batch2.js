@@ -6,8 +6,8 @@
 // 数据 pent_play2_<角色>_<话题> 话题隔离、进全量备份（pent_ 前缀）；生图配置 pent_imgapi_cfg。
 (function () {
   function esc(t) { return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  function lsGet(k, d) { try { if (typeof PStore !== 'undefined') { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; } var r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
-  function lsSet(k, v) { try { if (typeof PStore !== 'undefined') PStore.ls.setJSON(k, v); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsGet(k, d) { try { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { PStore.ls.setJSON(k, v); } catch (e) {} }
   function cur() { return { aid: (typeof activeAgentId !== 'undefined' && activeAgentId) || 'bres', rid: (typeof activeRoomId !== 'undefined' && activeRoomId) || 'default' }; }
   function toast(t) { if (typeof showToast === 'function') showToast(t); }
   function unlock(id) { if (typeof punlockAchievement === 'function') punlockAchievement(id); }
@@ -159,7 +159,11 @@
   function imgCfg() {
     var c = lsGet('pent_imgapi_cfg', null);
     if (!c || typeof c !== 'object') c = {};
-    return { base: String(c.base || '').slice(0, 300), key: String(c.key || '').slice(0, 300), model: String(c.model || '').slice(0, 100) };
+    var key = String(c.key || '').slice(0, 300);
+    if (!key && typeof PKeyVault !== 'undefined' && PKeyVault.available()) {
+      key = PKeyVault.get('imgapi:key') || '';
+    }
+    return { base: String(c.base || '').slice(0, 300), key: key, model: String(c.model || '').slice(0, 100) };
   }
   function validImgBase(base) { return /^https:\/\/[^\s"'<>]+$/.test(String(base || '').trim()); }
   async function genAvatarAPI(styleLabel, promptText) {
@@ -502,7 +506,7 @@
     callCleanup();
     var ov = document.getElementById('pcallOv'); if (ov) ov.remove();
     toast('📞 通话结束' + (dur ? ' · ' + dur + ' 秒' : '（未接通）'));
-    if (document.getElementById('paSurpriseB')) window.prSurprise();
+    if ((document.getElementById('pvueSurpriseHost') || document.getElementById('paSurpriseB'))) window.prSurpriseLegacy();
     // 挂太快它不死心，可能再拨过来（最多再拨2次）
     if (dur && dur < 45) scheduleRedial(call.kind, call.aid, call.rid, '刚聊几句你就挂了，我还没听够，再接一次嘛。');
     else _redialCount = 0;
@@ -714,7 +718,7 @@
     d.peekLog.push({ text: '🎭 后续：' + text, time: Date.now() });
     save(c.aid, c.rid, d);
     toast(text);
-    if (document.getElementById('paSurpriseB')) window.prSurprise();
+    if ((document.getElementById('pvueSurpriseHost') || document.getElementById('paSurpriseB'))) window.prSurpriseLegacy();
   }
 
   // ── 通用剧情弹窗 ─────────────────────────────────────────────────
@@ -780,8 +784,8 @@
   // ── 惊喜 App 页面 ────────────────────────────────────────────────
   var _tab = 'song', _avStyle = 'moon', _avTarget = 'ai', _songBusy = false, _avBusy = false, _songShown = 20; var SONG_CAP = 50, SONG_PAGE = 20;
   function inputStyle() { return 'width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box'; }
-  window.prSurprise = function () {
-    var el = document.getElementById('paSurpriseB'); if (!el) return;
+  window.prSurpriseLegacy = function () {
+    var el = (document.getElementById('pvueSurpriseHost') || document.getElementById('paSurpriseB')); if (!el) return;
     var c = cur(), d = load(c.aid, c.rid), cfg = imgCfg();
     var fest = festivalForDate(new Date()), next = nextFestival(new Date());
     var tabs = [['song', '🎵 写歌'], ['avatar', '🎨 头像'], ['fest', '🎉 节日'], ['call', '📞 通话'], ['peek', '📔 偷看']];
@@ -874,10 +878,10 @@
     var chkKey = c.aid + '_' + c.rid + '_' + dateKey(new Date());
     if (window._psurpriseChecked !== chkKey) { window._psurpriseChecked = chkKey; setTimeout(function () { checkSurprises(false); }, 350); }
   };
-  window.psurpriseTab = function (t) { _tab = t; _songShown = SONG_PAGE; stopMelody(); window.prSurprise(); };
-  window.psongMore = function () { _songShown += SONG_PAGE; window.prSurprise(); };
-  window.pavStyle = function (s) { _avStyle = s; window.prSurprise(); };
-  window.pavTarget = function (t) { if (AV_TARGETS[t]) _avTarget = t; window.prSurprise(); };
+  window.psurpriseTab = function (t) { _tab = t; _songShown = SONG_PAGE; stopMelody(); window.prSurpriseLegacy(); };
+  window.psongMore = function () { _songShown += SONG_PAGE; window.prSurpriseLegacy(); };
+  window.pavStyle = function (s) { _avStyle = s; window.prSurpriseLegacy(); };
+  window.pavTarget = function (t) { if (AV_TARGETS[t]) _avTarget = t; window.prSurpriseLegacy(); };
   window.psongCount = function () {
     var el = document.getElementById('psongTheme'), c = document.getElementById('psongCount');
     if (!el) return;
@@ -913,7 +917,7 @@
     if (_songFull) toast('🎵 歌单满 ' + SONG_CAP + ' 首，最旧的一首被挤掉了');
     unlock('song_first');
     toast('🎵 新歌写好了：' + song.title);
-    window.prSurprise();
+    window.prSurpriseLegacy();
   };
   window.psongPlay = function (idx) {
     if (_melodyTimer) { stopMelody(); toast('🎵 旋律停了'); return; }
@@ -937,7 +941,7 @@
     if (typeof confirm === 'function' && !confirm('删掉这首歌「' + d.songs[idx].title + '」？')) return;
     d.songs.splice(idx, 1); save(c.aid, c.rid, d);
     toast('🗑️ 歌已删除（还剩 ' + d.songs.length + '/' + SONG_CAP + ' 首）');
-    window.prSurprise();
+    window.prSurpriseLegacy();
   };
   window.psongExport = function (idx) {
     var c = cur(), d = load(c.aid, c.rid), s = d.songs[idx];
@@ -956,7 +960,15 @@
     var key = ((document.getElementById('pimgKey') || {}).value || '').trim().slice(0, 300);
     var model = ((document.getElementById('pimgModel') || {}).value || '').trim().slice(0, 100);
     if (base && !validImgBase(base)) { toast('⚠️ 生图 API 地址必须是 https:// 开头'); return; }
-    lsSet('pent_imgapi_cfg', { base: base, key: key, model: model });
+    var _saveKey = key;
+    if (typeof PKeyVault !== 'undefined' && PKeyVault.available() && !PKeyVault.tokenReady()) {
+      var _oldImg = lsGet('pent_imgapi_cfg', null);
+      _saveKey = (_oldImg && _oldImg.key) || '';
+    } else if (typeof PKeyVault !== 'undefined' && PKeyVault.available()) {
+      if (!key) PKeyVault.remove('imgapi:key');
+      else if (PKeyVault.set('imgapi:key', key)) _saveKey = '';
+    }
+    lsSet('pent_imgapi_cfg', { base: base, key: _saveKey, model: model });
     toast(base && key ? '🔑 生图设置已保存（只存本机）' : '🎨 已清空，继续用代码头像');
   };
   window.pavGen = async function (useAPI) {
@@ -984,7 +996,7 @@
     save(c.aid, c.rid, d);
     unlock('avatar_draw');
     toast(by === 'api' ? '🎨 头像画好了（' + AV_TARGETS[target] + '）' : '🎨 代码头像画好了（' + AV_TARGETS[target] + '）');
-    window.prSurprise();
+    window.prSurpriseLegacy();
   };
   window.pavDelete = function (idx) {
     var c = cur(), d = load(c.aid, c.rid);
@@ -992,7 +1004,7 @@
     if (typeof confirm === 'function' && !confirm('删掉这张头像？')) return;
     d.avatars.splice(idx, 1); save(c.aid, c.rid, d);
     toast('🗑️ 头像已删除');
-    window.prSurprise();
+    window.prSurpriseLegacy();
   };
   function avatarToPngData(src) {
     return new Promise(function (res, rej) {
@@ -1051,7 +1063,7 @@
       d.avatars.push({ style: 'import', src: data, by: 'import', target: target, prompt: '', time: Date.now() });
       save(c.aid, c.rid, d);
       toast('🖼️ 已导入头像收藏');
-      window.prSurprise();
+      window.prSurpriseLegacy();
     };
     if (typeof _pimgToData === 'function') _pimgToData(f, 512).then(done).catch(function () { toast('🖼️ 导入失败，换一张试试'); });
     else {
@@ -1071,7 +1083,7 @@
     d.userBirthday = u; d.agentBirthday = a;
     save(c.aid, c.rid, d);
     toast('🎂 生日已保存，生日当天有惊喜');
-    window.prSurprise();
+    window.prSurpriseLegacy();
     checkSurprises(false);
   };
 
@@ -1082,3 +1094,5 @@
     validImgBase: validImgBase, checkSurprises: checkSurprises, SONG_INPUT_MAX: SONG_INPUT_MAX, AV_TARGETS: AV_TARGETS, avatarPromptFallback: avatarPromptFallback,
     parseRemember: parseRemember, automemCfg: automemCfg, callSummary: callSummary, callSummaryContext: callSummaryContext, callRecord: callRecord, AUTOMEM_DAY_CAP: AUTOMEM_DAY_CAP };
 })();
+
+window.prSurprise=function(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().surprise:true;if(on&&window.PVuePages&&window.PVuePages.mount('surprise'))return;}catch(e){}window.prSurpriseLegacy();};

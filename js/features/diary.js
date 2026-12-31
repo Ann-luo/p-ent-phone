@@ -21,13 +21,13 @@ function pdiaryDayCounts(entries) {
 window.pdiaryDateStr = pdiaryDateStr; window.pdiaryDayCounts = pdiaryDayCounts;
 function pdiaryView() {
   if (window._diaryView) return window._diaryView;
-  try { window._diaryView = localStorage.getItem('pent_diary_view') === 'calendar' ? 'calendar' : 'list'; }
+  try { window._diaryView = PStore.ls.getRaw('pent_diary_view') === 'calendar' ? 'calendar' : 'list'; }
   catch (e) { window._diaryView = 'list'; }
   return window._diaryView;
 }
 function pdiarySetView(v) {
   window._diaryView = v === 'calendar' ? 'calendar' : 'list';
-  try { localStorage.setItem('pent_diary_view', window._diaryView); } catch (e) {}
+  try { PStore.ls.setRaw('pent_diary_view', window._diaryView); } catch (e) {}
   renderDiaryPage();
 }
 function pdiaryCalNav(delta) {
@@ -430,7 +430,7 @@ function importDiary(input) {
       }
       if (data.diaryView === 'calendar' || data.diaryView === 'list') {
         window._diaryView = data.diaryView;
-        try { localStorage.setItem('pent_diary_view', data.diaryView); } catch (e) {}
+        try { PStore.ls.setRaw('pent_diary_view', data.diaryView); } catch (e) {}
       }
       saveData(); renderDiaryPage();
       if (typeof toggleSettings === 'function' && document.getElementById('diaryAutoToggle')) { /* 设置页开着时下次打开按新配置渲染 */ }

@@ -37,7 +37,7 @@ function pwxClearCache() {
   try { PStore.ls.remove('pent_wx_cache'); } catch (e) {}
   prWeather();
 }
-function prWeather() {
+function prWeatherLegacy() {
   var el = document.getElementById('paWeatherB'); if (!el) return;
   var city = (typeof pwxCityGet === 'function') ? pwxCityGet() : (PStore.ls.getRaw('pent_wx_city') || '');
   var bar = '<div style="display:flex;gap:8px;margin-bottom:6px"><input id="pwxCity" class="pent-inp" style="flex:1" placeholder="所在城市，如 广州（填一次长久保存）" value="' +
@@ -123,3 +123,5 @@ function pwxIcon(code) {
   var m = { 113: '☀️', 116: '⛅', 119: '☁️', 122: '☁️', 143: '🌫️', 176: '🌧️', 179: '🌧️', 182: '🌧️', 185: '🌧️', 200: '⛈️', 227: '🌨️', 230: '🌨️', 248: '🌫️', 260: '🌫️', 263: '🌧️', 266: '🌧️', 281: '🌧️', 284: '🌧️', 293: '🌧️', 296: '🌧️', 299: '🌧️', 302: '🌧️', 305: '🌧️', 308: '🌧️', 311: '🌧️', 314: '🌧️', 317: '🌧️', 320: '🌧️', 323: '🌨️', 326: '🌨️', 329: '🌨️', 332: '🌨️', 335: '🌨️', 338: '🌨️', 350: '🌨️', 353: '🌧️', 356: '🌧️', 359: '🌧️', 362: '🌨️', 365: '🌨️', 368: '🌨️', 371: '🌨️', 374: '🌧️', 377: '🌧️', 386: '⛈️', 389: '⛈️', 392: '🌨️', 395: '🌨️' };
   return m[code] || '🌤️';
 }
+
+function prWeather(){try{var on=(typeof pvuePilotCfg==='function')?pvuePilotCfg().weather:true;if(on&&window.PVuePages&&window.PVuePages.mount('weather'))return;}catch(e){}prWeatherLegacy();}

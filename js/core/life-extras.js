@@ -8,16 +8,11 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function lsGet(k, d) {
-    try {
-      if (typeof PStore !== 'undefined') { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; }
-      var raw = localStorage.getItem(k); return raw ? JSON.parse(raw) : d;
-    } catch (e) { return d; }
+    try { var v = PStore.ls.getJSON(k, null); return v == null ? d : v; }
+    catch (e) { return d; }
   }
   function lsSet(k, v) {
-    try {
-      if (typeof PStore !== 'undefined') PStore.ls.setJSON(k, v);
-      else localStorage.setItem(k, JSON.stringify(v));
-    } catch (e) {}
+    try { PStore.ls.setJSON(k, v); } catch (e) {}
   }
   function lifeKey(aid, rid) { return 'pent_life_' + aid + '_' + rid; }
   function blank() {
