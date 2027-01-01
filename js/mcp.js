@@ -403,15 +403,16 @@ function pmcpShowToolEvent(label, detail, state) {
   el.innerHTML = '<div>' + (state === 'error' ? '⚠️' : state === 'done' ? '✅' : '🔧') + ' ' +
     pmcpEsc(label) + '</div>' +
     (detail ? '<div style="opacity:.75;white-space:pre-wrap">' + pmcpEsc(detail) + '</div>' : '');
-  box.appendChild(el);
+  if(typeof pchatMutate==='function')pchatMutate(function(){pchatInsertTail(el)});else box.appendChild(el);
   if (typeof scrollChatToBottom === 'function') scrollChatToBottom();
   return el;
 }
 function pmcpUpdateToolEvent(el, label, detail, state) {
   if (!el) return;
-  el.innerHTML = '<div>' + (state === 'error' ? '⚠️' : state === 'done' ? '✅' : '🔧') + ' ' +
+  var update=function(){el.innerHTML = '<div>' + (state === 'error' ? '⚠️' : state === 'done' ? '✅' : '🔧') + ' ' +
     pmcpEsc(label) + '</div>' +
-    (detail ? '<div style="opacity:.75;white-space:pre-wrap">' + pmcpEsc(detail) + '</div>' : '');
+    (detail ? '<div style="opacity:.75;white-space:pre-wrap">' + pmcpEsc(detail) + '</div>' : '')};
+  if(typeof pchatMutate==='function')pchatMutate(update);else update();
   if (typeof scrollChatToBottom === 'function') scrollChatToBottom();
 }
 

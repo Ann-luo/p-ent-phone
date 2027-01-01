@@ -4,7 +4,7 @@
 
 给 AI 聊天加一整台手机：锁屏、多页桌面、20+ 个 App、9 个小游戏、AI 论坛、短信、记忆宫殿、像素小屋。点 Phone 图标进入完整 AI 聊天；每个「房间 → 话题」是一个独立世界，同位体互不串话。
 
-**v4.6.7**（versionCode 109）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
+**v4.6.9**（versionCode 111）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
 
 > [!WARNING]
 > **使用前请先读 [《免责声明与使用协议》](DISCLAIMER.md)。**
@@ -12,8 +12,8 @@
 
 ## 📦 下载
 
-- **APK（安卓，正式签名）**：[GitHub Releases](https://github.com/Ann-luo/p-ent-phone/releases) —— 最新 [v4.6.7](https://github.com/Ann-luo/p-ent-phone/releases/tag/v4.6.7)（versionCode 109，`minSdk 24 / targetSdk 34`），附 `.sha256`
-- **HTML 单文件（免安装试玩）**：[p-ent-phone.html](https://github.com/Ann-luo/p-ent-phone/releases/download/v4.6.7/p-ent-phone.html) —— 浏览器直接打开就能逛界面；正式玩请下 APK
+- **APK（安卓，正式签名）**：[GitHub Releases](https://github.com/Ann-luo/p-ent-phone/releases) —— 最新 [v4.6.9](https://github.com/Ann-luo/p-ent-phone/releases/tag/v4.6.9)（versionCode 111，`minSdk 24 / targetSdk 34`），附 `.sha256`
+- **HTML 单文件（免安装试玩）**：[p-ent-phone.html](https://github.com/Ann-luo/p-ent-phone/releases/download/v4.6.9/p-ent-phone.html) —— 浏览器直接打开就能逛界面；正式玩请下 APK
 - **源码**：本仓库 `Code → Download ZIP` 或 `git clone`
 
 > HTML 版的数据存在浏览器的 localStorage / IndexedDB，和 APK 数据不互通；模型 API 受浏览器 CORS 限制，部分渠道可能连不上；通知、应用内更新等原生功能网页版用不了。**它是「免安装先逛界面」，不是全功能免安装版。**
@@ -23,13 +23,15 @@
 ## ✨ 功能总览
 
 - 🃏 **角色卡商店**：内置原创预设角色（温柔姐姐/毒舌损友/清冷学长）与预设世界书（现代都市/校园时光/奇幻王国），一键导入；商店可锁可删
-- 📱 **HTML 单文件版**：CSS 样式分片、常驻 JS、懒加载模块、图标、五主题原创美术和救急页全部内联，浏览器双击打开即用（`file://` 可用），和 APK 同一份 v4.6.7 源码打包
+- 📱 **HTML 单文件版**：CSS 样式分片、常驻 JS、懒加载模块、图标、五主题原创美术和救急页全部内联，浏览器双击打开即用（`file://` 可用），和 APK 同一份 v4.6.9 源码打包
 
 ### 🎨 5 主题 + 壁纸解耦
 - 🌙 月夜星尘 / 🍵 抹茶奶盖（默认）/ 👑 像素王宫 / 🌊 雾蓝海盐 / 🍒 樱桃汽水，设置里一键切换
 - 每主题有精细场景装饰（桌面 + 锁屏同步）、专属图标质感，App 内 UI 全跟主题走
 - **壁纸与主题解耦**：换壁纸只换背景，图标/UI 只跟 5 主题走；自定义壁纸时装饰层自动隐藏
 - 对比度护眼：正文 ≥4.5:1；流畅优先（无毛玻璃模糊、轻动画、模块按需加载）
+- v4.6.9 修复 API 错误时用户消息不显示、发送未持久化和无反馈问题，失败标明原因、支持原消息手动重试、保留真实部分回复。
+- v4.6.8 修复 AI 回复时聊天偶发抖动，稳定流式渲染与输入状态；短信、群聊、通话、论坛、朋友圈同步保留阅读位置、草稿和焦点。
 - v4.6.7 修复键盘展开/收起聊天滚动锚点及短信、群聊、通话、论坛等输入位置；保持历史阅读、最新消息跟随与草稿。
 - v4.6.6 修复手机浏览器矮视口音乐播放按钮裁剪、桌面第二页积木网格与文字对比度；保留原分页、App 顺序与数据。
 - v4.6.5 五主题内部 App 控件精修：主题按钮、输入框、复选框、分段选项、清空记忆确认框；聊天与记忆宫殿/音乐页面精修，桌面五主题重绘与首屏组件比例调整，修复长按编辑监听和拖动体验，原功能/数据不变。
@@ -241,3 +243,11 @@ p-ent-phone/
 ### v4.6.7 键盘滚动锚点
 
 详见 [docs/keyboard-fix-4.6.7.md](docs/keyboard-fix-4.6.7.md)，含共享输入场景修复、测试、性能取舍及实体 APK 验收方式。
+
+### v4.6.8 聊天输出稳定性
+
+详见 [docs/chat-stability-4.6.8.md](docs/chat-stability-4.6.8.md)。
+
+### v4.6.9 API 异常与消息保留
+
+详见 [docs/chat-recovery-4.6.9.md](docs/chat-recovery-4.6.9.md)。

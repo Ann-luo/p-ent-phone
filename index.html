@@ -172,7 +172,7 @@
       </div>
 
       <!-- Messages -->
-      <div id="messages"></div>
+      <div id="messages"><div class="typing-dots" id="typing"><span></span><span></span><span></span></div></div>
       <div id="scrollBtns" style="display:none;position:fixed;right:8px;bottom:160px;z-index:50;flex-direction:column;gap:6px;">
         <button onclick="document.getElementById('messages').scrollTo({top:0,behavior:'smooth'})" style="width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.35);color:#fff;font-size:12px;cursor:pointer;">⬆</button>
         <button onclick="var m=document.getElementById('messages');m.scrollTop=m.scrollHeight;" style="width:32px;height:32px;border-radius:50%;border:none;background:rgba(0,0,0,.35);color:#fff;font-size:12px;cursor:pointer;">⬇</button>
@@ -198,9 +198,6 @@
 <script src="js/core/wholelock.js"></script>
 <script src="js/dock.js"></script>
 <script src="js/chat/scroll-btns.js"></script>
-
-      <!-- Typing -->
-      <div class="typing-dots" id="typing"><span></span><span></span><span></span></div>
 
       <!-- Emoji Panel -->
       <div class="emoji-panel" id="emojiPanel">

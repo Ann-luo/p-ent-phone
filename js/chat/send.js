@@ -159,17 +159,44 @@ function _removeMsgById(data, id) {
   return false;
 }
 
-function sendMsg(text) {
+// User message durability is independent of the model request. Flush the
+// coalesced save immediately and await its actual IndexedDB commit.
+function pchatPersistNow() {
+  try { var pending=saveData(); if(typeof _flushPendingSave==='function')_flushPendingSave().catch(function(){});return Promise.resolve(pending); }
+  catch(e){return Promise.reject(e)}
+}
+function pchatReplyErrorLabel(code) {
+  return ({key:'API Key 未通过验证',noKey:'尚未配置 API Key',busy:'API 请求过于频繁',timeout:'API 请求超时',server:'API 服务出错',empty:'API 未返回有效内容',network:'API 连接失败',budget:'本次调用超出 Token 预算',cancelled:'已停止生成',interrupted:'回复中断',save:'本地保存失败，尚未请求 API',unknown:'回复失败'})[code]||'回复失败';
+}
+function pchatMarkUser(list,id,code) {
+  var user=list.find(function(m){return m&&m.id===id&&m.role==='user'});
+  if(!user)return false;
+  if(code){user._replyState='failed';user._replyError=code}else{delete user._replyState;delete user._replyError}
+  return true;
+}
+function pchatPartialText(text){
+  return String(text||'').replace(/\[(?:PHONEPIN|FINE|TRANSFER|GIFT|LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL|REMEMBER|INNER)\][\s\S]*?(?:\[\/(?:PHONEPIN|FINE|TRANSFER|GIFT|LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL|REMEMBER|INNER)\]|$)/gi,'').replace(/\[CALL:(voice|video)\]/gi,'').replace(/\|\|\|/g,'\n').trim();
+}
+var _chatCancelPending=null;
+function retryChatMessage(id){sendMsg(null,id);}
+function sendMsg(text,retryId,sticker) {
   const input = document.getElementById('msgInput');
-  var msgText = text || input.value.trim();
+  if(!input)return;
+  var retry=retryId&&messages.find(function(m){return m&&m.id===retryId&&m.role==='user'&&m._replyState==='failed'});
+  if(retryId&&!retry)return;
+  var draft=input.value, msgText=retry?retry.text:(text||draft.trim());
   if (!msgText || isSending) return;
   if (typeof isDataReady === 'function' && !isDataReady()) {
     showToast('数据还在加载，等一下再发 ⏳');
     return;
   }
 
+  if(typeof _saveGuard==='function'&&_saveGuard()){showToast('本地数据暂不可保存，消息仍在输入框，请重新进入话题后再试');return}
+  // If a save failed and the original draft is still in the composer,
+  // pressing Send again retries the same visible message, not a duplicate.
+  if(!retry && !text){var last=messages[messages.length-1];if(last&&last.role==='user'&&last._replyError==='save'&&last.text===msgText)retry=last}
   // Quick command: /xxx or game commands
-  if (msgText[0] === '/') {
+  if (!retry&&msgText[0] === '/') {
     if (QUICK_COMMANDS[msgText]) { msgText = QUICK_COMMANDS[msgText]; }
     else if (GAME_PROMPTS[msgText.substring(1)]) { msgText = GAME_PROMPTS[msgText.substring(1)]; }
     else if (msgText === '/endgame' && _activeGame) { endGame(); return; }
@@ -189,49 +216,97 @@ function sendMsg(text) {
   }
   function resetSendUI() {
     if (!stillCurrent()) return;
+    if(_chatCancelPending===cancelThis)_chatCancelPending=null;
     isSending = false;
     var t = document.getElementById('typing');
-    if (t) t.classList.remove('show');
+    if (t) pchatSetTyping(false);
     var btn = document.getElementById('sendBtn');
     if (btn) {
-      btn.textContent = '➤';
+      btn.disabled=false;btn.textContent = '➤';
       btn.classList.remove('stop');
       btn.onclick = function() { sendMsg(); };
     }
   }
 
-  input.value = '';
-  if (typeof pmsgAutoResize === 'function') pmsgAutoResize();
-  document.getElementById('sendBtn').classList.remove('active');
-  document.getElementById('emojiPanel').classList.remove('show');
-  hidePlusMenu();
-
-  // Inject pending quote
-  if (_pendingQuote) {
-    msgText = '[引用：' + _pendingQuote.author + '「' + _pendingQuote.text + '」]\n' + msgText;
-    _pendingQuote = null; renderQuoteBar();
-  }
-
+  var quoteAtSend=!retry?_pendingQuote:null;
+  if(quoteAtSend)msgText='[引用：'+quoteAtSend.author+'「'+quoteAtSend.text+'」]\n'+msgText;
   pflushPendingParts();
-  const userMsg = {
-    id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    role: 'user',
-    text: msgText,
-    time: Date.now(),
-    isSticker: false,
+  const userMsg=retry||{
+    id:'msg_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+    role:'user',text:msgText,time:Date.now(),isSticker:false
   };
-  messages.push(userMsg);
-  saveData();
+  var retryWasSave=!!(retry&&retry._replyError==='save');
+  if(sticker&&!retry){userMsg.isSticker=true;userMsg.stickerEmoji=sticker.emoji;userMsg.stickerLabel=sticker.label}
+  userMsg._replyState='pending';delete userMsg._replyError;
+  if(!retry)messages.push(userMsg);
+  isSending=true;
+  var commitBtn=document.getElementById('sendBtn');
+  if(commitBtn)commitBtn.disabled=true;
+  var aiMsg=null,aiMsgId=null,callOpts=null,finished=false;
+  function cancelThis(){if(!stillCurrent()||finished)return false;if(silenceTimer){clearTimeout(silenceTimer);silenceTimer=null}if(abortController)try{abortController.abort()}catch(e){};failed('cancelled',pchatPartialText(aiMsg&&aiMsg.text));return true}
+  function persistQuiet(){pchatPersistNow().catch(function(){})}
+  function applyFailure(data,code,partial){
+    var list=data?(Array.isArray(data.messages)?data.messages:(data.messages=[])):messages;
+    if(!pchatMarkUser(list,userMsg.id,code))return;
+    // No invented offline bubble; actual visible partial output is retained
+    // as interrupted, excluded from prompts and all model side effects.
+    if(aiMsgId){
+      if(partial&&aiMsg)_applyReplyParts(data,aiMsg,[partial],{offline:true});
+      else _removeMsgById(data,aiMsgId);
+    }
+  }
+  function failed(code,partial){
+    if(finished)return;finished=true;
+    var here=stillCurrent();
+    resetSendUI();
+    if(aiMsgId&&typeof _chatDrafts!=='undefined')_chatDrafts.delete(aiMsgId);
+    if(here){
+      if(!messages.some(function(m){return m.id===userMsg.id}))return;
+      applyFailure(null,code,partial);
+      renderMessages(false);
+      persistQuiet();
+      if(typeof pmirrorCancel==='function')try{pmirrorCancel()}catch(e){}
+      showToast(pchatReplyErrorLabel(code)+'；原消息已保留，可点重试');
+    }else if(typeof mutateRoomData==='function'){
+      mutateRoomData(topic.agentId,topic.roomId,function(data){applyFailure(data,code,partial)}).then(function(){
+        if(sameRoom()&&typeof renderMessages==='function')renderMessages(false);
+      }).catch(function(){});
+    }
+  }
+  function completeUser(data){
+    var list=data?(Array.isArray(data.messages)?data.messages:[]):messages;
+    return pchatMarkUser(list,userMsg.id,null);
+  }
+  try{if(retry)renderMessages(false);else appendMessageRow(userMsg)}catch(e){try{renderMessages(true,{latest:true})}catch(x){}}
+  // A request must not start until the exact user's message is stored.
+  // Keep the original draft until the commit succeeds.
+  pchatPersistNow().then(function(){
+    if(!stillCurrent()){failed('interrupted','');return}
+    if(!messages.some(function(m){return m.id===userMsg.id})){resetSendUI();return}
+    if(!retry&&input.value===draft || retryWasSave&&input.value.trim()===userMsg.text)input.value='';
+    if(quoteAtSend===_pendingQuote){_pendingQuote=null;renderQuoteBar()}
+    if(typeof pmsgAutoResize==='function')pmsgAutoResize();
+    if(commitBtn){commitBtn.disabled=false;commitBtn.classList.remove('active')}
+    document.getElementById('emojiPanel').classList.remove('show');hidePlusMenu();
+    try{beginRequest()}catch(e){failed('unknown','')}
+  },function(){
+    if(!stillCurrent()){failed('save','');return}
+    resetSendUI();
+    pchatMarkUser(messages,userMsg.id,'save');renderMessages(false);
+    // No model request has happened. Leave the original input text intact.
+    showToast('本地保存失败，原消息和草稿保留；请点重试');
+  });
+  function beginRequest(){
+  _chatCancelPending=cancelThis;
   // 偷图开关开着时，它偶尔偷偷截图收藏这句（全本地，默认关）
   if (window.psteal) { try { window.psteal.maybeScreenshot(topic.agentId, topic.roomId, msgText).catch(function(){}); } catch(e){} }
-  appendMessageRow(userMsg);
   scrollChatToBottom();
   logMoodActivity();
   invalidatePromptCache();
   checkAchievements();
 
   // Direct regex-based detection for name and key personal info
-  (function detectSelfInfo(text) {
+  if(!retry)(function detectSelfInfo(text) {
     const namePatterns = [
       /(?:我叫|我是|我叫?名字[叫是]|你可以叫我|称呼我)\s*(\S{1,8})/,
       /我的名字\S{0,2}(?:是|叫)\s*(\S{1,8})/,
@@ -257,7 +332,7 @@ function sendMsg(text) {
   })(msgText);
 
   isSending = true;
-  document.getElementById('typing').classList.add('show');
+  pchatSetTyping(true);
 
   // Capture message context snapshot BEFORE the async call
   const msgSnapshot = [...messages];
@@ -274,12 +349,13 @@ function sendMsg(text) {
   _lastMsgSilenced = false;
   _lastSilenceTime = 0;
 
-  var silenceThreshold = breakthrough ? 0 : (moodValue < 8 ? 0.7 : moodValue < 15 ? 0.45 : moodValue < 20 ? 0.2 : 0);
+  var silenceThreshold = (breakthrough||retry) ? 0 : (moodValue < 8 ? 0.7 : moodValue < 15 ? 0.45 : moodValue < 20 ? 0.2 : 0);
   if (silenceThreshold > 0 && Math.random() < silenceThreshold) {
     silenceTimer = setTimeout(function() {
       // 已切话题/已有新发送：core 已复位 UI，这个旧定时器什么都不许碰
       if (!stillCurrent()) return;
-      silenceTimer = null;
+      silenceTimer = null;finished=true;resetSendUI();
+      completeUser(null);persistQuiet();
       showSilentReply(seq, topic);
     }, 1000 + Math.random() * 1000);
     return;
@@ -287,9 +363,9 @@ function sendMsg(text) {
 
   // Empty placeholder AI bubble — _pending 标记保证它不进上下文、
   // 即使被别的 saveData 顺带落盘也不会被当成一条空回复
-  const aiMsgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-  const aiMsg = {
-    id: aiMsgId,
+  aiMsgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  aiMsg = {
+    id: aiMsgId,replyToUserId:userMsg.id,
     role: 'ai',
     text: '',
     time: Date.now(),
@@ -305,48 +381,38 @@ function sendMsg(text) {
     ? msgText + '\n\n[刚才她发消息你没回，现在她又发了一条。你有点过意不去，心软了，决定还是回复她。用带一点点傲娇或愧疚的语气回应，但不要直接说"刚才不想理你"之类的话，要自然。]'
     : msgText;
 
-  var callOpts = {
+  callOpts = {
     topic: topic,
     excludeIds: [userMsg.id, aiMsgId],
     userTextRaw: msgText,
   };
 
   if (typeof pmirrorStart === 'function') pmirrorStart();
-  callDeepSeek(effectiveMsg, function(token) {
-    aiMsg.text += token;
+  Promise.resolve().then(function(){if(!stillCurrent())throw Object.assign(new Error('cancelled'),{name:'AbortError'});return callDeepSeek(effectiveMsg, function(token) {
+    if(finished)return;aiMsg.text += token;
     if (!stillCurrent()) return;   // 已切走：只累积文本，不碰新话题 DOM
-    if (aiMsg.text === token) { document.getElementById('typing').classList.remove('show'); }
+    var firstChunk=aiMsg.text===token;
     var displayText = aiMsg.text;
     var sepIdx = displayText.indexOf('|||');
     if (sepIdx !== -1) displayText = displayText.substring(0, sepIdx);
     displayText = displayText.replace(/\[PHONEPIN\][\s\S]*?\[\/PHONEPIN\]/gi, '').replace(/\[FINE\][\s\S]*?\[\/FINE\]/gi, '').replace(/\[TRANSFER\][\s\S]*?\[\/TRANSFER\]/gi, '').replace(/\[GIFT\][\s\S]*?\[\/GIFT\]/gi, '').replace(/\[(LOCK|UNLOCK|UNINSTALL|INSTALL|REINSTALL)\][\s\S]*?\[\/\1\]/gi, '').replace(/\[CALL:(voice|video)\]/gi, '').replace(/\[REMEMBER\][\s\S]*?\[\/REMEMBER\]/gi, '').replace(/\[INNER\][\s\S]*?(\[\/INNER\]|$)/gi, '');
     if (typeof pmirrorDraft === 'function') pmirrorDraft(displayText);
-    updateBubbleText(aiMsgId, displayText);
-    scrollChatToBottom();
-  }, callOpts).then(function(fullReply) {
+    queueBubbleText(aiMsgId, displayText,firstChunk);
+  }, callOpts)}).then(function(fullReply) {
+    if(finished)return;
     var here = stillCurrent();
     resetSendUI();
 
     var finalRaw = (fullReply && fullReply.trim()) ? fullReply.trim()
       : (aiMsg.text && aiMsg.text.trim() ? aiMsg.text.trim() : '');
-    var offline = !!callOpts.offline;
-    // 无 Key 且无部分文本：删占位、提示（只在当前话题提示）
-    if (!finalRaw) {
-      if (here || sameRoom()) {
-        _removeMsgById(null, aiMsgId);
-        var row0 = document.querySelector('[data-msg-id="' + aiMsgId + '"]');
-        if (row0) row0.remove();
-        saveData();
-      } else if (typeof mutateRoomData === 'function') {
-        mutateRoomData(topic.agentId, topic.roomId, function (data) {
-          _removeMsgById(data, aiMsgId);
-        }).catch(function () {});
-      }
-      if (typeof pmirrorCancel === 'function') pmirrorCancel();
-      if (here) showToast(getAgentName() + '暂时无法回复…请检查 API Key 是否正确');
-      return;
+    var offline=!!callOpts.offline;
+    if(callOpts.aborted||offline||callOpts.noKey||!finalRaw){
+      var code=callOpts.aborted?'cancelled':callOpts.noKey?'noKey':offline?(callOpts.errorType==='default'?'network':callOpts.errorType||'network'):'empty';
+      var actual=pchatPartialText(aiMsg.text||callOpts.partialText||'');
+      failed(code,actual);return;
     }
-
+    if(here&&!messages.some(function(m){return m.id===userMsg.id}))return;
+    if(!here&&sameRoom()&&!messages.some(function(m){return m.id===userMsg.id}))return;
     // 钱包/礼物标记：离线兜底与被中止的部分回复不触发副作用
     var walletResult = parseWalletMarkers(finalRaw);
     var fullText = walletResult.cleanText;
@@ -385,19 +451,16 @@ function sendMsg(text) {
 
     // [SILENT]：按 id 删占位（当前/原话题），沉默 UI 只在当前话题
     if (!offline && (fullText === '[SILENT]' || fullText.indexOf('[SILENT]') === 0)) {
-      if (here || sameRoom()) {
-        _removeMsgById(null, aiMsgId);
-        var sr = document.querySelector('[data-msg-id="' + aiMsgId + '"]');
-        if (sr) sr.remove();
-        saveData();
+      if (here) {
+        completeUser(null);_removeMsgById(null, aiMsgId);renderMessages(false);persistQuiet();
       } else if (typeof mutateRoomData === 'function') {
         mutateRoomData(topic.agentId, topic.roomId, function (data) {
-          _removeMsgById(data, aiMsgId);
+          completeUser(data);_removeMsgById(data, aiMsgId);
         }).catch(function () {});
       }
       if (typeof pmirrorCancel === 'function') pmirrorCancel();
       if (here) showSilentReply(seq, topic);
-      return;
+      finished=true;return;
     }
 
     if (typeof window.pcallParseReply === 'function') {
@@ -420,13 +483,14 @@ function sendMsg(text) {
       else if (typeof pmirrorCancel === 'function') pmirrorCancel();
       // 当前话题：第一段立即上屏，其余段延迟逐条出现；
       // 延迟期间若切走，剩余段落回原话题而不是串进新话题。
+      completeUser(null);
       _applyReplyParts(null, aiMsg, [parts[0]], { offline: offline, inner: _innerText });
       updateBubbleText(aiMsgId, parts[0]);
-      saveData();
+      finished=true;persistQuiet();
       if (!offline) {
-        maybeExtractMemories(msgText, msgSnapshot, topic);
-        maybeAISendRedPacket();
-        maybeWriteDiary();
+        try{maybeExtractMemories(msgText, msgSnapshot, topic)}catch(e){}
+        try{maybeAISendRedPacket()}catch(e){}
+        try{maybeWriteDiary()}catch(e){}
         setTimeout(function() {
           if (sameRoom() && typeof maybeExtractTopicTags === 'function') maybeExtractTopicTags();
         }, 3000);
@@ -437,7 +501,7 @@ function sendMsg(text) {
         var deliverPart = function (idx) {
           var pid = aiMsgId + '_p' + idx;
           if (sameRoom()) {
-            if (!messages.some(function (m) { return m.id === pid; })) {
+            if (messages.some(function(m){return m.id===userMsg.id})&&!messages.some(function (m) { return m.id === pid; })) {
               var newMsg = { id: pid, role: 'ai', text: parts[idx], time: Date.now(), isSticker: false };
               messages.push(newMsg);
               saveData();
@@ -446,13 +510,13 @@ function sendMsg(text) {
             }
           } else if (typeof mutateRoomData === 'function') {
             mutateRoomData(topic.agentId, topic.roomId, function (data) {
-              _applyReplyParts(data, aiMsg, parts.slice(0, idx + 1), { offline: offline, inner: _innerText });
+              if(completeUser(data))_applyReplyParts(data, aiMsg, parts.slice(0, idx + 1), { offline: offline, inner: _innerText });
             }).catch(function () {});
           }
           _delivered = Math.max(_delivered, idx + 1);
           if (_delivered >= parts.length) {
             _pendingPartsFlush = null;
-            if (_typingEl && sameRoom()) _typingEl.classList.remove('show');
+            if (_typingEl && sameRoom()) pchatSetTyping(false);
           }
         };
         _pendingPartsFlush = function () {
@@ -463,7 +527,7 @@ function sendMsg(text) {
         for (var pi = 1; pi < parts.length; pi++) {
           _cum += ppartDelay(parts[pi], _mcfg);
           (function (idx, d) {
-            if (_typingEl && sameRoom()) _typingEl.classList.add('show'); // 连发间隙显示「正在输入」
+            if (_typingEl && sameRoom()) pchatSetTyping(true); // 连发间隙显示「正在输入」
             _timers.push(setTimeout(function () { deliverPart(idx); }, d));
           })(pi, _cum);
         }
@@ -476,29 +540,15 @@ function sendMsg(text) {
     // 日记/红包等依赖当前全局状态的副作用跳过，避免串话；记忆提炼带话题落回。
     if (typeof mutateRoomData === 'function') {
       mutateRoomData(topic.agentId, topic.roomId, function (data) {
-        _applyReplyParts(data, aiMsg, parts, { offline: offline, inner: _innerText });
+        if(completeUser(data))_applyReplyParts(data, aiMsg, parts, { offline: offline, inner: _innerText });
       }).then(function () {
         if (sameRoom()) renderMessages(false);
       }).catch(function () {});
     }
-    if (!offline) maybeExtractMemories(msgText, msgSnapshot, topic);
-  }).catch(function() {
-    // callDeepSeek 内部已兜底，这里只防意外抛错留下空占位/卡死发送态
-    var here = stillCurrent();
-    resetSendUI();
-    if (here || sameRoom()) {
-      if (!aiMsg.text || !aiMsg.text.trim()) {
-        _removeMsgById(null, aiMsgId);
-        var row = document.querySelector('[data-msg-id="' + aiMsgId + '"]');
-        if (row) row.remove();
-        saveData();
-      }
-    } else if (typeof mutateRoomData === 'function') {
-      mutateRoomData(topic.agentId, topic.roomId, function (data) {
-        _removeMsgById(data, aiMsgId);
-      }).catch(function () {});
-    }
-    if (typeof pmirrorCancel === 'function') pmirrorCancel();
-    if (here) showToast(getAgentName() + '暂时无法回复…请稍后再试');
+    finished=true;
+    if (!offline)try{maybeExtractMemories(msgText, msgSnapshot, topic)}catch(e){}
+  }).catch(function(e) {
+    failed(e&&e.name==='AbortError'?'cancelled':'network',pchatPartialText(aiMsg&&aiMsg.text));
   });
+  } // beginRequest
 }

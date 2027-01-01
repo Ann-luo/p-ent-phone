@@ -361,7 +361,7 @@ function pforumRender() {
       var oldAnchor=samePost&&window.__pentKeyboard?window.__pentKeyboard.capture(oldBody):null;
       var replyFocused=samePost&&oldInp&&document.activeElement===oldInp;
       el.style.overflowY = 'hidden'; // 帖内自带滚动区，输入栏固定
-      PUI.setHTML(el, '', 'forum-post:' + p.id);
+      if(!samePost)PUI.setHTML(el, '', 'forum-post:' + p.id);
       var ctn = document.createElement('div');
       ctn.style.cssText = 'display:flex;flex-direction:column;height:100%';
       var hd = document.createElement('div');
@@ -407,18 +407,12 @@ function pforumRender() {
         img.style.cssText = 'max-width:100%;border-radius:8px;margin-bottom:12px';
         body.appendChild(img);
       }
-      if (_pfAIInFlight[p.id]) {
-        var typing = document.createElement('div');
-        typing.className = 'psms-typing';
-        typing.textContent = '🤖 智能体们正在赶来回复…';
-        body.appendChild(typing);
-      }
       if ((p.replies || []).length) {
-        var rp = document.createElement('div');
+        var rp = document.createElement('div');rp.dataset.forumReplies='1';
         rp.style.cssText = 'border-top:1px solid rgba(255,255,255,.08);padding-top:12px;margin-top:8px';
         p.replies.forEach(function (r, j) {
           var row = document.createElement('div');
-          row.className = 'pf-reply';
+          row.className = 'pf-reply';row.dataset.chatAnchor='reply:'+r.id;
           var qFloor = r.replyToFloor;
           if (r.replyToId) {
             var qi = p.replies.findIndex(function (x) { return x.id === r.replyToId; });
@@ -455,6 +449,9 @@ function pforumRender() {
         });
         body.appendChild(rp);
       }
+      if(_pfAIInFlight[p.id]){
+        var typing=document.createElement('div');typing.className='psms-typing';typing.textContent='🤖 智能体们正在赶来回复…';body.appendChild(typing);
+      }
       ctn.appendChild(body);
 
       var ft = document.createElement('div');
@@ -482,8 +479,18 @@ function pforumRender() {
       btn.textContent = '回复'; btn.className = 'pent-btn'; btn.onclick = pforumReply;
       ft.appendChild(cancelBtn); ft.appendChild(inp); ft.appendChild(btn);
       ctn.appendChild(ft);
-      el.appendChild(ctn);
-      if(replyFocused){try{inp.focus({preventScroll:true})}catch(e){}}
+      if(samePost&&oldBody.isConnected&&oldInp){
+        var oldCtn=oldBody.parentNode;
+        oldCtn.replaceChild(hd,oldCtn.firstElementChild);
+        oldBody.textContent='';while(body.firstChild)oldBody.appendChild(body.firstChild);
+        oldInp.placeholder=inp.placeholder;
+        if(oldInp.value!==draftText)oldInp.value=draftText;
+        var oldCancel=document.getElementById('pforumCancelBtn');if(oldCancel)oldCancel.style.display=cancelBtn.style.display;
+        body=oldBody;
+      }else{
+        el.appendChild(ctn);
+        if(replyFocused){try{inp.focus({preventScroll:true})}catch(e){}}
+      }
       if(oldAnchor&&window.__pentKeyboard)window.__pentKeyboard.restore(body,oldAnchor);
     });
   }

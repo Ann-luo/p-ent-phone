@@ -1,0 +1,922 @@
+[
+  {
+    "passed": true,
+    "name": "matcha first token tail",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "matcha typing transition does not resize message pane",
+    "detail": [
+      {
+        "top": 14083,
+        "h": 323,
+        "total": 14406,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14066,
+        "h": 323,
+        "total": 14389,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "matcha one date separator after append",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "matcha large chunk follows end",
+    "detail": {
+      "top": 16622,
+      "h": 323,
+      "total": 16945,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "matcha reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 16945,
+        "gap": 180,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 17099,
+        "gap": 334,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "matcha split finish preserves history",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "matcha send/stop switch keeps viewport height",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "matcha split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "matcha no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "matcha rapid token burst during keyboard resize follows tail",
+    "detail": {
+      "top": 14532,
+      "h": 87,
+      "total": 14619,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "matcha split finish + keyboard close follows tail",
+    "detail": {
+      "top": 14249,
+      "h": 323,
+      "total": 14572,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "matcha background full refresh stays latest",
+    "detail": {
+      "top": 14224,
+      "h": 323,
+      "total": 14547,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight first token tail",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight typing transition does not resize message pane",
+    "detail": [
+      {
+        "top": 14083,
+        "h": 323,
+        "total": 14406,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14066,
+        "h": 323,
+        "total": 14389,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "moonlight one date separator after append",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight large chunk follows end",
+    "detail": {
+      "top": 16622,
+      "h": 323,
+      "total": 16945,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 16945,
+        "gap": 180,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 17099,
+        "gap": 334,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "moonlight split finish preserves history",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "moonlight send/stop switch keeps viewport height",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "moonlight split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "moonlight no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "moonlight rapid token burst during keyboard resize follows tail",
+    "detail": {
+      "top": 14532,
+      "h": 87,
+      "total": 14619,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight split finish + keyboard close follows tail",
+    "detail": {
+      "top": 14249,
+      "h": 323,
+      "total": 14572,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight background full refresh stays latest",
+    "detail": {
+      "top": 14224,
+      "h": 323,
+      "total": 14547,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist first token tail",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist typing transition does not resize message pane",
+    "detail": [
+      {
+        "top": 14083,
+        "h": 323,
+        "total": 14406,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14066,
+        "h": 323,
+        "total": 14389,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "mist one date separator after append",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist large chunk follows end",
+    "detail": {
+      "top": 16622,
+      "h": 323,
+      "total": 16945,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 16945,
+        "gap": 180,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 17099,
+        "gap": 334,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "mist split finish preserves history",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "mist send/stop switch keeps viewport height",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "mist split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "mist no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "mist rapid token burst during keyboard resize follows tail",
+    "detail": {
+      "top": 14532,
+      "h": 87,
+      "total": 14619,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist split finish + keyboard close follows tail",
+    "detail": {
+      "top": 14249,
+      "h": 323,
+      "total": 14572,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist background full refresh stays latest",
+    "detail": {
+      "top": 14224,
+      "h": 323,
+      "total": 14547,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "pixel first token tail",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "pixel typing transition does not resize message pane",
+    "detail": [
+      {
+        "top": 14083,
+        "h": 323,
+        "total": 14406,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14066,
+        "h": 323,
+        "total": 14389,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "pixel one date separator after append",
+    "detail": {
+      "top": 14066,
+      "h": 323,
+      "total": 14389,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "pixel large chunk follows end",
+    "detail": {
+      "top": 16622,
+      "h": 323,
+      "total": 16945,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "pixel reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 16945,
+        "gap": 180,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 16442,
+        "h": 323,
+        "total": 17099,
+        "gap": 334,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "pixel split finish preserves history",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "pixel send/stop switch keeps viewport height",
+    "detail": [
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 17099,
+        "gap": 10792,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5984,
+        "h": 323,
+        "total": 14572,
+        "gap": 8265,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "pixel split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "pixel no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "pixel rapid token burst during keyboard resize follows tail",
+    "detail": {
+      "top": 14532,
+      "h": 87,
+      "total": 14619,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "pixel split finish + keyboard close follows tail",
+    "detail": {
+      "top": 14249,
+      "h": 323,
+      "total": 14572,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "pixel background full refresh stays latest",
+    "detail": {
+      "top": 14224,
+      "h": 323,
+      "total": 14547,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry first token tail",
+    "detail": {
+      "top": 13602,
+      "h": 269,
+      "total": 13871,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry typing transition does not resize message pane",
+    "detail": [
+      {
+        "top": 13618,
+        "h": 269,
+        "total": 13887,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 13602,
+        "h": 269,
+        "total": 13871,
+        "gap": 0,
+        "labels": 1,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "cherry one date separator after append",
+    "detail": {
+      "top": 13602,
+      "h": 269,
+      "total": 13871,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry large chunk follows end",
+    "detail": {
+      "top": 16051,
+      "h": 269,
+      "total": 16320,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry reading 180px back stays put",
+    "detail": [
+      {
+        "top": 15871,
+        "h": 269,
+        "total": 16320,
+        "gap": 180,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 15871,
+        "h": 269,
+        "total": 16467,
+        "gap": 327,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "cherry split finish preserves history",
+    "detail": [
+      {
+        "top": 5763,
+        "h": 269,
+        "total": 16467,
+        "gap": 10435,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5763,
+        "h": 269,
+        "total": 14048,
+        "gap": 8016,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "cherry send/stop switch keeps viewport height",
+    "detail": [
+      {
+        "top": 5763,
+        "h": 269,
+        "total": 16467,
+        "gap": 10435,
+        "labels": 1,
+        "rows": 122,
+        "follow": false
+      },
+      {
+        "top": 5763,
+        "h": 269,
+        "total": 14048,
+        "gap": 8016,
+        "labels": 1,
+        "rows": 124,
+        "follow": false
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "cherry split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "cherry no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "cherry rapid token burst during keyboard resize follows tail",
+    "detail": {
+      "top": 14059,
+      "h": 33,
+      "total": 14092,
+      "gap": 0,
+      "labels": 1,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry split finish + keyboard close follows tail",
+    "detail": {
+      "top": 13779,
+      "h": 269,
+      "total": 14048,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry background full refresh stays latest",
+    "detail": {
+      "top": 13755,
+      "h": 269,
+      "total": 14024,
+      "gap": 0,
+      "labels": 1,
+      "rows": 124,
+      "follow": true
+    }
+  }
+]

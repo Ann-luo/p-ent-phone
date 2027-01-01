@@ -108,7 +108,7 @@ function sendVoiceMessage(durationSec, audioDataUrl) {
   if (typeof scrollChatToBottom === 'function') scrollChatToBottom();
   // AI 回一条 TTS 语音条（点按播放朗读），不再回纯文字
   isSending = true;
-  document.getElementById('typing').classList.add('show');
+  pchatSetTyping(true);
   setTimeout(() => {
     const replies = ['收到语音啦~', '嗯嗯听到了 💕', '你说的我都记住了', '好哦宝贝'];
     const replyText = replies[Math.floor(Math.random() * replies.length)];
@@ -125,7 +125,7 @@ function sendVoiceMessage(durationSec, audioDataUrl) {
     var _here = _vSeq === _sendSeq &&
       (!_vTopic || (typeof isCurrentTopic === 'function' && isCurrentTopic(_vTopic)));
     if (_here) {
-      document.getElementById('typing').classList.remove('show');
+      pchatSetTyping(false);
       isSending = false;
       messages.push(aiMsg);
       saveData();

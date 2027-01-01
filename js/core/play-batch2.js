@@ -465,9 +465,11 @@
       (who === 'me' ? 'align-self:flex-end;background:#2ecc71;color:#fff;border-bottom-right-radius:5px'
                     : 'align-self:flex-start;background:rgba(255,255,255,.14);color:#fff;border-bottom-left-radius:5px');
     d.textContent = text;
+    var anchor=window.__pentKeyboard&&window.__pentKeyboard.capture(log);
+    if(anchor&&who==='me')anchor.follow=true;
     log.appendChild(d);
     while (log.children.length > 60) log.removeChild(log.firstChild); // 限渲染防卡
-    log.scrollTop = log.scrollHeight;
+    if(anchor)window.__pentKeyboard.restore(log,anchor);else log.scrollTop=log.scrollHeight;
   }
   function callSay(text) {
     if (!_call) return;

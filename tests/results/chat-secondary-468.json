@@ -1,0 +1,149 @@
+[
+  {
+    "name": "SMS actual AI response keeps focused draft and same field",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "SMS actual reply preserves row when 50-row window trims",
+    "passed": true,
+    "detail": [
+      {
+        "id": "sms31",
+        "y": 2.546875
+      },
+      {
+        "id": "sms31",
+        "y": 3.421875
+      }
+    ]
+  },
+  {
+    "name": "SMS reply visible in data",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "SMS latest follows arrival",
+    "passed": true,
+    "detail": {
+      "top": 3017,
+      "gap": 0,
+      "h": 364
+    }
+  },
+  {
+    "name": "group incoming keeps same composer",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "group reply with capped window keeps same history row",
+    "passed": true,
+    "detail": [
+      {
+        "id": "1798771907284|me|群聊模拟消息 61",
+        "y": -24
+      },
+      {
+        "id": "1798771907284|me|群聊模拟消息 61",
+        "y": -24
+      }
+    ]
+  },
+  {
+    "name": "group latest follows replies",
+    "passed": true,
+    "detail": {
+      "top": 5743,
+      "gap": 0,
+      "h": 489
+    }
+  },
+  {
+    "name": "call incoming line keeps row when cap trims",
+    "passed": true,
+    "detail": [
+      {
+        "id": "通话测试记录 25",
+        "y": -27
+      },
+      {
+        "id": "通话测试记录 25",
+        "y": -27
+      }
+    ]
+  },
+  {
+    "name": "call input retained",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "call latest follows",
+    "passed": true,
+    "detail": {
+      "top": 2523,
+      "gap": 0,
+      "h": 240
+    }
+  },
+  {
+    "name": "forum actual AI reply preserves editor identity, draft and focus",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "forum status/AI reply preserves exact history row",
+    "passed": true,
+    "detail": [
+      {
+        "id": "reply:r20",
+        "y": -4.484375
+      },
+      {
+        "id": "reply:r20",
+        "y": -4.484375
+      }
+    ]
+  },
+  {
+    "name": "forum actual reply displayed",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "moments new AI post/comment preserves real focused input",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "moments background new content preserves reading row",
+    "passed": true,
+    "detail": [
+      {
+        "id": "mo9",
+        "y": -84
+      },
+      {
+        "id": "mo9",
+        "y": -83.5
+      }
+    ]
+  },
+  {
+    "name": "moments comment updated",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "cottage local response keeps draft and focus",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "name": "secondary screens no page errors",
+    "passed": true,
+    "detail": []
+  }
+]

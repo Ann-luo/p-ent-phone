@@ -176,6 +176,7 @@ const MSG_MAX_DOM = 400;    // DOM 同时最多保留条数
 var renderShowAll = false;  // 兼容旧引用：窗口已到最开头时为 true
 var _winStart = null, _winEnd = null, _winTopic = '', _winFollow = true;
 var _winLastLoad = 0;
+var _winUserScrollGen = 0;
 var _winSuppressScrollUntil = 0; // 程序化渲染/钉底期间不触发上滑加载，防打开聊天被拽到最早内容
 
 function presetMsgWindow() { _winStart = null; _winEnd = null; _winFollow = true; renderShowAll = false; }
@@ -195,10 +196,25 @@ function _winBtn(kind, total) {
     : '📜 下面还有 ' + (total - _winEnd) + ' 条新消息，下滑或点这里继续看';
   return b;
 }
+// A failure is local status, not a fabricated AI message. Retrying invokes
+// the same stored user message (by ID), never creates a duplicate.
+function pchatAppendReplyStatus(row,msg){
+  if(!msg||msg.role!=='user'||msg._replyState!=='failed')return;
+  var status=document.createElement('div');status.className='pchat-reply-status';
+  var label=document.createElement('span');label.textContent=typeof pchatReplyErrorLabel==='function'?pchatReplyErrorLabel(msg._replyError):'回复失败';status.appendChild(label);
+  var retry=document.createElement('button');retry.type='button';retry.className='pchat-retry-btn';retry.textContent='重试回复';retry.dataset.retryId=msg.id;
+  status.appendChild(retry);row.appendChild(status);
+}
+
 function _winAttach(container) {
   if (container._winAttached) return;
   container._winAttached = true;
+  function userScroll() { ++_winUserScrollGen; _winSuppressScrollUntil = 0; }
+  container.addEventListener('wheel', userScroll, {passive:true});
+  container.addEventListener('touchmove', userScroll, {passive:true});
+  container.addEventListener('pointermove', function(e){if(e.pointerType==='mouse'&&e.buttons)userScroll()}, {passive:true});
   container.addEventListener('click', function (e) {
+    var retry=e.target.closest&&e.target.closest('[data-retry-id]');if(retry){e.stopPropagation();if(typeof retryChatMessage==='function')retryChatMessage(retry.dataset.retryId);return}
     var load = e.target.closest ? e.target.closest('[data-load]') : null;
     if (load) { if (load.dataset.load === 'earlier') ploadEarlierMessages(true); else ploadLaterMessages(true); return; }
     var btn = e.target.closest ? e.target.closest('.delete-overlay button[data-act]') : null;
@@ -240,7 +256,7 @@ function _winAttach(container) {
     if (!container.clientHeight || (page && !page.classList.contains('active'))) return;
     var total = Array.isArray(messages) ? messages.length : 0;
     var distBottom = container.scrollHeight - container.scrollTop - container.clientHeight;
-    _winFollow = distBottom < 240 && _winEnd >= total;
+    _winFollow = distBottom <= 72 && _winEnd >= total;
     if (container.scrollTop < 70 && _winStart > 0) ploadEarlierMessages(false);
     else if (distBottom < 70 && _winEnd < total) ploadLaterMessages(false);
   }, { passive: true });
@@ -283,8 +299,9 @@ function pjumpToMessage(idx) {
 function _winPinBottom(container) {
   // 打开聊天默认最新：立即 + 下一帧 + 两次延时复钉。App 刚显示/字体气泡
   // 高度变化时 scrollHeight 会变，只钉一次容易停在半路甚至顶部。
+  var userGen = _winUserScrollGen, topic = _winTopicKey();
   function pin() {
-    if (!_winFollow) return;
+    if (!_winFollow || userGen !== _winUserScrollGen || topic !== _winTopicKey()) return;
     var page = document.getElementById('pageChat');
     if (!container.clientHeight || (page && !page.classList.contains('active'))) return;
     _winSuppressScrollUntil = Date.now() + 220;
@@ -309,6 +326,7 @@ function renderMessages(scrollToBottom = true, opts) {
 
   const total = messages.length;
   const prevTop = container.scrollTop;
+  const readingAnchor = pchatCapture(true,false);
   const distBottom = container.scrollHeight - prevTop - container.clientHeight;
   var anchorId = null, anchorOffset = 0;
   if (opts.anchor) {
@@ -325,7 +343,8 @@ function renderMessages(scrollToBottom = true, opts) {
     _winEnd = total; _winStart = Math.max(0, total - RENDER_LIMIT); _winFollow = true;
   } else if (_winStart == null || _winEnd == null || total === 0) {
     _winEnd = total; _winStart = Math.max(0, total - RENDER_LIMIT); _winFollow = true;
-  } else if (total > _winEnd && _winFollow && scrollToBottom !== false) {
+  } else if (total > _winEnd && !opts.anchor && !opts.focusId && (readingAnchor ? readingAnchor.follow || (_winFollow && distBottom <= 72) : _winFollow)) {
+    if(readingAnchor)readingAnchor.follow=true;
     var size = Math.max(RENDER_LIMIT, _winEnd - _winStart);
     _winEnd = total; _winStart = Math.max(0, total - size);
   }
@@ -355,6 +374,7 @@ function renderMessages(scrollToBottom = true, opts) {
 
     const row = document.createElement('div');
     row.className = `msg-row ${msg.role === 'user' ? 'out' : 'in'}`;
+    row.style.animation = 'none'; // a rebuild is not a new arrival
     row.dataset.msgId = msg.id;
 
     // Check if voice message
@@ -415,6 +435,7 @@ function renderMessages(scrollToBottom = true, opts) {
       row.dataset.noOverlay = '1';
     }
 
+    pchatAppendReplyStatus(row,msg);
     // Time tag
     const timeTag = document.createElement('div');
     timeTag.className = 'time-tag';
@@ -435,8 +456,10 @@ function renderMessages(scrollToBottom = true, opts) {
   if (_winEnd < total) frag.appendChild(_winBtn('later', total));
 
   container.classList.toggle('bulk', slice.length > 30);
+  var typing = document.getElementById('typing');
   container.innerHTML = '';
   container.appendChild(frag);
+  if (typing) container.appendChild(typing);
 
   if (opts.focusId) {
     var focusRow = container.querySelector('.msg-row[data-msg-id="' + opts.focusId + '"]');
@@ -448,13 +471,43 @@ function renderMessages(scrollToBottom = true, opts) {
     var anchorRow = container.querySelector('.msg-row[data-msg-id="' + anchorId + '"]');
     if (anchorRow) container.scrollTop = anchorRow.offsetTop - anchorOffset;
     else container.scrollTop = prevTop;
-  } else if (scrollToBottom && (opts.latest || topicChanged || distBottom < 240 || _winFollow)) {
+  } else if (scrollToBottom && (opts.latest || topicChanged || distBottom <= 72)) {
     _winFollow = true;
     _winPinBottom(container);
   } else {
-    container.scrollTop = prevTop;
+    if (readingAnchor && !topicChanged) pchatRestore(readingAnchor);
+    else container.scrollTop = prevTop;
   }
   try { updateMoodUI(); } catch (e) {}
+}
+
+// Chat content changes share one pre-mutation reading anchor. The keyboard
+// module also uses it, so content updates do not compete with resize timers.
+function pchatCapture(allowAppend, forceTail) {
+  var box = document.getElementById('messages');
+  if (!box || !window.__pentKeyboard) return null;
+  var a = window.__pentKeyboard.capture(box);
+  if (!a) return null;
+  if (forceTail || (allowAppend && _winEnd >= (Array.isArray(messages)?messages.length:0) - 1 && a.scrollHeight - a.top - a.height <= 72)) a.follow = true;
+  return a;
+}
+function pchatRestore(a) {
+  var box = document.getElementById('messages');
+  if (a && box && window.__pentKeyboard) window.__pentKeyboard.restore(box,a);
+}
+function pchatMutate(fn, allowAppend, forceTail) {
+  var a = pchatCapture(allowAppend,forceTail);
+  try { return fn(); } finally { pchatRestore(a); }
+}
+function pchatSetTyping(show) {
+  var el=document.getElementById('typing');
+  if (!el || el.classList.contains('show')===!!show) return;
+  pchatMutate(function(){el.classList.toggle('show',!!show)});
+}
+function pchatInsertTail(node) {
+  var box=document.getElementById('messages'), typing=document.getElementById('typing');
+  if (!box) return;
+  box.insertBefore(node,typing&&typing.parentNode===box?typing:null);
 }
 
 // Append a single message row to the DOM without full rebuild.
@@ -469,7 +522,11 @@ function appendMessageRow(msg) {
   var total = Array.isArray(messages) ? messages.length : 0;
   var idx = Array.isArray(messages) ? messages.indexOf(msg) : -1;
   if (container.querySelector('.msg-row[data-msg-id="' + msg.id + '"]')) return;
-  if (_winEnd != null && idx >= 0 && idx < _winEnd) return;
+  if (_winEnd != null && idx >= 0 && idx < _winEnd) {
+    if(msg.role==='user'){renderMessages(true,{latest:true});return}
+    if(idx>=_winStart)renderMessages(false);
+    return;
+  }
   if (_winEnd != null && total > 0 && _winEnd < total - 1) {
     if (msg.role === 'user') { presetMsgWindow(); renderMessages(true); }
     else {
@@ -479,12 +536,14 @@ function appendMessageRow(msg) {
     }
     return;
   }
+  var anchor = pchatCapture(true,msg.role==='user');
   var d = new Date(msg.time);
   var timeStr = d.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
 
   // Check if we need a date separator
   var dateStr = d.toLocaleDateString('zh-CN');
-  var lastDateLabel = container.querySelector('.date-label:last-of-type span');
+  var dateLabels = container.querySelectorAll('.date-label span');
+  var lastDateLabel = dateLabels[dateLabels.length - 1];
   var needDate = true;
   if (lastDateLabel) {
     var isToday = new Date().toLocaleDateString('zh-CN') === dateStr;
@@ -495,7 +554,7 @@ function appendMessageRow(msg) {
     label.className = 'date-label';
     var isToday = new Date().toLocaleDateString('zh-CN') === dateStr;
     label.innerHTML = '<span>' + (isToday ? '今天' : dateStr) + '</span>';
-    container.appendChild(label);
+    pchatInsertTail(label);
   }
 
   var row = document.createElement('div');
@@ -505,6 +564,7 @@ function appendMessageRow(msg) {
   if (msg.type === 'voice' || msg.type === 'red_packet' || msg.type === 'gift_sent' || msg.type === 'gift_received') {
     // 特殊气泡走与整页渲染相同的渲染器，避免 append 后变成纯文本/丢领取按钮
     renderMessages(true);
+    pchatRestore(anchor);
     return;
   }
   var bubble = document.createElement('div');
@@ -523,6 +583,7 @@ function appendMessageRow(msg) {
   // Delete overlay
   row.appendChild(_msgOverlay(msg));
 
+  pchatAppendReplyStatus(row,msg);
   // Time tag
   var timeTag = document.createElement('div');
   timeTag.className = 'time-tag';
@@ -538,10 +599,10 @@ function appendMessageRow(msg) {
     row.appendChild(reactRow);
   }
 
-  container.appendChild(row);
+  pchatInsertTail(row);
   if (_winEnd != null) {
     _winEnd = Math.max(_winEnd, total);
-    _winFollow = true;
+    _winFollow = anchor ? anchor.follow : _winFollow;
     // DOM 上限：超了从头部裁掉最旧的行（窗口同步前移），防长聊越聊越卡
     var rows = container.querySelectorAll('.msg-row');
     var excess = rows.length - MSG_MAX_DOM;
@@ -557,6 +618,7 @@ function appendMessageRow(msg) {
       else if (earlierBtn) earlierBtn.textContent = '📜 上滑或点这里看更早的消息（共 ' + total + ' 条，当前显示第 ' + (_winStart + 1) + '–' + _winEnd + ' 条）';
     }
   }
+  pchatRestore(anchor);
 }
 
 function showDeleteOverlay(id) {
@@ -675,6 +737,8 @@ function clearAll() {
   var agentName = getAgentName();
   var roomName = getRoomName();
   if (!confirm('确定要清空「' + agentName + ' · ' + roomName + '」的聊天记录吗？\n\n⚠️ 仅清空当前房间的：\n- 聊天消息\n- AI 记忆\n- 心情值 / 好感度\n- ✅ 待办清单\n- 🎵 共享歌单\n- 📊 账单记录\n- 🎒 礼物背包\n\n📷 朋友圈 · 💰 钱包余额 · 👤 个人资料 都会保留\n📔 日记不受影响，需单独管理\n\n💡 其他房间和智能体的数据不受影响')) return;
+  if(typeof pflushPendingParts==='function')pflushPendingParts();
+  if(typeof _interruptSending==='function')_interruptSending();
   messages = [];
   moodValue = 55;
   affectionLevel = 1;

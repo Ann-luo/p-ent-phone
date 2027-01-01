@@ -427,7 +427,7 @@
     toast('👥 群「' + name + '」建好了');
     window.pgroupChat(g.id);
   };
-  function renderGroup(gid) {
+  function renderGroup(gid,forceTail) {
     var g = getGroup(gid); if (!g) return;
     var body = document.getElementById('pgroupChatBody');
     if (!body || document.getElementById('pgroupChatOv') == null) return;
@@ -435,15 +435,17 @@
     var scroller = document.getElementById('pgroupChatOvBody') || body;
     var before = body.children.length && window.__pentKeyboard ? window.__pentKeyboard.capture(scroller) : null;
     body.innerHTML = g.msgs.slice(-100).map(function (x) {
-      if (x.sys) return '<div style="text-align:center;font-size:11.5px;opacity:.6;margin:8px 0">' + esc(x.text) + '</div>';
+      var anchor=' data-chat-anchor="'+esc(x.time+'|'+x.key+'|'+x.text)+'"';
+      if (x.sys) return '<div'+anchor+' style="text-align:center;font-size:11.5px;opacity:.6;margin:8px 0">' + esc(x.text) + '</div>';
       var ownerTag = (!x.mine && g.owner === x.key) ? ' 👑群主' : '';
-      return '<div style="display:flex;flex-direction:column;align-items:' + (x.mine ? 'flex-end' : 'flex-start') + ';margin:6px 0">' +
+      return '<div'+anchor+' style="display:flex;flex-direction:column;align-items:' + (x.mine ? 'flex-end' : 'flex-start') + ';margin:6px 0">' +
         '<div style="font-size:11px;opacity:.65;margin:0 6px 2px">' + esc(x.author) + ownerTag + '</div>' +
         '<div style="max-width:82%;padding:8px 12px;border-radius:16px;line-height:1.5;font-size:14px;' +
         (x.mine ? 'background:var(--accent,#7ab);color:#fff;border-bottom-right-radius:4px'
           : 'background:var(--cream-card,#fff);color:var(--ink,#333);border:1px solid var(--border-color,#e8e8e8);border-bottom-left-radius:4px') +
         '">' + esc(x.text) + '</div></div>';
     }).join('') || '<div style="text-align:center;opacity:.7;padding:26px">群里静悄悄，发句话热闹一下</div>';
+    if(before&&forceTail)before.follow=true;
     if (before && window.__pentKeyboard) window.__pentKeyboard.restore(scroller,before);
     else scroller.scrollTop = scroller.scrollHeight;
   }
@@ -479,7 +481,7 @@
       gg.msgs.push({ author: userName(), key: 'me', text: text, time: Date.now(), mine: true });
     });
     if (inp) inp.value = '';
-    renderGroup(gid);
+    renderGroup(gid,true);
     groupRound(gid, text);
   };
   window.pgroupRoundUI = function (gid) { groupRound(gid, ''); };

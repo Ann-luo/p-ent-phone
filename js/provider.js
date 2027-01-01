@@ -489,12 +489,12 @@ function _pchatCompletionFullInner(messages, opts, callbacks) {
     var settled = false;
     function fail(e) {
       if (settled) return; settled = true;
-      if (callbacks.onError) callbacks.onError(e);
+      try{if (callbacks.onError) callbacks.onError(e)}catch(x){}
       reject(e);
     }
     function succeed(v) {
       if (settled) return; settled = true;
-      if (callbacks.onDone) callbacks.onDone(fullText);
+      try{if (callbacks.onDone) callbacks.onDone(fullText)}catch(x){reject(x);return}
       resolve(v);
     }
     var fx = _pfetch(req.url,
@@ -515,7 +515,7 @@ function _pchatCompletionFullInner(messages, opts, callbacks) {
           fail(e);
         });
       }
-      if (!isStream || !resp.body) {
+      if (!isStream || !resp.body || /application\/json/i.test(resp.headers.get('content-type')||'')) {
         return resp.text().then(function (bodyText) {
           fx.done();
           var data;
@@ -523,7 +523,8 @@ function _pchatCompletionFullInner(messages, opts, callbacks) {
           catch (e2) { fail(new Error('接口返回了无法解析的内容')); return; }
           if (data && data.error) {
             var e3 = new Error((data.error.message || 'API 返回错误'));
-            e3.status = resp.status;
+            var erCode=Number(data.error.status||data.error.code);
+            e3.status=erCode>=400&&erCode<=599?erCode:(resp.status>=400?resp.status:500);
             fail(e3); return;
           }
           fullText = pextractText(req.format, data);
@@ -549,7 +550,18 @@ function _pchatCompletionFullInner(messages, opts, callbacks) {
           }).filter(Boolean);
         }
         parsed.forEach(function (json) {
-          if (!json || json.error) return;
+          if(!json)return;
+          if(json.error||json.type==='error'){
+            var info=json.error||json;
+            var err=new Error('API streaming error');
+            var raw=String(info.status||info.code||info.type||'');
+            var status=Number(raw);
+            if(status>=400&&status<=599)err.status=status;
+            else if(/rate.limit|overload|too.many/i.test(raw))err.status=429;
+            else if(/auth|key|permission/i.test(raw))err.status=401;
+            else err.status=500;
+            throw err;
+          }
           var chunk = pextractChunk(req.format, json);
           if (chunk) { fullText += chunk; if (callbacks.onChunk) callbacks.onChunk(chunk); }
         });
@@ -586,7 +598,7 @@ function _pchatCompletionFullInner(messages, opts, callbacks) {
           feed(decoder.decode(d.value, { stream: true }), false);
           pump();
         }).catch(function (e) {
-          fx.done();
+          fx.done();try{reader.cancel().catch(function(){})}catch(x){}
           // 中途断流：已收到的部分保留给上层（fullText 在回调里已流出），
           // 错误照常抛出，由上层决定保留半截还是报错。
           fail(fx.isTimedOut() ? fx.timeoutError() : e);

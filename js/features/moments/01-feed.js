@@ -27,17 +27,10 @@ function invalidatePromptCache() {
 const MOMENTS_LIKE_ICON = { on: '❤️', off: '🤍' };
 
 function renderMoments() {
-  // Preserve open comment input state + draft text
-  const openCommentInput = document.querySelector('.m-comment-input[style*="flex"]');
-  const openMid = openCommentInput ? openCommentInput.id.replace('ci_', '') : null;
-  const openDraftEl = openMid ? document.getElementById('cit_' + openMid) : null;
-  const openDraft = openDraftEl ? openDraftEl.value : '';
-
   const container = document.getElementById('momentsList');
+  var feedAnchor=window.__pentKeyboard&&window.__pentKeyboard.capture(container);
   var _mq = (window._momentsQuery || '').trim().toLowerCase();
   var _searchHtml = '<div style="padding:8px 12px 0;display:flex;gap:6px"><button class="pent-btn" style="flex:1" onclick="pgroupOpen()">👥 群聊</button></div><div style="padding:8px 12px"><input id="momentsSearch" placeholder="🔍 搜朋友圈…" value="' + pEscAll(window._momentsQuery || '') + '" oninput="window._momentsQuery=this.value;window._momentsShown=30;renderMoments()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
-  var _hadFocus = document.activeElement && document.activeElement.id === 'momentsSearch';
-  var _sel = _hadFocus ? document.activeElement.selectionStart : null;
   if (!moments.length && !_mq) {
     container.innerHTML = `
       <div class="moments-empty">
@@ -117,15 +110,41 @@ function renderMoments() {
   }
   if (_mq && !_allM.length) html += '<div style="text-align:center;padding:28px;color:#999;font-size:14px">没搜到「' + pEscAll(window._momentsQuery) + '」相关的朋友圈 📭</div>';
   if (_allM.length > _shownM) html += '<button class="pent-btn" style="width:100%;margin:12px 0" onclick="window._momentsShown=(window._momentsShown||30)+30;renderMoments()">加载更早的朋友圈（还有 ' + (_allM.length - _shownM) + ' 条）</button>';
-  container.innerHTML = _searchHtml + html;
-  if (_hadFocus) { var _si = document.getElementById('momentsSearch'); if (_si) { _si.focus(); try { _si.setSelectionRange(_sel, _sel); } catch (e) {} } }
+  var staging=document.createElement('div');staging.innerHTML=_searchHtml+html;
+  var prevSearch=document.getElementById('momentsSearch');
+  // Keep focused search/comment inputs physically mounted. Move only other
+  // cards around the retained one; never detach the active editor.
+  var oldCards=new Map();Array.from(container.children).forEach(function(n){if(n.hasAttribute('data-mid'))oldCards.set(n.dataset.mid,n)});
+  var desired=Array.from(staging.children);
+  var keep=new Set();
+  desired=desired.map(function(n,i){
+    if(i===1&&prevSearch&&prevSearch.parentNode.parentNode===container){
+      if(prevSearch.value!==(window._momentsQuery||''))prevSearch.value=window._momentsQuery||'';
+      return prevSearch.parentNode;
+    }
+    var old=n.dataset.mid&&oldCards.get(n.dataset.mid);
+    if(!old)return n;
+    if(old.querySelector('.m-comment-input[style*="flex"]')){
+      // Keep the existing comment field in its existing parent; refresh only
+      // siblings (likes/comments and post metadata).
+      var ob=old.querySelector('.m-body'),nb=n.querySelector('.m-body'),form=old.querySelector('.m-comment-input');
+      if(ob&&nb&&form){Array.from(ob.children).forEach(function(x){if(x!==form)x.remove()});
+        Array.from(nb.children).forEach(function(x){if(!x.classList.contains('m-comment-input'))ob.insertBefore(x,form)});
+        form.style.display='flex';return old}
+    }
+    if(old.innerHTML===n.innerHTML)return old;
+    return n;
+  });
+  desired.forEach(function(n){keep.add(n)});
+  Array.from(container.children).forEach(function(n){if(!keep.has(n))n.remove()});
+  // Insert missing nodes before a retained sibling, never move retained
+  // editor-bearing nodes merely because a new post appeared above them.
+  for(var i=desired.length-1;i>=0;i--){var n=desired[i],next=desired[i+1]||null;if(n.parentNode!==container||n.nextSibling!==next){
+    if(n.parentNode===container&&(n.querySelector('.m-comment-input[style*="flex"]')||n.contains(prevSearch)))continue;
+    container.insertBefore(n,next);
+  }}
+  if(feedAnchor&&window.__pentKeyboard)window.__pentKeyboard.restore(container,feedAnchor);
 
-  // Restore open comment input + draft
-  if (openMid && document.getElementById('ci_' + openMid)) {
-    toggleComment(openMid);
-    const draftEl = document.getElementById('cit_' + openMid);
-    if (draftEl && openDraft) draftEl.value = openDraft;
-  }
 }
 
 function formatTime(ts) {

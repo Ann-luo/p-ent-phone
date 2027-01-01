@@ -153,74 +153,9 @@ function sendEmoji(emoji) {
   sendMsg(emoji);
 }
 
-function sendSticker(emoji, label) {
-  if (isSending) return;
-  var capAid = activeAgentId, capRid = activeRoomId;
-  const stickerMsg = {
-    id: 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-    role: 'user',
-    text: emoji + ' ' + label,
-    time: Date.now(),
-    isSticker: true,
-    stickerEmoji: emoji,
-    stickerLabel: label,
-  };
-  messages.push(stickerMsg);
-  saveData();
-  renderMessages();
-  document.getElementById('emojiPanel').classList.remove('show');
-
- isSending = true;
- document.getElementById('typing').classList.add('show');
-
-  // Switch to stop button
-  const sendBtn = document.getElementById('sendBtn');
-  sendBtn.textContent = '⏹';
-  sendBtn.classList.add('stop');
-  sendBtn.onclick = cancelSend;
-
-  // Create empty placeholder AI bubble for streaming
-  const aiMsgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-  const aiMsg = {
-    id: aiMsgId,
-    role: 'ai',
-    text: '',
-    time: Date.now(),
-    isSticker: false,
-  };
-  messages.push(aiMsg);
-  appendMessageRow(aiMsg);
-  scrollChatToBottom();
-
-  callDeepSeek(stickerMsg.text, function(token) {
-    if (!aiMsg.text) { document.getElementById('typing').classList.remove('show'); }
-    aiMsg.text += token;
-    var displayText = aiMsg.text;
-    updateBubbleText(aiMsgId, displayText);
-    scrollChatToBottom();
-  }).then(fullReply => {
-    document.getElementById('typing').classList.remove('show');
-    isSending = false;
-    sendBtn.textContent = '➤';
-    sendBtn.classList.remove('stop');
-    sendBtn.onclick = function() { sendMsg(); };
-    const finalText = fullReply || aiMsg.text || (emoji + '…我在呢');
-    aiMsg.text = finalText.trim();
-    if (capAid === activeAgentId && capRid === activeRoomId) {
-      updateBubbleText(aiMsgId, aiMsg.text);
-      saveData();
-    }
-  }).catch(() => {
-    document.getElementById('typing').classList.remove('show');
-    isSending = false;
-    sendBtn.textContent = '➤';
-    sendBtn.classList.remove('stop');
-    sendBtn.onclick = function() { sendMsg(); };
-    if (!aiMsg.text) aiMsg.text = emoji + '…我在呢';
-    if (capAid === activeAgentId && capRid === activeRoomId) { updateBubbleText(aiMsgId, aiMsg.text); saveData(); }
-  });
+function sendSticker(emoji,label) {
+  sendMsg(emoji+' '+label,null,{emoji:emoji,label:label});
 }
-
 
 
 // ====================================================================

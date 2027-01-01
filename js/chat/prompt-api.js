@@ -436,9 +436,12 @@ async function callDeepSeek(userText, onChunk, opts) {
   (opts.excludeIds || []).forEach(function (id) { exclude[id] = true; });
 
   var fullText = '';
-  var myAbort = null;
+  var myAbort=new AbortController();
+  if(abortController)try{abortController.abort()}catch(e){}
+  abortController=myAbort;
   try {
     try { if (typeof pmemVecWarm === 'function') await pmemVecWarm(pmemConv(agent.id, activeRoomId), userText); } catch (e) {}
+    if(myAbort.signal.aborted){var cancelled=new Error('已取消');cancelled.name='AbortError';throw cancelled}
     const systemPrompt = buildSystemPrompt();
     var ctxMsgs = messages.slice(-Math.max(80, pctx('chatMsgs') * 2)).filter(function (m) {
       return !exclude[m.id] && _msgInContext(m);
@@ -481,9 +484,7 @@ async function callDeepSeek(userText, onChunk, opts) {
     }
 
     const isStreaming = !!onChunk;
-    if (abortController) { try { abortController.abort(); } catch (e) {} }
-    myAbort = new AbortController();
-    abortController = myAbort;
+    if(myAbort.signal.aborted){var cancelled2=new Error('已取消');cancelled2.name='AbortError';throw cancelled2}
     var _msgs = [{ role: 'system', content: systemPrompt }].concat(context, giftMsgs, [{ role: 'user', content: userText }]);
     // MCP 工具：有可用工具时走非流式工具循环（上限 5 轮 / 10 次调用），过程可见可开关。
     var _mcpTools = (typeof pmcpEnabledTools === 'function') ? pmcpEnabledTools() : [];
@@ -558,38 +559,54 @@ async function callDeepSeek(userText, onChunk, opts) {
       return (fullText && fullText.trim()) || null;
     }
     // 离线兜底：明确标记，调用方不得把它当正常回复入史/触发副作用
-    opts.offline = true;
+    opts.offline = true;opts.partialText=fullText;
     var st = err && err.status;
     if (st === 401 || st === 403) { opts.errorType = 'key'; return getOfflineReply('key'); }
     if (st === 429) { opts.errorType = 'busy'; return getOfflineReply('busy'); }
-    opts.errorType = 'default';
+    opts.errorType=err&&err.name==='TimeoutError'?'timeout':err&&err.code==='BUDGET_EXCEEDED'?'budget':st>=500?'server':'network';
     return getOfflineReply('default');
   }
 }
 
-// Direct DOM update for streaming — avoids full re-render per token
+// Coalesce network bursts into one DOM write per animation frame. Final
+// replies are synchronous and invalidate any queued draft for the same row.
+var _chatDrafts = new Map(), _chatDraftFrame = 0;
 function updateBubbleText(msgId, text) {
+  _chatDrafts.delete(msgId);
   const row = document.querySelector('[data-msg-id="' + msgId + '"]');
-  if (row) {
-    const bubble = row.querySelector('.bubble');
-    if (bubble) bubble.textContent = text;
-  }
+  const bubble = row && row.querySelector('.bubble');
+  if (bubble && bubble.textContent !== text) pchatMutate(function(){bubble.textContent = text});
 }
-
-// Scroll chat to bottom (only if user isn't reading history)
+function queueBubbleText(msgId,text,hideTyping) {
+  var prev=_chatDrafts.get(msgId);
+  _chatDrafts.set(msgId,{text:text,topic:_winTopicKey(),hideTyping:!!hideTyping||!!(prev&&prev.hideTyping)});
+  if (_chatDraftFrame) return;
+  _chatDraftFrame=requestAnimationFrame(function(){
+    _chatDraftFrame=0;var drafts=Array.from(_chatDrafts.entries());_chatDrafts.clear();
+    var current=drafts.filter(function(entry){return entry[1].topic===_winTopicKey()});
+    if(!current.length)return;
+    pchatMutate(function(){
+      current.forEach(function(entry){
+        var row=document.querySelector('[data-msg-id="'+entry[0]+'"]'),bubble=row&&row.querySelector('.bubble');
+        if(!bubble)return;
+        if(entry[1].hideTyping){var t=document.getElementById('typing');if(t)t.classList.remove('show')}
+        if(bubble.textContent!==entry[1].text)bubble.textContent=entry[1].text;
+      });
+    });
+  });
+}
+// Never use distance measured after a growing bubble to decide whether the
+// reader was following. The anchored mutation handles that before each write.
 function scrollChatToBottom() {
-  const container = document.getElementById('messages');
-  if (!container) return;
-  // 正在看历史（窗口不在尾部）时不把人拽走；自己发消息已由 append 拉回尾部
-  try { var _ws = (typeof pmsgWindowState === 'function') ? pmsgWindowState() : null; if (_ws && _ws.end != null && _ws.end < _ws.total) return; } catch (e) {}
-  const distFromBottom = container.scrollHeight - container.scrollTop - container.clientHeight;
-  if (distFromBottom < 400) {
-    container.scrollTop = container.scrollHeight;
-  }
+  const box=document.getElementById('messages');
+  if(!box || !_winFollow || _winEnd < messages.length || box.scrollHeight-box.scrollTop-box.clientHeight>72)return;
+  box.scrollTop=box.scrollHeight;
+  if(window.__pentKeyboard)window.__pentKeyboard.note(box,true);
 }
 
 // Stop ongoing streaming request (or silence tease)
 function cancelSend() {
+  if(typeof _chatCancelPending==='function'&&_chatCancelPending())return;
   if (abortController) {
     abortController.abort();
   }
@@ -597,7 +614,7 @@ function cancelSend() {
     clearTimeout(silenceTimer);
     silenceTimer = null;
     isSending = false;
-    document.getElementById('typing').classList.remove('show');
+    pchatSetTyping(false);
     var btn = document.getElementById('sendBtn');
     btn.textContent = '➤';
     btn.classList.remove('stop');
@@ -658,19 +675,19 @@ function showSilentReply(seq, topic) {
   var msg = document.createElement('div');
   msg.className = 'silent-msg';
   msg.textContent = pickSilentMsg();
-  document.getElementById('messages').appendChild(msg);
+  pchatMutate(function(){pchatInsertTail(msg)});
 
   // Auto-fade after 4-7 seconds
   var duration = 4000 + Math.random() * 3000;
   setTimeout(function() {
     msg.style.opacity = '0';
     msg.style.transition = 'opacity 1s';
-    setTimeout(function() { if (msg.parentNode) msg.parentNode.removeChild(msg); }, 1000);
+    setTimeout(function() { if (msg.parentNode) pchatMutate(function(){if(msg.parentNode)msg.parentNode.removeChild(msg)}); }, 1000);
   }, duration);
 
   // Reset sending state
   isSending = false;
-  document.getElementById('typing').classList.remove('show');
+  pchatSetTyping(false);
 
   // Restore send button
   var sendBtn = document.getElementById('sendBtn');

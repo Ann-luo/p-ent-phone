@@ -1,0 +1,487 @@
+[
+  {
+    "passed": true,
+    "name": "matcha first token tail",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "matcha one date separator after append",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "matcha large chunk follows end",
+    "detail": {
+      "top": 16728,
+      "h": 315,
+      "total": 17043,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "matcha reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 16882,
+        "h": 315,
+        "total": 17197,
+        "gap": 0,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "matcha split finish preserves history unless clamped",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14445,
+        "h": 323,
+        "total": 14768,
+        "gap": 0,
+        "labels": 5,
+        "rows": 124,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "matcha split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "matcha no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "moonlight first token tail",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "moonlight one date separator after append",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "moonlight large chunk follows end",
+    "detail": {
+      "top": 16728,
+      "h": 315,
+      "total": 17043,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "moonlight reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 16882,
+        "h": 315,
+        "total": 17197,
+        "gap": 0,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "moonlight split finish preserves history unless clamped",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14445,
+        "h": 323,
+        "total": 14768,
+        "gap": 0,
+        "labels": 5,
+        "rows": 124,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "moonlight split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "moonlight no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "mist first token tail",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "mist one date separator after append",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "mist large chunk follows end",
+    "detail": {
+      "top": 16728,
+      "h": 315,
+      "total": 17043,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "mist reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 16882,
+        "h": 315,
+        "total": 17197,
+        "gap": 0,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "mist split finish preserves history unless clamped",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14445,
+        "h": 323,
+        "total": 14768,
+        "gap": 0,
+        "labels": 5,
+        "rows": 124,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "mist split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "mist no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "pixel first token tail",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "pixel one date separator after append",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 14487,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "pixel large chunk follows end",
+    "detail": {
+      "top": 14172,
+      "h": 315,
+      "total": 17043,
+      "gap": 2556,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "pixel reading 180px back stays put",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 16882,
+        "h": 315,
+        "total": 17197,
+        "gap": 0,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "pixel split finish preserves history unless clamped",
+    "detail": [
+      {
+        "top": 16548,
+        "h": 315,
+        "total": 17043,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 14445,
+        "h": 323,
+        "total": 14768,
+        "gap": 0,
+        "labels": 5,
+        "rows": 124,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "pixel split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "pixel no JS errors",
+    "detail": []
+  },
+  {
+    "passed": true,
+    "name": "cherry first token tail",
+    "detail": {
+      "top": 13700,
+      "h": 265,
+      "total": 13965,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "cherry one date separator after append",
+    "detail": {
+      "top": 13700,
+      "h": 265,
+      "total": 13965,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": true,
+    "name": "cherry large chunk follows end",
+    "detail": {
+      "top": 16149,
+      "h": 265,
+      "total": 16414,
+      "gap": 0,
+      "labels": 3,
+      "rows": 122,
+      "follow": true
+    }
+  },
+  {
+    "passed": false,
+    "name": "cherry reading 180px back stays put",
+    "detail": [
+      {
+        "top": 15969,
+        "h": 265,
+        "total": 16414,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 16296,
+        "h": 265,
+        "total": 16561,
+        "gap": 0,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "cherry split finish preserves history unless clamped",
+    "detail": [
+      {
+        "top": 15969,
+        "h": 265,
+        "total": 16414,
+        "gap": 180,
+        "labels": 3,
+        "rows": 122,
+        "follow": true
+      },
+      {
+        "top": 13967,
+        "h": 269,
+        "total": 14236,
+        "gap": 0,
+        "labels": 5,
+        "rows": 124,
+        "follow": true
+      }
+    ]
+  },
+  {
+    "passed": true,
+    "name": "cherry split data retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "cherry no JS errors",
+    "detail": []
+  }
+]

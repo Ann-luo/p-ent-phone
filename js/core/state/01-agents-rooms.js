@@ -524,6 +524,22 @@ async function loadData(opts) {
       if (m.text != null && typeof m.text !== 'string') m.text = String(m.text);
       return m;
     }) : [];
+    // An interrupted process must not leave a pending reply or empty bubble
+    // forever. Keep user text and actual partial AI text; never auto-call API.
+    var previousUser=null;
+    messages=messages.filter(function(m){
+      if(m.role==='user'){
+        previousUser=m;
+        if(m._replyState==='pending'){m._replyState='failed';m._replyError='interrupted'}
+      }
+      if(!m._pending)return true;
+      var owner=m.replyToUserId?messages.find(function(u){return u.id===m.replyToUserId&&u.role==='user'}):previousUser;
+      if(owner){owner._replyState='failed';owner._replyError='interrupted'}
+      if(!String(m.text||'').trim())return false;
+      if(typeof pchatPartialText==='function')m.text=pchatPartialText(m.text);
+      delete m._pending;m.offline=true;m.excludeFromContext=true;
+      return !!m.text;
+    });
     moodValue = data.moodValue ?? 55;
     affectionLevel = data.affectionLevel ?? 1;
     personaExtra = data.personaExtra || '';

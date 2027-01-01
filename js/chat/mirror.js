@@ -27,11 +27,12 @@
   function render(status) {
     var bar = el('pmirrorBar'), text = el('pmirrorText'), st = el('pmirrorStatus'), hint = el('pmirrorHint');
     if (!bar || !text || !st) return;
-    bar.hidden = !_active;
+    var mutate=function(){bar.hidden = !_active;
     bar.classList.toggle('expanded', _expanded);
     text.textContent = _last || '它正在想怎么回…';
     st.textContent = status || '打字中';
-    if (hint) hint.textContent = (_viewed ? '已查看 · ' : '') + (_expanded ? '点按收起' : '点按展开 · 长按偷看');
+    if (hint) hint.textContent = (_viewed ? '已查看 · ' : '') + (_expanded ? '点按收起' : '点按展开 · 长按偷看');};
+    if(typeof pchatMutate==='function')pchatMutate(mutate);else mutate();
   }
   function start() {
     if (!cfg().on) return false;
@@ -58,8 +59,9 @@
     clearTimeout(_hideTimer); clearTimeout(_pressTimer);
     _active = false; _expanded = false; _viewed = false; _last = '';
     var bar = el('pmirrorBar');
-    if (bar) { bar.hidden = true; bar.classList.remove('expanded'); }
-    var text = el('pmirrorText'); if (text) text.textContent = '';
+    var mutate=function(){if (bar) { bar.hidden = true; bar.classList.remove('expanded'); }
+    var text = el('pmirrorText'); if (text) text.textContent = '';};
+    if(typeof pchatMutate==='function')pchatMutate(mutate);else mutate();
   }
   function bind() {
     var bar = el('pmirrorBar');

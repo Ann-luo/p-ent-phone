@@ -197,14 +197,16 @@ function _afterTopicLoad() {
 // 旧回调凭发送令牌识别自己已过期，不会再清掉新话题的 isSending。
 function _interruptSending() {
   if (typeof _sendSeq !== 'undefined') _sendSeq++;
+  if(typeof _chatCancelPending!=='undefined')_chatCancelPending=null;
   if (abortController) { try { abortController.abort(); } catch (e) {} abortController = null; }
   if (silenceTimer) { clearTimeout(silenceTimer); silenceTimer = null; }
   isSending = false;
   pendingRedPacketMsgId = null;
   pendingRedPacketId = null;
   var typing = document.getElementById('typing');
-  if (typing) typing.classList.remove('show');
+  if (typing && typeof pchatSetTyping==='function') pchatSetTyping(false);
   var sendBtn = document.getElementById('sendBtn');
+  if(sendBtn)sendBtn.disabled=false;
   if (sendBtn && sendBtn.classList.contains('stop')) {
     sendBtn.textContent = '➤';
     sendBtn.classList.remove('stop');

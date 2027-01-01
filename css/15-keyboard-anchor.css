@@ -24,3 +24,17 @@ body.pkb-open #pcallLog{margin-top:5px!important}
    IME resizing, destroying the physical reading anchor. Keep only this bounded
    message window laid out; other lists retain lazy content visibility. */
 #messages .msg-row{content-visibility:visible!important;contain-intrinsic-size:none!important}
+
+/* Typing status is now a tail row, not a sibling that resizes the entire
+   chat viewport every time the status changes. */
+#messages>#typing{flex:none;order:9999;margin:0;align-self:flex-start}
+#messages>.msg-row,#messages>.date-label{flex-shrink:0}
+/* Keep send/stop footprints identical. Previously the stop state fell back
+   to 52px (normal send 44px), resizing the entire message viewport by 8px. */
+body[data-ptheme] #pageChat .chat-input-area #sendBtn{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  flex:0 0 44px;box-sizing:border-box;border-radius:var(--af-button)!important
+}
+/* Local API recovery affordance: separate from model text, compact in all themes. */
+#messages .pchat-reply-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;color:var(--ink-soft);font-size:11px;max-width:100%;margin:1px 2px}
+#messages .pchat-retry-btn{border:1px solid var(--line);background:var(--af-soft,var(--cream-tile));color:var(--accent);font-size:11px;padding:5px 9px;border-radius:var(--af-small,8px);cursor:pointer;flex:none;min-height:28px}

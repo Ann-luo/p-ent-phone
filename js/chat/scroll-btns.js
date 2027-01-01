@@ -61,14 +61,20 @@
   // changes. A pixel offset fallback also handles a transient replaced node.
   function children(el){
     if(el.id==='pgroupChatOvBody'){var inner=document.getElementById('pgroupChatBody');if(inner&&el.contains(inner))return inner.children}
+    if(el.id==='pforumPostBody'){
+      var all=[];Array.prototype.forEach.call(el.children,function(n){
+        if(n.hasAttribute('data-forum-replies'))Array.prototype.push.apply(all,n.children);else all.push(n);
+      });return all;
+    }
     return el.children;
   }
-  function rowId(node){return node&&(node.getAttribute('data-msg-id')||node.getAttribute('data-psms-del')||node.getAttribute('data-chat-anchor')||node.id)||null}
+  function rowId(node){return node&&(node.getAttribute('data-msg-id')||node.getAttribute('data-psms-del')||node.getAttribute('data-chat-anchor')||node.getAttribute('data-mid')||node.id)||null}
   function snapshot(el,withRow){
     var top=el.scrollTop, h=el.clientHeight, sh=el.scrollHeight;
     var a={top:top,height:h,scrollHeight:sh,follow:atRealEnd(el)&&sh-top-h<=72,node:null,id:null,offset:0};
     if(withRow&&!a.follow&&h>0){
       var rows=children(el),r=el.getBoundingClientRect(),lo=0,hi=rows.length-1,idx=-1;
+      if(hi>=0&&rows[hi].id==='typing'&&!rows[hi].classList.contains('show'))hi--;
       while(lo<=hi){var mid=(lo+hi)>>1,b=rows[mid].getBoundingClientRect();if(b.bottom>r.top+1){idx=mid;hi=mid-1}else lo=mid+1}
       if(idx>=0){var node=rows[idx];a.node=node;a.id=rowId(node);a.offset=node.getBoundingClientRect().top-r.top}
     }
@@ -82,17 +88,19 @@
   }
   function write(el,a){
     if(!visible(el)||!a)return;
-    if(el.id==='messages'&&typeof _winSuppressScrollUntil!=='undefined'){
-      // Native resize/programmatic clamping must not accidentally page history.
-      _winSuppressScrollUntil=Date.now()+180;
+    function setTop(top){
+      top=Math.max(0,Math.min(top,el.scrollHeight-el.clientHeight));
+      if(Math.abs(el.scrollTop-top)<1)return;
+      if(el.id==='messages'&&typeof _winSuppressScrollUntil!=='undefined')_winSuppressScrollUntil=Date.now()+180;
+      el.scrollTop=top;
     }
     if(a.follow&&atRealEnd(el)){
       if(el.id==='messages'&&typeof _winFollow!=='undefined')_winFollow=true;
-      el.scrollTop=el.scrollHeight;
+      setTop(el.scrollHeight);
     }else{
       var n=findRow(el,a),top=a.top;
       if(n)top=el.scrollTop+n.getBoundingClientRect().top-el.getBoundingClientRect().top-a.offset;
-      el.scrollTop=Math.max(0,top);
+      setTop(top);
       if(el.id==='messages'&&typeof _winFollow!=='undefined')_winFollow=false;
     }
   }
@@ -208,8 +216,8 @@
   document.addEventListener('focusout',function(){++focusGen;setTimeout(applyH,0)});
   applyH();
   window.__pentKeyboard={applyH:applyH,reveal:reveal,isEditable:isEditable,
-    capture:function(el){return visible(el)?snapshot(el,true):null},
+    capture:function(el){if(!visible(el))return null;var s=states.get(el);return s&&s.pending&&Date.now()>=s.userUntil&&s.key===key(el)?Object.assign({},s.pending):snapshot(el,true)},
     isAdjusting:function(el){var s=states.get(el);return !!(s&&Date.now()>=s.userUntil&&(s.pending||s.height!==el.clientHeight))},
-    restore:function(el,a){if(!a||!visible(el))return;var s=ensure(el);s.pending=null;clearTimeout(s.timer);write(el,a);s.height=el.clientHeight;s.snap=snapshot(el,true)},
+    restore:function(el,a){if(!a||!visible(el))return;var s=ensure(el);write(el,a);s.height=el.clientHeight;s.snap=snapshot(el,true);if(s.pending){s.pending=a;settle(el,s)}},
     note:function(el,explicitTail){if(!visible(el))return;var s=ensure(el);if(explicitTail){s.pending=null;clearTimeout(s.timer);s.height=el.clientHeight;s.snap=snapshot(el,true);s.snap.follow=atRealEnd(el)}else if(!s.pending){s.height=el.clientHeight;s.snap=snapshot(el,true)}}};
 })();

@@ -17,8 +17,8 @@
       "css/14-compact-desktop.css",
       "css/15-keyboard-anchor.css"
     ],
-    "sha256": "35cd143b42963504d0fb025246c3c34289ad85f92f7b15ad92cc7b2c9dc97dc9",
-    "lines": 5382
+    "sha256": "fc2014a18ac9431c0181d63eace369c5fdcfb940897f4a3ec6ec56e32130f293",
+    "lines": 5396
   },
   "js/memory.js": {
     "parts": [
@@ -36,47 +36,47 @@
       "js/desktop/shell/02-desktop-backup.js",
       "js/desktop/shell/03-messages-games.js"
     ],
-    "sha256": "ab6151dedaf9d22de1027163cc856824dae0260a585dd5cc46f3909c5d059a18",
-    "lines": 1421
+    "sha256": "729c93000635bec1606da93ae88e9e08a58a9d2cccc0383157720ab578d44892",
+    "lines": 1430
   },
   "js/core/state.js": {
     "parts": [
       "js/core/state/01-agents-rooms.js",
       "js/core/state/02-topics-settings.js"
     ],
-    "sha256": "f1df7f88bea17be2c804254721d23c6090c016afa9c6c8c5d6082135f7e1ab39",
-    "lines": 1052
+    "sha256": "2e023ba1d6467e8b89cdaf3a9e73fd3545852412ae7c6b7092f0002221d86562",
+    "lines": 1069
   },
   "js/apps/forum.js": {
     "parts": [
       "js/apps/forum/01-feed.js",
       "js/apps/forum/02-detail.js"
     ],
-    "sha256": "93a698a44f1b000c1400e57d054833500868990c0367525d31a5b4d12967c91c",
-    "lines": 946
+    "sha256": "85281c655b3d32da78b2bbd73ebddb3438fdfdebca518b2c7919481a52b92169",
+    "lines": 953
   },
   "js/apps/reverse.js": {
     "parts": [
       "js/apps/reverse/01-core.js",
       "js/apps/reverse/02-pages.js"
     ],
-    "sha256": "9baf4917847abcc6ab8b7db6d4a1906cf58596a70d9ea573f1abc0680d33327b",
-    "lines": 868
+    "sha256": "95209e7a0a245cb0cc261b01e86914797df29e26fe2054ddb4990d9ea9a62540",
+    "lines": 867
   },
   "js/features/moments.js": {
     "parts": [
       "js/features/moments/01-feed.js",
       "js/features/moments/02-editor.js"
     ],
-    "sha256": "1dcf54dc5c1f6987377688d7c52779153c1380a9f77db448cd4339768b30167c",
-    "lines": 866
+    "sha256": "a88e327e54afc7684449cbfddcfa0f4c22f2543f1ceb0deaf0b6247b8c90d4f3",
+    "lines": 884
   },
   "js/chat/extras.js": {
     "parts": [
       "js/chat/extras/01-tools.js",
       "js/chat/extras/02-voice-schedule.js"
     ],
-    "sha256": "cd6acaf4fffeb4e73e1ccf1729fbbbafcc21e71c7765bae71e39e01e91d99e03",
-    "lines": 853
+    "sha256": "aee8e1067a73582ebcbd991be94f606c038eddb30c0d23c3ea3c7140a6274cf3",
+    "lines": 852
   }
 }

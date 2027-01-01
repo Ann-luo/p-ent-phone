@@ -1,0 +1,735 @@
+[
+  {
+    "passed": true,
+    "name": "no key 0 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772884404_4vlw",
+      "text": "连续无Key 0",
+      "state": "failed",
+      "error": "noKey",
+      "visible": true,
+      "status": "尚未配置 API Key\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 21,
+        "total": 21,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "no key 0 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 0 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no-key explicit retry",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 1 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772884748_aj92",
+      "text": "连续无Key 1",
+      "state": "failed",
+      "error": "noKey",
+      "visible": true,
+      "status": "尚未配置 API Key\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 22,
+        "total": 22,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "no key 1 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 1 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no-key explicit retry",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 2 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772885005_rpm7",
+      "text": "连续无Key 2",
+      "state": "failed",
+      "error": "noKey",
+      "visible": true,
+      "status": "尚未配置 API Key\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 23,
+        "total": 23,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "no key 2 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 2 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no-key explicit retry",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 3 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772885334_dyfm",
+      "text": "连续无Key 3",
+      "state": "failed",
+      "error": "noKey",
+      "visible": true,
+      "status": "尚未配置 API Key\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 24,
+        "total": 24,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "no key 3 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no key 3 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no-key explicit retry",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "all four messages retained",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "commit gate blocks request, preserves original draft",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "request observes committed original message",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "commit success visible and window aligned",
+    "detail": {
+      "id": "msg_1798772885729_eq45",
+      "text": "先写盘后调用",
+      "state": "",
+      "error": "",
+      "visible": true,
+      "status": "",
+      "window": {
+        "start": 0,
+        "end": 26,
+        "total": 26,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "commit success original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "commit success no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "storage failure leaves visible message and draft; zero model calls",
+    "detail": {
+      "id": "msg_1798772886098_lu83",
+      "text": "保存失败时保留",
+      "state": "failed",
+      "error": "save",
+      "visible": true,
+      "status": "本地保存失败，尚未请求 API\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 27,
+        "total": 27,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "manual retry uses same user message ID",
+    "detail": {
+      "id": "msg_1798772886098_lu83",
+      "text": "保存失败时保留",
+      "state": "",
+      "error": "",
+      "visible": true,
+      "status": "",
+      "window": {
+        "start": 0,
+        "end": 28,
+        "total": 28,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "retry visible and window aligned",
+    "detail": {
+      "id": "msg_1798772886098_lu83",
+      "text": "保存失败时保留",
+      "state": "",
+      "error": "",
+      "visible": true,
+      "status": "",
+      "window": {
+        "start": 0,
+        "end": 28,
+        "total": 28,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "retry original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "retry no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 401 classified",
+    "detail": {
+      "id": "msg_1798772886768_vo8n",
+      "text": "模拟 HTTP 401",
+      "state": "failed",
+      "error": "key",
+      "visible": true,
+      "status": "API Key 未通过验证\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 29,
+        "total": 29,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 401 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772886768_vo8n",
+      "text": "模拟 HTTP 401",
+      "state": "failed",
+      "error": "key",
+      "visible": true,
+      "status": "API Key 未通过验证\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 29,
+        "total": 29,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 401 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 401 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 403 classified",
+    "detail": {
+      "id": "msg_1798772887169_lzgg",
+      "text": "模拟 HTTP 403",
+      "state": "failed",
+      "error": "key",
+      "visible": true,
+      "status": "API Key 未通过验证\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 30,
+        "total": 30,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 403 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772887169_lzgg",
+      "text": "模拟 HTTP 403",
+      "state": "failed",
+      "error": "key",
+      "visible": true,
+      "status": "API Key 未通过验证\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 30,
+        "total": 30,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 403 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 403 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 429 classified",
+    "detail": {
+      "id": "msg_1798772887536_prc8",
+      "text": "模拟 HTTP 429",
+      "state": "failed",
+      "error": "busy",
+      "visible": true,
+      "status": "API 请求过于频繁\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 31,
+        "total": 31,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 429 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772887536_prc8",
+      "text": "模拟 HTTP 429",
+      "state": "failed",
+      "error": "busy",
+      "visible": true,
+      "status": "API 请求过于频繁\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 31,
+        "total": 31,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 429 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 429 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 500 classified",
+    "detail": {
+      "id": "msg_1798772887928_yjce",
+      "text": "模拟 HTTP 500",
+      "state": "failed",
+      "error": "server",
+      "visible": true,
+      "status": "API 服务出错\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 32,
+        "total": 32,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 500 visible and window aligned",
+    "detail": {
+      "id": "msg_1798772887928_yjce",
+      "text": "模拟 HTTP 500",
+      "state": "failed",
+      "error": "server",
+      "visible": true,
+      "status": "API 服务出错\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 32,
+        "total": 32,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "HTTP 500 original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "HTTP 500 no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "SSE in-band error classified",
+    "detail": {
+      "id": "msg_1798772888295_s30a",
+      "text": "SSE 错误",
+      "state": "failed",
+      "error": "busy",
+      "visible": true,
+      "status": "API 请求过于频繁\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 33,
+        "total": 33,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "SSE error visible and window aligned",
+    "detail": {
+      "id": "msg_1798772888295_s30a",
+      "text": "SSE 错误",
+      "state": "failed",
+      "error": "busy",
+      "visible": true,
+      "status": "API 请求过于频繁\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 33,
+        "total": 33,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "SSE error original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "SSE error no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "partial output preserved and excluded from context",
+    "detail": {
+      "id": "msg_1798772888662_ek3t",
+      "text": "部分回复",
+      "state": "failed",
+      "error": "server",
+      "visible": true,
+      "status": "API 服务出错\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 35,
+        "total": 35,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "partial output visible and window aligned",
+    "detail": {
+      "id": "msg_1798772888662_ek3t",
+      "text": "部分回复",
+      "state": "failed",
+      "error": "server",
+      "visible": true,
+      "status": "API 服务出错\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 35,
+        "total": 35,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "partial output original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "partial output no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "empty response is explicitly retryable",
+    "detail": {
+      "id": "msg_1798772888945_qhqp",
+      "text": "空输出",
+      "state": "failed",
+      "error": "empty",
+      "visible": true,
+      "status": "API 未返回有效内容\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 36,
+        "total": 36,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "empty visible and window aligned",
+    "detail": {
+      "id": "msg_1798772888945_qhqp",
+      "text": "空输出",
+      "state": "failed",
+      "error": "empty",
+      "visible": true,
+      "status": "API 未返回有效内容\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 36,
+        "total": 36,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "empty original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "empty no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "200 JSON response works on same retry",
+    "detail": {
+      "id": "msg_1798772888945_qhqp",
+      "text": "空输出",
+      "state": "",
+      "error": "",
+      "visible": true,
+      "status": "",
+      "window": {
+        "start": 0,
+        "end": 37,
+        "total": 37,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "JSON recovery visible and window aligned",
+    "detail": {
+      "id": "msg_1798772888945_qhqp",
+      "text": "空输出",
+      "state": "",
+      "error": "",
+      "visible": true,
+      "status": "",
+      "window": {
+        "start": 0,
+        "end": 37,
+        "total": 37,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "JSON recovery original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "JSON recovery no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "timeout classified",
+    "detail": {
+      "id": "msg_1798772889598_kzwj",
+      "text": "超时测试",
+      "state": "failed",
+      "error": "timeout",
+      "visible": true,
+      "status": "API 请求超时\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 38,
+        "total": 38,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "timeout visible and window aligned",
+    "detail": {
+      "id": "msg_1798772889598_kzwj",
+      "text": "超时测试",
+      "state": "failed",
+      "error": "timeout",
+      "visible": true,
+      "status": "API 请求超时\n重试回复",
+      "window": {
+        "start": 0,
+        "end": 38,
+        "total": 38,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "timeout original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "timeout no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "cancel immediately restores UI and keeps user",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "late cancelled reply cannot overwrite explicit retry",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "intentional silent visible and window aligned",
+    "detail": {
+      "id": "msg_1798772890751_gato",
+      "text": "模拟已读不回",
+      "state": "",
+      "error": "",
+      "visible": true,
+      "status": "",
+      "window": {
+        "start": 0,
+        "end": 42,
+        "total": 42,
+        "follow": true
+      },
+      "count": 1
+    }
+  },
+  {
+    "passed": true,
+    "name": "intentional silent original message durable",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "intentional silent no blank pending bubble or stuck sending",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "sticker uses same no-loss path",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "restart recovers committed message with retry, no empty placeholder",
+    "detail": null
+  },
+  {
+    "passed": true,
+    "name": "no JS errors",
+    "detail": []
+  }
+]

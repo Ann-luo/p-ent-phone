@@ -231,7 +231,7 @@ async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
     '<div style="flex:1"><div style="font-size:15px;color:var(--ink)">' + psmsEsc(ag.name) + '</div>' +
     '<div style="font-size:11px;color:var(--ink-soft)">' + psmsEsc(rn) + '</div></div></div>';
   if (_psmsHasMore) {
-    h += '<div style="text-align:center;padding:6px;flex-shrink:0">' +
+    h += '<div data-psms-earlier style="text-align:center;padding:6px;flex-shrink:0">' +
       '<span onclick="psmsLoadMore()" style="color:var(--accent);cursor:pointer;font-size:12px">▲ 加载更早的消息</span></div>';
   }
   h += '<div id="psmsList" style="flex:1;overflow-y:auto;padding:8px;-webkit-overflow-scrolling:touch">';
@@ -258,7 +258,13 @@ async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
   h += '<div class="af-chat-composer" style="display:flex;gap:8px;padding:8px;padding-bottom:50px;border-top:1px solid var(--line);flex-shrink:0">' +
     '<input id="psmsInp" class="pent-inp" style="flex:1" placeholder="输入短信…" onkeydown="if(event.key===\'Enter\')psmsSendMsg()">' +
     '<button class="pent-btn" onclick="psmsSendMsg()">发送</button></div></div>';
-  el.innerHTML = h;
+  if(oldList&&oldInp&&oldList.isConnected){
+    var temp=document.createElement('div');temp.innerHTML=h;
+    var incoming=temp.querySelector('#psmsList'), oldEarlier=el.querySelector('[data-psms-earlier]'), newEarlier=temp.querySelector('[data-psms-earlier]');
+    if(oldEarlier&&!newEarlier)oldEarlier.remove();
+    else if(!oldEarlier&&newEarlier)oldList.parentNode.insertBefore(newEarlier,oldList);
+    oldList.innerHTML=incoming.innerHTML;
+  }else el.innerHTML = h;
   el.querySelectorAll('[data-psms-del]').forEach(function (node) {
     node.onclick = function () {
       var mid = node.getAttribute('data-psms-del');
@@ -266,7 +272,7 @@ async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
     };
   });
   var lst = document.getElementById('psmsList'), newInp=document.getElementById('psmsInp');
-  if(newInp&&sameThread){newInp.value=draft;if(hadFocus){try{newInp.focus({preventScroll:true});newInp.setSelectionRange(selStart,selEnd)}catch(e){}}}
+  if(newInp&&sameThread&&newInp!==oldInp){newInp.value=draft;if(hadFocus){try{newInp.focus({preventScroll:true});newInp.setSelectionRange(selStart,selEnd)}catch(e){}}}
   if(lst){
     if(savedAnchor&&!forceTail&&window.__pentKeyboard)window.__pentKeyboard.restore(lst,savedAnchor);
     else{lst.scrollTop=lst.scrollHeight;if(window.__pentKeyboard)window.__pentKeyboard.note(lst,true)}
@@ -281,9 +287,9 @@ async function psmsSendMsg() {
   var inp = document.getElementById('psmsInp');
   if (!inp) return;
   var t = inp.value.trim();
-  if (!t || !_psmsAgentId) return;
-  var aid = _psmsAgentId, rid = _psmsRoomId;
-  inp.value = '';
+  if (!t || !_psmsAgentId || inp._savingSMS) return;
+  var aid = _psmsAgentId, rid = _psmsRoomId,draft=inp.value;
+  inp._savingSMS=true;
   var userMsg = {
     id: 'sm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
     role: 'user', text: t, time: Date.now(),
@@ -292,10 +298,12 @@ async function psmsSendMsg() {
   try {
     msgs = await psmsMutateMsgs(aid, rid, function (list) { list.push(userMsg); });
   } catch (e) {
-    pnotify({ title: '📱 短信保存失败', text: (e && e.message) || '存储出错', icon: '⚠️' });
+    inp._savingSMS=false;
+    pnotify({ title: '📱 短信保存失败', text: '草稿已保留；'+((e && e.message) || '存储出错'), icon: '⚠️' });
     return;
   }
-  if (_psmsViewing(aid, rid)) psmsOpenChat(aid, rid, true, true);
+  inp._savingSMS=false;if(inp.value===draft)inp.value='';
+  if (_psmsViewing(aid, rid)) await psmsOpenChat(aid, rid, true, true);
   psmsUpdateAllContext();
   try {
     if (typeof pmemRememberCommand === 'function') pmemRememberCommand(pmemConv(aid, rid), t);
@@ -313,8 +321,9 @@ async function psmsSendMsg() {
       typing.className = 'psms-typing';
       typing.id = 'psmsTyping';
       typing.textContent = ag.name + ' 正在输入…';
+      var a=window.__pentKeyboard&&window.__pentKeyboard.capture(lst);
       lst.appendChild(typing);
-      lst.scrollTop = lst.scrollHeight;
+      if(a)window.__pentKeyboard.restore(lst,a);else lst.scrollTop=lst.scrollHeight;
     }
   }
   try {
