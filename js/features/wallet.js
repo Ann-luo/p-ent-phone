@@ -33,7 +33,7 @@ function renderWalletPage() {
   var sub = '';
   if (stats.incomeThisMonth > 0) sub += '本月收入 +¥' + stats.incomeThisMonth + '  ';
   if (stats.expenseThisMonth > 0) sub += '本月支出 -¥' + stats.expenseThisMonth;
-  if (!sub) sub = '暂无收支记录';
+  if (!sub) sub = PI18n.s('暂无收支记录');
   document.getElementById('walletSub').textContent = sub;
   // Default to shop tab
   _walletTab = 'shop';
@@ -57,17 +57,17 @@ function renderGiftShop() {
     var g = GIFT_CATALOG[i];
     html += '<div class="gift-item" onclick="buyGift(\'' + g.id + '\')">'
       + '<div class="gi-icon">' + g.icon + '</div>'
-      + '<div class="gi-name">' + g.name + '</div>'
+      + '<div class="gi-name">' + PI18n.s(g.name) + '</div>'
       + '<div class="gi-price">¥' + g.price + '</div>'
       + '<div style="font-size:10px;color:#999;margin-top:2px;">' + (g.affection > 0 ? '💕+' + g.affection + ' ' : '') + '😊+' + g.mood + '</div>'
-      + '<div style="font-size:10px;color:#c9a;margin-top:1px;">✨ ' + ((typeof PGIFT_EFFECTS !== 'undefined' && PGIFT_EFFECTS[g.id]) ? PGIFT_EFFECTS[g.id].hint : '') + '</div>'
-      + '<button class="gi-direct-btn" onclick="event.stopPropagation();buyGift(\'' + g.id + '\',true)" title="购买并直接送出">🎁 直接送</button>'
+      + '<div style="font-size:10px;color:#c9a;margin-top:1px;">✨ ' + ((typeof PGIFT_EFFECTS !== 'undefined' && PGIFT_EFFECTS[g.id]) ? PI18n.s(PGIFT_EFFECTS[g.id].hint) : '') + '</div>'
+      + '<button class="gi-direct-btn" onclick="event.stopPropagation();buyGift(\'' + g.id + "',true)\" title=\"购买并直接送出\" data-pi-title=\"211a74215f77ae\"><!--pi:a36a3c8db29b53-->🎁 直接送<!--/pi--></button>"
       + '</div>';
   }
   html += '</div>';
   // Inventory
   if (giftInventory.length > 0) {
-    html += '<div class="gift-inventory"><h4>🎒 我的礼物（' + giftInventory.reduce(function(s, gi) { return s + gi.qty; }, 0) + '件）</h4><div class="gift-inv-row">';
+    html += "<div class=\"gift-inventory\"><h4><!--pi:e6129822fbf3ca-->🎒 我的礼物（<!--/pi-->" + giftInventory.reduce(function(s, gi) { return s + gi.qty; }, 0) + "<!--pi:98b4c196e911e8-->件）<!--/pi--></h4><div class=\"gift-inv-row\">";
     for (var j = 0; j < giftInventory.length; j++) {
       var inv = giftInventory[j];
       var gdef = GIFT_CATALOG.find(function(g) { return g.id === inv.giftId; });
@@ -81,7 +81,7 @@ function renderGiftShop() {
     html += '</div></div>';
   }
   // Gift history
-  html += '<div class="gift-history"><h4>📜 送礼记录</h4>';
+  html += "<div class=\"gift-history\"><h4><!--pi:7dc8396fa74afd-->📜 送礼记录<!--/pi--></h4>";
   if (giftHistory.length > 0) {
     html += '<div class="gift-history-list">';
     var recent = giftHistory.slice(-10).reverse();
@@ -93,7 +93,7 @@ function renderGiftShop() {
     }
     html += '</div>';
   } else {
-    html += '<div class="gift-history-empty">还没有送过礼物，去挑一个吧~</div>';
+    html += "<div class=\"gift-history-empty\"><!--pi:8ec260ee72e8f6-->还没有送过礼物，去挑一个吧~<!--/pi--></div>";
   }
   html += '</div>';
   return html;
@@ -139,7 +139,7 @@ function claimReceivedGift(msgId, giftId) {
   if (!gift) return;
   // Persisted claim flag on the message itself: reload must not allow re-claim.
   var msg = (typeof messages !== 'undefined' ? messages : []).find(function(m) { return m.id === msgId; });
-  if (msg && msg.giftClaimed) { _claimedGifts[msgId] = true; showToast('已经收下过啦 🎁'); return; }
+  if (msg && msg.giftClaimed) { _claimedGifts[msgId] = true; showToast(PI18n.t("30a3d9460c284c")); return; }
   _claimedGifts[msgId] = true;
   if (msg) msg.giftClaimed = true;
   var fromName = getAgentName();
@@ -153,10 +153,10 @@ function claimReceivedGift(msgId, giftId) {
   var msgEl = document.querySelector('[data-msg-id="' + msgId + '"]');
   if (msgEl) {
     var btn = msgEl.querySelector('.gr-action');
-    if (btn) btn.innerHTML = '<span style="color:#07c160;font-weight:600;">已收下 ✅ 心情+' + gift.mood + '</span>';
+    if (btn) btn.innerHTML = "<span style=\"color:#07c160;font-weight:600;\"><!--pi:576c21da2c06ed-->已收下 ✅ 心情+<!--/pi-->" + gift.mood + '</span>';
   }
   if (typeof pgiftEffect === 'function') pgiftEffect(gift.id, false);
-  showToast('收下 ' + gift.icon + ' ' + gift.name + ' 😊+' + gift.mood + (typeof pgiftLine === 'function' && pgiftLine(gift.id) ? ' · ' + pgiftLine(gift.id) : ''));
+  showToast(PI18n.t("97bf35d2f0a9d1") + gift.icon + ' ' + gift.name + ' 😊+' + gift.mood + (typeof pgiftLine === 'function' && pgiftLine(gift.id) ? ' · ' + pgiftLine(gift.id) : ''));
 }
 
 function removeGiftFromInventory(delKey) {
@@ -166,7 +166,7 @@ function removeGiftFromInventory(delKey) {
   if (inv.qty <= 0) giftInventory = giftInventory.filter(function(gi) { return (gi.giftId + (gi.from || '')) !== delKey; });
   saveData();
   renderWalletContent();
-  showToast('已移除');
+  showToast(PI18n.t("174688c755b96f"));
 }
 
 function enjoyGift(giftId) {
@@ -174,7 +174,7 @@ function enjoyGift(giftId) {
   if (!inv || inv.qty <= 0) return;
   var gift = GIFT_CATALOG.find(function(g) { return g.id === giftId; });
   if (!gift) return;
-  if (!confirm('享用 ' + gift.icon + ' ' + gift.name + '？\n\n' + (inv.from || 'AI') + '送给你的 ✨')) return;
+  if (!confirm(PI18n.t("d55d7031be4bf7") + gift.icon + ' ' + gift.name + '？\n\n' + (inv.from || 'AI') + PI18n.t("b4c74b51a16bd5"))) return;
   inv.qty--;
   if (inv.qty <= 0) giftInventory = giftInventory.filter(function(gi) { return gi.giftId !== giftId || !gi.from; });
   // Boost user's mood
@@ -183,7 +183,7 @@ function enjoyGift(giftId) {
   saveData();
   renderWalletContent();
   if (typeof pgiftEffect === 'function') pgiftEffect(gift.id, false);
-  showToast('享用了 ' + gift.icon + ' ' + gift.name + ' 😊+' + gift.mood + (typeof pgiftLine === 'function' && pgiftLine(gift.id) ? ' · ' + pgiftLine(gift.id) : ''));
+  showToast(PI18n.t("7ab5ba12aa591d") + gift.icon + ' ' + gift.name + ' 😊+' + gift.mood + (typeof pgiftLine === 'function' && pgiftLine(gift.id) ? ' · ' + pgiftLine(gift.id) : ''));
 }
 
 var GIFT_FLAVOR = {
@@ -207,9 +207,9 @@ function useGift(giftId, skipConfirm) {
   if (!inv || inv.qty <= 0) return false;
   var gift = GIFT_CATALOG.find(function(g) { return g.id === giftId; });
   if (!gift) return false;
-  if (!skipConfirm && !confirm('使用 ' + gift.icon + ' ' + gift.name + '？\n\n送给 ' + getAgentName() + ' ✨')) return false;
-  if (isSending) { showToast('AI 正在回复中，请稍候再送礼物'); return false; }
-  if (!_giftChannelReady()) { showToast('请先在设置里配置渠道 🔑'); return false; }
+  if (!skipConfirm && !confirm(PI18n.t("0b075ee0562c7e") + gift.icon + ' ' + gift.name + PI18n.t("c1f2b05d923aef") + getAgentName() + ' ✨')) return false;
+  if (isSending) { showToast(PI18n.t("7bea10ca223de0")); return false; }
+  if (!_giftChannelReady()) { showToast(PI18n.t("a65e0739fe0e23")); return false; }
   var capAid = activeAgentId, capRid = activeRoomId;
 
   // Consume from inventory
@@ -338,13 +338,13 @@ function useGift(giftId, skipConfirm) {
 function buyGift(giftId, directSend) {
   var gift = GIFT_CATALOG.find(function(g) { return g.id === giftId; });
   if (!gift) return;
-  if (balance < gift.price) { showToast('余额不足 💔 去签到赚点钱吧~'); return; }
+  if (balance < gift.price) { showToast(PI18n.t("4f273726c2c49f")); return; }
 
-  if (!directSend && !confirm('购买 ' + gift.icon + ' ' + gift.name + '？\n\n价格：¥' + gift.price + '\n当前余额：¥' + balance)) return;
+  if (!directSend && !confirm(PI18n.t("dcd9b04fee1906") + gift.icon + ' ' + gift.name + PI18n.t("ae904a728d06cc") + gift.price + PI18n.t("b720067acbae0b") + balance)) return;
   // Validate send preconditions BEFORE deducting (was: money gone if useGift refused).
   if (directSend) {
-    if (isSending) { showToast('AI 正在回复中，请稍候再送礼物'); return; }
-    if (!_giftChannelReady()) { showToast('请先在设置里配置渠道 🔑'); return; }
+    if (isSending) { showToast(PI18n.t("7bea10ca223de0")); return; }
+    if (!_giftChannelReady()) { showToast(PI18n.t("a65e0739fe0e23")); return; }
   }
 
   balance -= gift.price;
@@ -369,9 +369,9 @@ function buyGift(giftId, directSend) {
     if (existing) { existing.qty++; } else { giftInventory.push({ giftId: gift.id, name: gift.name, icon: gift.icon, qty: 1 }); }
     saveData();
     document.getElementById('walletBalance').textContent = '¥' + balance;
-    document.getElementById('walletSub').textContent = '礼物已加入背包 🎒';
+    document.getElementById('walletSub').textContent = PI18n.t("53bc9029cdea7b");
     renderWalletContent();
-    showToast('已购买：' + gift.icon + ' ' + gift.name + ' 🎉');
+    showToast(PI18n.t("e0f636767ddc73") + gift.icon + ' ' + gift.name + ' 🎉');
   }
 }
 
@@ -398,9 +398,9 @@ function setBillFilter(f) {
 function renderBill() {
   var stats = getBillStats();
   var html = '<div class="bill-stats">'
-    + '<div class="bill-stat"><div class="bs-amount bs-income">+¥' + stats.incomeThisMonth + '</div><div class="bs-label">本月收入</div></div>'
-    + '<div class="bill-stat"><div class="bs-amount bs-expense">-¥' + stats.expenseThisMonth + '</div><div class="bs-label">本月支出</div></div>'
-    + '<div class="bill-stat"><div class="bs-amount">¥' + balance + '</div><div class="bs-label">当前余额</div></div>'
+    + '<div class="bill-stat"><div class="bs-amount bs-income">+¥' + stats.incomeThisMonth + "</div><div class=\"bs-label\"><!--pi:b883460d62558e-->本月收入<!--/pi--></div></div>"
+    + '<div class="bill-stat"><div class="bs-amount bs-expense">-¥' + stats.expenseThisMonth + "</div><div class=\"bs-label\"><!--pi:b0bec87c9deaa0-->本月支出<!--/pi--></div></div>"
+    + '<div class="bill-stat"><div class="bs-amount">¥' + balance + "</div><div class=\"bs-label\"><!--pi:32cdac4f29d704-->当前余额<!--/pi--></div></div>"
     + '</div>';
 
   html += '<div class="bill-filter">'
@@ -415,7 +415,7 @@ function renderBill() {
     : transactions.filter(function(t) { return t.amount < 0; });
 
   if (!txns.length) {
-    html += '<div class="playlist-empty"><div class="big-icon">📊</div><div class="empty-title">暂无记录</div><div class="empty-hint">红包、签到、买礼物…都会记在这里</div></div>';
+    html += "<div class=\"playlist-empty\"><div class=\"big-icon\">📊</div><div class=\"empty-title\"><!--pi:46ca86da52b3db-->暂无记录<!--/pi--></div><div class=\"empty-hint\"><!--pi:fabfa40f187539-->红包、签到、买礼物…都会记在这里<!--/pi--></div></div>";
   } else {
     var typeIcons = { redpacket_in: '🧧', redpacket_out: '🧧', checkin: '📅', gift_buy: '🛒', fine: '💸', transfer_in: '💳', transfer_out: '💳' };
     for (var i = 0; i < txns.length; i++) {
@@ -423,7 +423,7 @@ function renderBill() {
       var icon = typeIcons[t.type] || '💰';
       var cls = t.amount > 0 ? 'in' : 'out';
       var amtStr = (t.amount > 0 ? '+' : '') + pSafeNum(t.amount, 0);
-      var timeStr = new Date(t.time).toLocaleDateString('zh-CN', { month: 'numeric', day: 'numeric' }) + ' ' + new Date(t.time).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+      var timeStr = new Date(t.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { month: 'numeric', day: 'numeric' }) + ' ' + new Date(t.time).toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' });
       html += '<div class="txn-item">'
         + '<div class="txi-icon ' + cls + '">' + icon + '</div>'
         + '<div class="txi-info"><div class="txi-desc">' + pEscAll(t.description) + '</div><div class="txi-time">' + timeStr + '</div></div>'

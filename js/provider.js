@@ -108,7 +108,7 @@ async function pinit() {
       activeProviderId = 'ch_default';
     }
     if (typeof pnotify === 'function') {
-      pnotify({ title: '⚠️ 渠道配置读取失败', text: '已保留现有配置且暂停覆盖保存，请重启后再试', icon: '⚠️' });
+      pnotify({ title: PI18n.t("95802bd695f2c9"), text: PI18n.t("7bf1378337fbdf"), icon: '⚠️' });
     }
     psyncGlobals();
     return false;
@@ -154,7 +154,7 @@ async function psave() {
     // 读失败期间拒绝覆盖：宁可这次改动没存，也不能把真渠道抹掉
     if (Date.now() - _pSaveErrAt > 10000 && typeof pnotify === 'function') {
       _pSaveErrAt = Date.now();
-      pnotify({ title: '⚠️ 配置未保存', text: '渠道配置读取曾失败，为防覆盖已暂停保存，请重启后再改', icon: '⚠️' });
+      pnotify({ title: PI18n.t("fb5c363b876634"), text: PI18n.t("d285ad21f7e3ac"), icon: '⚠️' });
     }
     return false;
   }
@@ -188,7 +188,7 @@ async function psave() {
   } catch (e) {
     if (Date.now() - _pSaveErrAt > 10000 && typeof pnotify === 'function') {
       _pSaveErrAt = Date.now();
-      pnotify({ title: '⚠️ 配置保存失败', text: (e && e.message) || '存储出错', icon: '⚠️' });
+      pnotify({ title: PI18n.t("e4d6c9b49c2852"), text: (e && e.message) || PI18n.t("6a17efacc8a144"), icon: '⚠️' });
     }
     psyncGlobals();
     return false;
@@ -453,7 +453,7 @@ function pchatCompletionFull(messages, opts, callbacks) {
   return ready.then(function () {
     var msgs = (typeof pinjectContext === 'function' && !opts.noContext)
       ? pinjectContext(msgs0) : msgs0;
-    return _pchatCompletionFullInner(msgs, opts, callbacks);
+    return _pchatCompletionFullInner(opts.replyLanguage&&typeof PI18n!=='undefined'?PI18n.withReplyInstruction(msgs):msgs, opts, callbacks);
   }).then(function (r) {
     if (typeof phard !== 'undefined' && r && r.text) {
       try { phard.budgetAddOutput(r.text); } catch (e5) {}

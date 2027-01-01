@@ -42,7 +42,7 @@ function psigRefresh(force){
   if(cache[key]&&!force){st.textContent=cache[key];return}
   if(_psigBusy)return;
   if(typeof pchatCompletion!=='function'){st.textContent='';st.style.display='none';return}
-  _psigBusy=true;st.textContent='正在想签名…';
+  _psigBusy=true;st.textContent=PI18n.t("7165d86c0106e0");
   var agent=(typeof getCurrentAgent==='function')?getCurrentAgent():{};
   var topicName='';try{topicName=(typeof cur==='function'&&cur().room&&cur().room.name)||''}catch(e){}
   var recent='';try{recent=(messages||[]).slice(-6).map(function(m){return (m.role==='user'?'她':'你')+'：'+String(m.text||'').slice(0,80)}).join('\n')}catch(e){}
@@ -278,7 +278,7 @@ function deleteMemory(id) {
   if (_victim && typeof pmemRemoveFlat === 'function') pmemRemoveFlat(pmemCurrentConv(), _victim.key);
   saveData();
   renderMemoryList();
-  showToast('已删除');
+  showToast(PI18n.t("077a6d37719a0e"));
 }
 
 // Auto-extract user info from conversation
@@ -493,7 +493,7 @@ async function callDeepSeek(userText, onChunk, opts) {
         '\n\n【外部工具】你可以使用提供的工具获取实时/外部信息。需要时就调用，不要编造工具结果；拿到结果后用你自己的话自然回复她，不要把工具原始输出整段贴出来。' };
       var _rounds = 0, _toolCallsTotal = 0, _seenCalls = {};
       while (true) {
-        var _res = await pchatCompletionFull(_msgs, {
+        var _res = await pchatCompletionFull(_msgs, { replyLanguage: true,
           stream: false, temperature: temperature, topP: topP,
           maxTokens: 1200, signal: myAbort.signal,
           tools: _rounds < 5 ? _mcpTools : undefined
@@ -508,12 +508,12 @@ async function callDeepSeek(userText, onChunk, opts) {
           // 切话题/已中止：不再执行新的工具副作用（旧话题的工具不许在新话题里跑）
           var _stillTopic = !topic || (topic.agentId === activeAgentId && topic.roomId === activeRoomId);
           if (myAbort.signal.aborted || !_stillTopic) {
-            _toolText = '（已取消：用户切换了对话，未执行该工具）';
+            _toolText = PI18n.t("1242af0f9c0918");
             _msgs.push({ role: 'tool', toolCallId: _tc.id, name: _tc.name, content: _toolText });
             continue;
           }
           if (++_toolCallsTotal > 10) {
-            _toolText = '（工具调用次数已达上限，未执行）';
+            _toolText = PI18n.t("aa84a655d79e37");
             _msgs.push({ role: 'tool', toolCallId: _tc.id, name: _tc.name, content: _toolText });
             continue;
           }
@@ -523,29 +523,32 @@ async function callDeepSeek(userText, onChunk, opts) {
           var _callKey = _tc.name + '|' + _argsText;
           _seenCalls[_callKey] = (_seenCalls[_callKey] || 0) + 1;
           if (_seenCalls[_callKey] > 2) {
-            _toolText = '（相同工具调用已重复多次，已跳过，请基于已有结果回复）';
+            _toolText = PI18n.t("b699a7c900ec74");
             _msgs.push({ role: 'tool', toolCallId: _tc.id, name: _tc.name, content: _toolText });
             continue;
           }
           if (_argsText.length > 200) _argsText = _argsText.slice(0, 200) + '…';
-          var _ev = typeof pmcpShowToolEvent === 'function'
-            ? pmcpShowToolEvent('正在调用工具 ' + _tc.name, _argsText, 'running') : null;
+          var _historyId=opts.mcpHistoryAnchor&&typeof pmcpStartHistory==='function'?pmcpStartHistory(_tc.name,topic,opts.mcpHistoryAnchor):null;
+          var _ev = !opts.mcpHistoryAnchor && typeof pmcpShowToolEvent === 'function'
+            ? pmcpShowToolEvent(_tc.name, _argsText, 'running') : null;
           try {
             var _out = await pmcpCallTool(_tc.name, _tc.args || {});
             _toolText = _out.text;
+            if(_historyId)pmcpFinishHistory(_historyId,(_out.serverName?_out.serverName+' · ':'')+_out.toolName,_out.fullText==null?_toolText:_out.fullText,_out.isError?'error':'done',_out.modelLimited);
             if (_ev) pmcpUpdateToolEvent(_ev,
-              '已调用 ' + (_out.serverName ? _out.serverName + ' · ' : '') + _out.toolName,
-              _toolText.length > 300 ? _toolText.slice(0, 300) + '…' : _toolText, 'done');
+              (_out.serverName ? _out.serverName + ' · ' : '') + _out.toolName,
+              _toolText.length > 300 ? _toolText.slice(0, 300) + '…' : _toolText, _out.isError ? 'error' : 'done');
           } catch (e) {
-            _toolText = '工具调用失败：' + (e.message || e);
-            if (_ev) pmcpUpdateToolEvent(_ev, '工具调用失败 ' + _tc.name, _toolText, 'error');
+            _toolText = PI18n.t("f6e50536bae911") + (e.message || e);
+            if(_historyId)pmcpFinishHistory(_historyId,_tc.name,String(e.message||e),'error',false);
+            if (_ev) pmcpUpdateToolEvent(_ev, _tc.name, String(e.message || e), 'error');
           }
           _msgs.push({ role: 'tool', toolCallId: _tc.id, name: _tc.name, content: _toolText });
         }
         if (myAbort.signal.aborted) break;
       }
     } else {
-      fullText = await pchatCompletion(_msgs, {
+      fullText = await pchatCompletion(_msgs, { replyLanguage: true,
         stream: isStreaming, temperature: temperature, topP: topP,
         maxTokens: isStreaming ? 700 : 1200, signal: myAbort.signal
       }, { onChunk: function (t) { fullText += t; if (onChunk) onChunk(t); } }) || fullText;

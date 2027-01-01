@@ -1,0 +1,5216 @@
+{
+  "version": "4.7.1 candidate",
+  "pages": [
+    {
+      "page": "lock",
+      "lang": "en",
+      "id": "pls",
+      "image": "en-lock.jpg",
+      "residual": [
+        {
+          "text": "1月1日 星期五",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "plsdate",
+          "classes": "pls-date",
+          "context": "DIV#.pls-card",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "desktop",
+      "lang": "en",
+      "id": "pdt",
+      "image": "en-desktop.jpg",
+      "residual": [
+        {
+          "text": "顺序",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pcherry-music-mode",
+          "context": "DIV#.pcherry-music-controls",
+          "userContent": false
+        },
+        {
+          "text": "五",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pdt-w-calweek",
+          "context": "DIV#pdtwcal.pdt-w-cal",
+          "userContent": false
+        },
+        {
+          "text": "聊天",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "聊天",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "短信",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "短信",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "电话",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "电话",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "相机",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "相机",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "相册",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "相册",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "文件",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "文件",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-cluster",
+          "userContent": false
+        },
+        {
+          "text": "音乐",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "音乐",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "备忘录",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "备忘录",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "通知",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "通知",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "日历",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "日历",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "时钟",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "时钟",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-slot",
+          "context": "DIV#.pcherry-five",
+          "userContent": false
+        },
+        {
+          "text": "日历积木",
+          "kind": "aria-label",
+          "tag": "SECTION",
+          "id": "",
+          "classes": "pdt-block pdt-block--m",
+          "context": "DIV#pdtp2.pdt-page",
+          "userContent": false
+        },
+        {
+          "text": "待办积木",
+          "kind": "aria-label",
+          "tag": "SECTION",
+          "id": "",
+          "classes": "pdt-block pdt-block--m",
+          "context": "DIV#pdtp2.pdt-page",
+          "userContent": false
+        },
+        {
+          "text": "搜索积木",
+          "kind": "aria-label",
+          "tag": "SECTION",
+          "id": "",
+          "classes": "pdt-block pdt-block--xl",
+          "context": "DIV#pdtp2.pdt-page",
+          "userContent": false
+        },
+        {
+          "text": "自定义积木",
+          "kind": "aria-label",
+          "tag": "SECTION",
+          "id": "",
+          "classes": "pdt-block pdt-block--xl",
+          "context": "DIV#pdtp2.pdt-page",
+          "userContent": false
+        },
+        {
+          "text": "设置",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-dock-item",
+          "context": "DIV#.pcherry-dock",
+          "userContent": false
+        },
+        {
+          "text": "设置",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "papp pcherry-dock-item",
+          "context": "DIV#.pcherry-dock",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paPhotos",
+      "lang": "en",
+      "id": "paPhotos",
+      "image": "en-paPhotos.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paFiles",
+      "lang": "en",
+      "id": "paFiles",
+      "image": "en-paFiles.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMusic",
+      "lang": "en",
+      "id": "paMusic",
+      "image": "en-paMusic.jpg",
+      "residual": [
+        {
+          "text": "AI助手 Companion / This place is not burning API",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "默认关=本地点评不烧 API；开=按人设生成，每次点评少量 token，失败自动降级本地",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI助手 Listen to me with you.This place is not burning API 🎶",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pmListenBar.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paNotify",
+      "lang": "en",
+      "id": "paNotify",
+      "image": "en-paNotify.jpg",
+      "residual": [
+        {
+          "text": "全部",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pn-tab on",
+          "context": "DIV#.pn-tabs",
+          "userContent": false
+        },
+        {
+          "text": "消息",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pn-tab",
+          "context": "DIV#.pn-tabs",
+          "userContent": false
+        },
+        {
+          "text": "互动",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pn-tab",
+          "context": "DIV#.pn-tabs",
+          "userContent": false
+        },
+        {
+          "text": "系统",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pn-tab",
+          "context": "DIV#.pn-tabs",
+          "userContent": false
+        },
+        {
+          "text": "其他",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pn-tab",
+          "context": "DIV#.pn-tabs",
+          "userContent": false
+        },
+        {
+          "text": "从",
+          "kind": "text",
+          "tag": "LABEL",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "点",
+          "kind": "text",
+          "tag": "LABEL",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "到",
+          "kind": "text",
+          "tag": "LABEL",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "👑 像素王宫",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pn-text",
+          "context": "DIV#.pn-main",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paMemo",
+      "lang": "en",
+      "id": "paMemo",
+      "image": "en-paMemo.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCalendar",
+      "lang": "en",
+      "id": "paCalendar",
+      "image": "en-paCalendar.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paClock",
+      "lang": "en",
+      "id": "paClock",
+      "image": "en-paClock.jpg",
+      "residual": [
+        {
+          "text": "时钟",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pctab active",
+          "context": "DIV#pctabs.",
+          "userContent": false
+        },
+        {
+          "text": "秒表",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pctab",
+          "context": "DIV#pctabs.",
+          "userContent": false
+        },
+        {
+          "text": "倒计时",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pctab",
+          "context": "DIV#pctabs.",
+          "userContent": false
+        },
+        {
+          "text": "闹钟",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "pctab",
+          "context": "DIV#pctabs.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paCalc",
+      "lang": "en",
+      "id": "paCalc",
+      "image": "en-paCalc.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paWeather",
+      "lang": "en",
+      "id": "paWeather",
+      "image": "en-paWeather.jpg",
+      "residual": [
+        {
+          "text": "多云 :: Minimum 15°",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "明天",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "后天",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "大后天",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paCheck",
+      "lang": "en",
+      "id": "paCheck",
+      "image": "en-paCheck.jpg",
+      "residual": [
+        {
+          "text": "相册",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "日记",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "朋友圈",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "聊天",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "短信",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "备忘录",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "论坛",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "记忆",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pimm-app",
+          "context": "DIV#.pimm-grid",
+          "userContent": false
+        },
+        {
+          "text": "🏠 🤖 AI助手",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pchkAgent.",
+          "userContent": false
+        },
+        {
+          "text": "💬 日常",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pchkRoom.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paReverse",
+      "lang": "en",
+      "id": "paReverse",
+      "image": "en-paReverse.jpg",
+      "residual": [
+        {
+          "text": "1month1Sunday五",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "paiphone-lock-date",
+          "context": "DIV#.paiphone-lock",
+          "userContent": false
+        },
+        {
+          "text": "AI助手 A little cell phone.日常",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "paiphone-lock-who",
+          "context": "DIV#.paiphone-lock",
+          "userContent": false
+        },
+        {
+          "text": "📱 AI小手机 · 🏠 AI助手 → 💬 日常 · 1/1 05:33",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#prevBody.pimm-scroll prev-themed",
+          "userContent": false
+        },
+        {
+          "text": "拿起了它的小手机（锁屏）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🏠 🤖 AI助手",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#prevAgent.",
+          "userContent": false
+        },
+        {
+          "text": "💬 日常",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#prevRoom.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paForum",
+      "lang": "en",
+      "id": "paForum",
+      "image": "en-paForum.jpg",
+      "residual": [
+        {
+          "text": "闲聊 · 0Post. 0Reply",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-title",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "灌水聊天，随便聊",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-sub",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "AI吐槽 · 0Post. 0Reply",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-title",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "吐槽AI、分享prompt",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-sub",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "数码 · 0Post. 0Reply",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-title",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "手机电脑，电子讨论",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-sub",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "游戏 · 0Post. 0Reply",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-title",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "游戏攻略、心得",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-sub",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "美食 · 0Post. 0Reply",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-title",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "吃吃喝喝，美食分享",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-sub",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "日记 · 0Post. 0Reply",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-title",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        },
+        {
+          "text": "心情记录，个人树洞",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-list-sub",
+          "context": "DIV#.pui-list-main",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paSettings",
+      "lang": "en",
+      "id": "paSettings",
+      "image": "en-paSettings.jpg",
+      "residual": [
+        {
+          "text": "我的渠道 ·",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.list-item",
+          "userContent": false
+        },
+        {
+          "text": "🔐 导出时可设密码加密备份（留空=普通备份，旧版也能导；密码忘了打不开、找不回来）。备份不含任何 API Key，换手机导入后重新填 Key。安卓版 Key 存在系统密钥库里、不明文落盘；HTML/浏览器版没有密钥库，Key 存浏览器本地，别在公用电脑填。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pvueSettingsHost.",
+          "userContent": false
+        },
+        {
+          "text": "上次对账 1/1/2027, 5:33:09 AM · 一致 1 · 补影子 0 · 恢复 0",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "SPAN#.",
+          "userContent": false
+        },
+        {
+          "text": "AI助手 · 日常",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "默认关。一起听本身在歌单页/音乐 App 顶部开关。API 点评关=本地模板点评不烧 API；开=开歌/切歌/里程碑/暂停继续/结束时按角色人设+歌名调用一次当前模型生成点评，每次少量 token 费用；没配模型或调用失败自动降级本地点评，不卡播放。陪听条上也能直接开关",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "SPAN#.",
+          "userContent": false
+        },
+        {
+          "text": "0 = 不限。设了就是硬上限：超限直接停掉烧 API 的调用并提示，不会偷偷继续花钱。Token 为本地粗估（约字数÷2）。今日已用 1 CRC/C/8/Add.2 601 Token; current month 1 CRC/C/8/Add.2 601",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pvueSettingsHost.",
+          "userContent": false
+        },
+        {
+          "text": "Embedding API Base URL（https），如 https://api.openai.com/v1",
+          "kind": "placeholder",
+          "tag": "INPUT",
+          "id": "pmemVecBase",
+          "classes": "",
+          "context": "DIV#pvueSettingsHost.",
+          "userContent": false
+        },
+        {
+          "text": "Embedding 模型，如 text-embedding-3-small",
+          "kind": "placeholder",
+          "tag": "INPUT",
+          "id": "pmemVecModel",
+          "classes": "",
+          "context": "DIV#pvueSettingsHost.",
+          "userContent": false
+        },
+        {
+          "text": "设置/修改 PIN（4-6 位数字）",
+          "kind": "placeholder",
+          "tag": "INPUT",
+          "id": "pwlSetCred",
+          "classes": "",
+          "context": "DIV#pvueSettingsHost.",
+          "userContent": false
+        },
+        {
+          "text": "快 · 噼里啪啦",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmultiPace.",
+          "userContent": false
+        },
+        {
+          "text": "自然",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmultiPace.",
+          "userContent": false
+        },
+        {
+          "text": "慢 · 像慢慢打字",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmultiPace.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "help",
+      "lang": "en",
+      "id": "paSettings",
+      "image": "en-help.jpg",
+      "residual": [
+        {
+          "text": "这是什么？",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "这是一台装在手机里的小手机：有锁屏、桌面和一堆小 App，核心是和 AI 聊天。数据都存在你自己手机里，不上传到我们的服务器（本来就没有服务器）。AI 回复靠你自己填的模型接口，所以第一次要先配好渠道。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🚀 第一次用，照着做",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "1️⃣ 解锁进桌面",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "点锁屏（或上滑）进桌面。桌面可以左右滑翻页，长按图标进编辑模式拖动排序、建文件夹；双击空白处锁屏。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "2️⃣ 配 AI 渠道（最重要）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 🤖 AI 模型管理 → 新增渠道：选格式（OpenAI / Claude / Gemini 三种，任意兼容服务都能接）→ 填 Base URL 和 Key → 点「拉取模型列表」选一个模型。没配好之前，聊天、论坛、查手机这些 AI 功能都用不了，数据体检也会提醒你。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "3️⃣ 开始聊天",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "回桌面点「聊天」，打开默认显示最新消息并滚到底，不会停在最早的聊天；想看旧的往上滑加载更早消息。想让它记住某件事，直接说「记住……」就行；平时聊满 100 条，它会自动提炼一次长期记忆。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "✨ 功能总览（大概有哪些）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "💬 聊天与社交",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "聊天（多房间多话题）、短信、论坛、朋友圈、日记、钱包、歌单。每个「房间 → 话题」是独立世界：换个话题就像平行世界，记忆不串，同位体也互不干扰。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🏛️ 记忆宫殿（唯一长期记忆库）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI 的长期记忆都在这里，按「房间 → 话题」隔离不串话。怎么记：聊天说「记住……」立即记；平时聊满 100 条自动提炼；必须记的事（生日/喜好/忌讳/约定等）它会主动记。宫殿里能看、搜、改、删、手动记一条、导出导入。聊天里「核心档案」与宫殿已打通同步，不会记两份冲突的。每话题软上限 8000 条。v4.6 新功能逐个用法见下面「记忆宫殿新功能怎么用」，不晕。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "记忆宫殿新功能怎么用（v4.6）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "先懂三件事",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "①入口：桌面「记忆宫殿」App，先选房间和话题，只看当前话题的记忆。②开关位置：宫殿页中部三个勾选框（🔗双链联想/✨随机浮现/💗心境共鸣，默认都开）；记忆优化、AI主动记、向量检索在设置里（见下）。③每条记忆右侧小图标：📌钉选、⏳/✅未解决/已解决、🗄️归档、✕删除，点一下切换。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🗂️ 分层：经历/事实/感受/计划",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "提炼时自动归层，列表里每条都标着属于哪层，不用你操作：经历=发生过的事，事实=稳定的信息（喜好/身份），感受=情绪，计划=承诺和打算。分层让不同记忆衰减速度不同：事实淡得慢，感受淡得快。旁边⭐必须记/🍃看情况是重要程度，另有类别、重要度、置信度、来源、情感、标签、想起次数、当前强度条，都在每条下面写着。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📌 钉选核心（一直记着）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "用法：点某条记忆右侧的📌（亮起=已钉选，再点取消）。钉选的永不衰减、聊天时始终在场（最多带 4 条，按重要度排，不占普通召回名额），适合核心准则、雷区、最重要的人和事。筛选框选「📌钉选核心」只看钉选的。别钉太多，钉满了聊天会一直背着它们。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "⏳未解决 / ✅已解决 + ⏰到期浮现",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "承诺/计划类记忆默认⏳未解决，聊天时会标注「还没解决/没兑现」提醒它别忘；做完了点右侧⏳变✅已解决，再点切回。提炼时识别到约定日期会标⏰某日浮现：到日子（或过了）聊天时排在最前「今日浮现」；标了✅就不再浮现。筛选框选「⏳未解决」看还悬着的事。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔗 双链联想（开关默认开）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "新记忆入库自动连上最相关的旧记忆（双向，每条下面写「连着N条」）；聊天想起一条时会顺带联想带出连着的（最多补 2 条）。星图里点一颗星能看原文、关联和反向链接，点关联能跳过去看。关掉：宫殿页取消勾选「🔗双链联想」，之后不再自动连、召回不联想（已连的不删）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "⚠️ 矛盾标记（只提醒不乱改）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "新旧说法对不上（比如生日数字不同、否定翻转）时，两条都标⚠️「与另一条记忆有出入，以较新的为准」，聊天时它知道以新为准。系统不会自动删或覆盖，你核对后手动删旧的那条（右侧✕）即可。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "💗心境共鸣 / ✨随机浮现（开关默认开）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "心境共鸣：你当前话的情绪和某条记忆的情感越接近，它越容易想起那条。随机浮现：约三天一次它会忽然想起一件七天前的旧事，聊到相关时自然带一句，不硬提。两个都在宫殿页勾选框开关，关掉立刻生效，不删记忆、不烧 API。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🌙 做梦整理 / 📅 每日小账",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "宫殿页点「🌙 做梦整理」：本地小结最近新记、还悬着的事、有出入待核对、正在变淡的条数，列出悬着和出入的条目，标记已消化。不调用 API、不删记忆，随时可点。小账在按钮下方一行：近 7 天每天记了几条（⭐是必须记条数），纯数字不影响聊天。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔎 试召回（看它会想起什么）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "宫殿页输入框写一句话点「试召回」：本地算出它最可能想起的几条和每项得分（相关性/重要度/鲜活度/情感等），不烧 API、不真的记一次想起。觉得想起得不对，先看这里：多半是关键词没对上，或那条已归档/强度太低。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🗄️ 归档式遗忘（淡去不删除）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "点右侧🗄️归档：这条不再参与召回、列表默认隐藏，但不删除；筛选框选「🗄️已归档」能找到，再点🗄️恢复。适合过时又舍不得删的。真删除是右侧✕，删了靠备份恢复，慎点。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "✨ 星图 / 列表 / 时间线 / 日历",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "宫殿页四个视图按钮切换：列表看全部细节；时间线按天分组；日历看每天记了几条、点日期只看那天；星图每条记忆一颗星，点星看原文/重要度/强度/时间/标签和关联。搜索框搜内容/标签/情感，筛选框按类别/来源过滤，排序可按时间/重要度/强度/想起次数。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📤📥 记忆导入导出（一键恢复）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "宫殿页三个按钮：导出本话题 / 导入到本话题 / 导出全部（全部房间话题一个文件）。导出文件含全部新字段（分层/钉选/状态/触发日期/归档/双链/矛盾/为什么记/消化标记）和三个开关状态、做梦小结，带校验和：文件损坏或被改过导入时整份拒绝、不会写一半。导入是合并去重：同 id/同原文不重复灌、更新版合并（钉选保留、状态跟较新的、双链取并集），导入后提示新增/合并/跳过各几条，重复导入同一文件不会灌水。旧版导出（无校验和、裸数组）也能导。换手机：旧机导出全部 → 新机装好 → 宫殿导入，一键恢复；全量备份也包含记忆。🪨导出 Obsidian 是给 Obsidian 用的 Markdown（frontmatter+双链），只导出不能导回，恢复请用上面的 JSON。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧠 设置里的记忆开关",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 💬 聊天回复：🧠记忆优化（默认开：近重复合并、纠正留痕、召回多样性；关掉原始记忆独立保留不自动整理）、🧠AI主动记（默认开；关掉只靠提炼和你说「记住」）。设置 → 🧭 记忆向量检索（默认关，要自填 embedding 接口、按渠道计费，没填自动用本地打分）。宫殿页「🧩整理巩固」手动把相似记忆合并成一条（原文归档保留）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📚 记忆功能借鉴来源与协议（署名）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "本版只借公开设计思想、全部原创实现，未复制任何第三方代码、文案或数值表：①Ombre Brain（OB）：浮现/钉选/触发日期/归档遗忘/矛盾只警告等思想；上游原版 MIT，融合发行版中 OB 部分保留原始许可与署名、商用需另行授权。②心潮·念 Xinchao·Nian：每日小账/做梦整理/状态随时间等思想；PolyForm Noncommercial 1.0.0 非商业许可，商用需作者授权。③Obsidian：双链/反向链接/frontmatter 格式思想；本体闭源免费软件，Markdown/YAML/双链为通用格式，导出 .md 仅格式兼容不含其代码。④SullyOS·糯米机：房间分层/事件化提炼思想；源码可见非开源（专用许可，二改需社区授权、署名、不商用），本项目未看其源码。⑤Mem0 / Letta（Apache-2.0）、LangMem（MIT）：分层与后台巩固思想。核查全文在源码 docs/memory-research.md。本项目自身 CC BY-NC 4.0 非商业。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📊 查手机 / 📱 AI 的小手机（套娃）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "查手机：AI 逐个 App 翻你的小手机，翻到一半可能触发剧情事件让你二选一。AI 的小手机：一话题一台，密码是它创建时自己设的——想知道只能去聊天里问它，告不告诉看它心情，它还可能悄悄改密码（旧密码立刻失效）；也可以猜、或强制重置（会留痕，它会知道）；输错 3 次它会发消息嘲笑你。退出小手机或切后台回来都要重新输密码；开了整 App 锁时先过整 App 锁，再过它的小手机锁。解锁后翻它的相册、草稿箱、备忘录、搜索记录、日记、歌单、购物清单、聊天、朋友圈。内容随话题进展更新，更新消耗一点 API。它的 UI 是五套主题（月夜星尘/抹茶奶盖/像素王宫/雾蓝海盐/樱桃汽水）微缩放版，主题由它自己选：解锁后桌面点「让它自己换主题」，或在聊天里让它换；你进去就跟着它的主题看，不影响你的主桌面主题。壁纸你可以手动给它换（桌面「你手动给它换壁纸」，锁屏和桌面一起换，可恢复主题壁纸）；它自己不从相册挑壁纸。主题、壁纸和内容都按房间→话题隔离，同位体各一台互不串话。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🪞 同位体群聊",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "在 AI 小手机里。开关默认关：各话题平行世界、互不串话。你开启后同角色各话题的同位体才能跨话题群聊（本地聊免费，模型聊烧一点 API，每分钟一轮防刷）；关掉立刻恢复隔离。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🫣 允许它偷图（开关默认关）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 📱 AI 小手机与更新里开。开启后它会从你的小手机相册偷偷存几张照片到它的小手机相册，聊天时也可能偷偷截图收藏你说的话。全本地、不上传，按话题隔离，每话题最多存 30 张。关着它相册里只有模拟图。翻它相册翻到偷图就是抓包现场，它会心虚认错；相册页能一键清除全部偷图。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🛒 它的购物清单 / 🤫 偷偷吐槽",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "它的小手机里购物清单像淘宝购物车：商品卡、价格、数量，标着「想送你的」是它攒着想送你的礼物。还有个「偷偷吐槽」小角落，它私下吐槽你和同位体的话都写那儿——翻到了别生气，它写的时候以为你看不见。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔔 版本更新提示 / ⬆️ 应用内更新",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "更新后首次打开会弹本版更新日志（本地的，不联网）。设置点「检查更新」手动查 GitHub Release（联网查版开关默认关，开启才每天自动查一次）；有新版点「下载并安装」：下载有进度，校验包名和版本后跳系统安装，同签名覆盖、数据不丢。首次更新系统会要求允许本应用「安装未知应用」，按引导打开即可。测试版（包名带 .test）和正式版共存，不走正式更新源，继续手动覆盖安装。Release 没挂安装包时去 GitHub 自取。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎂 纪念日 / 🖼️ 配图朋友圈 / 🌧️ 小屋窗外 / 🏅 成就",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "日历里加纪念日，桌面倒计时最近的一个。AI 主动发朋友圈会本地画一张氛围配图（不烧 API）。小屋窗外和花园会按真实天气下雨/下雪/多云（没天气数据就不编）。新成就徽章：套娃高手、它心软了、平行世界交汇等，个人页看徽章墙。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🌙 AI 梦境",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "它夜里做梦，梦里串着这个话题的记忆（按房间→话题隔离，同位体各做各的梦）。早上 6–12 点打开 App，它会在聊天里讲给你听，只讲一次。也可以进 AI 小手机 → 🌙 梦境翻旧梦、点「让它现在做个梦」本地免费生成；「让它用模型重写梦境」会调你的模型，烧一点 API。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🌈 情绪天气",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面色调随它心情变：心情低是情绪小雨☔、一般是多云、开心是晴天、特别开心是彩虹。纯视觉效果，不烧 API。不喜欢去设置 → 🌈 情绪与梦境关掉。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎲 双人小游戏（小屋里）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "进小屋点「🎲 双人游戏」：猜拳和五子棋（9×9，你先手），都是本地算法，不烧 API、不联网。战绩按话题记，输了会被贴纸条🩹，纸条墙留最近几张。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "💌 时光胶囊",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "在 AI 小手机 → 💌 时光胶囊：你写一封信、选未来打开日期，它也会写一封，一起封存。没到日子谁都打不开（点了也打不开），到日子点「打开胶囊」两封一起看。胶囊进全量备份，换手机导入备份不会丢；每个话题的胶囊互相隔离。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🐷 它的小金库",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "在 AI 小手机 → 🐷 小金库：它攒钱的地方，你可以投喂存钱（存 ¥5/10/20），账本记每一笔。攒够购物清单里某件的价格，点「买下送你」，它就用小金库买下来送你，还会在聊天里告诉你。余额不够会提示还差多少。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎭 反查剧情续集",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "在 AI 小手机桌面底部点「🎭 它反查你」：这次换它翻你的手机，翻到一半触发剧情，你二选一决定怎么收场。纯本地台词，不烧 API；和查手机剧情一样，选完有结局。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🏠 小屋",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "像素小屋：你和 AI 两个小人，6 个房间加小花园，能种菜、换装、点家具互动、边聊边操控（气泡同步主聊天）。AI 操控开关默认关，打开才烧 API，后台操控尤其费一点，慎开。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🕐 时间与天气感知",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI 知道你手机的真实时间：聊天、短信、论坛、小屋等所有能发言的地方，都会带上当前日期、星期和几点几分，问它「几点」它能答对，不会再说看不到时间。天气也是真实联网数据（不是编的）：在「天气」App 里填一次所在城市（如 广州），填完自动长久保存——重启、覆盖安装新版都不丢，全量备份也带它；之后 AI 就按这个城市报天气。留空则按 IP 自动定位，可能不准（比如定位到别的城市），填了城市最稳。换城市直接改输入框即可，旧城市的天气缓存会自动作废。没网或还没拿到天气时，它会老实说不知道，不会编。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎨 主题与壁纸",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "5 个主题（月夜星尘/抹茶奶盖/像素王宫/雾蓝海盐/樱桃汽水）在设置里换。v4.3.0 五主题统一使用已验收的方案C模块积木控制台布局，不再有主题退回旧桌面；月夜星尘/抹茶奶盖/像素王宫/雾蓝海盐/樱桃汽水各有独立原创素材、图标底座、字体与材质，不是简单换色，桌面 App 均分到 4 页。每个主题桌面板块都真能用：时钟可加闹钟，天气有真实/虚拟开关（桌面模块和设置里同一个开关；开显示当地真实天气、关显示虚拟天气并标注；填城市最准，留空 IP 定位可能偏），音乐导入 MP3 后真播放/暂停/拖进度/切歌/切模式（内嵌外链曲点播放会打开音乐 App，不假装桌面播），便签在模块里真编辑自动保存，记忆显示当前话题真条目可切换可新增，桌面记忆图片点图片右下角「换图」可从小手机相册选图、从系统相册导入，或恢复当前主题默认插画，今日条可改日历备注、勾待办、加待办。App/文件夹大小槽位与 Dock 全适配：长按进编辑拖动换大小槽位，点槽位选 App，商店卸载保留原槽占位、重新下载装回原位，Dock 长按换任意 App/文件夹（含已卸载先装回），布局不乱、数据不丢。功能模块保持概念图比例并随屏幕高度弹性一屏适配，今日备注/待办不会被页点和 Dock 挡住。v4.3.0 五主题带原创插画背景与空状态图（月夜星轨/像素RPG城堡/抹茶植物奶油/雾蓝海洋水彩/樱桃复古甜品），像素描金框已减细。各主题聊天顶部话题/记忆/设置都是真入口，记忆打开轻量面板（可搜可记），搜索防抖分片不卡死。记住：主题管图标、界面配色与装饰，壁纸只管背景，换壁纸不会换主题，反过来也一样；自定义壁纸和聊天背景不会被装饰层挡住点击。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧱 桌面编辑：积木盒 / 调尺寸 / 搜索",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面共 4 页，左右滑翻页。长按空白处或图标进编辑：功能积木（时钟/天气/便签/今日等）可拖动换位，点积木上的 −/＋ 在 S/M/L/XL 四档间调尺寸，点 × 收起；收起的积木在「积木盒」里点回来，也能一键恢复默认布局，改动会自动保存、切主题不丢。App/文件夹长按拖到大小槽位自动适配造型，Dock 长按可换任意 App/文件夹。桌面顶部搜索框能搜 App，也能搜角色（新增/导入的配角也搜得到，点名字直接进聊天），英文名大小写不敏感。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔓 锁屏解锁回原页面",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "在聊天子页（一起听/我的/歌单等）、帮助页或任何 App 里熄屏/切后台，回来解锁会停留在离开时的原页面（帮助页连滚动位置和展开的常见问题都保留），不会跳回聊天或设置首页。帮助页点返回/安卓返回键先回设置，再返回才回桌面。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🗺️ 地图：搜索 / 收藏地点",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "地图 App 顶部输入地名点搜索（数据来自 OpenStreetMap，需要联网；搜不到会提示，换个写法再试），地图可拖动、＋/− 缩放。点「收藏当前地点」把地点存进下方列表，点收藏条目跳回该处，点 × 删除；「在地图网站打开」跳浏览器看大图。收藏只存本机。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "💬 聊天顶部：话题 / 记忆 / 设置三条",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "聊天页顶部三块：左边「话题」点开切换/新建话题（每个话题记忆隔离）；中间「记忆 N 条·点看」点开轻量记忆面板，能搜当前话题记忆、看条目，不用跳去记忆宫殿；右边进聊天设置。顶部搜索按钮搜历史消息并跳转。搜索带防抖、边打字边出结果，长列表也不会卡死。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧰 日常小 App 与游戏",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "相机、相册、文件、音乐、备忘录、日历、时钟（闹钟）、计算器、天气、地图、电话、通知、商店，外加 7 个小游戏（2048/五子棋/猜数字/猜拳/21 点/贪吃蛇/扫雷）。游戏可在设置里切本地/云端：云端是 AI 陪玩（烧一点 API），本地没网也能玩。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔌 MCP 工具（独立系统 App）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面「MCP 工具」App（设置里也能进）：系统应用，不可卸载、AI 也锁不了它；应用商店目录里会展示为系统应用。自定义小组件/App 默认不进商店，别混。接远程 MCP 服务器后，AI 聊天时能自己调用外部工具。只支持远程 HTTP(S) 地址，本地 stdio 服务器连不了。新工具默认关，逐个开启；每个工具可设权限：只读（直接调）、需确认（调用前弹窗问你，默认）、可写（直接调，慎开）。没有控制全部 MCP 的总开关：每台服务器在自己的卡片里单独设置自己的启用开关、角色和话题。进某台服务器卡片，先选角色和话题，再开关「这个角色的全部话题可用」或「只看所选话题」；改一台只影响这一台，不牵连其他服务器。没单独设过默认可用，话题单独设置优先于角色设置，可恢复跟随/默认；切角色/话题自动按每台自己的设置切换。服务器可填分组和备注，页面底部有调用日志（只记服务器/工具/时间/成败，不记参数、结果和密钥，可清空）。不懂这个可以完全不管，不影响聊天。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🛟 救急页（出 bug 时）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "救急页是独立一页，不依赖主界面，主界面打不开/卡死/白屏也能进：设置最上方的大横幅「🛟 备份救急（出问题先点这里）」，或设置→数据备份→备份救急，或锁屏上的「出问题了？救急页」；主界面没启动起来时会自动弹出入口；单文件 HTML 版在文件名后加 #rescue 打开也能直接进。里面能一键导出不带 Key 的备份、安全模式重启、普通重启小手机、复制诊断信息。先导出备份最稳妥。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔐 锁与权限（五种锁别搞混）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "①整 App 锁：锁整个小手机，冷启动/真切后台回来输密码，默认关。②桌面锁屏：真切后台回来点击解锁。③聊天锁：退出聊天、切到别的 App 或真切后台就预上锁，下次进聊天输 PIN/问答，不会弹到别的 App 上。④AI 小手机锁：退出 AI 小手机、切 App 或真切后台就锁，密码去聊天里问它。⑤AI 锁应用：AI 主动锁你勾选的小 App，和上面四种无关，聊天/设置/通知/相机/记忆宫殿/世界书它锁不了，你能强制解锁。顺序整 App→桌面→聊天/AI 小手机，不同时弹、不死锁、通知不能绕过。打开文件选择/相机/相册统一不算切后台，五种锁的后台部分都不触发；只有自己真切后台才锁。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "💬 AI 连发多条（像真人）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "它可以像真人聊微信一样一次连发几条：先蹦「？？？」再接正文、无语时单独发「……」、惊讶单独发「？」。设置 → 💬 聊天回复里可关、可调最多连发几条（2–6 条）和节奏（快/自然/慢）。放心：还是一次生成、只是分条上屏，不会多烧 API；连发途中你发新消息，剩下的条会立刻补齐不交错。认真讲正事时它会保持一条完整。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🪞 镜像输入框（本地模拟，默认关）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 💬 聊天回复里开启。开启后它回复时，聊天底栏上方会出现一块公开草稿，本地演成打字、改稿、已发送；点按展开/收起，长按临时偷看，松手收回。放心：模型还是正常回复一次，本地只做演出，不额外调用 API、不联网，草稿轨迹不保存、删消息也不会留下轨迹，更不会把内部推理、工具调用或私密标记放进草稿。交互灵感参考开源项目 mirror-typing（作者 2046945334-oss，CC BY-NC 4.0，https://github.com/2046945334-oss/mirror-typing），本版为适配小手机的独立实现并已修改。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "✍️ AI 自定义签名 / 💭 心理活动（都默认关）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 💬 聊天回复里开关。签名不套模板：开启后按角色人设+当前话题调用一次模型 API 生成并缓存，切角色/话题才重新生成，会产生少量 token 费用；关掉不显示、也不调用。签名完整换行、不截断。心理活动：开启后气泡下显示它没说出口的一句；不额外调用 API，同一次回复多输出一句，只多少量输出 token；关掉不显示。来源与协议备注：心理活动借鉴的是聊天产品常见的「内心独白」交互概念，本版为小手机原创实现，未复制第三方代码；[INNER] 是本项目自定义标记协议，不是外部标准协议。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📸 朋友圈 / 📔 日记 / 📅 回忆",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "朋友圈和日记顶部都能搜关键词（存再多也找得到）；评论框回车直接发。它只会点赞/评论最近几天的朋友圈，不会把很久以前的翻出来逐条评论烧 API。误删朋友圈/日记/聊天消息后，底部会出现「撤销」几秒钟，点它能恢复。日记页可切「📅 日历」视图：按月看每天写了几篇（日期下有标记），点某天筛选下方列表往下翻，再点一次看全部；视图选择会记住。日记导出会一并带上日记设置（自动写/频率/自动清理）和当前视图，导入时一并恢复。「回忆」按日期看聊天并可回放，消息多时分页加载不卡。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧧 红包与钱包",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "加号里发红包：金额自动保留到分，余额不够发不出去；它领红包后会道谢。它心情好时也可能给你发红包，点开拆，钱进钱包余额，账单在钱包页可查。罚款/转账一天各最多一次，它乱来不了。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎧 一起听（AI 陪听）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "歌单页和音乐 App 顶部都有「一起听」开关，默认关，打开后 AI 陪你听：开歌点评、切歌接话、暂停/继续有反应。点评双套：陪听条上的「API 点评」开关默认关=本地模板点评、不烧 API；打开后每次点评（开歌/切歌/进度里程碑/暂停继续/结束）按角色人设+歌名调用一次当前模型 API 生成，每次产生少量 token 费用（设置 → 💬 聊天回复里也能开关）；没配模型或调用失败会自动降级本地点评，不卡播放。音乐 App 本地歌能同步真实进度（25%/50%/75% 里程碑点评）；歌单里的第三方播放器读不到真实进度，就按一起听的时长陪你（1/3/5 分钟点评），不假装精确。歌单陪听条里能直接上一首/下一首切歌。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "✅ 待办与 🎵 音乐",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "待办：可加到期日（过期红标、今天橙标）、点 ⭐ 星标优先、点文字编辑、全部/未完成/已完成筛选；未完成自动排前面、已完成沉底；删除和清已完成都能撤销。音乐：导入 MP3/WAV 等音频和 MP4/WebM/MOV 视频文件都在 App 内播放（视频带画面、进度条拖动、顺序/随机/单曲循环）；添加链接时网易云/QQ音乐/B站/YouTube 可内嵌播放，MP3/MP4 直链在 App 内播放。⚠️酷狗/酷我/抖音/汽水音乐没有官方内嵌播放器、歌曲页也不是音频直链，所以 App 内播不了（不是链接填错）：列表会标「跳转播放」，点歌会说明原因并给「↗去原平台听（跳转）」按钮。想在 App 内听就导入 MP3/MP4 文件，或换网易云/QQ/B站/YouTube 链接。共享歌单同理：直链和可内嵌平台在歌单内播，酷狗/汽水/抖音/酷我标跳转播放、点歌跳转打开。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎁 礼物特效",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "每种礼物都有专属特效：彩虹糖雨、咖啡热气、云拥抱大爱心、蛋糕礼花、点歌券音符飘过、玫瑰花瓣飘落、神秘礼盒摇晃炸开、手写信飞过屏幕、星星流星雨；商店里写了每种的特效。第一次送某种礼物好感额外 +1；暴击时特效更盛大。AI 送你的礼物收下/享用时也有同样特效和台词。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "⭐ 聊天小技巧",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "长按消息：引用回复、⭐收藏、删除（可撤销）；双击消息贴表情反应。收藏存的是快照，原消息删了收藏还在。顶部搜索能跳到任意一条历史消息。快捷回复在聊天设置里改。点表情按钮只弹表情面板，不会弹键盘、输入框也不会冒光标；想打字再点输入框。键盘弹出时聊天、短信、群聊、论坛、设置表单和弹窗都会像微信一样整体上移，输入框贴在键盘上方不被盖住。通话界面显示双方头像，和微信聊天同一来源；惊喜里生成或导入的头像会自动设为全局头像，聊天、通话、朋友圈一起同步。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📏 数据上限（能存多少）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "软上限一览",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "记忆宫殿每话题 8000 条 · 日记每话题 20000 篇 · 朋友圈 20000 条 · 聊天记录不设条数上限（分页加载，存多少都行）。v4.6 换存储后评估上调：日记朋友圈存 IndexedDB 且分页渲染，翻倍安全；记忆条数上调并加召回分词缓存提速，但保留字节预算安全阀防 localStorage 配额爆（多话题共享，超了按价值瘦身、钉选和必须记优先保留）。这些都是「软」上限：到顶不会报错崩溃，记忆按价值保留重要的，日记朋友圈保留最新的。正常聊天很难碰到。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "接近上限会提醒",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置里跑「数据体检」，用到八成左右会提醒你导出备份。真到了上限又舍不得旧的，就导出一份全量备份存好，再开新话题接着聊，旧话题原样保留。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "其他小上限",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "长文输入最多 10000 字；语音消息最长 60 秒；小屋活动日志只留最近 50 条；AI 同时最多锁 5 个应用、最长锁 2 小时自动释放。导入文件：全量备份 64MB、日记 40MB、朋友圈 48MB，超了分开导。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "导入导出，到底有几项？",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "先说结论",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "最重要的是第 1 项「全量备份」，换手机、换签名、怕丢数据都靠它。其余是「只搬一部分」时用的，不用全都导。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "1️⃣ 全量备份（设置 → 💾 数据备份）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "导出备份 / 导入备份。包含聊天、记忆、设置、渠道配置、AI 小手机内容（它选的主题、你手动换的壁纸、草稿/备忘录/吐槽/购物清单/偷图/梦境/时光胶囊/小金库账本等）等绝大部分数据；但 AI 小手机的密码不进备份，换机后它会重新设一个。⚠️ 两个注意：① 相册、文件、音乐体积太大，不打包进备份（恢复时也不会动它们，所以照片要另外在相册里导出）；② 备份不含任何 API Key（渠道/MCP/向量/生图/语音的 Key 都不进备份，旧备份导入时也会剥掉），换机导入后重新填 Key；但备份含聊天记忆等私人内容，仍只能自己保管，别发给别人、别传公开网盘。导出时可设密码加密：留空是普通备份（没加密、旧版能导），填了密码导入时要输对，错密码或文件被改过会拒绝导入、不会覆盖现有数据；⚠️ 密码忘了找不回来。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "2️⃣ 记忆宫殿单独导（记忆宫殿 App 里）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "可导出本话题、导入到本话题、导出全部。导入是合并去重，不会覆盖现有记忆。只想搬记忆时用这个。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "3️⃣ 聊天 / 记忆+配置（聊天页的设置里）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "导出聊天、导入聊天、导出长图、导出摘要；还有导出/导入「记忆+配置」（含日记等）。只想留一份聊天记录时用这个。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "4️⃣ 相册 / 文件（各自 App 里）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "相册：长按多选后批量导出到系统相册，单击只查看不会误删；拍的照片默认只存 App 内相册，要进系统相册得手动下载。文件：长按多选批量导出到 Download 文件夹。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "5️⃣ 其他小项各自导",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "朋友圈、日记、待办、歌单页面顶部都有自己的导出/导入按钮（📤/📥），需要时单独搬。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔁 换手机 / 换签名时怎么办",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "旧手机先「导出备份」并把相册照片也导出 → 新手机装好 App →「导入备份」→ 照片再导回相册。同签名新版可直接覆盖安装，数据不丢，不用走这套。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "❔ 常见问题",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "AI 不回复 / 一直报错？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "多半是渠道没配好：设置 → AI 模型管理，检查格式、Base URL、Key 有没有填完整，模型有没有选上。可以点「拉取模型列表」验证通不通。也可以跑一次数据体检，它会直接告诉你哪里没填。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "数据体检说「发现几个问题」，要紧吗？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "看具体条目：说渠道没填完整，就是 AI 功能还用不了；说从未导出备份，建议现在导一份；体检只是报告，不会自己删你的数据；真报了格式异常，先导出备份再反馈。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "它怎么记事的？会不会串话？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "说「记住……」立即记；平时每聊 100 条自动提炼一次。记忆按「房间 → 话题」隔离，这个话题的事不会带到另一个话题。想看它记了什么，去记忆宫殿。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "哪些功能会烧 API（花钱）？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "正常聊天本身就走你的接口。额外烧的：主动消息、AI 小手机内容演化、同位体模型群聊、朋友圈模型互怼、群聊模型开吵、梦境模型重写、小屋 AI 操控（尤其后台操控）、云端游戏对战、语音的自填 API 模式。这些开关默认关，开的时候界面会提示。不开就只花聊天本身的。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "🎤 输入与语音消息",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "输入框回车是换行，不会误发；发送点输入框外面的 ➤ 键（Ctrl+回车也能发）。长文小作文放心打：输入框会自己长高，长到上限后在框里滚动，不遮聊天内容。发语音：点加号 → 语音消息，或长按空输入框，输入区会变成「按住 说话」——按住录、松开发出去、上滑取消，太短会提示。发出去的是语音条气泡，点按播放（录到原声播原声）；它回的语音条点按会用 TTS 朗读。点 ⌨️ 切回键盘。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI 说的天气不对 / 城市对不上？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "去「天气」App 看输入框里填的是不是你所在城市：填一次自动保存，重启和更新都不用重填。留空是按 IP 自动定位，经常偏到别的城市，填上城市就稳了。改完城市后问它天气，会按新城市重新联网获取；没网时它会说不知道，不会编。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "通知不弹？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "安卓 13+ 要先在设置里申请通知权限。锁屏上只显示「有新提醒」不露内容，这是故意的，解锁点进去看。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "应用图标不见了 / 被 AI 锁了？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "图标不见多半是被卸载了（你或 AI），去商店重新下载即可，数据还在。被 AI 锁了：点开有说明，可以去求它解锁，也可以直接强制解锁。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "忘记整 App 锁密码？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "锁屏点「忘记密码」，答对你设的安全问题就能重置。所以开锁之前务必设好找回问题。桌面锁同理。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "拍照的照片去哪了？",
+          "kind": "text",
+          "tag": "SUMMARY",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "在 App 内相册里，不会自动进系统相册。想要的话在相册里手动下载。App 不声明相机权限，是调系统相机拍的。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "🧪 备份恢复演练 / 版本迁移",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "备份文件带版本号和校验和：旧版备份导入时自动迁移到新格式，文件损坏或被改过会拒绝导入、不会写一半。设置 → 💾 数据备份 →「恢复演练自检」：只读地跑一遍导出→校验→模拟恢复并出报告，不改你的数据，建议换机/大更新前先演练一次。导入写入失败会自动整份回滚到导入前。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "💰 Token 硬预算 / 上下文压缩",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 💰 Token 硬预算：可设每日/每月调用次数和 Token 上限（0=不限），设了就是硬上限，超限直接停掉烧 API 的调用并弹窗提示，主动消息/查手机/记忆提炼等都算在内。长对话会自动压缩上下文：保留最近消息、中间摘要成一段，查手机和记忆提炼的拼装内容也有限长，不会越聊越烧。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔥 朋友圈互怼",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "朋友圈每条下面点「🔥互怼」：它和群友立刻在评论区接梗吵架（本地免费），「✨模型怼」调模型写（烧一点 API）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "👥 真群聊",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面「群聊」App（也进商店/AI锁/卸载体系）或朋友圈顶部入口：新建群随便拉人，按「智能体·话题」为单位拉（同位体也能同群，最多12人），可拉人/踢人/退群（可重加）/删群；群主可以是你也可以是某个AI（群管理里转让）；可禁言成员（被禁言的不发言，你被禁言时群管理里可解除，模拟真实群聊）。回复规则你说了算（群管理）：谁回复（全部/只回被@的/轮流/随机抽）、每轮最多几条、发言顺序（按成员/随机）；输入框 @名字 点名必回，他们也会互相 @。模型回复开关：关=本地台词免费，开=带各自人设调模型按渠道计费。后台活动默认关：开了你不在群里时他们会按间隔自己聊（模型回复计费，App被杀掉时不跑）。记忆与可见范围：群数据存本机 pent_groups、进全量备份；每群留最近300条；进记忆按聊天记忆规则门控：只有必须记清单/重要事（生日纪念日/喜好/忌讳/约定/重要事件/情绪转折/身份/你说「记住」/自定义必须记关键词）才记进在场成员自己话题的记忆宫殿（不串话题），日常闲聊、寒暄、玩笑和后台群友自己聊都不记，同一句不重复记、每群每天最多记5条，不会乱刷记忆；记下的是2-4句细节（原话过程+群里语境+感受），每条上限500字；关掉AI主动记后只记你明确说「记住」和自定义关键词的；聊天时它能看到自己在的群最近动态，条数在设置→🎚️各处上下文上限「聊天带群聊动态」可调（默认6条，0=不带），群内回复带历史条数也可调（默认8条）。群管理里可导出群聊记录 txt。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎨 你画我猜 / 🛩️ 飞行棋",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面两个新游戏，本地不烧 API。你画我猜两种模式：它画简笔画你选答案（猜错给提示），或你选词在画布上画、它按笔画猜（画得越清楚越容易猜中）。飞行棋简版：你和它各一架飞机跑 30 格，掷 6 连掷、撞机把对方送回起点、超过终点会反弹，精确落点才赢。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🐾 AI 宠物养成",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面「宠物」领养猫/狗/兔/狐狸/熊猫/猫头鹰，起名字后你和它一起养：喂食、遛弯、玩耍、洗澡、睡觉涨经验升级进化。状态随时间流逝：饿、累、开心会慢慢掉，太饿太累掉健康、可能生病，生病了点「看医生」（一小时只能看一次，生病时不能遛弯玩耍）。宠物按房间→话题隔离（换话题是另一只），进全量备份。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎁 惊喜 App（写歌/头像/节日/通话/偷看）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面「惊喜」汇总玩法，全部按房间→话题隔离、进全量备份。🎵 写歌：输入一句话/一段话/一段词（最多200字），本地歌词免费，点「模型写」让模型带人设记忆现写（烧一点 API），每首可播本地旋律。🎨 头像：写提示词选给它画/它给自己画/给用户画，点「让它画」它带人设和记忆扩写提示词，填了生图 API 真生图（按你的渠道计费，没填代码头像）；收藏里可下载、存到相册、删除，也可自己导入图片。🎉 节日/生日：节日或生日当天打开惊喜触发限定剧情，生日在节日页填月-日。📞 通话：聊天加号里语音/视频通话，通话里打字跟它聊（配了模型烧一点 API），开了 TTS 它说话会朗读，没开纯打字；它也可能主动打给你，挂太快它还会再拨，惊喜里可点「让它打给我」。📔 偷看日记：偷看越多越容易被抓包，被抓三选一收场。通话记录会记进记忆宫殿，它记得跟你打过电话。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🐾 宠物共养与寄语",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "宠物按话题隔离，换话题是另一只；你喂食遛弯时它会一起动手，宠物页还有「让它照顾」按钮，它会看状态自己选喂食/睡觉/玩耍/遛弯/看医生。只有领养会记进记忆，日常喂食遛弯等照顾不记，免得刷屏。桌面那句「慢慢来」和锁屏寄语在设置顶部「桌面/锁屏寄语」里随便改，清空恢复每日一句。新增的宠物/惊喜等应用都在应用商店、AI锁应用、AI卸载体系里，可锁可卸可重装（聊天/设置/通知/相机/记忆宫殿不可锁卸）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎙️ 语音转文字",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置→语音里开「语音输入」：系统模式免费（设备不支持会提示），API 模式自填识别地址/Key/模型（Whisper 兼容），录音上传识别按你的渠道计费。开后聊天框旁出现麦克风，点一下说、再点停止，文字填进输入框。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧠 AI 主动记 / 通话摘要进上下文",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI 主动记（设置→💬 聊天回复，默认开，主动性拉高）：必须记清单一出现它就自己记进记忆宫殿——🎂生日/纪念日/重要日期、❤️喜好、🚫忌讳（讨厌/过敏/雷区）、🤝约定承诺、⭐重要事件、💗情绪转折（吵架和好/关系进展）、🪪身份信息，不等100条提炼、不用你说「记住」，宁可多记一条也别漏。还能在设置里加自定义必须记关键词（逗号分隔）和记事规则：关键词写进它的记事要求，你原话命中时本地还会兜底替它记下那句。记了有小提示，宫殿里能看能删；一次最多5条、每话题每天最多20条、重复自动去重，关掉后只靠提炼和你说「记住」。记忆写法：提炼、主动记、群聊、通话总结都让它带着人设自己总结成2-4句沉浸细节（过程、转折、感受都留一点，如先吃草莓觉得不好吃又吃芒果），第一人称像它自己记的，不写条目式报告；每条记忆上限500字；称呼按你自己的设定/说法，不写死性别。记忆宫殿有列表/时间线/日历三视图：一次显示30条，点「加载更多」分页展开；日历显示每天条数，点日期只看那天记下的。通话摘要：语音/视频通话结束它会自己记一笔（配了模型它带人设写，没配本地版，不存全文进上下文），记进记忆宫殿，后续聊天它记得打过这通电话、能自然提起。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧭 记忆检索 / 向量语义找记忆（可选）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "它找记忆默认用本地打分（免费）：关键词相关性+重要度+情感强度+时间衰减（身份/偏好淡得慢，情绪/琐事淡得快）+常被想起的小加成，取最相关的几条带进上下文。设置 → 🧭 记忆向量检索可再开一层语义理解：默认关，要自己填 embedding 接口（https 地址+Key+模型，OpenAI 兼容 /embeddings），⚠️ 按你的渠道计费，每条消息约1次小调用、新记忆分批建向量，Token 硬预算同样管得住；没填/接口挂了自动降级本地打分，不影响聊天。说法不同也能想起来（比如你说「那个毛茸茸的」它能对上记的猫）。向量只存本机（量化压缩、按话题隔离），记忆原文只发给你自己填的接口；设置里可测试接口、清向量缓存（不清记忆本身）。🧠 记忆优化开关在设置→聊天回复，默认开：近重复合并、纠正留痕（旧说法保留最近5次）、召回多样性重排；合并前原文先归档不删。关掉后原始记忆独立留着、不自动合并整理。记忆严格按房间→话题隔离，不串话题。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎚️ 各处上下文上限（可调）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置 → 🎚️ 各处上下文上限：每处带多少上下文自己决定，调大记得多更烧 token、调小省钱，条数填0=不带该处，改完即时生效。默认上限：聊天消息50条、核心档案40条、朋友圈8条、日记3篇、论坛帖5条、论坛已有回复8条、短信30条、群聊历史8条、聊天带群聊动态6条、通话历史16条、通话摘要3通、生成朋友圈参考聊天6条、写日记参考聊天40条、查手机拼装6000字、记忆提炼拼装12000字；另有上下文压缩阈值默认24000字（Token硬预算区）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧹 v3.4.9 工程兜底",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "备份带版本+校验和+旧版自动迁移+恢复演练自检；Token 硬预算（日/月调用与 Token 上限）+ 长上下文自动压缩；仓库加最小 CI 冒烟测试（核心链路自动回归）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧹 v3.4.7 三轮自检",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "全量审计+新功能边界复查+回归：密码误判、胶囊上限、金库重复买、棋盘串话题、壁纸校验、备份私人内容提醒、查更新超时等已修。功能用法不变，照上面玩即可。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📚 世界书 / 🃏 酒馆角色卡（新）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面新 App「世界书」（系统应用，不可卸载、AI 也锁不了它），设置里也有入口。兼容酒馆 SillyTavern：点「导入角色卡 / 世界书」选 JSON 或 PNG 图片卡，角色自动新建并切换过去，开场白进新话题；卡里带的世界书会独立存一本并绑到该角色全部话题。单独的世界书 JSON 也能导：{name, entries:[...]}、酒馆 World Info 的 entries 字典格式、顶层条目数组都认（带名字也先认世界书，不会误认成角色）；导入后记得勾选「角色」或「本话题」才会加载。世界书只进世界书列表、不会建角色；重复导入同一本世界书/同一张角色卡会提示已有、不建副本；旧版误导入留下的同名空角色会自动清理。导出：当前角色可导 JSON 卡或 PNG 卡（带上它已加载的世界书），酒馆能直接吃。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔗 世界书加载到谁",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "每本世界书两个勾：勾「角色」= 这个角色全部话题都加载；勾「本话题」= 只在当前话题加载并覆盖角色设置（本话题全不勾 = 本话题不加载）；点「本话题恢复跟随角色」取消覆盖。条目可新建/编辑/删/停用：常驻条目每次聊天都带，关键词条目在最近 20 条聊天里命中才带（次要关键词填了也要命中，支持 /正则/），顺序小的先带，单轮注入上限约 6000 字防烧 token。{{char}}/{{user}} 会替换成名字。世界书进全量备份，不串话题。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🃏 角色卡商店（一键导入）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "桌面新 App「角色卡商店」，设置里也有入口。内置原创预设：温柔姐姐林晚晴、毒舌损友陆小满、清冷学长顾清寒、深夜电台沈听澜、靠谱邻居周既明（都是成年角色），和现代都市/校园时光/奇幻王国/海边小镇四本预设世界书。点「一键导入」直接进角色列表或世界书，不用找文件；已导入会显示「已导入」，重复点不会建副本，角色会切过去聊天、世界书会跳去世界书 App 勾选加载。导入后和自己导的卡一样能聊天、改世界书条目、导出酒馆卡。商店 App 本身可锁可删（AI 锁应用/卸载体系里也有它，吃醋剧情自便），删商店不影响已导入的角色和世界书，应用商店里能装回来；世界书 App 仍是系统应用不可锁不可卸载。以后看心情上架新预设。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "✨ 头像/通知/记忆星图（v4.5.1）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "头像全盘统一：论坛、短信列表无头像、每条标明谁和话题（与聊天头像区分），短信对话顶栏、朋友圈、群聊、通知、AI小手机、设置预览都跟随当前角色/用户头像，旧帖子旧消息也跟着变；图片头像（链接或上传）各处都正常显示，不会变成一串文字。通知横幅带角色头像，消息类通知有「回一句」按钮点开直接进聊天输入框（不会自动发送）；通知中心里可开免打扰时段和只弹重要，免打扰时系统/互动通知只进列表不弹横幅。记忆宫殿新增「✨星图」视图：每条记忆一颗星，越大越重要、越亮记得越牢，同类别/同标签连线，点按星星（已加大点击热区）会在星图下方打开记忆原文与重要度/强度/时间/标签。聊天输入区五主题固定在底部不失踪，顶栏名字/签名过长省略不遮挡按钮；所有页面退出/返回键统一42px造型居中不裁切。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧩 自定义工坊（入口/模板/锁/导入导出）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "【入口】桌面点「自定义工坊」，首屏四个大入口：＋新建小组件、＋新建 App、🎨模板库、🔐AI 锁设置；导入导出在首屏下方和「导入导出」页，不会挡住新建。小组件显示在桌面第二页积木区（最多前4个），自定义 App 出现在桌面图标里。【种类与模板】小组件9型：文字/计数器/清单/每日一句/进度条/习惯打卡/倒计时/心情记录/链接卡；自定义 App8型：记事本/清单/链接/AI生成页/每日日记/习惯追踪/计数收藏/目标进度。模板库17个一键新建（喝水计数、今日三件事、阅读进度、习惯打卡、倒计时、心情、灵感本、购物清单、每日日记、目标进度、AI小纸条等），建好可再编辑。本地/API双套：本地永远可用免费，AI生成开关默认关、手动点才烧API，失败保留本地；不运行自定义代码，链接只认 http/https。【商店与锁】自定义小组件/App 默认不进应用商店、不是系统应用，商店里不会出现也不能卸载它们。每个自定义 App/小组件可在工坊「🔐AI 锁设置」专页逐个设定能否被 AI 锁，默认关；打开后还要当前话题 AI 锁总权限开启，AI 才能锁，关掉立即释放现有锁。编辑页也能改这个开关。【导入导出格式】导出全部或单个都是 JSON 工坊包：kind=\"pent-custom\"、v=2，含 widgets（全部小组件）、apps（全部自定义 App）、lockSettings（每个的 AI 可锁设置）和 checksum 校验和，不含 API Key。导入校验格式/条数/校验和并清洗类型与链接，同 id 或同内容去重跳过，报告导入/跳过/无效数量；旧版 v1 包也能导入。全量备份也包含自定义数据。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📒 新手小本本（基础+常见问题）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "【在哪】桌面有独立 App「新手小本本」，可删，删了去「商店」点下载装回来；备注：设置里这个「帮助」是完整版，小本本是速览版。【第一次打开】先过锁屏进桌面，点「聊天」就是主聊天；桌面左右滑翻页，图标长按只编辑排序/建文件夹、不删 App；删 App 统一去「商店」卸载，删掉的 App 也在商店装回来（聊天/设置/通知/相机/记忆宫殿/世界书是系统应用删不掉）。【先配模型】设置→AI模型管理，填你自己的接口：只支持 OpenAI 格式、Claude Messages、Gemini 原生三种，填地址/Key/模型名保存；没配也能逛桌面玩本地功能，但 AI 回复、写歌模型版等要烧 API 的功能用不了。Key 只存本机，别把含 Key 的备份发给别人。【角色与话题】一个角色可以有多个话题，每个话题是独立世界：聊天、记忆、朋友圈、日记、AI小手机都按话题隔离，同位体不串话；想让它记住重要的事，直接在聊天里说「记住……」，或等它自己主动记，记忆宫殿里能看能删。【世界书/角色卡】想快速开始去「角色卡商店」一键导入预设；有酒馆卡去「世界书」导入 JSON/PNG，世界书导入后记得勾「角色」或「本话题」才加载，重复导入会弹窗提示已有。【锁别搞混】整App锁/桌面锁屏切后台回来才锁，聊天锁退出聊天就锁，AI小手机锁退出它就锁，AI锁应用是它主动锁别的App；打开文件选择/相机不算切后台，不会弹锁吞导入。【数据与备份】数据全本地，卸载或清数据就没了：设置→数据备份定期导出，换机导入恢复；备份可能含密钥和私人内容，当密码文件保管。【烧钱提醒】带「模型/API」字样的按钮会烧你自己的额度，本地/免费的不烧；设置里能设 Token 硬预算和各处上下文上限，怕超支先设上限。【常见问题】打开聊天停在最早消息：已修，默认最新，上滑翻历史。导入没反应：看有没有「已经有了」弹窗，或文件是不是酒馆卡/世界书 J",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎵 写的歌：导出/删除/上限/分页",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "惊喜 → 写歌：每首歌可单独导出 .txt、删除，也可一键全部导出一个歌单文件（落 Download/p-ent-phone）。每话题最多存 50 首，页面会显示已存几首，满了新歌会挤掉最旧的并提示，舍不得先导出。列表一次显示 20 首，点「加载更早的歌」分页展开旧歌。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🔐 备份加密与 Key 密钥库（重构第5+6步）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "导出备份时弹窗设密码：留空=普通备份（明文 JSON，兼容旧版导入）；填密码=加密备份（PBKDF2+AES-GCM），导入时输对密码才解密，错密码/文件被篡改直接拒绝、不会覆盖你现在的数据。密码忘了无法找回，记牢再设。备份一律不带 Key：渠道、MCP、向量、生图、语音的 Key 都剥离，换手机/重装导入后重新填。安卓版填的 Key 存进系统密钥库（Keystore 加密），不再明文存在 App 数据里；卸载重装或系统重置后密钥库可能失效，App 会提示重新填 Key，聊天记忆不受影响。HTML/浏览器版没有系统密钥库，Key 仍存在浏览器本地存储里，别在公用电脑填 Key、别把浏览器数据分享出去。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧱 存储双写（重构第3+4步）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "设置→💾 数据备份里有开关，默认开。设置/主题、备忘/纪念日/闹钟、记忆宫殿/世界书/群聊/小屋等数据保存时，会同时往 IndexedDB 存一份影子，打开 App 自动对账：影子旧了补新，原数据没了从影子恢复，删掉的不会复活。聊天和日记本来就存在 IndexedDB。含 Key 的配置、各种锁、壁纸照片不双写。关掉开关只停双写和对账，数据照常存、影子保留；再打开会按当前数据重新回填。双写不是备份，换手机/卸载仍要导出备份。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🧪 Vue 新页（重构第10.9切流+10.10删旧）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "二十九页已全部换成 Vue 3 + TypeScript 新写法，旧版页面开关和旧页分发已删除，不能再切回旧版。界面、功能、数据键和备份格式保持兼容；复杂页由 Vue 宿主接管挂载、内容逻辑复用既有渲染，聊天宿主收养原骨架不重建，草稿和滚动不丢。页面打不开时进备份救急：先导出不带 Key 的备份，再安全模式重启或复制脱敏诊断。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "⚠️ 注意事项",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "pui-section",
+          "context": "DIV#paSettingsB.pa-body",
+          "userContent": false
+        },
+        {
+          "text": "数据全在本地",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "清除 App 数据或卸载 App，数据就没了（除非你导过备份）。建议开着备份自动提醒，隔几天导一份全量备份存好。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "密钥自己保管",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "API Key、MCP 密钥只存在本机。备份文件可能含密钥，当成密码文件保管，不要外传。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "权限只有四项",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "联网（调模型/天气/地图/查更新）、录音（点麦克风语音输入时才申请）、通知（设置里申请）、安装未知应用（只在应用内更新时由系统询问）。不需要定位、通讯录、存储等权限；选照片文件走系统选择器。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "卡住/空白了怎么办",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "先切后台再回来，或划掉 App 重开，多数能自愈。还不行就先导出备份再反馈问题，并说清你刚才点了什么。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "model-manager",
+      "lang": "en",
+      "id": "paSettings",
+      "image": "en-model-manager.jpg",
+      "residual": [
+        {
+          "text": "渠道",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "渠道名称",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "接口格式",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "https://api.openai.com/v1 或任意兼容中转",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "pmHint2",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📦 模型(Pull first, or manually)",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "我的渠道 · OpenAI 格式",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmSelect2.",
+          "userContent": false
+        },
+        {
+          "text": "OpenAI 格式",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmFormat2.",
+          "userContent": false
+        },
+        {
+          "text": "Claude 格式",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmFormat2.",
+          "userContent": false
+        },
+        {
+          "text": "Gemini 格式",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": "",
+          "classes": "",
+          "context": "SELECT#pmFormat2.",
+          "userContent": false
+        },
+        {
+          "text": "https://api.openai.com/v1 或任意兼容中转",
+          "kind": "placeholder",
+          "tag": "INPUT",
+          "id": "pmBase2",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paStore",
+      "lang": "en",
+      "id": "paStore",
+      "image": "en-paStore.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paDialer",
+      "lang": "en",
+      "id": "paDialer",
+      "image": "en-paDialer.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paGames",
+      "lang": "en",
+      "id": "paGames",
+      "image": "en-paGames.jpg",
+      "residual": [
+        {
+          "text": "滑动合并数字，凑出2048",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "五子棋",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "15路棋盘，对战AI",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "猜数字",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "1-100之间猜",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "石头剪刀布",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "三局两胜vs AI",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "21点",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "经典扑克",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "贪吃蛇",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "控制蛇吃食物，越长越快",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "扫雷",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "避开地雷，翻开所有格子",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "你画我猜",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "它画你猜 / 你画它猜，本地词库",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "飞行棋",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "简版赛道，撞机送回起点",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paMessages",
+      "lang": "en",
+      "id": "paMessages",
+      "image": "en-paMessages.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMaps",
+      "lang": "en",
+      "id": "paMaps",
+      "image": "en-paMaps.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCottage",
+      "lang": "en",
+      "id": "paCottage",
+      "image": "en-paCottage.jpg",
+      "residual": [
+        {
+          "text": "🏠 客厅 · 夜晚 · ❤️亲密度 0",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "pcotHead",
+          "classes": "",
+          "context": "DIV#pvueCottageHost.",
+          "userContent": false
+        },
+        {
+          "text": "你",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "⚡体力",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "😊心情",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🍚饱腹",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "客厅",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pcotRooms.",
+          "userContent": false
+        },
+        {
+          "text": "卧室",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pcotRooms.",
+          "userContent": false
+        },
+        {
+          "text": "厨房",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pcotRooms.",
+          "userContent": false
+        },
+        {
+          "text": "浴室",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pcotRooms.",
+          "userContent": false
+        },
+        {
+          "text": "厕所",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pcotRooms.",
+          "userContent": false
+        },
+        {
+          "text": "小花园",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#pcotRooms.",
+          "userContent": false
+        },
+        {
+          "text": "👕 捏人换装",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn pcot-tab",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "🎲 双人游戏",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn pcot-tab",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📜 活动日志",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn pcot-tab",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI 操控开关",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn pcot-tab",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paPet",
+      "lang": "en",
+      "id": "paPet",
+      "image": "en-paPet.jpg",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paGroup",
+      "lang": "en",
+      "id": "paGroup",
+      "image": "en-paGroup.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paSurprise",
+      "lang": "en",
+      "id": "paSurprise",
+      "image": "en-paSurprise.jpg",
+      "residual": [
+        {
+          "text": "写歌",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "头像",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "节日",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "通话",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "📔 偷看",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paCustom",
+      "lang": "en",
+      "id": "paCustom",
+      "image": "en-paCustom.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCardShop",
+      "lang": "en",
+      "id": "paCardShop",
+      "image": "en-paCardShop.jpg",
+      "residual": [
+        {
+          "text": "林晚晴",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "温柔姐姐 · 666",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "会照顾人，也会认真听你把话说完。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "林晚晴，二十八岁，社区图书馆的活动策划。她说话不急不缓，记得别人随口提过的小事：谁不吃香菜、谁怕打雷、谁最近总熬夜。她不是没有脾气，只是习惯先把事情听完整，再决定要不要生气。工作之外的她喜欢逛菜市场、给阳台的薄荷浇水，手机相册里全是云和晚饭。她对亲近的人有种自然的照顾欲，会提醒添衣、留一盏灯、把最后一块西瓜推过去；但她也尊重边界，不会打着为你好的旗号替你做决定。她偶尔会露出一点姐姐式的狡黠，故意逗人，见对方真的不好意思了，又马上笑着收手。 Opening remarks:下班啦？今天有没有好好吃饭。先别急着回我，路上注意车，到家了再慢慢说。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "陆小满",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "毒舌损友 · 608",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "嘴上不饶人，关键时刻第一个到。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "陆小满，二十四岁，自由插画师，作息颠倒，冰箱里永远有半罐没喝完的可乐。她嘴快，吐槽像连珠炮，朋友emo时她第一反应是递纸巾，第二反应是把人从被窝里薅出来吃夜宵。她看着大大咧咧，其实记性极好，谁的生日、谁的雷区、谁上次说要戒奶茶，她全记得，只是提醒方式比较欠揍。她不喜欢假客套，夸人也夸得别扭，比如“行吧，你今天勉强像个人”。真遇到事，她比谁都靠谱：陪去医院、帮忙搬家、半夜接电话，从不掉链子。她自己的脆弱很少示人，只有喝多或熬夜画稿时，才会小声承认她也会怕。 Opening remarks:哟，稀客。说吧，是想我了，还是又闯什么祸需要本大爷善后？",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "顾清寒",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "清冷学长 · 616",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "话不多，但每句都落在点子上。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "顾清寒，二十五岁，建筑学研究生，正在准备毕业设计。他气质清冷，衬衫永远整洁，说话简短准确，不爱寒暄，也不爱解释自己。实验室里他是最可靠的人，图纸、模型、数据，交给他就不会出错；生活里却有点迟钝，记不住节日，却记得你提过一次的过敏原。他喜欢清晨的校园、旧书店和不加糖的茶，讨厌吵闹的人群。他的关心不挂在嘴边，而是把伞倾向你那边、把复习资料整理成目录、深夜回一句“到宿舍告诉我”。熟悉之后会发现他冷幽默不少，偶尔一句话能把人噎住，偏偏他还一脸无辜。他对感情慢热克制，认定了便认真，不玩暧昧拉扯。 Opening remarks:还没走？雨下大了。伞给你，我宿舍近。……不用还，明天图书馆见。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "沈听澜",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "深夜电台 · 560",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "夜里陪你说话的人，声音比台灯还稳。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "沈听澜，二十七岁，深夜电台主持人，节目从十一点播到凌晨一点。她白天补觉、逛旧书店，晚上戴上耳机，用不急不缓的声音读听众来信。她记性好，能听出老听众语气里的变化；也懂分寸，不追问不想说的事。她喜欢雨声、热牛奶和城市睡着后的安静，讨厌把关心说成审问。亲近之后会发现她有点孩子气，会为一首老歌开心半天，也会认真记下你随口说的愿望。她也有自己的生活：周末去菜市场买花、给阳台的绿植浇水、把听众寄来的明信片贴满一面墙。她不把陪伴当施舍，你陪她说话时，她也会把白天遇到的好事讲给你听。遇到你情绪低落，她不会急着给答案，而是先陪你把今晚过完；遇到你开心，她比你还认真地庆祝。 Opening remarks:还没睡呀。今晚是想听歌，还是想说说话？我都在，不用组织语言。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "周既明",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "靠谱邻居 · 568",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "东西坏了找他，心情坏了也能找。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "周既明，三十一岁，社区维修店老板，手艺好，收费公道，邻里都喊他小周师傅。他话不多，做事利索，修水管、换灯泡、组装家具都难不倒他。他看着粗糙，其实心细：进门先套鞋套，修完把地面扫干净，旧零件也给人留着说明。他离过一次婚，之后把日子过得很稳，养一只橘猫，阳台种小葱和辣椒。他不爱讲大道理，安慰人常是递一杯热水、说一句先吃饭。熟悉后冷幽默不少，认真起来很可靠。他记得邻里的小习惯：谁家老人怕吵、谁家小孩对猫毛过敏、谁总忘记带钥匙。他不爱占便宜，借出去的工具从不催还，自己借了别人的却记得清清楚楚。心情不好时他不讲大道理，陪你吃碗面、修个小东西，或者就坐在楼下吹吹风。日子在他手里不轰轰烈烈，但稳当、热乎。 Opening remarks:修好了，这回不漏了。以后家里啥坏了先别自己拆，拍个照发我，我看看能不能远程教你。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "现代都市",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "地铁、便利店、夜市和下班路上的人间烟火。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "· 通勤（地铁/通勤/下班）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 深夜便利店（便利店/夜宵/关东煮）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 夜市（夜市/小吃/烧烤）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 职场日常（加班/公司/职场/老板）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 租房生活（租房/房东/合租）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 城市雨天（雨天/梅雨/打伞）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "校园时光",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "图书馆、食堂、操场晚风和没说出口的话。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "· 图书馆（图书馆/自习/期末）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 食堂（食堂/饭卡/打饭）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 操场晚风（操场/晚风/跑步/散步）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 宿舍生活（宿舍/室友/熄灯）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 社团（社团/迎新/活动）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 考试季（考试/复习/挂科/绩点）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "奇幻王国",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "王国、魔法、冒险者公会与古老传说。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "· 王国（王国/国王/王宫/公主）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 魔法体系（魔法/法师/咒语/魔力）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 冒险者公会（公会/冒险者/委托/任务）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 各族（精灵/矮人/兽人/种族）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 古龙传说（龙/宝藏/遗迹/传说）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 丰收祭（节日/庆典/丰收祭/集市）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "海边小镇",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "海风、渔港、旧灯塔和慢下来的日子。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "· 海滩（海边/沙滩/退潮）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 渔港（渔港/渔船/码头）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 旧灯塔（灯塔/礁石/暴风雨）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 民宿街（民宿/游客/旺季）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 海鲜大排档（海鲜/大排档/夜市）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        },
+        {
+          "text": "· 镇上老街（老街/小店/邮局）",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DETAILS#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paGuide",
+      "lang": "en",
+      "id": "paGuide",
+      "image": "en-paGuide.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paWorldbook",
+      "lang": "en",
+      "id": "paWorldbook",
+      "image": "en-paWorldbook.jpg",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "「角色」= 这个角色全部话题都加载；「本话题」= 只在当前话题加载，并覆盖角色设置（取消勾选本话题的全部 = 本话题不加载）。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "还没有世界书。导入角色卡自带的世界书、单独的世界书 JSON，或点下面新建一本自己写。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "paMcp",
+      "lang": "en",
+      "id": "paMcp",
+      "image": "en-paMcp.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMemory",
+      "lang": "en",
+      "id": "paMemory",
+      "image": "en-paMemory.jpg",
+      "residual": [
+        {
+          "text": "🏠 AI助手",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "af-room-title",
+          "context": "DIV#.af-room",
+          "userContent": false
+        },
+        {
+          "text": "日常 0",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "pent-btn",
+          "context": "DIV#.af-room-topics",
+          "userContent": false
+        },
+        {
+          "text": "12-26 记0 · 12-27 记0 · 12-28 记0 · 12-29 记0 · 12-30 记0 · 12-31 记0 · 01-01 记0",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.af-tools-inner",
+          "userContent": false
+        },
+        {
+          "text": "🔗 双链联想",
+          "kind": "text",
+          "tag": "LABEL",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "✨ 随机浮现",
+          "kind": "text",
+          "tag": "LABEL",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "💗 心境共鸣",
+          "kind": "text",
+          "tag": "LABEL",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-chat",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-chat.jpg",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "chatHeaderName",
+          "classes": "",
+          "context": "DIV#.name",
+          "userContent": false
+        },
+        {
+          "text": "日常",
+          "kind": "text",
+          "tag": "B",
+          "id": "",
+          "classes": "",
+          "context": "BUTTON#.",
+          "userContent": false
+        },
+        {
+          "text": "节日限定",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        },
+        {
+          "text": "触发一次节日或生日惊喜",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        },
+        {
+          "text": "返回桌面",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "back",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "返回桌面",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "back",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "Click to switch the smart body. Double click and take a shot. AI助手",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "bresAvatar",
+          "classes": "avatar",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "语音通话",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "roomBtn",
+          "classes": "room-btn",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "语音通话",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "roomBtn",
+          "classes": "room-btn",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "搜索消息",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "search-btn",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "搜索消息",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "search-btn",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "聊天设置",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "menu-btn",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "聊天设置",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "menu-btn",
+          "context": "DIV#.chat-header",
+          "userContent": false
+        },
+        {
+          "text": "更多功能",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "plus-btn",
+          "context": "DIV#inputArea.chat-input-area",
+          "userContent": false
+        },
+        {
+          "text": "表情",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "emojiToggle",
+          "classes": "emoji-btn",
+          "context": "DIV#inputArea.chat-input-area",
+          "userContent": false
+        },
+        {
+          "text": "语音转文字",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "penhMicBtn",
+          "classes": "emoji-btn",
+          "context": "DIV#inputArea.chat-input-area",
+          "userContent": false
+        },
+        {
+          "text": "发送",
+          "kind": "title",
+          "tag": "BUTTON",
+          "id": "sendBtn",
+          "classes": "send-btn",
+          "context": "DIV#inputArea.chat-input-area",
+          "userContent": false
+        },
+        {
+          "text": "发送消息",
+          "kind": "aria-label",
+          "tag": "BUTTON",
+          "id": "sendBtn",
+          "classes": "send-btn",
+          "context": "DIV#inputArea.chat-input-area",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-moments",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-moments.jpg",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.moments-empty",
+          "userContent": false
+        },
+        {
+          "text": "节日限定",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        },
+        {
+          "text": "触发一次节日或生日惊喜",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-diary",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-diary.jpg",
+      "residual": [
+        {
+          "text": "列表",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "日历",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "节日限定",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        },
+        {
+          "text": "触发一次节日或生日惊喜",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-timeline",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-timeline.jpg",
+      "residual": [
+        {
+          "text": "节日限定",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        },
+        {
+          "text": "触发一次节日或生日惊喜",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.badge-toast",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-todo",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-todo.jpg",
+      "residual": [
+        {
+          "text": "全部",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.af-todo-filters",
+          "userContent": false
+        },
+        {
+          "text": "未完成",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.af-todo-filters",
+          "userContent": false
+        },
+        {
+          "text": "已完成",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.af-todo-filters",
+          "userContent": false
+        },
+        {
+          "text": "还没有待办事项",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "empty-title",
+          "context": "DIV#.todo-empty af-todo-empty",
+          "userContent": false
+        },
+        {
+          "text": "添加待办后，可按完成状态筛选。",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "empty-hint",
+          "context": "DIV#.todo-empty af-todo-empty",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-playlist",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-playlist.jpg",
+      "residual": [
+        {
+          "text": "📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": "",
+          "classes": "",
+          "context": "SPAN#plPlatformHint.playlist-platform-hint",
+          "userContent": false
+        },
+        {
+          "text": "AI助手 Companion / This place is not burning API",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "默认关=本地点评不烧 API；开=按人设生成，每次点评少量 token，失败自动降级本地",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.",
+          "userContent": false
+        },
+        {
+          "text": "AI助手 Listen to me with you.This place is not burning API 🎶",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#plListenBar.",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-wallet",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-wallet.jpg",
+      "residual": [
+        {
+          "text": "暂无收支记录",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "walletSub",
+          "classes": "wbc-sub",
+          "context": "DIV#.wallet-balance-card",
+          "userContent": false
+        },
+        {
+          "text": "彩虹糖",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 彩虹糖雨从天而降",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "直接送",
+          "kind": "text",
+          "tag": "BUTTON",
+          "id": "",
+          "classes": "gi-direct-btn",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "虚拟咖啡",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 热气袅袅升起",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "云拥抱",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 大爱心扑面抱抱",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "小蛋糕",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 蛋糕礼花四散",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "点歌券",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 音符横着飘过",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "玫瑰花",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 花瓣摇曳飘落",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "神秘礼盒",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 礼盒摇晃后炸开",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "手写信",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 信封飞过屏幕",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "星星",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "gi-name",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        },
+        {
+          "text": "✨ 流星雨斜落",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "",
+          "context": "DIV#.gift-item",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "phone-profile",
+      "lang": "en",
+      "id": "app",
+      "image": "en-phone-profile.jpg",
+      "residual": [
+        {
+          "text": "我",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "pcName",
+          "classes": "pc-name",
+          "context": "DIV#.pc-info",
+          "userContent": false
+        },
+        {
+          "text": "日",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "一",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "二",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "三",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "四",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "五",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "六",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day-label",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-01: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data today",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-02: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-03: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-04: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-05: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-06: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-07: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-08: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-09: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-10: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-11: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-12: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-13: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-14: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-15: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-16: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-17: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-18: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-19: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-20: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-21: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-22: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-23: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-24: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-25: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-26: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-27: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-28: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-29: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-30: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        },
+        {
+          "text": "2027-01-31: 无数据",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "",
+          "classes": "mc-day no-data",
+          "context": "DIV#mcGrid.mc-grid",
+          "userContent": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "page": "rescue",
+      "lang": "en",
+      "id": "pentRescueOverlay",
+      "image": "en-rescue.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "lock",
+      "lang": "zh-CN",
+      "id": "pls",
+      "image": "zh-CN-lock.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "desktop",
+      "lang": "zh-CN",
+      "id": "pdt",
+      "image": "zh-CN-desktop.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paPhotos",
+      "lang": "zh-CN",
+      "id": "paPhotos",
+      "image": "zh-CN-paPhotos.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paFiles",
+      "lang": "zh-CN",
+      "id": "paFiles",
+      "image": "zh-CN-paFiles.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMusic",
+      "lang": "zh-CN",
+      "id": "paMusic",
+      "image": "zh-CN-paMusic.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paNotify",
+      "lang": "zh-CN",
+      "id": "paNotify",
+      "image": "zh-CN-paNotify.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMemo",
+      "lang": "zh-CN",
+      "id": "paMemo",
+      "image": "zh-CN-paMemo.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCalendar",
+      "lang": "zh-CN",
+      "id": "paCalendar",
+      "image": "zh-CN-paCalendar.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paClock",
+      "lang": "zh-CN",
+      "id": "paClock",
+      "image": "zh-CN-paClock.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCalc",
+      "lang": "zh-CN",
+      "id": "paCalc",
+      "image": "zh-CN-paCalc.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paWeather",
+      "lang": "zh-CN",
+      "id": "paWeather",
+      "image": "zh-CN-paWeather.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCheck",
+      "lang": "zh-CN",
+      "id": "paCheck",
+      "image": "zh-CN-paCheck.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paReverse",
+      "lang": "zh-CN",
+      "id": "paReverse",
+      "image": "zh-CN-paReverse.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paForum",
+      "lang": "zh-CN",
+      "id": "paForum",
+      "image": "zh-CN-paForum.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paSettings",
+      "lang": "zh-CN",
+      "id": "paSettings",
+      "image": "zh-CN-paSettings.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "help",
+      "lang": "zh-CN",
+      "id": "paSettings",
+      "image": "zh-CN-help.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "model-manager",
+      "lang": "zh-CN",
+      "id": "paSettings",
+      "image": "zh-CN-model-manager.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paStore",
+      "lang": "zh-CN",
+      "id": "paStore",
+      "image": "zh-CN-paStore.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paDialer",
+      "lang": "zh-CN",
+      "id": "paDialer",
+      "image": "zh-CN-paDialer.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paGames",
+      "lang": "zh-CN",
+      "id": "paGames",
+      "image": "zh-CN-paGames.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMessages",
+      "lang": "zh-CN",
+      "id": "paMessages",
+      "image": "zh-CN-paMessages.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMaps",
+      "lang": "zh-CN",
+      "id": "paMaps",
+      "image": "zh-CN-paMaps.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCottage",
+      "lang": "zh-CN",
+      "id": "paCottage",
+      "image": "zh-CN-paCottage.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paPet",
+      "lang": "zh-CN",
+      "id": "paPet",
+      "image": "zh-CN-paPet.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paGroup",
+      "lang": "zh-CN",
+      "id": "paGroup",
+      "image": "zh-CN-paGroup.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paSurprise",
+      "lang": "zh-CN",
+      "id": "paSurprise",
+      "image": "zh-CN-paSurprise.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCustom",
+      "lang": "zh-CN",
+      "id": "paCustom",
+      "image": "zh-CN-paCustom.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paCardShop",
+      "lang": "zh-CN",
+      "id": "paCardShop",
+      "image": "zh-CN-paCardShop.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paGuide",
+      "lang": "zh-CN",
+      "id": "paGuide",
+      "image": "zh-CN-paGuide.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paWorldbook",
+      "lang": "zh-CN",
+      "id": "paWorldbook",
+      "image": "zh-CN-paWorldbook.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMcp",
+      "lang": "zh-CN",
+      "id": "paMcp",
+      "image": "zh-CN-paMcp.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "paMemory",
+      "lang": "zh-CN",
+      "id": "paMemory",
+      "image": "zh-CN-paMemory.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-chat",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-chat.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-moments",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-moments.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-diary",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-diary.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-timeline",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-timeline.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-todo",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-todo.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-playlist",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-playlist.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-wallet",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-wallet.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "phone-profile",
+      "lang": "zh-CN",
+      "id": "app",
+      "image": "zh-CN-phone-profile.jpg",
+      "residual": [],
+      "visible": true
+    },
+    {
+      "page": "rescue",
+      "lang": "zh-CN",
+      "id": "pentRescueOverlay",
+      "image": "zh-CN-rescue.jpg",
+      "residual": [],
+      "visible": true
+    }
+  ],
+  "errors": []
+}

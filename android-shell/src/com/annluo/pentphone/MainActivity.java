@@ -242,7 +242,7 @@ public class MainActivity extends Activity {
                     && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
             } else {
-                Toast.makeText(this, "没有录音权限，语音输入不可用", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, uiText("没有录音权限，语音输入不可用", "Microphone permission denied. Voice input is unavailable."), Toast.LENGTH_SHORT).show();
                 req.deny();
             }
             return;
@@ -307,7 +307,21 @@ public class MainActivity extends Activity {
         return name + "." + ext;
     }
 
+    private boolean isEnglishUi() {
+        String chosen = getSharedPreferences("pent_ui_locale", MODE_PRIVATE).getString("language", "");
+        if ("en".equals(chosen)) return true;
+        if ("zh-CN".equals(chosen)) return false;
+        return !java.util.Locale.getDefault().getLanguage().equals("zh");
+    }
+    private String uiText(String zh, String en) { return isEnglishUi() ? en : zh; }
     public class NativeBridge {
+        @JavascriptInterface
+        public boolean setUiLanguage(String token, String language) {
+            if (!tokenOk(token) || (!"en".equals(language) && !"zh-CN".equals(language))) return false;
+            getSharedPreferences("pent_ui_locale", MODE_PRIVATE).edit().putString("language", language).apply();
+            return true;
+        }
+
         @JavascriptInterface
         public boolean saveImageToGallery(String token, String fileName, String base64Jpeg) {
             if (!tokenOk(token)) return false;
@@ -339,7 +353,7 @@ public class MainActivity extends Activity {
                     }
                 }
                 runOnUiThread(() -> Toast.makeText(MainActivity.this,
-                        "已保存到系统相册 Pictures/p-ent-phone", Toast.LENGTH_SHORT).show());
+                        uiText("已保存到系统相册 Pictures/p-ent-phone", "Saved to Pictures/p-ent-phone"), Toast.LENGTH_SHORT).show());
                 return true;
             } catch (Exception e) {
                 return false;
@@ -385,7 +399,7 @@ public class MainActivity extends Activity {
                     }
                 }
                 runOnUiThread(() -> Toast.makeText(MainActivity.this,
-                        "已保存到 Download/p-ent-phone/" + name, Toast.LENGTH_SHORT).show());
+                        uiText("已保存到 Download/p-ent-phone/", "Saved to Download/p-ent-phone/") + name, Toast.LENGTH_SHORT).show());
                 return true;
             } catch (Exception e) {
                 return false;
@@ -410,9 +424,9 @@ public class MainActivity extends Activity {
                     // channel cannot be changed after creation.
                     nm.deleteNotificationChannel("pent_alerts");
                     NotificationChannel ch = new NotificationChannel(
-                            "pent_alerts_v2", "小手机提醒",
+                            "pent_alerts_v2", uiText("小手机提醒", "Phone reminders"),
                             NotificationManager.IMPORTANCE_HIGH);
-                    ch.setDescription("主动消息、闹钟与后台活动");
+                    ch.setDescription(uiText("主动消息、闹钟与后台活动", "Proactive messages, alarms and background activity"));
                     ch.setLockscreenVisibility(Notification.VISIBILITY_PRIVATE);
                     nm.createNotificationChannel(ch);
                 }
@@ -447,7 +461,7 @@ public class MainActivity extends Activity {
                         .setPublicVersion(new Notification.Builder(MainActivity.this)
                                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                                 .setContentTitle("p-ent-phone")
-                                .setContentText("有新提醒，解锁查看")
+                                .setContentText(uiText("有新提醒，解锁查看", "New notification. Unlock to view."))
                                 .build());
                 nm.notify((int) (System.currentTimeMillis() & 0x7fffffff), b.build());
                 return true;
@@ -630,7 +644,7 @@ public class MainActivity extends Activity {
             new Thread(() -> {
                 File out = null;
                 try {
-                    jsUpdate("downloading", 0, "正在下载更新包…");
+                    jsUpdate("downloading", 0, uiText("正在下载更新包…", "Downloading update…"));
                     String cur = url;
                     HttpURLConnection conn = null;
                     for (int hop = 0; hop < 6; hop++) {
@@ -672,7 +686,7 @@ public class MainActivity extends Activity {
                                 if (pct != lastPct) {
                                     lastPct = pct;
                                     jsUpdate("downloading", pct,
-                                            "正在下载 v" + expectedVersion + "… " + pct + "%");
+                                            uiText("正在下载 v", "Downloading v") + expectedVersion + "… " + pct + "%");
                                 }
                             }
                         }
@@ -681,21 +695,21 @@ public class MainActivity extends Activity {
                     // Verify: same package as installed app + newer version.
                     PackageInfo arc = getPackageManager()
                             .getPackageArchiveInfo(out.getAbsolutePath(), 0);
-                    if (arc == null) throw new Exception("不是有效的安装包");
+                    if (arc == null) throw new Exception(uiText("不是有效的安装包", "Invalid APK file"));
                     if (!getPackageName().equals(arc.packageName))
-                        throw new Exception("包名不一致（" + arc.packageName + "），已拦截");
+                        throw new Exception(uiText("包名不一致（", "Package name mismatch (") + arc.packageName + uiText("），已拦截", "). Update blocked."));
                     PackageInfo curInfo = getPackageManager().getPackageInfo(getPackageName(), 0);
                     long arcCode = Build.VERSION.SDK_INT >= 28 ? arc.getLongVersionCode() : arc.versionCode;
                     long curCode = Build.VERSION.SDK_INT >= 28 ? curInfo.getLongVersionCode() : curInfo.versionCode;
                     if (arcCode <= curCode || cmpVersionName(arc.versionName, curInfo.versionName) <= 0)
-                        throw new Exception("下载的不是新版（v" + arc.versionName + "），已拦截");
+                        throw new Exception(uiText("下载的不是新版（v", "Not a newer version (v") + arc.versionName + uiText("），已拦截", "). Update blocked."));
                     if (expectedVersion != null && !expectedVersion.isEmpty()
                             && cmpVersionName(arc.versionName, expectedVersion) != 0)
-                        throw new Exception("版本与 Release 不一致（v" + arc.versionName + "），已拦截");
+                        throw new Exception(uiText("版本与 Release 不一致（v", "Version does not match the release (v") + arc.versionName + uiText("），已拦截", "). Update blocked."));
                     if (Build.VERSION.SDK_INT >= 26
                             && !getPackageManager().canRequestPackageInstalls()) {
                         jsUpdate("need-permission", 100,
-                                "更新包已下载校验好。先允许本应用安装未知应用，回来再点一次更新。");
+                                uiText("更新包已下载校验好。先允许本应用安装未知应用，回来再点一次更新。", "Update verified. Allow this app to install unknown apps, then tap update again."));
                         openInstallSettings(bridgeToken);
                         return;
                     }
@@ -704,17 +718,17 @@ public class MainActivity extends Activity {
                     install.setDataAndType(uri, "application/vnd.android.package-archive");
                     install.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
                             | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    jsUpdate("installing", 100, "校验通过，正在打开系统安装…同签名覆盖，数据不丢。");
+                    jsUpdate("installing", 100, uiText("校验通过，正在打开系统安装…同签名覆盖，数据不丢。", "Verified. Opening the Android installer. Upgrading with the same certificate preserves data."));
                     runOnUiThread(() -> {
                         try { startActivity(install); }
-                        catch (Exception e) { jsUpdate("error", 0, "打不开系统安装器：" + e.getMessage()); }
+                        catch (Exception e) { jsUpdate("error", 0, uiText("打不开系统安装器：", "Unable to open installer: ") + e.getMessage()); }
                     });
                 } catch (Exception e) {
                     if ("cancelled".equals(e.getMessage()))
-                        jsUpdate("cancelled", 0, "已取消下载。");
+                        jsUpdate("cancelled", 0, uiText("已取消下载。", "Download canceled."));
                     else
-                        jsUpdate("error", 0, "更新失败：" + e.getMessage()
-                                + "。可去 GitHub Releases 手动自取。");
+                        jsUpdate("error", 0, uiText("更新失败：", "Update failed: ") + e.getMessage()
+                                + uiText("。可去 GitHub Releases 手动自取。", ". Download manually from GitHub Releases."));
                 } finally { updateDownloading = false; }
             }).start();
             return true;

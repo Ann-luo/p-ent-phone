@@ -50,7 +50,7 @@ function pmemKindOf(ev) {
   return 'episode';
 }
 function pmemGraphCfg() { try { var c = PStore.ls.getJSON('pent_memgraph_cfg', null) || {}; return { links: c.links !== false, serendipity: c.serendipity !== false, mood: c.mood !== false }; } catch (e) { return { links: true, serendipity: true, mood: true }; } }
-function pmemGraphToggle(field, on) { try { var c = PStore.ls.getJSON('pent_memgraph_cfg', null) || {}; c[field] = !!on; PStore.ls.setJSON('pent_memgraph_cfg', c); } catch (e) {} if (typeof showToast === 'function') showToast(on ? '🧠 已开' : '🧠 已关'); }
+function pmemGraphToggle(field, on) { try { var c = PStore.ls.getJSON('pent_memgraph_cfg', null) || {}; c[field] = !!on; PStore.ls.setJSON('pent_memgraph_cfg', c); } catch (e) {} if (typeof showToast === 'function') showToast(on ? PI18n.t("233ecf651666ea") : PI18n.t("8bc81e8edcccba")); }
 var PMEM_SOURCE_LABELS = {
   flat: '核心档案',
   'extract-chat': '主聊天提炼', 'extract-sms': '短信提炼', extract: '对话提炼',
@@ -83,7 +83,7 @@ function pmemCursorKey(conv, source) { return 'pent_mem4_cursor_' + conv + '::' 
 // 第7步：记忆优化开关（默认开）。关掉后不自动合并近重复/纠正、不做多样性重排，
 // 原始记忆一条条独立留着；同 id 更新（导入同一条）仍合并，防重复灌水。
 function pmemOptCfg() { try { var c = PStore.ls.getJSON('pent_memopt_cfg', null) || {}; return { on: c.on !== false }; } catch (e) { return { on: true }; } }
-function pmemOptToggle(on) { try { PStore.ls.setJSON('pent_memopt_cfg', { on: !!on }); } catch (e) {} if (typeof showToast === 'function') showToast(on ? '🧠 记忆优化已开：自动合并/纠正留痕/多样性召回' : '🧠 记忆优化已关：原始记忆独立保留，不自动合并'); }
+function pmemOptToggle(on) { try { PStore.ls.setJSON('pent_memopt_cfg', { on: !!on }); } catch (e) {} if (typeof showToast === 'function') showToast(on ? PI18n.t("3c0234176c2b0f") : PI18n.t("32a6fbaea68f86")); }
 // 原始不删：合并/纠正前把被吸收的原文快照归档（每话题最近200份），可查可恢复依据。
 function pmemArchiveKey(conv) { return 'pent_mem4_archive_' + conv; }
 function _pmemArchive(conv, items, reason) {

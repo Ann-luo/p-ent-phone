@@ -29,10 +29,10 @@ function pgame2048() {
     return false;
   }
   function render() {
-    var status = over ? '<div style="color:#f44;font-size:18px;margin-bottom:4px">没路啦，游戏结束</div>'
-      : won ? '<div style="color:#0f0;font-size:18px;margin-bottom:4px">🎉 拼出 2048 了！可以继续冲</div>' : '';
+    var status = over ? "<div style=\"color:#f44;font-size:18px;margin-bottom:4px\"><!--pi:888448193353d5-->没路啦，游戏结束<!--/pi--></div>"
+      : won ? "<div style=\"color:#0f0;font-size:18px;margin-bottom:4px\"><!--pi:81ea3c3b4040f5-->🎉 拼出 2048 了！可以继续冲<!--/pi--></div>" : '';
     var h = '<div style="color:#fff;font-size:24px;margin-bottom:4px">2048</div>' +
-      '<div style="color:#aaa;font-size:14px;margin-bottom:4px">得分: ' + score + '</div>' + status +
+      "<div style=\"color:#aaa;font-size:14px;margin-bottom:4px\"><!--pi:7c3b4c97cc7526-->得分:<!--/pi--> " + score + '</div>' + status +
       '<div style="display:grid;grid-template-columns:repeat(4,70px);gap:8px;background:rgba(255,255,255,.05);padding:12px;border-radius:12px">';
     for (var i = 0; i < s * s; i++) {
       var v = grid[i];
@@ -45,12 +45,12 @@ function pgame2048() {
     h += '</div><div style="display:grid;grid-template-columns:repeat(3,60px);gap:4px;margin-top:10px;justify-items:center">' +
       '<span></span><button data-dir="0" style="width:60px;height:48px;border-radius:8px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer">▲</button><span></span>' +
       '<button data-dir="2" style="width:60px;height:48px;border-radius:8px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer">◀</button>' +
-      '<span style="color:#888;font-size:11px">滑动/按键</span>' +
+      "<span style=\"color:#888;font-size:11px\"><!--pi:d383d56df1a120-->滑动/按键<!--/pi--></span>" +
       '<button data-dir="3" style="width:60px;height:48px;border-radius:8px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer">▶</button>' +
       '<span></span><button data-dir="1" style="width:60px;height:48px;border-radius:8px;border:none;background:rgba(255,255,255,.15);color:#fff;font-size:22px;cursor:pointer">▼</button><span></span></div>' +
       '<div style="display:flex;gap:8px;margin-top:8px">' +
-      '<button id="pg2048Restart" style="padding:8px 24px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:14px;cursor:pointer">🔄 重开</button>' +
-      '<button id="pg2048Close" style="padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer">关闭</button></div>';
+      "<button id=\"pg2048Restart\" style=\"padding:8px 24px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:14px;cursor:pointer\"><!--pi:361dadfcd8068c-->🔄 重开<!--/pi--></button>" +
+      "<button id=\"pg2048Close\" style=\"padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button></div>";
     ov.innerHTML = h;
     window._pg2048move = move;
     ov.querySelectorAll('[data-dir]').forEach(function (b) {

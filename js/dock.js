@@ -47,9 +47,9 @@ function pdockSwapMenu(dockId) {
   s.className = 'pcherry-picker-sheet';
   s.style.cssText = 'background:#fffaf2;color:#63302e;border-radius:24px 24px 0 0;padding:8px 16px max(20px,env(safe-area-inset-bottom));width:100%;max-width:430px;max-height:74vh;overflow-y:auto;box-sizing:border-box';
   s.innerHTML = '<div style="width:36px;height:4px;border-radius:2px;background:rgba(99,48,46,.25);margin:8px auto 14px"></div>' +
-    '<div style="font-size:17px;font-weight:800;text-align:center">替换 Dock 图标</div>' +
-    '<div style="color:#a06a64;font-size:12px;text-align:center;margin:6px 0 12px">任意 App / 文件夹都能进 Dock；已卸载的选它会先装回，数据不丢</div>' +
-    '<input data-dock-search placeholder="搜索 App / 文件夹…" style="width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid rgba(214,90,80,.25);border-radius:14px;background:#fff3e6;color:#63302e;font:inherit;margin-bottom:8px">';
+    "<div style=\"font-size:17px;font-weight:800;text-align:center\"><!--pi:765817db1daff5-->替换 Dock 图标<!--/pi--></div>" +
+    "<div style=\"color:#a06a64;font-size:12px;text-align:center;margin:6px 0 12px\"><!--pi:0dda7498845239-->任意 App / 文件夹都能进 Dock；已卸载的选它会先装回，数据不丢<!--/pi--></div>" +
+    "<input data-dock-search placeholder=\"搜索 App / 文件夹…\" style=\"width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid rgba(214,90,80,.25);border-radius:14px;background:#fff3e6;color:#63302e;font:inherit;margin-bottom:8px\" data-pi-placeholder=\"0c9203c8a77f68\">";
   var prot = ['phone','paStore','paSettings'];
   var removed = [];
   try { removed = JSON.parse(PStore.ls.getRaw('pent_removed') || '[]'); } catch(e) {}
@@ -80,7 +80,7 @@ function pdockSwapMenu(dockId) {
       if (removed.indexOf(it.id) >= 0 && typeof preinstallApp === 'function') preinstallApp(it.id);
       pdockReplace(dockId, it.id);
       prenderDT();
-      pnotify({ title: 'Dock 已更新', text: it.label, icon: '📱' });
+      pnotify({ title: PI18n.t("484c26c06bc961"), text: it.label, icon: '📱' });
       ov.remove();
     };
     s.appendChild(row);
@@ -94,7 +94,7 @@ function pdockSwapMenu(dockId) {
   });
   var cancel = document.createElement('button');
   cancel.type = 'button';
-  cancel.textContent = '取消';
+  cancel.textContent = PI18n.t("2cd0f3be8738a8");
   cancel.style.cssText = 'width:100%;text-align:center;padding:14px;color:#a06a64;font:inherit;cursor:pointer;border:0;border-radius:14px;margin-top:6px;background:rgba(214,90,80,.08)';
   cancel.onclick = function() { ov.remove(); };
   s.appendChild(cancel);

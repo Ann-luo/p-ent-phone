@@ -61,7 +61,7 @@
     var c = cfg(); if (!c.ttsOn && !force) return false;
     var t = cleanForSpeech(text); if (!t) return false;
     if (c.ttsMode === 'api') {
-      if (!c.ttsBase || !c.ttsKey) { toast('🔊 TTS 还没填 API 地址/Key，先去设置里填'); return false; }
+      if (!c.ttsBase || !c.ttsKey) { toast(PI18n.t("73ed75d96d0137")); return false; }
       try {
         var resp = await fetch(String(c.ttsBase).replace(/\/+$/, '') + '/audio/speech', {
           method: 'POST',
@@ -75,18 +75,18 @@
         await _audio.play();
         return true;
       } catch (e) {
-        toast('🔊 TTS API 没通（' + (e.message || '网络错误') + '），已降级不朗读');
+        toast(PI18n.t("52a140fecf7ca8") + (e.message || PI18n.t("88c035ff99b670")) + PI18n.t("f7157de71fa94a"));
         return false;
       }
     }
-    if (!('speechSynthesis' in window)) { toast('🔊 这个设备不支持系统朗读，可在设置里改填 TTS API'); return false; }
+    if (!('speechSynthesis' in window)) { toast(PI18n.t("7bf7cff0004647")); return false; }
     try {
       speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(t);
       u.lang = 'zh-CN'; u.rate = 1.02;
       speechSynthesis.speak(u);
       return true;
-    } catch (e) { toast('🔊 系统朗读失败，可改填 TTS API'); return false; }
+    } catch (e) { toast(PI18n.t("4679222e354449")); return false; }
   };
   window.penhStopSpeak = function () {
     try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) {}
@@ -114,18 +114,18 @@
   }
   window.penhMic = async function () {
     var c = cfg();
-    if (!c.sttOn) { toast('🎙️ 语音输入还没开，去设置 → 语音里打开'); return; }
+    if (!c.sttOn) { toast(PI18n.t("422d63c5569edf")); return; }
     // 录音中再点 = 停止并识别（API 模式）
     if (_rec && _rec.state === 'recording') { _rec.stop(); return; }
     if (_recog) { try { _recog.stop(); } catch (e) {} _recog = null; setMicLabel('🎙️'); return; }
     if (c.sttMode === 'api') {
-      if (!c.sttBase || !c.sttKey) { toast('🎙️ 语音识别还没填 API 地址/Key，先去设置里填'); return; }
+      if (!c.sttBase || !c.sttKey) { toast(PI18n.t("74f19cb8eb395b")); return; }
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-        toast('🎙️ 这个设备不支持录音，语音输入不可用'); return;
+        toast(PI18n.t("35a8ef172ec4d8")); return;
       }
       try {
         _recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      } catch (e) { toast('🎙️ 没拿到麦克风权限，语音输入不可用'); return; }
+      } catch (e) { toast(PI18n.t("bce72c445d2591")); return; }
       _recChunks = [];
       _rec = new MediaRecorder(_recStream);
       _rec.ondataavailable = function (e) { if (e.data && e.data.size) _recChunks.push(e.data); };
@@ -134,8 +134,8 @@
         try { _recStream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
         var blob = new Blob(_recChunks, { type: _rec.mimeType || 'audio/webm' });
         _rec = null;
-        if (!blob.size) { toast('🎙️ 没录到声音'); return; }
-        toast('🎙️ 识别中…');
+        if (!blob.size) { toast(PI18n.t("80af6eec64a098")); return; }
+        toast(PI18n.t("4b2b56d63cf22b"));
         try {
           var fd = new FormData();
           fd.append('file', blob, 'voice.webm');
@@ -145,17 +145,17 @@
           });
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           var data = await resp.json();
-          if (data && data.text) { fillInput(String(data.text).trim()); toast('🎙️ 已填入输入框'); }
-          else toast('🎙️ 没识别出文字');
-        } catch (e) { toast('🎙️ 识别 API 没通（' + (e.message || '网络错误') + '）'); }
+          if (data && data.text) { fillInput(String(data.text).trim()); toast(PI18n.t("9631bf8b4f0c53")); }
+          else toast(PI18n.t("36938ca617cd35"));
+        } catch (e) { toast(PI18n.t("90f9d4059d2bf2") + (e.message || PI18n.t("88c035ff99b670")) + '）'); }
       };
       _rec.start();
       setMicLabel('⏹️');
-      toast('🎙️ 录音中，再点一次停止识别');
+      toast(PI18n.t("641dcbec0cc089"));
       return;
     }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { toast('🎙️ 这个设备不支持系统语音识别，可在设置里改填识别 API'); return; }
+    if (!SR) { toast(PI18n.t("3344bd457e0843")); return; }
     try {
       _recog = new SR();
       _recog.lang = 'zh-CN'; _recog.interimResults = false;
@@ -163,10 +163,10 @@
         var t = e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript;
         if (t) fillInput(String(t).trim());
       };
-      _recog.onerror = function () { toast('🎙️ 系统语音识别失败，可改填识别 API'); _recog = null; setMicLabel('🎙️'); };
+      _recog.onerror = function () { toast(PI18n.t("f064ef2df702a2")); _recog = null; setMicLabel('🎙️'); };
       _recog.onend = function () { _recog = null; setMicLabel('🎙️'); };
-      _recog.start(); setMicLabel('⏹️'); toast('🎙️ 说吧，再点一次停止');
-    } catch (e) { toast('🎙️ 系统语音识别不可用，可改填识别 API'); _recog = null; }
+      _recog.start(); setMicLabel('⏹️'); toast(PI18n.t("69f1acf833e0ce"));
+    } catch (e) { toast(PI18n.t("ac5bb7fc963f54")); _recog = null; }
   };
 
   // ── 备份自动提醒 ──────────────────────────────────────────
@@ -181,9 +181,9 @@
       if (now - (c.lastRemindAt || 0) < 86400000) return; // 一天最多提醒一次
       saveCfg({ lastRemindAt: now });
       if (typeof pnotify === 'function') {
-        pnotify({ title: '💾 该备份啦',
-          text: base ? ('已经 ' + Math.floor((now - base) / 86400000) + ' 天没导出备份了，去设置 → 数据备份导出一份吧')
-                     : '还没导出过备份，去设置 → 数据备份导出一份，换机/重装不丢数据',
+        pnotify({ title: PI18n.t("139f7d43dff8ac"),
+          text: base ? (PI18n.t("e0e47e0428d249") + Math.floor((now - base) / 86400000) + PI18n.t("475a9042a7e35e"))
+                     : PI18n.t("7bf0e06c4be689"),
           icon: '💾', sys: true, target: 'paSettings' });
       }
     } catch (e) {}
@@ -286,19 +286,19 @@
       }
     } catch (e) {}
     var c = cfg();
-    rows.push(['上次备份', c.lastBackupAt ? new Date(c.lastBackupAt).toLocaleString('zh-CN') : '从未导出过']);
+    rows.push(['上次备份', c.lastBackupAt ? new Date(c.lastBackupAt).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') : '从未导出过']);
     if (!c.lastBackupAt) issues.push('从未导出备份，建议现在导出一份');
     return { rows: rows, issues: issues, ok: issues.length === 0 };
   };
   window.penhHealthUI = async function () {
     var el = document.getElementById('penhHealthOut');
-    if (el) el.innerHTML = '<div style="font-size:13px;opacity:.75;padding:6px 2px">🩺 体检中…</div>';
+    if (el) el.innerHTML = "<div style=\"font-size:13px;opacity:.75;padding:6px 2px\"><!--pi:0e7c9643c48195-->🩺 体检中…<!--/pi--></div>";
     var r = await window.penhHealthCheck();
     var h = '<div style="font-size:13.5px;line-height:1.9;padding:4px 2px">' +
-      '<b>' + (r.ok ? '✅ 体检通过，没发现异常' : '⚠️ 发现 ' + r.issues.length + ' 个问题') + '</b><br>' +
+      '<b>' + (r.ok ? PI18n.t("fbb2f9dee45292") : PI18n.t("61a825d1a7006e") + r.issues.length + PI18n.t("9da972d159ba18")) + '</b><br>' +
       r.rows.map(function (x) { return esc(x[0]) + '：' + esc(x[1]); }).join('<br>');
     if (r.issues.length) {
-      h += '<br><b style="color:#d94f4f">问题：</b><br>' +
+      h += "<br><b style=\"color:#d94f4f\"><!--pi:d3918267e03c83-->问题：<!--/pi--></b><br>" +
         r.issues.map(function (x) { return '· ' + esc(x); }).join('<br>');
     }
     h += '</div>';
@@ -333,58 +333,58 @@
 
   // ── 设置页区块（apps/settings.js 的 prSettings 调用） ──────
   function inp(id, val, ph, type) {
-    return '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph) +
+    return '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(PI18n.s(ph)) +
       '" autocapitalize="off" autocorrect="off" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:13.5px;box-sizing:border-box;margin-bottom:7px">';
   }
-  function sw(id, on, title, desc) {
+  function sw(id, on, title, desc) { title=PI18n.s(title);desc=PI18n.s(desc);
     return '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
       '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="penhSet(\'' + id + '\',this.checked)" style="width:20px;height:20px;margin-top:2px">' +
       '<span><b>' + title + '</b><br><span style="font-size:12.5px;opacity:.78">' + desc + '</span></span></label>';
   }
   function modeSel(id, val) {
     return '<select onchange="penhSet(\'' + id + '\',this.value)" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:13.5px;margin-bottom:7px">' +
-      '<option value="system"' + (val === 'system' ? ' selected' : '') + '>系统自带（免费，设备不支持会提示）</option>' +
-      '<option value="api"' + (val === 'api' ? ' selected' : '') + '>自填 API（OpenAI 兼容格式）</option></select>';
+      '<option value="system"' + (val === 'system' ? ' selected' : '') + "><!--pi:cff2278e1fa42b-->系统自带（免费，设备不支持会提示）<!--/pi--></option>" +
+      '<option value="api"' + (val === 'api' ? ' selected' : '') + "><!--pi:df91c06b8f9f82-->自填 API（OpenAI 兼容格式）<!--/pi--></option></select>";
   }
   window.penhSettingsHTML = function () {
     var c = cfg();
     var h = '';
-    h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🔊 语音') : '<div style="font-weight:700;margin:12px 0 8px">🔊 语音</div>';
-    h += sw('ttsOn', c.ttsOn, 'TTS 朗读回复', 'AI 回复自动朗读。系统模式免费；API 模式按你的渠道计费。');
+    h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("03dac427595b98")) : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:03dac427595b98-->🔊 语音<!--/pi--></div>";
+    h += sw('ttsOn', c.ttsOn, PI18n.t("2005ada41000d3"), PI18n.t("731ee4d606e124"));
     h += modeSel('ttsMode', c.ttsMode);
-    h += inp('penhTtsBase', c.ttsBase, 'TTS API Base URL，如 https://api.openai.com/v1');
+    h += inp('penhTtsBase', c.ttsBase, PI18n.t("a33ae34974c693"));
     h += inp('penhTtsKey', c.ttsKey, 'TTS API Key', 'password');
-    h += inp('penhTtsModel', c.ttsModel, 'TTS 模型，如 tts-1');
-    h += inp('penhTtsVoice', c.ttsVoice, '音色，如 alloy');
-    h += '<button class="pent-btn" style="width:100%;margin-bottom:10px" onclick="penhSaveVoice();penhSpeakTest()">🔊 保存并试听</button>';
-    h += sw('sttOn', c.sttOn, '语音输入', '聊天框旁出现 🎙️。系统模式免费；API 模式录音上传识别，按渠道计费。点麦克风时才申请录音权限。');
+    h += inp('penhTtsModel', c.ttsModel, PI18n.t("490714d0accd9a"));
+    h += inp('penhTtsVoice', c.ttsVoice, PI18n.t("e45ed1d71282e7"));
+    h += "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:10px\" onclick=\"penhSaveVoice();penhSpeakTest()\"><!--pi:ee4869d0dcb376-->🔊 保存并试听<!--/pi--></button>";
+    h += sw('sttOn', c.sttOn, PI18n.t("2fdc91e671fde5"), PI18n.t("0914743c2a471a"));
     h += modeSel('sttMode', c.sttMode);
-    h += inp('penhSttBase', c.sttBase, '识别 API Base URL，如 https://api.openai.com/v1');
-    h += inp('penhSttKey', c.sttKey, '识别 API Key', 'password');
-    h += inp('penhSttModel', c.sttModel, '识别模型，如 whisper-1');
-    h += '<button class="pent-btn" style="width:100%;margin-bottom:6px" onclick="penhSaveVoice()">💾 保存语音设置</button>';
-    h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🎮 游戏对战') : '<div style="font-weight:700;margin:12px 0 8px">🎮 游戏对战</div>';
-    h += sw('gameCloud', c.gameCloud, '云端 AI 对战（总开关）',
-      '开：五子棋/猜拳/猜数字由 AI 模型陪玩对战，⚠️ 会消耗一点 API；关：本地算法，没网也能玩。对战结果会记进长期记忆。');
+    h += inp('penhSttBase', c.sttBase, PI18n.t("054d742b897c99"));
+    h += inp('penhSttKey', c.sttKey, PI18n.t("d9c50199c0e934"), 'password');
+    h += inp('penhSttModel', c.sttModel, PI18n.t("8e4f570fe1ab23"));
+    h += "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:6px\" onclick=\"penhSaveVoice()\"><!--pi:f10838c8944f13-->💾 保存语音设置<!--/pi--></button>";
+    h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("b34137ccb4c0e9")) : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:b34137ccb4c0e9-->🎮 游戏对战<!--/pi--></div>";
+    h += sw('gameCloud', c.gameCloud, PI18n.t("6b36db107f7b39"),
+      PI18n.t("5a8d1313759c0e"));
     if (typeof pmemVecSettingsHTML === 'function') h += pmemVecSettingsHTML();
     h += window.penhNotifySettingsHTML();
     h += window.penhAppLockSettingsHTML();
     if (typeof window.pwlSettingsHTML === 'function') h += window.pwlSettingsHTML();
-    h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🩺 数据体检与备份提醒') : '<div style="font-weight:700;margin:12px 0 8px">🩺 数据体检与备份提醒</div>';
-    h += sw('backupRemindOn', c.backupRemindOn, '备份自动提醒', '超过设定天数没导出备份就提醒一次（一天最多一次）。上次备份：' +
-      (c.lastBackupAt ? new Date(c.lastBackupAt).toLocaleDateString('zh-CN') : '从未'));
-    h += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px"><span style="font-size:13px;opacity:.8">每</span>' +
+    h += (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("4b847e6e7f5efb")) : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:4b847e6e7f5efb-->🩺 数据体检与备份提醒<!--/pi--></div>";
+    h += sw('backupRemindOn', c.backupRemindOn, PI18n.t("d78fb3310507ff"), PI18n.t("6e6312962dc68f") +
+      (c.lastBackupAt ? new Date(c.lastBackupAt).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') : PI18n.t("5594f4797ae55d")));
+    h += "<div style=\"display:flex;gap:8px;align-items:center;margin-bottom:8px\"><span style=\"font-size:13px;opacity:.8\"><!--pi:d8b82d5765fa2f-->每<!--/pi--></span>" +
       '<input id="penhBackupDays" type="number" min="1" max="90" value="' + (c.backupDays || 7) + '" style="width:70px;padding:9px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);text-align:center">' +
-      '<span style="font-size:13px;opacity:.8">天提醒</span>' +
-      '<button class="pent-btn" style="flex:1" onclick="penhSaveBackupDays()">保存</button></div>';
-    h += '<button class="pent-btn" style="width:100%" onclick="penhHealthUI()">🩺 开始数据体检</button>';
+      "<span style=\"font-size:13px;opacity:.8\"><!--pi:6f7f4626787395-->天提醒<!--/pi--></span>" +
+      "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"penhSaveBackupDays()\"><!--pi:a3030bf8f16dc6-->保存<!--/pi--></button></div>";
+    h += "<button class=\"pent-btn\" style=\"width:100%\" onclick=\"penhHealthUI()\"><!--pi:ccf4f2e148ddca-->🩺 开始数据体检<!--/pi--></button>";
     h += '<div id="penhHealthOut"></div>';
     return h;
   };
   window.penhSet = function (id, val) {
     var patch = {}; patch[id] = val; saveCfg(patch);
     if (id === 'ttsOn' && !val) window.penhStopSpeak();
-    if (id === 'gameCloud') toast(val ? '🎮 云端对战已开，会消耗一点 API' : '🎮 已切本地算法，没网也能玩');
+    if (id === 'gameCloud') toast(val ? PI18n.t("061374110fb0e0") : PI18n.t("44d74d2d48872a"));
   };
   window.penhSaveVoice = function () {
     function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
@@ -393,18 +393,18 @@
       ttsModel: v('penhTtsModel') || 'tts-1', ttsVoice: v('penhTtsVoice') || 'alloy',
       sttBase: v('penhSttBase'), sttKey: v('penhSttKey'), sttModel: v('penhSttModel') || 'whisper-1'
     });
-    toast('💾 语音设置已保存');
+    toast(PI18n.t("2157b3c5a206d1"));
   };
   window.penhSpeakTest = function () {
     var c = cfg();
-    if (!c.ttsOn) { saveCfg({ ttsOn: true }); toast('🔊 已打开朗读'); }
+    if (!c.ttsOn) { saveCfg({ ttsOn: true }); toast(PI18n.t("61142be9a2989d")); }
     window.penhSpeak('你好呀，我是你的小手机，朗读测试成功。');
   };
   window.penhSaveBackupDays = function () {
     var e = document.getElementById('penhBackupDays');
     var d = Math.max(1, Math.min(90, parseInt(e && e.value, 10) || 7));
     saveCfg({ backupDays: d });
-    toast('💾 已设为每 ' + d + ' 天提醒备份');
+    toast(PI18n.t("5031081b3701f0") + d + PI18n.t("3972e7790e209d"));
   };
 
   // ── 系统通知（安卓13+ 运行时权限，锁屏可见，点通知进对应位置） ──
@@ -419,12 +419,12 @@
     try {
       if (typeof PentNative !== 'undefined' && PentNative.requestNotificationPermission) {
         PentNative.requestNotificationPermission(window.__pentBridgeToken || '');
-        toast('🔔 已申请通知权限，在系统弹窗里允许即可');
+        toast(PI18n.t("bc111cdac79cc5"));
         setTimeout(function () { if (typeof prSettings === 'function') prSettings(); }, 1200);
         return;
       }
     } catch (e) {}
-    toast('🔔 当前环境不是安卓 App，系统通知不可用（应用内通知照常）');
+    toast(PI18n.t("115e6061b8015c"));
   };
   window.penhNotifySettingsHTML = function () {
     var c = cfg();
@@ -434,13 +434,13 @@
         granted = !!PentNative.hasNotificationPermission(window.__pentBridgeToken || '');
       }
     } catch (e) {}
-    var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🔔 系统通知')
-      : '<div style="font-weight:700;margin:12px 0 8px">🔔 系统通知</div>';
-    h += sw('sysNotifyOn', c.sysNotifyOn, '系统通知',
-      '主动消息/闹钟/后台活动弹安卓系统通知，锁屏可见，点通知进 App 对应位置。安卓 13+ 需要先授权。' +
-      (granted === null ? '（当前非安卓环境）' : granted ? '（权限已授予 ✅）' : '（权限未授予 ⚠️）'));
-    h += '<button class="pent-btn" style="width:100%;margin-bottom:6px" onclick="penhNotifyPerm()">🔔 申请通知权限</button>' +
-      '<button class="pent-btn" style="width:100%;margin-bottom:6px" onclick="penhSysNotify(\'🔔 测试通知\',\'点我会进小屋\',\'paCottage\')||showToast(\'系统通知没发出去：先开开关并授权\')">📨 发一条测试通知</button>';
+    var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("b223d7375abb31"))
+      : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:b223d7375abb31-->🔔 系统通知<!--/pi--></div>";
+    h += sw('sysNotifyOn', c.sysNotifyOn, PI18n.t("94b7513eaddb2f"),
+      PI18n.t("72c55f93545986") +
+      (granted === null ? PI18n.t("ec0665f761227a") : granted ? PI18n.t("6e52ad16386e6a") : PI18n.t("fd41ad6cbd70a2")));
+    h += "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:6px\" onclick=\"penhNotifyPerm()\"><!--pi:83c83afba1cb33-->🔔 申请通知权限<!--/pi--></button>" +
+      "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:6px\" onclick=\"penhSysNotify('🔔 测试通知','点我会进小屋','paCottage')||showToast('系统通知没发出去：先开开关并授权')\"><!--pi:516c80edffb36d-->📨 发一条测试通知<!--/pi--></button>";
     return h;
   };
   // pnotify 钩子：后台时（或标了 sys 的）同步弹系统通知
@@ -537,7 +537,7 @@
   }
   function lockSaveFail(el, on) {
     if (el) el.checked = !on;
-    toast('🔐 保存失败：本地存储写不进去（可能空间满了），先导出备份清理一下');
+    toast(PI18n.t("6d4439112d0618"));
   }
   function appLabel(appId) {
     var info = customLockInfo(appId); if (info) return info.label;
@@ -622,13 +622,13 @@
     var isCurrent = !topic || ((typeof activeAgentId === 'undefined' || topic.agentId === activeAgentId) &&
       (typeof activeRoomId === 'undefined' || topic.roomId === activeRoomId));
     if (isCurrent) {
-      toast(action === 'lock' ? '🔐 它把「' + label + '」锁上了' + (reason ? '：' + reason : '')
-        : '🔓 它把「' + label + '」解锁了');
+      toast(action === 'lock' ? PI18n.t("937c6feaaaae6d") + label + PI18n.t("deb217eba0b118") + (reason ? '：' + reason : '')
+        : PI18n.t("b24504c386d5f2") + label + PI18n.t("6a0db7a410c198"));
       try {
         if (typeof window.pnotify === 'function') window.pnotify({
           icon: action === 'lock' ? '🔐' : '🔓',
-          title: action === 'lock' ? '「' + label + '」被它锁上了' : '「' + label + '」已解锁',
-          text: action === 'lock' ? (reason || '在设置里可随时强制解锁') : '可以打开了',
+          title: action === 'lock' ? '「' + label + PI18n.t("49f9204ecd5055") : '「' + label + PI18n.t("bbe9eec7f5af23"),
+          text: action === 'lock' ? (reason || PI18n.t("2296663debf488")) : PI18n.t("d08ccaad0a519a"),
           target: ''
         });
       } catch (e) {}
@@ -690,13 +690,13 @@
     var isCurrent = !topic || ((typeof activeAgentId === 'undefined' || topic.agentId === activeAgentId) &&
       (typeof activeRoomId === 'undefined' || topic.roomId === activeRoomId));
     if (isCurrent) {
-      toast(action === 'uninstall' ? '🗑️ 它把「' + label + '」卸载了' + (reason ? '：' + reason : '') + '（商店可重装）'
-        : '📥 它把「' + label + '」装回来了');
+      toast(action === 'uninstall' ? PI18n.t("5b35501c729b43") + label + PI18n.t("325283680e3199") + (reason ? '：' + reason : '') + PI18n.t("c489c46c18b380")
+        : PI18n.t("74967cf798ffc2") + label + PI18n.t("2ba1f1fe3ee927"));
       try {
         if (typeof window.pnotify === 'function') window.pnotify({
           icon: action === 'uninstall' ? '🗑️' : '📥',
-          title: action === 'uninstall' ? '「' + label + '」被它卸载了' : '「' + label + '」已重装',
-          text: action === 'uninstall' ? (reason || '数据还在，商店/设置里可重装') : '图标已回到桌面',
+          title: action === 'uninstall' ? '「' + label + PI18n.t("e1b81d2c005128") : '「' + label + PI18n.t("b484dddad5ad5c"),
+          text: action === 'uninstall' ? (reason || PI18n.t("6ae4aa04ec6649")) : PI18n.t("752605f64bb973"),
           target: ''
         });
       } catch (e) {}
@@ -777,70 +777,70 @@
   // 设置 UI：给 AI 权限开关 + 勾选可锁名单 + 当前被锁清单（可强制解锁）
   window.penhAppLockSettingsHTML = function () {
     var c = lockCfg();
-    var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🔐 AI 应用锁（按话题）')
-      : '<div style="font-weight:700;margin:12px 0 8px">🔐 AI 应用锁（按话题）</div>';
-    h += '<div style="font-size:12.5px;opacity:.8;margin-bottom:8px">当前话题：<b>' + esc(topicLabel()) +
-      '</b>。应用锁是<b>让 AI 来锁</b>的：你决定给不给它权限、勾选哪些应用它可以锁；' +
-      '聊天/设置/通知/相机等系统应用默认不可锁。每个话题独立，换话题分别开。' +
-      '界限：同时最多锁 ' + LOCK_LIMITS.maxLocked + ' 个、单次最长 2 小时自动释放、锁/解锁有冷却，你随时能强制解锁或关权限（一关全清）。</div>';
+    var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("d7b9b2f3f647ed"))
+      : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:d7b9b2f3f647ed-->🔐 AI 应用锁（按话题）<!--/pi--></div>";
+    h += "<div style=\"font-size:12.5px;opacity:.8;margin-bottom:8px\"><!--pi:d2c1fd72ebb74b-->当前话题：<!--/pi--><b>" + esc(topicLabel()) +
+      "</b><!--pi:c6bf49534781ea-->。应用锁是<!--/pi--><b><!--pi:5ec6a9ab7ffa09-->让 AI 来锁<!--/pi--></b><!--pi:73f8855d1e7dc1-->的：你决定给不给它权限、勾选哪些应用它可以锁；<!--/pi-->" +
+      PI18n.t("97f397fa808e73") +
+      PI18n.t("f4b35eb0fdb6c6") + LOCK_LIMITS.maxLocked + " <!--pi:47348c54d1a2ef-->个、单次最长 2 小时自动释放、锁/解锁有冷却，你随时能强制解锁或关权限（一关全清）。<!--/pi--></div>";
     h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
       '<input type="checkbox" ' + (c.aiEnabled ? 'checked' : '') + ' onchange="penhLockEnable(this.checked,this)" style="width:20px;height:20px;margin-top:2px">' +
-      '<span><b>给 AI 锁应用的权限（本话题）</b><br><span style="font-size:12.5px;opacity:.78">' +
-      (c.aiEnabled ? '它可以在对话里锁下面勾选的应用' : '关闭时它锁不了任何应用，已锁的会全部释放') + '</span></span></label>';
+      "<span><b><!--pi:6dc476ddf84360-->给 AI 锁应用的权限（本话题）<!--/pi--></b><br><span style=\"font-size:12.5px;opacity:.78\">" +
+      (c.aiEnabled ? PI18n.t("31a0e24964d72d") : PI18n.t("57afbf331ab45b")) + '</span></span></label>';
     var lockedIds = Object.keys(c.locked);
     if (lockedIds.length) {
-      h += '<div style="font-size:13px;font-weight:600;margin:6px 0">当前被它锁住的</div>';
+      h += "<div style=\"font-size:13px;font-weight:600;margin:6px 0\"><!--pi:7133662c7b77a2-->当前被它锁住的<!--/pi--></div>";
       lockedIds.forEach(function (id) {
         var ent = c.locked[id] || {};
         var mins = Math.max(1, Math.round(((ent.until || 0) - Date.now()) / 60000));
         h += '<div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:11px;margin-bottom:6px">' +
-          '<span style="flex:1">🔐 ' + esc(appLabel(id)) +
-          '<span style="font-size:11.5px;opacity:.75"> · 约 ' + mins + ' 分钟后自动释放' +
+          '<span style="flex:1">🔐 ' + esc(PI18n.appLabel(id,appLabel(id))) +
+          "<span style=\"font-size:11.5px;opacity:.75\"> <!--pi:49b0b9c9488a84-->· 约<!--/pi--> " + mins + PI18n.t("5670aff8050f31") +
           (ent.reason ? ' · ' + esc(ent.reason) : '') + '</span></span>' +
           '<button class="pent-btn" style="padding:6px 12px" onclick="penhLockForceUnlock(\'' + id + '\')">强制解锁</button></div>';
       });
     }
     var apps = ((typeof PAPPS !== 'undefined' && Array.isArray(PAPPS)) ? PAPPS : []).filter(function (a) { return !isCustomAppId(a.id); });
-    h += '<div style="font-size:13px;font-weight:600;margin:6px 0">勾选 AI 可以锁的应用</div>';
+    h += "<div style=\"font-size:13px;font-weight:600;margin:6px 0\"><!--pi:e7c008890d6efe-->勾选 AI 可以锁的应用<!--/pi--></div>";
     apps.forEach(function (a) {
       var allowed = !!c.allow[a.id], banned = !!NON_LOCKABLE[a.id], isLocked = !!c.locked[a.id];
       h += '<label style="display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:11px;margin-bottom:6px;' +
         (banned ? 'opacity:.5' : 'cursor:pointer') + '">' +
         '<input type="checkbox" ' + (allowed && !banned ? 'checked' : '') + (banned ? ' disabled' : '') +
         ' onchange="penhLockApp(\'' + a.id + '\',this.checked,this)" style="width:19px;height:19px">' +
-        '<span style="flex:1">' + esc(a.label) + '</span>' +
-        (banned ? '<span style="font-size:11.5px">🔓 系统应用不可锁</span>'
-          : isLocked ? '<span style="font-size:11.5px">🔐 已被它锁住</span>'
-          : allowed ? '<span style="font-size:11.5px">AI 可锁</span>' : '') + '</label>';
+        '<span style="flex:1">' + esc(PI18n.appLabel(a.id,a.label)) + '</span>' +
+        (banned ? "<span style=\"font-size:11.5px\"><!--pi:16d88303e5694f-->🔓 系统应用不可锁<!--/pi--></span>"
+          : isLocked ? "<span style=\"font-size:11.5px\"><!--pi:fc10329550cc56-->🔐 已被它锁住<!--/pi--></span>"
+          : allowed ? "<span style=\"font-size:11.5px\"><!--pi:71990b9dd36b99-->AI 可锁<!--/pi--></span>" : '') + '</label>';
     });
     // ── AI 卸载应用（好玩）：独立权限开关 + 可删勾选 + 已卸载重装 ──
-    h += '<div style="font-size:13px;font-weight:600;margin:14px 0 6px">🗑️ AI 卸载应用（好玩）</div>';
-    h += '<div style="font-size:12.5px;opacity:.8;margin-bottom:8px">它可以在对话里把勾选的应用卸载掉（只删图标、不删数据，商店和这里都能重装）。' +
-      '系统应用、商店、<b>记忆宫殿不可卸载</b>；小屋可以。桌面是全局的，卸载对所有话题生效。界限与锁共用：冷却、防重复、单回复上限。</div>';
+    h += "<div style=\"font-size:13px;font-weight:600;margin:14px 0 6px\"><!--pi:e1a6d19a6c4b52-->🗑️ AI 卸载应用（好玩）<!--/pi--></div>";
+    h += "<div style=\"font-size:12.5px;opacity:.8;margin-bottom:8px\"><!--pi:7aaa2ed84cb270-->它可以在对话里把勾选的应用卸载掉（只删图标、不删数据，商店和这里都能重装）。<!--/pi-->" +
+      "<!--pi:89ef2eddab88a3-->系统应用、商店、<!--/pi--><b><!--pi:064ce2cb63a1ac-->记忆宫殿不可卸载<!--/pi--></b><!--pi:5993ef82708ea9-->；小屋可以。桌面是全局的，卸载对所有话题生效。界限与锁共用：冷却、防重复、单回复上限。<!--/pi--></div>";
     h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
       '<input type="checkbox" ' + (c.uninstallEnabled ? 'checked' : '') + ' onchange="penhUninstallEnable(this.checked,this)" style="width:20px;height:20px;margin-top:2px">' +
-      '<span><b>给 AI 卸载应用的权限（本话题）</b><br><span style="font-size:12.5px;opacity:.78">' +
-      (c.uninstallEnabled ? '它可以卸载下面勾选的应用' : '关闭时它卸不了任何应用（已卸载的不自动装回）') + '</span></span></label>';
+      "<span><b><!--pi:4a40349c2e0c65-->给 AI 卸载应用的权限（本话题）<!--/pi--></b><br><span style=\"font-size:12.5px;opacity:.78\">" +
+      (c.uninstallEnabled ? PI18n.t("a8e3d63b6c360d") : PI18n.t("e4f2753d0f9957")) + '</span></span></label>';
     var removed = removedList();
     if (removed.length) {
-      h += '<div style="font-size:13px;font-weight:600;margin:6px 0">当前已卸载（可重装）</div>';
+      h += "<div style=\"font-size:13px;font-weight:600;margin:6px 0\"><!--pi:15e0991238476a-->当前已卸载（可重装）<!--/pi--></div>";
       removed.forEach(function (id) {
         h += '<div style="display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:11px;margin-bottom:6px">' +
-          '<span style="flex:1">🗑️ ' + esc(appLabel(id)) + '</span>' +
+          '<span style="flex:1">🗑️ ' + esc(PI18n.appLabel(id,appLabel(id))) + '</span>' +
           '<button class="pent-btn" style="padding:6px 12px" onclick="penhReinstallApp(\'' + id + '\')">📥 重装</button></div>';
       });
     }
-    h += '<div style="font-size:13px;font-weight:600;margin:6px 0">勾选 AI 可以卸载的应用</div>';
+    h += "<div style=\"font-size:13px;font-weight:600;margin:6px 0\"><!--pi:0558fee3d7057b-->勾选 AI 可以卸载的应用<!--/pi--></div>";
     apps.forEach(function (a) {
       var allowed = !!c.allowUninstall[a.id], banned = !!NON_UNINSTALLABLE[a.id], gone = removed.indexOf(a.id) >= 0;
       h += '<label style="display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:11px;margin-bottom:6px;' +
         (banned ? 'opacity:.5' : 'cursor:pointer') + '">' +
         '<input type="checkbox" ' + (allowed && !banned ? 'checked' : '') + (banned ? ' disabled' : '') +
         ' onchange="penhUninstallApp(\'' + a.id + '\',this.checked,this)" style="width:19px;height:19px">' +
-        '<span style="flex:1">' + esc(a.label) + '</span>' +
-        (banned ? '<span style="font-size:11.5px">🔒 不可卸载</span>'
-          : gone ? '<span style="font-size:11.5px">🗑️ 已卸载</span>'
-          : allowed ? '<span style="font-size:11.5px">AI 可卸</span>' : '') + '</label>';
+        '<span style="flex:1">' + esc(PI18n.appLabel(a.id,a.label)) + '</span>' +
+        (banned ? "<span style=\"font-size:11.5px\"><!--pi:710c46320cfcaf-->🔒 不可卸载<!--/pi--></span>"
+          : gone ? "<span style=\"font-size:11.5px\"><!--pi:3382d02ac9cee8-->🗑️ 已卸载<!--/pi--></span>"
+          : allowed ? "<span style=\"font-size:11.5px\"><!--pi:f1010b063733c8-->AI 可卸<!--/pi--></span>" : '') + '</label>';
     });
     return h;
   };
@@ -849,41 +849,41 @@
     // （整 App 锁密码/语音 API 等），看起来像数据全没了。
     var ok = on ? saveLockCfg({ aiEnabled: true }) : saveLockCfg({ aiEnabled: false, locked: {} });
     if (!ok) { lockSaveFail(el, on); return; }
-    toast(on ? '🔐 已给它锁应用权限（本话题），记得勾选可锁的应用'
-             : '🔓 已收回锁应用权限，被锁的应用全部释放');
+    toast(on ? PI18n.t("4a9569324b74f0")
+             : PI18n.t("715fa992ec5610"));
   };
   window.penhLockApp = function (appId, on, el) {
-    if (dynamicNonLockable(appId)) { if (el) el.checked = false; toast(isCustomAppId(appId) ? '🔓 先在自定义工坊「AI 锁设置」允许它被锁' : '🔓 系统应用不可锁'); return; }
+    if (dynamicNonLockable(appId)) { if (el) el.checked = false; toast(isCustomAppId(appId) ? PI18n.t("d956cff06430c0") : PI18n.t("16d88303e5694f")); return; }
     var c = lockCfg();
     if (on) c.allow[appId] = true;
     else { delete c.allow[appId]; delete c.locked[appId]; } // 取消勾选=立即释放
     if (!saveLockCfg({ allow: c.allow, locked: c.locked })) { lockSaveFail(el, on); return; }
-    toast(on ? '✅ 已允许它锁「' + appLabel(appId) + '」' : '已取消「' + appLabel(appId) + '」的可锁勾选');
+    toast(on ? PI18n.t("0be8737a6dc3ed") + appLabel(appId) + '」' : PI18n.t("d943b4dff433ae") + appLabel(appId) + PI18n.t("6f8d126b48cb6c"));
   };
   window.penhUninstallEnable = function (on, el) {
     if (!saveLockCfg({ uninstallEnabled: !!on })) { lockSaveFail(el, on); return; }
-    toast(on ? '🗑️ 已给它卸载应用权限（本话题），记得勾选可卸的应用' : '🔒 已收回卸载应用权限');
+    toast(on ? PI18n.t("6b0c95659cc62f") : PI18n.t("f8acc52e8f8e52"));
   };
   window.penhUninstallApp = function (appId, on, el) {
-    if (NON_UNINSTALLABLE[appId] || isCustomAppId(appId)) { if (el) el.checked = false; toast('🔒 这个应用不可卸载'); return; }
+    if (NON_UNINSTALLABLE[appId] || isCustomAppId(appId)) { if (el) el.checked = false; toast(PI18n.t("820eb236a2bae6")); return; }
     var c = lockCfg();
     if (on) c.allowUninstall[appId] = true; else delete c.allowUninstall[appId];
     if (!saveLockCfg({ allowUninstall: c.allowUninstall })) { lockSaveFail(el, on); return; }
-    toast(on ? '✅ 已允许它卸载「' + appLabel(appId) + '」' : '已取消「' + appLabel(appId) + '」的可卸勾选');
+    toast(on ? PI18n.t("5c23e777c286b9") + appLabel(appId) + '」' : PI18n.t("d943b4dff433ae") + appLabel(appId) + PI18n.t("31280e6963d917"));
   };
   window.penhReinstallApp = function (appId) {
     var removed = removedList().filter(function (x) { return x !== appId; });
     try { PStore.ls.setRaw('pent_removed', JSON.stringify(removed)); }
-    catch (e) { toast('📥 重装失败：本地存储写不进去'); return; }
+    catch (e) { toast(PI18n.t("12c97d5b692595")); return; }
     window.penhRefreshApps();
-    toast('📥 已重装「' + appLabel(appId) + '」');
+    toast(PI18n.t("00ef2fc04ce73d") + appLabel(appId) + '」');
     if (typeof prSettings === 'function') prSettings();
   };
   window.penhLockForceUnlock = function (appId) {
     var c = lockCfg();
     delete c.locked[appId];
-    if (!saveLockCfg({ locked: c.locked })) { toast('🔐 保存失败：本地存储写不进去'); return; }
-    toast('🔓 已强制解锁「' + appLabel(appId) + '」');
+    if (!saveLockCfg({ locked: c.locked })) { toast(PI18n.t("ba0d74a716fbc8")); return; }
+    toast(PI18n.t("d426494932c394") + appLabel(appId) + '」');
     if (typeof prSettings === 'function') prSettings();
   };
   // 被 AI 锁住的应用打开时：说明谁锁的，可求解锁（去聊天）或强制解锁
@@ -895,12 +895,12 @@
     var ov = document.createElement('div');
     ov.style.cssText = 'position:fixed;inset:0;z-index:9999999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px';
     ov.innerHTML = '<div style="background:var(--cream-card,#fff);color:var(--ink,#333);border-radius:18px;padding:20px;width:100%;max-width:320px;text-align:center">' +
-      '<div style="font-size:34px">🔐</div><div style="font-weight:700;margin:6px 0 2px">「' + esc(label) + '」被它锁上了</div>' +
-      '<div style="font-size:12.5px;opacity:.75;margin-bottom:14px">话题「' + esc(topicLabel()) + '」' +
-      (ent.reason ? ' · ' + esc(ent.reason) : '') + '<br>约 ' + mins + ' 分钟后自动释放，也可以去求它解锁</div>' +
-      '<button class="pent-btn" style="width:100%" id="penhAskUnlock">💬 去求它解锁</button>' +
-      '<button class="pent-btn" style="width:100%;margin-top:8px" id="penhForceUnlock">🔓 我自己强制解锁</button>' +
-      '<button style="width:100%;margin-top:8px;padding:10px;border:none;background:none;color:var(--ink-soft,#888);cursor:pointer" id="penhUnlockCancel">取消</button></div>';
+      '<div style="font-size:34px">🔐</div><div style="font-weight:700;margin:6px 0 2px">「' + esc(label) + "<!--pi:49f9204ecd5055-->」被它锁上了<!--/pi--></div>" +
+      "<div style=\"font-size:12.5px;opacity:.75;margin-bottom:14px\"><!--pi:f2c442786ae4ca-->话题「<!--/pi-->" + esc(topicLabel()) + '」' +
+      (ent.reason ? ' · ' + esc(ent.reason) : '') + "<br><!--pi:5890c084b9317b-->约<!--/pi--> " + mins + " <!--pi:c3edfef90e435e-->分钟后自动释放，也可以去求它解锁<!--/pi--></div>" +
+      "<button class=\"pent-btn\" style=\"width:100%\" id=\"penhAskUnlock\"><!--pi:e95c360bc02ab4-->💬 去求它解锁<!--/pi--></button>" +
+      "<button class=\"pent-btn\" style=\"width:100%;margin-top:8px\" id=\"penhForceUnlock\"><!--pi:debb577f8e0567-->🔓 我自己强制解锁<!--/pi--></button>" +
+      "<button style=\"width:100%;margin-top:8px;padding:10px;border:none;background:none;color:var(--ink-soft,#888);cursor:pointer\" id=\"penhUnlockCancel\"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button></div>";
     document.body.appendChild(ov);
     ov.querySelector('#penhUnlockCancel').onclick = function () { ov.remove(); };
     ov.querySelector('#penhForceUnlock').onclick = function () {
@@ -924,7 +924,7 @@
     window.popenApp = function (id) {
       try {
         if (id && !isCustomAppId(id) && NON_UNINSTALLABLE[id] === undefined && removedList().indexOf(id) >= 0) {
-          toast('🗑️「' + appLabel(id) + '」已被卸载，去商店或设置里重装');
+          toast('🗑️「' + appLabel(id) + PI18n.t("1974c1a6ac8d77"));
           return;
         }
         if (window.penhIsLocked(id)) {

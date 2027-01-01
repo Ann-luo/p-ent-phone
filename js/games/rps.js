@@ -40,11 +40,11 @@ function pgamerps() {
     else if ((pc === 0 && ac === 1) || (pc === 1 && ac === 2) || (pc === 2 && ac === 0)) { pw++; r = '你赢了！'; }
     else { aw++; r = 'AI赢了！'; }
     rn++;
-    var h = '<div style="color:#fff;font-size:24px;margin-bottom:4px">石头剪刀布</div>' +
-      '<div style="color:#aaa;font-size:14px;margin-bottom:8px">三局两胜 · 第' + rn + '/3局</div>' +
-      '<div style="font-size:48px;margin:8px 0;color:#fff">你:' + em[pc] + ' vs AI:' + em[ac] + '</div>' +
-      '<div style="color:' + (r === '你赢了！' ? '#0f0' : r === 'AI赢了！' ? '#f44' : '#ff0') + ';font-size:20px;margin:4px 0">' + r + '</div>' +
-      '<div style="color:#888;font-size:14px">比分: 你 ' + pw + ' - ' + aw + ' AI</div>';
+    var h = "<div style=\"color:#fff;font-size:24px;margin-bottom:4px\"><!--pi:eb80e8ec777c22-->石头剪刀布<!--/pi--></div>" +
+      "<div style=\"color:#aaa;font-size:14px;margin-bottom:8px\"><!--pi:037f57517c22fb-->三局两胜 · 第<!--/pi-->" + rn + "<!--pi:a370b52088b574-->/3局<!--/pi--></div>" +
+      "<div style=\"font-size:48px;margin:8px 0;color:#fff\"><!--pi:46af94834f9d36-->你:<!--/pi-->" + em[pc] + ' vs AI:' + em[ac] + '</div>' +
+      '<div style="color:' + (r === '你赢了！' ? '#0f0' : r === 'AI赢了！' ? '#f44' : '#ff0') + ';font-size:20px;margin:4px 0">' + PI18n.s(r) + '</div>' +
+      "<div style=\"color:#888;font-size:14px\"><!--pi:1fb9f827706881-->比分: 你<!--/pi--> " + pw + ' - ' + aw + ' AI</div>';
     if (rn < 3) {
       h += btnsHTML();
     } else {
@@ -54,18 +54,18 @@ function pgamerps() {
         noted = true;
         penhGameNote('我们玩了石头剪刀布' + (cloud ? '（云端对战）' : '') + '，比分 她' + pw + '-' + aw + ' AI，' + wn);
       }
-      h += '<div style="color:' + (pw > aw ? '#0f0' : '#f44') + ';font-size:24px;margin:8px 0">' + wn + '</div>' +
-        '<button id="rpsAgain" style="padding:8px 24px;margin:4px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:14px;cursor:pointer">🔄 再来一局</button>';
+      h += '<div style="color:' + (pw > aw ? '#0f0' : '#f44') + ';font-size:24px;margin:8px 0">' + PI18n.s(wn) + '</div>' +
+        "<button id=\"rpsAgain\" style=\"padding:8px 24px;margin:4px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:14px;cursor:pointer\"><!--pi:05a7ce041c507d-->🔄 再来一局<!--/pi--></button>";
     }
-    h += '<button id="rpsClose" style="margin-top:8px;padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer">关闭</button>';
+    h += "<button id=\"rpsClose\" style=\"margin-top:8px;padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button>";
     ov.innerHTML = h;
     bind();
   }
   document.body.appendChild(ov);
-  ov.innerHTML = '<div style="color:#fff;font-size:24px;margin-bottom:4px">石头剪刀布</div>' +
-    '<div style="color:#aaa;font-size:14px;margin-bottom:16px">三局两胜 · ' +
-    ((typeof penhGameCloud === 'function' && penhGameCloud()) ? '☁️云端 AI' : '🏠本地') + '</div>' +
+  ov.innerHTML = "<div style=\"color:#fff;font-size:24px;margin-bottom:4px\"><!--pi:eb80e8ec777c22-->石头剪刀布<!--/pi--></div>" +
+    "<div style=\"color:#aaa;font-size:14px;margin-bottom:16px\"><!--pi:7623025dcae457-->三局两胜 ·<!--/pi--> " +
+    ((typeof penhGameCloud === 'function' && penhGameCloud()) ? PI18n.t("a6ab1bb708d41a") : PI18n.t("4959276d204d2a")) + '</div>' +
     btnsHTML() +
-    '<button id="rpsClose" style="margin-top:12px;padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer">关闭</button>';
+    "<button id=\"rpsClose\" style=\"margin-top:12px;padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button>";
   bind();
 }

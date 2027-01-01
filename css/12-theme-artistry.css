@@ -132,3 +132,10 @@ body[data-ptheme="pixel"] .af-confirm{border:3px double #e8c783;border-radius:4p
 body[data-ptheme="mist"] .af-confirm{border:1px solid #80a9c6;border-radius:12px}
 body[data-ptheme="cherry"] .af-confirm{border:1px dashed #c34a5c;border-radius:25px;box-shadow:inset 0 0 0 3px #fde8dd,0 10px 30px #0003}
 @media(max-width:360px){body[data-ptheme] .pent-app .pa-head{min-height:60px;padding:7px 10px!important;margin:6px 9px!important}.af-nowrow .af-music-art{width:95px;height:95px;flex-basis:95px}body[data-ptheme="moonlight"] .af-nowrow .af-music-art,body[data-ptheme="pixel"] .af-nowrow .af-music-art{width:138px;height:138px;flex:none}}
+
+/* Localize decorative scene captions as well as DOM labels. */
+html[lang="en"] body[data-ptheme="matcha"]{--af-caption:'Matcha Journal · A little each day'}
+html[lang="en"] body[data-ptheme="moonlight"]{--af-caption:'Moonlight · Stars tonight'}
+html[lang="en"] body[data-ptheme="pixel"]{--af-caption:'Pixel Palace · Welcome home'}
+html[lang="en"] body[data-ptheme="mist"]{--af-caption:'Sea Salt Mist · Letters from the shore'}
+html[lang="en"] body[data-ptheme="cherry"]{--af-caption:'Cherry Soda · A sweet day'}

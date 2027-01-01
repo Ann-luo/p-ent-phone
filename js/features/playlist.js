@@ -36,15 +36,15 @@ const PLATFORM_DETECT = [
 function detectPlatform() {
   var url = document.getElementById('plUrlInput').value.trim();
   var hint = document.getElementById('plPlatformHint');
-  if (!url) { hint.innerHTML = '💡 内嵌播：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎵MP3/MP4直链；跳转听：🎤酷狗 · 🥤汽水 · 🎬抖音 · 🎶酷我（无官方内嵌播放器）<br><span style="font-size:10px;color:#bbb;">📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx</span>'; hint.style.color = '#aaa'; return null; }
+  if (!url) { hint.innerHTML = "<!--pi:3f71d8237049eb-->💡 内嵌播：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎵MP3/MP4直链；跳转听：🎤酷狗 · 🥤汽水 · 🎬抖音 · 🎶酷我（无官方内嵌播放器）<!--/pi--><br><span style=\"font-size:10px;color:#bbb;\"><!--pi:69ba3531096612-->📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx<!--/pi--></span>"; hint.style.color = '#aaa'; return null; }
   for (var i = 0; i < PLATFORM_DETECT.length; i++) {
     if (PLATFORM_DETECT[i].pattern.test(url)) {
-      hint.innerHTML = '✅ 检测到：' + PLATFORM_DETECT[i].icon + ' ' + PLATFORM_DETECT[i].name + (PLATFORM_DETECT[i].external ? '（跳转播放）<br><span style="font-size:10px;color:#888;">' + PLATFORM_DETECT[i].external + '</span>' : '<br><span style="font-size:10px;color:#888;">📋 示例：' + PLATFORM_DETECT[i].example + '</span>');
+      hint.innerHTML = '✅ 检测到：' + PLATFORM_DETECT[i].icon + ' ' + PLATFORM_DETECT[i].name + (PLATFORM_DETECT[i].external ? "<!--pi:939f8e03ea2f4f-->（跳转播放）<!--/pi--><br><span style=\"font-size:10px;color:#888;\">" + PLATFORM_DETECT[i].external + '</span>' : "<br><span style=\"font-size:10px;color:#888;\"><!--pi:371b645de331d1-->📋 示例：<!--/pi-->" + PLATFORM_DETECT[i].example + '</span>');
       hint.style.color = 'var(--wechat-green)';
       return PLATFORM_DETECT[i];
     }
   }
-  hint.innerHTML = '⚠️ 未识别平台，将作为普通链接保存<br><span style="font-size:10px;color:#aaa;">📋 内嵌播：YouTube · B站 · 网易云 · QQ音乐 · MP3/MP4直链；跳转听：酷狗 · 汽水音乐 · 抖音 · 酷我</span>';
+  hint.innerHTML = "<!--pi:79004f84598a3c-->⚠️ 未识别平台，将作为普通链接保存<!--/pi--><br><span style=\"font-size:10px;color:#aaa;\"><!--pi:de383808c49249-->📋 内嵌播：YouTube · B站 · 网易云 · QQ音乐 · MP3/MP4直链；跳转听：酷狗 · 汽水音乐 · 抖音 · 酷我<!--/pi--></span>";
   hint.style.color = '#ffa940';
   return null;
 }
@@ -65,16 +65,16 @@ function addPlaylistItem(title, url) {
   var itemUrl = (url || (urlInput ? urlInput.value.trim() : '')).trim();
   var itemTitle = (title || (titleInput ? titleInput.value.trim() : '')).trim();
 
-  if (!itemUrl) { showToast('请粘贴音乐链接 🔗'); return; }
+  if (!itemUrl) { showToast(PI18n.t("b29aa5a866afa2")); return; }
   itemUrl = pSafeHttpUrl(itemUrl);
-  if (!itemUrl) { showToast('链接不安全或格式不对，只支持 http/https 🔗'); return; }
+  if (!itemUrl) { showToast(PI18n.t("67b97e98ba412e")); return; }
   itemTitle = itemTitle.slice(0, 120);
   if (!itemTitle) { itemTitle = '未命名歌曲'; }
 
-  if (playlist.length >= 500) { showToast('歌单满了（上限 500 首）🎵'); return; }
+  if (playlist.length >= 500) { showToast(PI18n.t("65d79632f6c31c")); return; }
   // Check duplicate URL
   for (var i = 0; i < playlist.length; i++) {
-    if (playlist[i].url === itemUrl) { showToast('这首歌已经在歌单里了 🎵'); return; }
+    if (playlist[i].url === itemUrl) { showToast(PI18n.t("0239150b3ecca5")); return; }
   }
 
   var platform = getPlatformInfo(itemUrl);
@@ -90,12 +90,12 @@ function addPlaylistItem(title, url) {
 
   if (urlInput) urlInput.value = '';
   if (titleInput) titleInput.value = '';
-  document.getElementById('plPlatformHint').innerHTML = '💡 内嵌播：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎵MP3/MP4直链；跳转听：🎤酷狗 · 🥤汽水 · 🎬抖音 · 🎶酷我（无官方内嵌播放器）<br><span style="font-size:10px;color:#bbb;">📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx</span>';
+  document.getElementById('plPlatformHint').innerHTML = "<!--pi:3f71d8237049eb-->💡 内嵌播：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎵MP3/MP4直链；跳转听：🎤酷狗 · 🥤汽水 · 🎬抖音 · 🎶酷我（无官方内嵌播放器）<!--/pi--><br><span style=\"font-size:10px;color:#bbb;\"><!--pi:69ba3531096612-->📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx<!--/pi--></span>";
   document.getElementById('plPlatformHint').style.color = '#aaa';
 
   saveData();
   renderPlaylistPage();
-  showToast('已添加到歌单：' + itemTitle + ' 🎵');
+  showToast(PI18n.t("7b107e001da462") + itemTitle + ' 🎵');
 }
 
 function removePlaylistItem(plId) {
@@ -109,9 +109,9 @@ function removePlaylistItem(plId) {
   if (_currentPlayingId === plId) { closePlaylistPlayer(); }
   saveData();
   renderPlaylistPage();
-  if (typeof pUndoToast === 'function') pUndoToast('已从歌单删除《' + String(target.title).slice(0, 20) + '》', function () {
+  if (typeof pUndoToast === 'function') pUndoToast(PI18n.t("4b690170aa1d93") + String(target.title).slice(0, 20) + '》', function () {
     playlist.splice(Math.min(idx, playlist.length), 0, target);
-    saveData(); renderPlaylistPage(); showToast('已恢复 🎵');
+    saveData(); renderPlaylistPage(); showToast(PI18n.t("e685c97540d3e0"));
   });
 }
 
@@ -144,7 +144,7 @@ function playPlaylistItem(plId) {
   } else if (/\.(mp4|webm|mov|m4v|mp3|wav|ogg|m4a|aac|flac)(\?|#|$)/i.test(item.url)) {
     // MP3/MP4 直链在歌单内直接播（视频带画面）
     var safeM = pSafeHttpUrl(item.url);
-    if (!safeM) { showToast('这个链接不安全，已拦截 ⚠️'); return; }
+    if (!safeM) { showToast(PI18n.t("b0561806b25799")); return; }
     _currentPlayingId = plId;
     var pd = document.getElementById('playlistNowPlaying');
     var fr = document.getElementById('playlistIframe');
@@ -161,11 +161,11 @@ function playPlaylistItem(plId) {
     if (typeof plistenStart === 'function') plistenStart(item.title, 'playlist');
   } else {
     var safe = pSafeHttpUrl(item.url);
-    if (!safe) { showToast('这个链接不安全，已拦截 ⚠️'); return; }
+    if (!safe) { showToast(PI18n.t("b0561806b25799")); return; }
     window.open(safe, '_blank', 'noopener,noreferrer');
     showToast(platform && platform.external
-      ? '↗ ' + platform.external + '，已跳转打开'
-      : '↗ 这个链接不能内嵌播放，已在新标签页打开');
+      ? '↗ ' + platform.external + PI18n.t("f459c396319b10")
+      : PI18n.t("453015a4a00cfb"));
   }
 }
 
@@ -194,22 +194,22 @@ function renderPlaylistPage() {
   if (!list) return;
   var _bar = (typeof plistenBarHtml === 'function') ? '<div id="plListenBarWrap">' + plistenBarHtml('plListenBar') + '</div>' : '';
   var _tools = '<div style="display:flex;gap:8px;padding:8px 12px 4px">'
-    + '<input id="plSearchInput" type="text" placeholder="🔍 搜歌名" value="' + pEscAll(window._plSearch || '') + '" oninput="pplaylistSearchInput(this.value)" style="flex:1;padding:8px 12px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:14px;outline:none;box-sizing:border-box">'
-    + '<button onclick="pplaylistShuffle()" title="随机播放" style="padding:8px 14px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);background:var(--cream-card,#fff);cursor:pointer">🔀 随机</button>'
-    + '<button onclick="pplaylistStep(1)" title="下一首" style="padding:8px 14px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);background:var(--cream-card,#fff);cursor:pointer">⏭</button>'
+    + "<input id=\"plSearchInput\" type=\"text\" placeholder=\"🔍 搜歌名\" data-pi-placeholder=\"1fdd052ef0c88b\" value=\"" + pEscAll(window._plSearch || '') + '" oninput="pplaylistSearchInput(this.value)" style="flex:1;padding:8px 12px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:14px;outline:none;box-sizing:border-box">'
+    + "<button onclick=\"pplaylistShuffle()\" title=\"随机播放\" style=\"padding:8px 14px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);background:var(--cream-card,#fff);cursor:pointer\" data-pi-title=\"f34b7ce61098e5\"><!--pi:528f0fb51c46f2-->🔀 随机<!--/pi--></button>"
+    + "<button onclick=\"pplaylistStep(1)\" title=\"下一首\" style=\"padding:8px 14px;border-radius:16px;border:1px solid var(--border-color,#e8e8e8);background:var(--cream-card,#fff);cursor:pointer\" data-pi-title=\"486e42475adb45\">⏭</button>"
     + '</div>';
   if (!playlist.length) {
     list.innerHTML = '<div class="playlist-empty">'
       + '<div class="big-icon">🎵</div>'
-      + '<div class="empty-title">还没有歌曲</div>'
-      + '<div class="empty-hint">粘贴音乐链接 + 输入歌名<br>内嵌播：YouTube · B站 · 网易云 · QQ音乐 · MP3/MP4直链；跳转听：酷狗 · 汽水音乐 · 抖音 · 酷我<br>AI 聊天时能看到你的歌单</div>'
+      + "<div class=\"empty-title\"><!--pi:103aa878972baa-->还没有歌曲<!--/pi--></div>"
+      + "<div class=\"empty-hint\"><!--pi:d7fbb9bca54a4e-->粘贴音乐链接 + 输入歌名<!--/pi--><br><!--pi:58b72242b6271f-->内嵌播：YouTube · B站 · 网易云 · QQ音乐 · MP3/MP4直链；跳转听：酷狗 · 汽水音乐 · 抖音 · 酷我<!--/pi--><br><!--pi:c2c1136372ea6b-->AI 聊天时能看到你的歌单<!--/pi--></div>"
       + '</div>';
     list.innerHTML = _bar + list.innerHTML;
   } else {
     var _q = String(window._plSearch || '').trim().toLowerCase();
     var _view = _q ? playlist.filter(function (p) { return String(p.title || '').toLowerCase().indexOf(_q) >= 0; }) : playlist;
     var html = _bar + _tools;
-    if (!_view.length) html += '<div style="text-align:center;padding:28px;color:#999;font-size:14px">没找到这首歌 🔍</div>';
+    if (!_view.length) html += "<div style=\"text-align:center;padding:28px;color:#999;font-size:14px\"><!--pi:cc7523ec142f09-->没找到这首歌 🔍<!--/pi--></div>";
     for (var i = 0; i < _view.length; i++) {
       var p = _view[i];
       var isPlaying = _currentPlayingId === p.id;
@@ -220,8 +220,8 @@ function renderPlaylistPage() {
         + '<div class="pl-info">'
         + '<div class="pl-title">' + pEscAll(p.title) + '</div>'
         + '<div class="pl-meta">'
-        + '<span class="pl-platform-tag">' + _icon + ' ' + pEscAll(p.platform || '其他') + ((p.platform === '酷狗' || p.platform === '汽水音乐' || p.platform === '抖音' || p.platform === '酷我') ? ' · 跳转播放' : '') + '</span>'
-        + '<span>' + (p.addedBy === 'ai' ? '🤖 推荐' : '👤') + '</span>'
+        + '<span class="pl-platform-tag">' + _icon + ' ' + pEscAll(p.platform || '其他') + ((p.platform === '酷狗' || p.platform === '汽水音乐' || p.platform === '抖音' || p.platform === '酷我') ? PI18n.t("c57fb52bcce6fb") : '') + '</span>'
+        + '<span>' + (p.addedBy === 'ai' ? PI18n.t("481656196df043") : '👤') + '</span>'
         + '</div>'
         + '</div>'
         + '<button class="pl-delete" onclick="event.stopPropagation();removePlaylistItem(' + pJsArg(p.id) + ')">✕</button>'
@@ -232,14 +232,14 @@ function renderPlaylistPage() {
 }
 
 function exportPlaylist() {
-  if (!playlist.length) { showToast('没有歌曲可导出'); return; }
+  if (!playlist.length) { showToast(PI18n.t("43dabb51a87b82")); return; }
   var data = { exportTime: new Date().toISOString(), version: 1, roomId: activeRoomId, agentId: activeAgentId, playlist: playlist };
   var json = JSON.stringify(data, null, 2);
   saveFileToDevice('共享歌单_' + new Date().toISOString().slice(0,10) + '.json', json, 'application/json;charset=utf-8');
 }
 function importPlaylist(input) {
   var file = input.files && input.files[0]; if (!file) return;
-  if (file.size > 2 * 1024 * 1024) { showToast('文件过大（上限 2MB）❌'); input.value = ''; return; }
+  if (file.size > 2 * 1024 * 1024) { showToast(PI18n.t("31c61dbc7cc3f4")); input.value = ''; return; }
   var reader = new FileReader();
   reader.onload = function(e) {
     try {
@@ -265,8 +265,8 @@ function importPlaylist(input) {
       });
       playlist = playlist.concat(newItems).slice(0, 500);
       saveData(); renderPlaylistPage();
-      showToast('已导入 ' + newItems.length + ' 首歌（共 ' + data.playlist.length + ' 首）📥');
-    } catch(err) { showToast('导入失败：格式不正确 ❌'); }
+      showToast(PI18n.t("2a9010137d7ba1") + newItems.length + PI18n.t("0776765b7e9c4c") + data.playlist.length + PI18n.t("78411ec3802a36"));
+    } catch(err) { showToast(PI18n.t("4f9bfc339858b6")); }
   };
   reader.readAsText(file); input.value = '';
 }
@@ -292,13 +292,13 @@ function plistenSet(on) {
   // 只就地刷新陪听条一次：整页重渲染歌单/音乐 App 会让开关闪现、列表跳动，
   // 且陪听开关状态只影响陪听条本身，不需要重建整页（v4.6.2 修闪现）
   try { if (typeof _plistenRefreshBars === 'function') _plistenRefreshBars(); } catch (e) {}
-  if (typeof showToast === 'function') showToast(on ? '🎧 一起听已开：' + (typeof getAgentName === 'function' ? getAgentName() : 'AI') + ' 陪你听（' + (c.apiOn ? 'API 点评，每次点评少量 token' : '本地点评，不烧 API') + '）' : '🎧 一起听已关');
+  if (typeof showToast === 'function') showToast(on ? PI18n.t("91337a0a6d9334") + (typeof getAgentName === 'function' ? getAgentName() : 'AI') + PI18n.t("0d851202b9c8ae") + (c.apiOn ? PI18n.t("6ea2381a6ca3d9") : PI18n.t("586209c4d5520a")) + '）' : PI18n.t("a6eb57e0532c68"));
 }
 function plistenApiSet(on) {
   on = !!on;
   _plistenSaveCfg({ apiOn: on });
   try { if (typeof _plistenRefreshBars === 'function') _plistenRefreshBars(); } catch (e) {}
-  if (typeof showToast === 'function') showToast(on ? '🤖 API 点评已开：每次点评调用一次模型，少量 token 费用' : '🤖 API 点评已关：回到本地点评，不烧 API');
+  if (typeof showToast === 'function') showToast(on ? PI18n.t("bd200fa18f5bf0") : PI18n.t("d238ac4e86ce2f"));
 }
 window.plistenCfg = plistenCfg; window.plistenSet = plistenSet; window.plistenApiSet = plistenApiSet;
 
@@ -384,29 +384,29 @@ function plistenBarHtml(id) {
   var h = '<div id="' + id + '" style="margin:8px 12px;padding:10px 12px;border-radius:14px;background:var(--cream-card,#fff);border:1px solid var(--border-color,#eee)">'
     + '<div style="display:flex;align-items:center;gap:8px">'
     + '<span style="font-size:18px">🎧</span>'
-    + '<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700">一起听</div>'
-    + '<div style="font-size:11px;color:#999">' + pEscAll(name) + ' 陪听 · ' + (plistenCfg().apiOn ? 'API 点评 · 每次点评少量 token' : '本地点评不烧 API') + ' · 默认关</div></div>'
+    + "<div style=\"flex:1;min-width:0\"><div style=\"font-size:14px;font-weight:700\"><!--pi:c10957a0967e86-->一起听<!--/pi--></div>"
+    + '<div style="font-size:11px;color:#999">' + pEscAll(name) + PI18n.t("1f111663b0caf5") + (plistenCfg().apiOn ? PI18n.t("549eb18990f891") : PI18n.t("76f590a748baed")) + " <!--pi:79d075d434c6b9-->· 默认关<!--/pi--></div></div>"
     + '<button type="button" aria-pressed="' + on + '" onclick="plistenSet(' + (!on) + ')" style="min-width:52px;min-height:44px;padding:6px 14px;border-radius:16px;border:none;cursor:pointer;font-size:13px;font-weight:700;'
-    + (on ? 'background:var(--accent,#07c160);color:#fff' : 'background:#eee;color:#666') + '">' + (on ? '开' : '关') + '</button></div>'
+    + (on ? 'background:var(--accent,#07c160);color:#fff' : 'background:#eee;color:#666') + '">' + (on ? PI18n.t("39eae64cfc41ef") : PI18n.t("5d0ae622f61f8e")) + '</button></div>'
     // API 点评开关行常驻渲染（开/关同高，陪听条不跳）：默认关=本地点评，开=每次点评调用模型少量 token
     + '<div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="font-size:13px">🤖</span>'
-    + '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:600">API 点评</div>'
-    + '<div style="font-size:11px;color:#999">默认关=本地点评不烧 API；开=按人设生成，每次点评少量 token，失败自动降级本地</div></div>'
+    + "<div style=\"flex:1;min-width:0\"><div style=\"font-size:13px;font-weight:600\"><!--pi:2e477626f6d365-->API 点评<!--/pi--></div>"
+    + '<div style="font-size:11px;color:#999"><!--pi:3142770b12db13-->默认关=本地点评不烧 API；开=按人设生成，每次点评少量 token，失败自动降级本地<!--/pi--></div></div>'
     + '<button type="button" aria-pressed="' + plistenCfg().apiOn + '" onclick="plistenApiSet(' + (!plistenCfg().apiOn) + ')" style="min-width:52px;min-height:44px;padding:6px 14px;border-radius:16px;border:none;cursor:pointer;font-size:13px;font-weight:700;'
-    + (plistenCfg().apiOn ? 'background:var(--accent,#07c160);color:#fff' : 'background:#eee;color:#666') + '">' + (plistenCfg().apiOn ? '开' : '关') + '</button></div>';
+    + (plistenCfg().apiOn ? 'background:var(--accent,#07c160);color:#fff' : 'background:#eee;color:#666') + '">' + (plistenCfg().apiOn ? PI18n.t("39eae64cfc41ef") : PI18n.t("5d0ae622f61f8e")) + '</button></div>';
   if (on && _plisten.title) {
     h += '<div style="margin-top:8px;font-size:13px;line-height:1.5"><b>' + pEscAll(name) + '：</b>' + pEscAll(_plisten.comment || '陪你听中…') + '</div>'
-      + '<div style="margin-top:4px;font-size:12px;color:#999">🎵 ' + pEscAll(_plisten.title.slice(0, 40)) + ' · <span class="plisten-clock">一起听了 ' + _plistenFmt(_plisten.elapsedBase + (Date.now() - _plisten.startedAt) / 1000) + '</span></div>';
+      + '<div style="margin-top:4px;font-size:12px;color:#999">🎵 ' + pEscAll(_plisten.title.slice(0, 40)) + " · <span class=\"plisten-clock\"><!--pi:c0adb88dcb5291-->一起听了<!--/pi--> " + _plistenFmt(_plisten.elapsedBase + (Date.now() - _plisten.startedAt) / 1000) + '</span></div>';
     if (_plisten.source === 'playlist') {
       h += '<div style="display:flex;gap:8px;margin-top:8px">'
-        + '<button onclick="pplaylistStep(-1)" style="flex:1;padding:7px;border-radius:12px;border:1px solid var(--border-color,#e8e8e8);background:none;cursor:pointer">⏮ 上一首</button>'
-        + '<button onclick="pplaylistStep(1)" style="flex:1;padding:7px;border-radius:12px;border:1px solid var(--border-color,#e8e8e8);background:none;cursor:pointer">下一首 ⏭</button></div>';
+        + "<button onclick=\"pplaylistStep(-1)\" style=\"flex:1;padding:7px;border-radius:12px;border:1px solid var(--border-color,#e8e8e8);background:none;cursor:pointer\"><!--pi:0fa147c959ec0a-->⏮ 上一首<!--/pi--></button>"
+        + "<button onclick=\"pplaylistStep(1)\" style=\"flex:1;padding:7px;border-radius:12px;border:1px solid var(--border-color,#e8e8e8);background:none;cursor:pointer\"><!--pi:a547e5804f1c30-->下一首 ⏭<!--/pi--></button></div>";
     }
   } else if (on) {
-    h += '<div style="margin-top:8px;font-size:13px;color:#999">' + pEscAll(name) + ' 已就座，点一首歌开始陪听 🎶</div>';
+    h += '<div style="margin-top:8px;font-size:13px;color:#999">' + pEscAll(name) + " <!--pi:0d551d0e740455-->已就座，点一首歌开始陪听 🎶<!--/pi--></div>";
   } else {
     // 关状态留同高提示行：开关开/关陪听条高度不变，下面列表不跳、不闪
-    h += '<div style="margin-top:8px;font-size:13px;color:#999">打开后 ' + pEscAll(name) + ' 陪你听，' + (plistenCfg().apiOn ? 'API 点评（少量 token）' : '本地点评不烧 API') + ' 🎶</div>';
+    h += "<div style=\"margin-top:8px;font-size:13px;color:#999\"><!--pi:852a71db29a6f6-->打开后<!--/pi--> " + pEscAll(name) + PI18n.t("5cf886121dd172") + (plistenCfg().apiOn ? PI18n.t("f867cab1c45d50") : PI18n.t("76f590a748baed")) + ' 🎶</div>';
   }
   return h + '</div>';
 }
@@ -436,7 +436,7 @@ function plistenStart(title, source, kind) {
   _plisten.timer = setInterval(function () {
     if (!plistenCfg().on || !_plisten.title) { clearInterval(_plisten.timer); _plisten.timer = null; return; }
     var elapsed = _plisten.elapsedBase + (Date.now() - _plisten.startedAt) / 1000;
-    document.querySelectorAll('.plisten-clock').forEach(function (el) { el.textContent = '一起听了 ' + _plistenFmt(elapsed); });
+    document.querySelectorAll('.plisten-clock').forEach(function (el) { el.textContent = PI18n.t("4187eb498d49cc") + _plistenFmt(elapsed); });
     // 里程碑点评（本地陪听同步进度感）
     var marks = [60, 180, 300];
     for (var i = 0; i < marks.length; i++) {
@@ -478,7 +478,7 @@ function plistenTick(cur, dur) {
     }
   }
   document.querySelectorAll('.plisten-clock').forEach(function (el) {
-    el.textContent = '进度 ' + _plistenFmt(cur) + ' / ' + _plistenFmt(dur) + '（' + Math.round(pct * 100) + '%）';
+    el.textContent = PI18n.t("755ca1516d681c") + _plistenFmt(cur) + ' / ' + _plistenFmt(dur) + '（' + Math.round(pct * 100) + '%）';
   });
 }
 function plistenStop(silent) {
@@ -491,14 +491,14 @@ window.plistenStart = plistenStart; window.plistenEvent = plistenEvent;
 window.plistenTick = plistenTick; window.plistenStop = plistenStop;
 
 function pplaylistStep(dir) {
-  if (!playlist.length) { showToast('歌单是空的 🎵'); return; }
+  if (!playlist.length) { showToast(PI18n.t("f76821b64c3ffb")); return; }
   var idx = playlist.findIndex(function (p) { return p.id === _currentPlayingId; });
   var next = idx < 0 ? playlist[0] : playlist[(idx + dir + playlist.length) % playlist.length];
   playPlaylistItem(next.id);
 }
 window.pplaylistStep = pplaylistStep;
 function pplaylistShuffle() {
-  if (!playlist.length) { showToast('歌单是空的 🎵'); return; }
+  if (!playlist.length) { showToast(PI18n.t("f76821b64c3ffb")); return; }
   playPlaylistItem(playlist[Math.floor(Math.random() * playlist.length)].id);
 }
 window.pplaylistShuffle = pplaylistShuffle;

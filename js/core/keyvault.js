@@ -38,7 +38,7 @@
     var msg = '系统密钥库里的 Key 读不出来了（可能卸载重装过或系统重置过）。' +
       '聊天和记忆都还在，去设置里重新填一次 Key 就能继续用。';
     try {
-      if (typeof pnotify === 'function') pnotify({ title: '🔑 Key 需要重新填', text: msg, icon: '🔑' });
+      if (typeof pnotify === 'function') pnotify({ title: PI18n.t("86ee1c0cd9886e"), text: msg, icon: '🔑' });
       else if (typeof showToast === 'function') showToast('🔑 ' + msg);
     } catch (e) {}
   }
@@ -135,6 +135,7 @@
     var data = JSON.parse(JSON.stringify(input || {}));
     if (!data.ls || typeof data.ls !== 'object') data.ls = {};
     if (!data.idb || typeof data.idb !== 'object') data.idb = {};
+    delete data.ls.pent_mcp_history_v1; // local-only tool results may contain private external data
     var stripped = [];
     var gs = data.idb.global_settings;
     if (gs && typeof gs === 'object') {

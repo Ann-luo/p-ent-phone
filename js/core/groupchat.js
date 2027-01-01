@@ -82,6 +82,7 @@
     if (!g) return null;
     fn(g); g.msgs = g.msgs.slice(-300); saveGroups(gs); return g;
   }
+  function groupSystemDisplay(text){if(PI18n.lang()!=='en')return text;var s=String(text||'');return s.replace(/^(.*?) 创建了群聊，(.*?) 加入了群聊$/,'$1 created the group; $2 joined').replace(/^(.*?) 重新加入了群聊$/,'$1 rejoined the group').replace(/^(.*?) 加入了群聊$/,'$1 joined the group').replace(/^(.*?) 退出了群聊$/,'$1 left the group').replace(/^(.*?) 成为了新群主 👑$/,'$1 became the owner 👑').replace(/^(.*?) 被移出了群聊$/,'$1 was removed from the group').replace(/^一位成员被解除禁言$/,'A member was unmuted').replace(/^一位成员被群主禁言 🔇$/,'A member was muted 🔇');}
   function sysMsg(g, text) { g.msgs.push({ author: '系统', key: '', text: text, time: Date.now(), mine: false, sys: true }); }
   function isMuted(g, key) { var until = g.muted[key]; return until === -1 || (until && until > Date.now()); }
   function activeMembers(g) { return g.members.filter(function (m) { return !isMuted(g, m.key); }); }
@@ -148,7 +149,7 @@
       '按顺序每人写 1 条（被 @ 的必须回），每行格式「名字：内容」，可以 @ 其他成员互相接话、吐槽、关心，像真人群聊，每条 50 字内，别骂人别提自己是AI，别替没轮到的人说话。';
     var user = (hist ? '最近群聊：\n' + hist + '\n' : '') + (userText ? userName() + '刚说：「' + userText.slice(0, 300) + '」' : '群里有人起了个头，热闹起来');
     var r = await pchatCompletion([{ role: 'system', content: sys }, { role: 'user', content: user }],
-      { stream: false, temperature: 0.9, maxTokens: 600 });
+      { replyLanguage: true, stream: false, temperature: 0.9, maxTokens: 600 });
     var raw = String((r && (r.text || r.content)) || r || '');
     var out = [], seen = {};
     raw.split(/\n+/).forEach(function (line) {
@@ -281,13 +282,13 @@
     try {
       var mentioned = mentionedIn(userText, g);
       var repliers = pickRepliers(g, userText, mentioned);
-      if (!repliers.length) { toast('🔇 群里成员都被禁言了，没人能回复'); return false; }
+      if (!repliers.length) { toast(PI18n.t("29352afba5c226")); return false; }
       var lines = null;
       if (g.rules.useModel || opts.forceModel) {
-        if (!hasModel()) { if (!opts.background) toast('⚠️ 先配模型渠道，或关掉「模型回复」用本地（免费）'); }
+        if (!hasModel()) { if (!opts.background) toast(PI18n.t("164cd46732c7de")); }
         else {
           try { lines = await modelGroupLines(g, repliers, userText); } catch (e) { lines = null; }
-          if (!lines && !opts.background) toast('⚠️ 模型没接上，改本地回复');
+          if (!lines && !opts.background) toast(PI18n.t("2e3983f581cd8f"));
         }
       }
       if (!lines) lines = localLines(g, repliers, userText);
@@ -322,7 +323,7 @@
         updateGroup(g.id, function (gg) { gg.bg.lastAt = Date.now(); }); // 先占位防失败每分钟重试烧API
         groupRound(g.id, '', { background: true }).then(function (ok) {
           if (ok && typeof pnotify === 'function')
-            pnotify({ title: '👥 群聊「' + g.name + '」', text: '群友在你不在时聊起来了，点开看看', icon: '💬' });
+            pnotify({ title: PI18n.t("de56dc07b556d1") + g.name + '」', text: PI18n.t("99cd26f2abeace"), icon: '💬' });
         });
       });
     } catch (e) {}
@@ -382,13 +383,13 @@
   };
   function listHTML() {
     var gs = loadGroups();
-    var h = '<button class="pent-btn" style="width:100%;margin-bottom:10px" onclick="pgroupNew()">➕ 新建群聊（随便拉人）</button>';
-    if (!gs.length) h += '<div style="text-align:center;opacity:.7;padding:26px 10px">👥 还没有群<br><span style="font-size:12.5px">新建一个，把不同智能体/话题拉进来一起聊</span></div>';
+    var h = "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:10px\" onclick=\"pgroupNew()\"><!--pi:1bce792e0b1fdc-->➕ 新建群聊（随便拉人）<!--/pi--></button>";
+    if (!gs.length) h += "<div style=\"text-align:center;opacity:.7;padding:26px 10px\"><!--pi:895464660cdbe0-->👥 还没有群<!--/pi--><br><span style=\"font-size:12.5px\"><!--pi:80e1fdc017d0b5-->新建一个，把不同智能体/话题拉进来一起聊<!--/pi--></span></div>";
     gs.forEach(function (g) {
       var last = g.msgs[g.msgs.length - 1];
-      h += '<div class="list-item" onclick="pgroupChat(\'' + g.id + '\')"><span>👥</span><span style="flex:1">' + esc(g.name) +
-        (g.left ? ' <span style="opacity:.6;font-size:12px">（已退群）</span>' : '') +
-        '<div style="font-size:12px;opacity:.65">' + g.members.length + ' 位成员 · 群主 ' +
+      h += '<div class="list-item" onclick="pgroupChat(\'' + g.id + '\')"><span>👥</span><span style="flex:1">' + esc(g.name==='群聊'?PI18n.s('群聊'):g.name) +
+        (g.left ? " <span style=\"opacity:.6;font-size:12px\"><!--pi:89f1b39fa85a40-->（已退群）<!--/pi--></span>" : '') +
+        '<div style="font-size:12px;opacity:.65">' + g.members.length + PI18n.t("b50fa86cd4b0ea") +
         esc(g.owner === 'me' ? userName() : ((g.members.find(function (m) { return m.key === g.owner; }) || {}).name || '群主')) +
         (last ? ' · ' + esc(last.author + '：' + last.text.slice(0, 24)) : '') + '</div></span></div>';
     });
@@ -399,32 +400,32 @@
     if (el && document.getElementById('paGroup') && document.getElementById('paGroup').classList.contains('show')) {
       el.innerHTML = listHTML(); return;
     }
-    overlay('pgroupListOv', '👥 群聊', listHTML());
+    overlay('pgroupListOv', PI18n.s('👥 群聊'), listHTML());
   }
   window.pgroupNew = function () {
     var ms = allMembers(), c = cur();
-    var h = '<input id="pgroupNameInp" maxlength="30" placeholder="群名，如：修罗场本场" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box;margin-bottom:10px">' +
-      '<div style="font-size:13px;opacity:.8;margin-bottom:6px">拉谁进群（按智能体·话题为单位，同位体也能同群）：</div>';
+    var h = "<input id=\"pgroupNameInp\" maxlength=\"30\" placeholder=\"群名，如：修罗场本场\" style=\"width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box;margin-bottom:10px\" data-pi-placeholder=\"e860920b58d779\">" +
+      "<div style=\"font-size:13px;opacity:.8;margin-bottom:6px\"><!--pi:dad5fd0b3e7c7e-->拉谁进群（按智能体·话题为单位，同位体也能同群）：<!--/pi--></div>";
     ms.forEach(function (m) {
       var checked = (m.aid === c.aid && m.rid === c.rid) ? ' checked' : '';
       h += '<label class="list-item" style="cursor:pointer"><input type="checkbox" class="pgroupPick" value="' + esc(m.key) + '"' + checked +
         ' style="width:19px;height:19px"><span style="flex:1">' + esc(memberLabel(m)) + '</span></label>';
     });
-    h += '<button class="pent-btn" style="width:100%;margin-top:10px" onclick="pgroupCreate()">建群</button>';
-    overlay('pgroupNewOv', '➕ 新建群聊', h);
+    h += "<button class=\"pent-btn\" style=\"width:100%;margin-top:10px\" onclick=\"pgroupCreate()\"><!--pi:dba68a7283f3fc-->建群<!--/pi--></button>";
+    overlay('pgroupNewOv', PI18n.s('➕ 新建群聊'), h);
   };
   window.pgroupCreate = function () {
     var nameEl = document.getElementById('pgroupNameInp');
     var name = (nameEl && nameEl.value.trim()) || '群聊';
     var picked = Array.prototype.map.call(document.querySelectorAll('.pgroupPick:checked'), function (x) { return x.value; });
     var ms = allMembers().filter(function (m) { return picked.indexOf(m.key) >= 0; }).slice(0, 12);
-    if (!ms.length) { toast('👥 至少拉一位成员进群'); return; }
+    if (!ms.length) { toast(PI18n.t("f01d626c0cff36")); return; }
     var g = normGroup({ id: 'g' + Date.now().toString(36), name: name, owner: 'me',
       members: ms, msgs: [], createdAt: Date.now() });
     sysMsg(g, userName() + ' 创建了群聊，' + ms.map(function (m) { return m.name; }).join('、') + ' 加入了群聊');
     var gs = loadGroups(); gs.unshift(g); saveGroups(gs);
     var ov = document.getElementById('pgroupNewOv'); if (ov) ov.remove();
-    toast('👥 群「' + name + '」建好了');
+    toast(PI18n.t("a49801ff039588") + name + PI18n.t("a4670beec62927"));
     window.pgroupChat(g.id);
   };
   function renderGroup(gid,forceTail) {
@@ -436,15 +437,15 @@
     var before = body.children.length && window.__pentKeyboard ? window.__pentKeyboard.capture(scroller) : null;
     body.innerHTML = g.msgs.slice(-100).map(function (x) {
       var anchor=' data-chat-anchor="'+esc(x.time+'|'+x.key+'|'+x.text)+'"';
-      if (x.sys) return '<div'+anchor+' style="text-align:center;font-size:11.5px;opacity:.6;margin:8px 0">' + esc(x.text) + '</div>';
-      var ownerTag = (!x.mine && g.owner === x.key) ? ' 👑群主' : '';
+      if (x.sys) return '<div'+anchor+' style="text-align:center;font-size:11.5px;opacity:.6;margin:8px 0">' + esc(groupSystemDisplay(x.text)) + '</div>';
+      var ownerTag = (!x.mine && g.owner === x.key) ? PI18n.s(' 👑群主') : '';
       return '<div'+anchor+' style="display:flex;flex-direction:column;align-items:' + (x.mine ? 'flex-end' : 'flex-start') + ';margin:6px 0">' +
         '<div style="font-size:11px;opacity:.65;margin:0 6px 2px">' + esc(x.author) + ownerTag + '</div>' +
         '<div style="max-width:82%;padding:8px 12px;border-radius:16px;line-height:1.5;font-size:14px;' +
         (x.mine ? 'background:var(--accent,#7ab);color:#fff;border-bottom-right-radius:4px'
           : 'background:var(--cream-card,#fff);color:var(--ink,#333);border:1px solid var(--border-color,#e8e8e8);border-bottom-left-radius:4px') +
         '">' + esc(x.text) + '</div></div>';
-    }).join('') || '<div style="text-align:center;opacity:.7;padding:26px">群里静悄悄，发句话热闹一下</div>';
+    }).join('') || "<div style=\"text-align:center;opacity:.7;padding:26px\"><!--pi:f14b6dad7cb979-->群里静悄悄，发句话热闹一下<!--/pi--></div>";
     if(before&&forceTail)before.follow=true;
     if (before && window.__pentKeyboard) window.__pentKeyboard.restore(scroller,before);
     else scroller.scrollTop = scroller.scrollHeight;
@@ -452,31 +453,31 @@
   window.pgroupChat = function (gid) {
     var g = getGroup(gid); if (!g) { renderList(); return; }
     _view.gid = gid;
-    var ov = overlay('pgroupChatOv', '👥 ' + esc(g.name) + '（' + g.members.length + '人）',
+    var ov = overlay('pgroupChatOv', '👥 ' + esc(g.name==='群聊'?PI18n.s('群聊'):g.name) + (PI18n.lang()==='en'?' ('+g.members.length+(g.members.length===1?' member)':' members)'):'（'+g.members.length+'人）'),
       '<div id="pgroupChatBody"></div>');
     ov.dataset.gid = gid;
     var foot = document.createElement('div');
     foot.style.cssText = 'padding:10px 12px;border-top:1px solid var(--border-color,#e8e8e8)';
     foot.innerHTML =
       '<div style="display:flex;gap:6px;margin-bottom:8px">' +
-      '<button class="pent-btn" style="flex:1" onclick="pgroupRoundUI(\'' + gid + '\')">💬 让他们聊一轮</button>' +
-      '<button class="pent-btn" style="flex:1" onclick="pgroupManage(\'' + gid + '\')">⚙️ 群管理</button></div>' +
+      '<button class="pent-btn" style="flex:1" onclick="pgroupRoundUI(\'' + gid + '\')">' + PI18n.t("ea9420ba8d40a2") + '</button>' +
+      '<button class="pent-btn" style="flex:1" onclick="pgroupManage(\'' + gid + '\')">' + PI18n.t("d15f4db4ac80fd") + '</button></div>' +
       (g.left
-        ? '<button class="pent-btn" style="width:100%" onclick="pgroupRejoin(\'' + gid + '\')">↩️ 重新加入群聊</button>'
-        : '<div style="display:flex;gap:6px"><input id="pgroupInp" maxlength="500" placeholder="在群里说句话… @名字 点名" ' +
+        ? '<button class="pent-btn" style="width:100%" onclick="pgroupRejoin(\'' + gid + '\')">' + PI18n.t("6cf853238e59bc") + '</button>'
+        : "<div style=\"display:flex;gap:6px\"><input id=\"pgroupInp\" maxlength=\"500\" placeholder=\"在群里说句话… @名字 点名\" data-pi-placeholder=\"2f3942a82a12bd\" " +
           'onkeydown="if(event.key===\'Enter\'){event.preventDefault();pgroupSendUI(\'' + gid + '\')}" ' +
           'style="flex:1;padding:10px 12px;border-radius:18px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box">' +
-          '<button class="pent-btn" onclick="pgroupSendUI(\'' + gid + '\')">发送</button></div>');
+          '<button class="pent-btn" onclick="pgroupSendUI(\'' + gid + '\')">' + PI18n.t("edecf0ae6e5144") + '</button></div>');
     ov.firstChild.appendChild(foot);
     renderGroup(gid);
   };
   window.pgroupSendUI = function (gid) {
     var g = getGroup(gid); if (!g || g.left) return;
-    if (isMuted(g, 'me')) { toast('🔇 你被群主禁言了，去群管理里解除（模拟）'); return; }
+    if (isMuted(g, 'me')) { toast(PI18n.t("a4313eebee2c44")); return; }
     var inp = document.getElementById('pgroupInp');
     var text = inp ? inp.value.trim().slice(0, 500) : '';
     if (!text) return;
-    if (_busy[gid]) { toast('💬 群友还在打字，等一下'); return; }
+    if (_busy[gid]) { toast(PI18n.t("01f8644c472c70")); return; }
     updateGroup(gid, function (gg) {
       gg.msgs.push({ author: userName(), key: 'me', text: text, time: Date.now(), mine: true });
     });
@@ -494,48 +495,48 @@
     var r = g.rules;
     function sel(id, val, opts) {
       return '<select id="' + id + '" style="width:100%;padding:9px;border-radius:10px;margin-bottom:8px;background:var(--cream-card,#fff);color:var(--ink,#333)">' +
-        opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(val) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+        opts.map(function (o) { return '<option value="' + o[0] + '"' + (String(val) === String(o[0]) ? ' selected' : '') + '>' + PI18n.s(o[1]) + '</option>'; }).join('') + '</select>';
     }
-    var h = '<div style="font-weight:700;margin-bottom:6px">回复规则（你说了算）</div>' +
-      '<div style="font-size:12.5px;opacity:.75">谁回复</div>' +
+    var h = "<div style=\"font-weight:700;margin-bottom:6px\"><!--pi:d95ce6a456a6c6-->回复规则（你说了算）<!--/pi--></div>" +
+      "<div style=\"font-size:12.5px;opacity:.75\"><!--pi:5f583ebaf0a836-->谁回复<!--/pi--></div>" +
       sel('pgRuleMode', r.mode, [['all', '全部成员轮着回'], ['mention', '只回被 @ 的（没 @ 随机一位）'], ['round', '轮流发言'], ['random', '随机抽几位']]) +
-      '<div style="font-size:12.5px;opacity:.75">每轮最多几条</div>' +
-      sel('pgRulePer', r.perRound, [1, 2, 3, 4, 5, 6, 8].map(function (n) { return [n, n + ' 条']; })) +
-      '<div style="font-size:12.5px;opacity:.75">发言顺序</div>' +
+      "<div style=\"font-size:12.5px;opacity:.75\"><!--pi:e31a44ece90cde-->每轮最多几条<!--/pi--></div>" +
+      sel('pgRulePer', r.perRound, [1, 2, 3, 4, 5, 6, 8].map(function (n) { return [n, PI18n.lang()==='en'?n+(n===1?' message':' messages'):n+' 条']; })) +
+      "<div style=\"font-size:12.5px;opacity:.75\"><!--pi:1b9904a14a5673-->发言顺序<!--/pi--></div>" +
       sel('pgRuleOrder', r.order, [['seq', '按成员顺序'], ['random', '随机顺序']]) +
       '<label class="list-item" style="cursor:pointer"><input type="checkbox" id="pgRuleModel" ' + (r.useModel ? 'checked' : '') +
-      ' style="width:19px;height:19px"><span style="flex:1">模型回复（带人设）<div style="font-size:12px;opacity:.65">关=本地台词免费；开=调模型按渠道计费</div></span></label>' +
+      " style=\"width:19px;height:19px\"><span style=\"flex:1\"><!--pi:a51f2af824e390-->模型回复（带人设）<!--/pi--><div style=\"font-size:12px;opacity:.65\">" + PI18n.t("5449bc09b71238") + "</div></span></label>" +
       '<label class="list-item" style="cursor:pointer"><input type="checkbox" id="pgBgOn" ' + (g.bg.on ? 'checked' : '') +
-      ' style="width:19px;height:19px"><span style="flex:1">后台活动（你不在时他们自己聊）<div style="font-size:12px;opacity:.65">默认关。开模型回复时按渠道计费；App 被杀掉时不会跑</div></span></label>' +
-      '<div style="font-size:12.5px;opacity:.75">后台间隔（分钟）</div>' +
+      " style=\"width:19px;height:19px\"><span style=\"flex:1\"><!--pi:cabc27c76afb51-->后台活动（你不在时他们自己聊）<!--/pi--><div style=\"font-size:12px;opacity:.65\"><!--pi:28515e8a3f5423-->默认关。开模型回复时按渠道计费；App 被杀掉时不会跑<!--/pi--></div></span></label>" +
+      "<div style=\"font-size:12.5px;opacity:.75\"><!--pi:16b1b4715af005-->后台间隔（分钟）<!--/pi--></div>" +
       sel('pgBgInterval', g.bg.intervalMin, [[15, '15 分钟'], [30, '30 分钟'], [60, '1 小时'], [180, '3 小时'], [720, '12 小时']]) +
-      '<button class="pent-btn" style="width:100%;margin-bottom:14px" onclick="pgroupSaveRules(\'' + gid + '\')">💾 保存规则</button>' +
-      '<div style="font-weight:700;margin-bottom:6px">成员管理</div>';
-    h += '<div class="list-item"><span style="flex:1">' + esc(userName()) + '（你）' + (g.owner === 'me' ? ' 👑群主' : '') +
-      (isMuted(g, 'me') ? ' 🔇禁言中' : '') + '</span>' +
-      (g.owner !== 'me' ? '<button class="pent-btn" onclick="pgroupSetOwner(\'' + gid + '\',\'me\')">设为群主</button>' : '') +
-      (isMuted(g, 'me') ? '<button class="pent-btn" onclick="pgroupMute(\'' + gid + '\',\'me\')">解除禁言</button>' : '') + '</div>';
+      '<button class="pent-btn" style="width:100%;margin-bottom:14px" onclick="pgroupSaveRules(\'' + gid + '\')">' + PI18n.t("7a072321ebcf76") + '</button>' +
+      "<div style=\"font-weight:700;margin-bottom:6px\"><!--pi:7eca696eca28e2-->成员管理<!--/pi--></div>";
+    h += '<div class="list-item"><span style="flex:1">' + (userName()==='我'&&PI18n.lang()==='en'?'You':esc(userName()) + PI18n.t("4bb17ff691ce40")) + (g.owner === 'me' ? PI18n.t("d8f9a4f5689ee6") : '') +
+      (isMuted(g, 'me') ? PI18n.t("413cb218d52502") : '') + '</span>' +
+      (g.owner !== 'me' ? '<button class="pent-btn" onclick="pgroupSetOwner(\'' + gid + '\',\'me\')">' + PI18n.t("9c4e09fc4fa260") + '</button>' : '') +
+      (isMuted(g, 'me') ? '<button class="pent-btn" onclick="pgroupMute(\'' + gid + '\',\'me\')">' + PI18n.t("89972c22467ee4") + '</button>' : '') + '</div>';
     g.members.forEach(function (m) {
-      h += '<div class="list-item"><span style="flex:1">' + esc(memberLabel(m)) + (g.owner === m.key ? ' 👑群主' : '') +
-        (isMuted(g, m.key) ? ' 🔇禁言中' : '') + '</span>' +
-        (g.owner !== m.key ? '<button class="pent-btn" onclick="pgroupSetOwner(\'' + gid + '\',\'' + esc(m.key) + '\')">设群主</button>' : '') +
-        '<button class="pent-btn" onclick="pgroupMute(\'' + gid + '\',\'' + esc(m.key) + '\')">' + (isMuted(g, m.key) ? '解除禁言' : '禁言') + '</button>' +
-        '<button class="pent-btn" onclick="pgroupKick(\'' + gid + '\',\'' + esc(m.key) + '\')">踢出</button></div>';
+      h += '<div class="list-item"><span style="flex:1">' + esc(memberLabel(m)) + (g.owner === m.key ? PI18n.t("d8f9a4f5689ee6") : '') +
+        (isMuted(g, m.key) ? PI18n.t("413cb218d52502") : '') + '</span>' +
+        (g.owner !== m.key ? '<button class="pent-btn" onclick="pgroupSetOwner(\'' + gid + '\',\'' + esc(m.key) + '\')">' + PI18n.t("39b36867e13a66") + '</button>' : '') +
+        '<button class="pent-btn" onclick="pgroupMute(\'' + gid + '\',\'' + esc(m.key) + '\')">' + (isMuted(g, m.key) ? PI18n.t("89972c22467ee4") : PI18n.t("f76935bcd98b4f")) + '</button>' +
+        '<button class="pent-btn" onclick="pgroupKick(\'' + gid + '\',\'' + esc(m.key) + '\')">' + PI18n.t("752d5747795431") + '</button></div>';
     });
     var inGroup = g.members.map(function (m) { return m.key; });
     var canAdd = allMembers().filter(function (m) { return inGroup.indexOf(m.key) < 0; });
     if (canAdd.length) {
-      h += '<div style="font-weight:700;margin:12px 0 6px">拉人进群</div>';
+      h += "<div style=\"font-weight:700;margin:12px 0 6px\"><!--pi:aaabe5bb28a52d-->拉人进群<!--/pi--></div>";
       canAdd.forEach(function (m) {
         h += '<div class="list-item"><span style="flex:1">' + esc(memberLabel(m)) + '</span>' +
-          '<button class="pent-btn" onclick="pgroupAdd(\'' + gid + '\',\'' + esc(m.key) + '\')">拉进群</button></div>';
+          '<button class="pent-btn" onclick="pgroupAdd(\'' + gid + '\',\'' + esc(m.key) + '\')">' + PI18n.t("ba10d14e8f0410") + '</button></div>';
       });
     }
     h += '<div style="display:flex;gap:6px;margin-top:14px">' +
-      '<button class="pent-btn" style="flex:1" onclick="pgroupExport(\'' + gid + '\')">📤 导出群聊记录</button>' +
-      (g.left ? '' : '<button class="pent-btn" style="flex:1" onclick="pgroupLeave(\'' + gid + '\')">🚪 退群</button>') +
-      '<button class="pent-btn" style="flex:1" onclick="pgroupDelete(\'' + gid + '\')">🗑️ 删群</button></div>';
-    overlay('pgroupManageOv', '⚙️ 群管理 · ' + esc(g.name), h);
+      '<button class="pent-btn" style="flex:1" onclick="pgroupExport(\'' + gid + '\')">' + PI18n.t("a5b3eafe0383d3") + '</button>' +
+      (g.left ? '' : '<button class="pent-btn" style="flex:1" onclick="pgroupLeave(\'' + gid + '\')">' + PI18n.t("34d2f3a519b514") + '</button>') +
+      '<button class="pent-btn" style="flex:1" onclick="pgroupDelete(\'' + gid + '\')">' + PI18n.t("90ddc0a08fe41e") + '</button></div>';
+    overlay('pgroupManageOv', PI18n.s('⚙️ 群管理 · ') + esc(g.name), h);
   };
   window.pgroupSaveRules = function (gid) {
     function v(id) { var e = document.getElementById(id); return e ? e.value : ''; }
@@ -546,7 +547,7 @@
       g.bg.intervalMin = parseInt(v('pgBgInterval'), 10) || 60;
       if (g.bg.on && !g.bg.lastAt) g.bg.lastAt = Date.now();
     });
-    toast('⚙️ 群规则已保存');
+    toast(PI18n.t("fba1f07036a4ab"));
     window.pgroupManage(gid);
   };
   window.pgroupSetOwner = function (gid, key) {
@@ -571,14 +572,14 @@
       if (g.owner === key) g.owner = 'me';
       sysMsg(g, (m ? m.name : '一位成员') + ' 被移出了群聊');
     });
-    toast('👢 已踢出');
+    toast(PI18n.t("a3043cf1141c94"));
     window.pgroupManage(gid);
   };
   window.pgroupAdd = function (gid, key) {
     var m = allMembers().find(function (x) { return x.key === key; });
     if (!m) return;
     updateGroup(gid, function (g) {
-      if (g.members.length >= 12) { toast('👥 群满 12 人了'); return; }
+      if (g.members.length >= 12) { toast(PI18n.t("9082bb9b724cf8")); return; }
       g.members.push({ key: m.key, aid: m.aid, rid: m.rid, name: m.name, roomName: m.roomName });
       sysMsg(g, m.name + ' 加入了群聊');
     });
@@ -586,14 +587,14 @@
   };
   window.pgroupLeave = function (gid) {
     updateGroup(gid, function (g) { g.left = true; sysMsg(g, userName() + ' 退出了群聊'); });
-    toast('🚪 已退群，群还在列表里可重新加入');
+    toast(PI18n.t("7660f360d0f9e6"));
     var ov = document.getElementById('pgroupManageOv'); if (ov) ov.remove();
     window.pgroupChat(gid);
   };
   window.pgroupDelete = function (gid) {
-    if (typeof confirm === 'function' && !confirm('删掉这个群？群聊记录一起删，不可恢复。')) return;
+    if (typeof confirm === 'function' && !confirm(PI18n.t("fae52eaaa42bb4"))) return;
     saveGroups(loadGroups().filter(function (g) { return g.id !== gid; }));
-    toast('🗑️ 群已删除');
+    toast(PI18n.t("36dedfae526f19"));
     ['pgroupManageOv', 'pgroupChatOv'].forEach(function (id) {
       var ov = document.getElementById(id); if (ov) ov.remove();
     });
@@ -601,15 +602,15 @@
   };
   window.pgroupExport = function (gid) {
     var g = getGroup(gid); if (!g) return;
-    var lines = ['群聊「' + g.name + '」导出 ' + new Date().toLocaleString('zh-CN'),
+    var lines = ['群聊「' + g.name + '」导出 ' + new Date().toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN'),
       '成员：' + userName() + '、' + g.members.map(memberLabel).join('、'), ''];
     g.msgs.forEach(function (x) {
-      lines.push('[' + new Date(x.time || Date.now()).toLocaleString('zh-CN') + '] ' + x.author + '：' + x.text);
+      lines.push('[' + new Date(x.time || Date.now()).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') + '] ' + x.author + '：' + x.text);
     });
     var text = lines.join('\n');
     var fname = 'group-' + g.name.replace(/[\\/:*?"<>|]/g, '_') + '.txt';
     if (typeof saveFileToDevice === 'function' && saveFileToDevice(fname, text, 'text/plain;charset=utf-8')) {
-      toast('📤 群聊记录已导出'); return;
+      toast(PI18n.t("0fc914a9c89ec1")); return;
     }
     try {
       var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
@@ -617,8 +618,8 @@
       a.href = URL.createObjectURL(blob); a.download = fname;
       document.body.appendChild(a); a.click();
       setTimeout(function () { a.remove(); URL.revokeObjectURL(a.href); }, 500);
-      toast('📤 群聊记录已导出');
-    } catch (e) { toast('📤 导出失败，可全量备份里带走群数据'); }
+      toast(PI18n.t("0fc914a9c89ec1"));
+    } catch (e) { toast(PI18n.t("075999a43d648a")); }
   };
 
   window.pgroupChatLib = { loadGroups: loadGroups, normGroup: normGroup, pickRepliers: pickRepliers,

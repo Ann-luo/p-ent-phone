@@ -1,6 +1,6 @@
 // 常驻小模块：桌面小组件与闹钟恢复必须首屏就绪，不能随 App 按需加载。
 // pgetWeather: 桌面天气小组件 + 天气 App 共用（原在 js/apps/weather.js）。
-function pgetWeather(){var seed=parseInt(new Date().toISOString().split('T')[0].replace(/-/g,''))%100;var conditions=[{e:'☀️',t:'晴',h:28,l:18},{e:'⛅',t:'多云',h:25,l:16},{e:'🌧️',t:'小雨',h:22,l:14},{e:'⛈️',t:'雷阵雨',h:24,l:15},{e:'🌤️',t:'晴间多云',h:26,l:17},{e:'☁️',t:'阴',h:23,l:15},{e:'🌦️',t:'阵雨',h:21,l:13},{e:'🌫️',t:'雾',h:20,l:12}];var today=conditions[seed%conditions.length];var tH=today.h+Math.floor(seed%5)-2;var tL=today.l+Math.floor(seed%5)-2;var fh='';var fc=['明天','后天','大后天'];for(var i=0;i<3;i++){var ci=conditions[(seed+i+1)%conditions.length];var fhH=ci.h+Math.floor((seed+i)%5)-2;var fhL=ci.l+Math.floor((seed+i)%5)-2;fh+='<div style="text-align:center;font-size:13px">'+fc[i]+'<br>'+ci.e+'<br>'+fhH+'°/'+fhL+'°</div>'}return{icon:today.e,type:today.t,high:tH,low:tL,fh:fh}}
+function pgetWeather(){var seed=parseInt(new Date().toISOString().split('T')[0].replace(/-/g,''))%100;var conditions=[{e:'☀️',t:'晴',h:28,l:18},{e:'⛅',t:'多云',h:25,l:16},{e:'🌧️',t:'小雨',h:22,l:14},{e:'⛈️',t:'雷阵雨',h:24,l:15},{e:'🌤️',t:'晴间多云',h:26,l:17},{e:'☁️',t:'阴',h:23,l:15},{e:'🌦️',t:'阵雨',h:21,l:13},{e:'🌫️',t:'雾',h:20,l:12}];var today=conditions[seed%conditions.length];var tH=today.h+Math.floor(seed%5)-2;var tL=today.l+Math.floor(seed%5)-2;var fh='';var fc=['明天','后天','大后天'];for(var i=0;i<3;i++){var ci=conditions[(seed+i+1)%conditions.length];var fhH=ci.h+Math.floor((seed+i)%5)-2;var fhL=ci.l+Math.floor((seed+i)%5)-2;fh+='<div style="text-align:center;font-size:13px">'+PI18n.s(fc[i])+'<br>'+ci.e+'<br>'+fhH+'°/'+fhL+'°</div>'}return{icon:today.e,type:today.t,high:tH,low:tL,fh:fh}}
 // 闹钟：重启后恢复定时（原在 js/apps/clock.js 顶层）。时钟 App 按需加载后会
 // 重新读取 _pAlarms 并重设同名定时器（_palArm 先 clearTimeout，不会重复响）。
 var _pAlarms = [];
@@ -36,7 +36,7 @@ function _palArm(t) {
     // 响之前再确认这条闹钟还在（删除后残留的定时器不许响）
     var still = _pAlarms.some(function (a) { return _palValid(a && a.t) === t; });
     if (!still) return;
-    if (typeof pnotify === 'function') pnotify({ title: '⏰ 闹钟', text: t + ' 时间到', icon: '⏰', sys: true, target: 'paClock' });
+    if (typeof pnotify === 'function') pnotify({ title: PI18n.t("e95a68b441ed92"), text: t + PI18n.t("4ad0cbb5dc7345"), icon: '⏰', sys: true, target: 'paClock' });
     _palArm(t);   // 每日重复：响完排明天，不用等重启才恢复
   }, d - n);
   return true;
@@ -144,7 +144,7 @@ function pwxSetRealEnabled(on) {
   try { PStore.ls.setRaw('pent_wx_real_enabled', on ? '1' : '0'); } catch (e) { return false; }
   try { document.dispatchEvent(new CustomEvent('pent-weather-mode', { detail: { real: on } })); } catch (e) {}
   if (typeof pdtUpdateWidgets === 'function') pdtUpdateWidgets();
-  if (typeof showToast === 'function') showToast(on ? '🌤️ 桌面天气已切到真实天气' : '🍒 桌面天气已切到虚拟天气');
+  if (typeof showToast === 'function') showToast(on ? PI18n.t("9370a453100d44") : PI18n.t("957dff9e4269b5"));
   return true;
 }
 function pwxSnapshot() {
@@ -236,7 +236,7 @@ function pwxRefreshSilent(opts) {
         area: (loc && loc.areaName && loc.areaName[0] && loc.areaName[0].value) || city || '',
         desc: (cur.lang_zh && cur.lang_zh[0] && cur.lang_zh[0].value) ||
               (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || '',
-        temp: cur.temp_C, feels: cur.FeelsLikeC, t: Date.now(), city: city
+        descEn: (cur.weatherDesc && cur.weatherDesc[0] && cur.weatherDesc[0].value) || "", temp: cur.temp_C, feels: cur.FeelsLikeC, t: Date.now(), city: city
       };
       try { PStore.ls.setRaw('pent_wx_ctx', JSON.stringify(ctx)); } catch (e) {}
       try { document.dispatchEvent(new CustomEvent('pent-weather-updated', { detail: ctx })); } catch (e) {}
@@ -323,3 +323,12 @@ function pmottoSet(v){v=String(v||'').trim().slice(0,80);try{PStore.ls.setRaw('p
 function pmottoApply(){var el=document.getElementById('lsMotto');if(el)el.textContent=pmottoGet()}
 if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',pmottoApply);
 setTimeout(function(){try{pmottoApply()}catch(e){}},800);
+
+function pwxDisplayDesc(ctx){
+  if(!ctx)return PI18n.s('未知天气');
+  var d=String(ctx.desc||'').trim();
+  if(PI18n.lang()==='en'&&ctx.descEn)return String(ctx.descEn);
+  var reverse={'sunny':'晴','clear':'晴朗','partly cloudy':'局部多云','cloudy':'多云','overcast':'阴','mist':'薄雾','fog':'雾','haze':'霾','smoky haze':'烟霾','light rain':'小雨','showers':'阵雨','thunderstorms':'雷阵雨','heavy rain':'大雨','moderate rain':'中雨','light snow':'小雪','snow':'雪','freezing rain':'冻雨'};
+  var z=reverse[d.toLowerCase()]||d;
+  return PI18n.s(z)||PI18n.s('未知天气');
+}

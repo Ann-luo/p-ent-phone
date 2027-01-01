@@ -104,13 +104,13 @@
     stopMelody();
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) { toast('🎵 这个设备不支持本地旋律播放'); return false; }
+      if (!AC) { toast(PI18n.t("6b6c4ef236cee8")); return false; }
       if (!_audioCtx) _audioCtx = new AC();
       if (_audioCtx.state === 'suspended') _audioCtx.resume();
       var notes = [523.25, 587.33, 659.25, 783.99, 880, 783.99, 659.25, 587.33];
       var r = rng(hashSeed(seedStr)), i = 0, seq = [];
       for (var k = 0; k < 16; k++) seq.push(notes[Math.floor(r() * notes.length)]);
-      toast('🎵 本地旋律播放中（再点一次停止）');
+      toast(PI18n.t("34c1d7cbc69e32"));
       _melodyTimer = setInterval(function () {
         if (i >= seq.length || document.hidden) { stopMelody(); return; }
         var o = _audioCtx.createOscillator(), g = _audioCtx.createGain();
@@ -121,7 +121,7 @@
         o.start(); o.stop(_audioCtx.currentTime + 0.45);
       }, 460);
       return true;
-    } catch (e) { toast('🎵 旋律播放失败'); return false; }
+    } catch (e) { toast(PI18n.t("11e8b0955349ea")); return false; }
   }
 
   // ── 1b. 画头像（代码 SVG / 自填生图 API）────────────────────────
@@ -387,13 +387,13 @@
     ov.id = 'pcallInOv';
     ov.style.cssText = 'position:fixed;inset:0;z-index:100002;background:rgba(10,16,24,.72);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box';
     ov.innerHTML = '<div style="width:100%;max-width:380px;background:linear-gradient(180deg,#24344a,#141e2c);color:#fff;border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.45)">' +
-      '<div style="font-size:13px;opacity:.75">' + (kind === 'video' ? '📹 视频来电' : '📞 语音来电') + '</div>' +
+      '<div style="font-size:13px;opacity:.75">' + (kind === 'video' ? PI18n.t("423aa235e8d562") : PI18n.t("486f49c947abb8")) + '</div>' +
       '<div style="display:flex;justify-content:center;margin:18px 0 10px">' + callBothAvatarsHTML('voice') + '</div>' +
       '<div style="font-size:24px;font-weight:800">' + esc(agentName()) + '</div>' +
       '<div style="opacity:.85;margin:10px 0 4px;line-height:1.6">「' + esc(reason || '想听听你的声音，接一下嘛。') + '」</div>' +
       '<div style="display:flex;gap:18px;justify-content:center;margin-top:24px">' +
-      '<div><div onclick="pcallReject(\'' + kind + '\')" style="width:66px;height:66px;border-radius:50%;background:#e74c3c;line-height:66px;font-size:28px;cursor:pointer;transform:rotate(135deg)">📞</div><div style="font-size:12px;opacity:.75;margin-top:8px">挂断</div></div>' +
-      '<div><div onclick="pcallAccept(\'' + kind + '\')" style="width:66px;height:66px;border-radius:50%;background:#2ecc71;line-height:66px;font-size:28px;cursor:pointer">📞</div><div style="font-size:12px;opacity:.75;margin-top:8px">接听</div></div>' +
+      '<div><div onclick="pcallReject(\'' + kind + "')\" style=\"width:66px;height:66px;border-radius:50%;background:#e74c3c;line-height:66px;font-size:28px;cursor:pointer;transform:rotate(135deg)\">📞</div><div style=\"font-size:12px;opacity:.75;margin-top:8px\"><!--pi:225253bfa59ccd-->挂断<!--/pi--></div></div>" +
+      '<div><div onclick="pcallAccept(\'' + kind + "')\" style=\"width:66px;height:66px;border-radius:50%;background:#2ecc71;line-height:66px;font-size:28px;cursor:pointer\">📞</div><div style=\"font-size:12px;opacity:.75;margin-top:8px\"><!--pi:712d644383216a-->接听<!--/pi--></div></div>" +
       '</div></div>';
     document.body.appendChild(ov);
     try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (e) {}
@@ -407,7 +407,7 @@
     var ov = document.getElementById('pcallInOv'); if (ov) ov.remove();
     var c = cur();
     callRecord(c.aid, c.rid, kind === 'video' ? 'video' : 'voice', 'ai', 'rejected', 0);
-    toast('📞 你挂断了它的来电');
+    toast(PI18n.t("b8424a09b39446"));
     scheduleRedial(kind, c.aid, c.rid, '你刚挂我电话……我不死心，再打一次。');
   };
   window.pcallStart = function (kind, opts) {
@@ -425,33 +425,33 @@
     ov.id = 'pcallOv';
     ov.style.cssText = 'position:fixed;inset:0;z-index:100001;background:linear-gradient(180deg,#1d2b3a,#101820);display:flex;flex-direction:column;align-items:center;color:#fff;padding:max(22px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));box-sizing:border-box';
     ov.innerHTML =
-      '<div style="font-size:13px;opacity:.75">' + (kind === 'video' ? '📹 视频通话' : '📞 语音通话') + (opts.incoming ? ' · 它打来的' : '') + '</div>' +
+      '<div style="font-size:13px;opacity:.75">' + (kind === 'video' ? PI18n.t("3e4af1831e1e78") : PI18n.t("111907b416e51a")) + (opts.incoming ? PI18n.t("feb8657b1ff516") : '') + '</div>' +
       '<div style="margin-top:14px">' + callBothAvatarsHTML(kind) + '</div>' +
       '<div style="font-size:24px;font-weight:800;margin-top:14px">' + esc(agentName()) + '</div>' +
-      '<div id="pcallState" style="opacity:.8;margin-top:4px">' + (opts.incoming ? '已接通 0:00' : '正在呼叫…') + '</div>' +
+      '<div id="pcallState" style="opacity:.8;margin-top:4px">' + (opts.incoming ? PI18n.t("cbde2f0b108891") : PI18n.t("6d6cd8b75338c6")) + '</div>' +
       '<div id="pcallLog" style="flex:1;width:100%;max-width:480px;overflow-y:auto;margin-top:14px;display:flex;flex-direction:column;gap:8px;padding:2px;box-sizing:border-box"></div>' +
       '<div style="width:100%;max-width:480px;display:flex;gap:8px;margin-top:10px">' +
-      '<input id="pcallInput" maxlength="500" placeholder="打字跟它说话…" style="flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;box-sizing:border-box;outline:none" onkeydown="if(event.key===\'Enter\')pcallSend()">' +
-      '<button class="pent-btn" style="padding:0 18px;border-radius:999px" onclick="pcallSend()">发送</button></div>' +
+      "<input id=\"pcallInput\" maxlength=\"500\" placeholder=\"打字跟它说话…\" style=\"flex:1;padding:12px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;box-sizing:border-box;outline:none\" onkeydown=\"if(event.key==='Enter')pcallSend()\" data-pi-placeholder=\"ce47365b9106b8\">" +
+      "<button class=\"pent-btn\" style=\"padding:0 18px;border-radius:999px\" onclick=\"pcallSend()\"><!--pi:edecf0ae6e5144-->发送<!--/pi--></button></div>" +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px">' +
-      '<button class="pent-btn" id="pcallMute" onclick="pcallToggle(\'mute\')">🎤 静音</button>' +
-      (kind === 'video' ? '<button class="pent-btn" id="pcallCam" onclick="pcallToggle(\'cam\')">📹 摄像头</button>' : '') +
-      '<button class="pent-btn" id="pcallTts" onclick="pcallToggle(\'tts\')">' + (_call.tts ? '🔊 TTS 开' : '🔇 纯打字') + '</button></div>' +
+      "<button class=\"pent-btn\" id=\"pcallMute\" onclick=\"pcallToggle('mute')\"><!--pi:43f3d8f8d515c6-->🎤 静音<!--/pi--></button>" +
+      (kind === 'video' ? "<button class=\"pent-btn\" id=\"pcallCam\" onclick=\"pcallToggle('cam')\"><!--pi:ece07ad1b17ed6-->📹 摄像头<!--/pi--></button>" : '') +
+      '<button class="pent-btn" id="pcallTts" onclick="pcallToggle(\'tts\')">' + (_call.tts ? PI18n.t("30f9413034e137") : PI18n.t("3a0020aaef1eff")) + '</button></div>' +
       '<div onclick="pcallHangup()" style="margin-top:16px;width:64px;height:64px;border-radius:50%;background:#e74c3c;line-height:64px;font-size:28px;cursor:pointer;text-align:center;transform:rotate(135deg)">📞</div>' +
-      '<div style="opacity:.6;font-size:12px;margin-top:8px">没开 TTS 就是纯打字通话；开了 TTS 它说话会朗读</div>';
+      "<div style=\"opacity:.6;font-size:12px;margin-top:8px\"><!--pi:23d6be55cc5ebb-->没开 TTS 就是纯打字通话；开了 TTS 它说话会朗读<!--/pi--></div>";
     document.body.appendChild(ov);
     function connect() {
       if (!_call) return;
       _call.connectedAt = Date.now();
       var st = document.getElementById('pcallState');
-      if (st) st.textContent = '已接通 0:00';
+      if (st) st.textContent = PI18n.t("cbde2f0b108891");
       callSay(pick(CALL_LINES));
       _call.iv = setInterval(function () {
         var el = document.getElementById('pcallState');
         if (!el || !_call) { callCleanup(); return; }
         if (document.hidden) return;
         var s = Math.floor((Date.now() - _call.connectedAt) / 1000);
-        el.textContent = '已接通 ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + (_call.muted ? ' · 你已静音' : '');
+        el.textContent = PI18n.t("4e065f80108697") + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + (_call.muted ? PI18n.t("be54713164bd43") : '');
       }, 1000);
     }
     if (opts.incoming) connect();
@@ -483,7 +483,7 @@
     var inp = document.getElementById('pcallInput');
     var text = ((inp && inp.value) || '').trim().slice(0, 500);
     if (!text) return;
-    if (!_call.connectedAt) { toast('📞 还没接通，等一下'); return; }
+    if (!_call.connectedAt) { toast(PI18n.t("35a60d283910cd")); return; }
     if (inp) inp.value = '';
     var call = _call;
     call.history.push({ role: 'user', content: text });
@@ -506,13 +506,13 @@
   window.pcallNextLine = function () { if (_call && _call.connectedAt) callSay(CALL_LINES[_call.lineIdx++ % CALL_LINES.length]); };
   window.pcallToggle = function (what) {
     if (!_call) return;
-    if (what === 'mute') { _call.muted = !_call.muted; var b = document.getElementById('pcallMute'); if (b) b.textContent = _call.muted ? '🔇 已静音' : '🎤 静音'; }
-    if (what === 'cam') { _call.camOff = !_call.camOff; var p = document.getElementById('pcallPip'); if (p) p.innerHTML = _call.camOff ? '<span style="width:62px;height:62px;display:grid;place-items:center;font-size:26px">🚫</span>' : '<span id="pcallUserAvatar">' + callAvatarHTML('me', 62, '12px') + '</span>'; var b2 = document.getElementById('pcallCam'); if (b2) b2.textContent = _call.camOff ? '📹 已关' : '📹 摄像头'; }
+    if (what === 'mute') { _call.muted = !_call.muted; var b = document.getElementById('pcallMute'); if (b) b.textContent = _call.muted ? PI18n.t("1fedd25abd329a") : PI18n.t("43f3d8f8d515c6"); }
+    if (what === 'cam') { _call.camOff = !_call.camOff; var p = document.getElementById('pcallPip'); if (p) p.innerHTML = _call.camOff ? '<span style="width:62px;height:62px;display:grid;place-items:center;font-size:26px">🚫</span>' : '<span id="pcallUserAvatar">' + callAvatarHTML('me', 62, '12px') + '</span>'; var b2 = document.getElementById('pcallCam'); if (b2) b2.textContent = _call.camOff ? PI18n.t("b2545d4d2cd6e8") : PI18n.t("ece07ad1b17ed6"); }
     if (what === 'tts') {
       _call.tts = !_call.tts;
-      var b3 = document.getElementById('pcallTts'); if (b3) b3.textContent = _call.tts ? '🔊 TTS 开' : '🔇 纯打字';
+      var b3 = document.getElementById('pcallTts'); if (b3) b3.textContent = _call.tts ? PI18n.t("30f9413034e137") : PI18n.t("3a0020aaef1eff");
       if (!_call.tts && window.penhStopSpeak) window.penhStopSpeak();
-      else if (_call.tts) toast('🔊 TTS 已开：它说话会朗读（按设置里的语音方式；没填 API 用系统朗读）');
+      else if (_call.tts) toast(PI18n.t("6fe48c1acf669f"));
     }
   };
   window.pcallHangup = function () {
@@ -522,7 +522,7 @@
     callRecord(call.aid, call.rid, call.kind, call.who, dur ? 'connected' : 'cancelled', dur, call.history);
     callCleanup();
     var ov = document.getElementById('pcallOv'); if (ov) ov.remove();
-    toast('📞 通话结束' + (dur ? ' · ' + dur + ' 秒' : '（未接通）'));
+    toast(PI18n.t("a3f9b508f8cc7f") + (dur ? ' · ' + dur + PI18n.t("00fe8dda1fd70f") : PI18n.t("db8d2cdfdf5807")));
     if ((document.getElementById('pvueSurpriseHost'))) window.prSurpriseContent();
     // 挂太快它不死心，可能再拨过来（最多再拨2次）
     if (dur && dur < 45) scheduleRedial(call.kind, call.aid, call.rid, '刚聊几句你就挂了，我还没听够，再接一次嘛。');
@@ -560,7 +560,7 @@
   }
   window.pautomemCfg = automemCfg;
   function automemSaveCfg(patch) { var c = automemCfg(); for (var k in patch) c[k] = patch[k]; lsSet('pent_automem_cfg', c); return c; }
-  window.pautomemToggle = function (on) { automemSaveCfg({ on: !!on }); toast(on ? '🧠 已开：必须记清单里的事它会主动记进记忆宫殿' : '🧠 已关：它不再主动记，只靠100条提炼和你说「记住」'); };
+  window.pautomemToggle = function (on) { automemSaveCfg({ on: !!on }); toast(on ? PI18n.t("bb40a83ccda0b8") : PI18n.t("57e9744926e6ff")); };
   function automemKeywordList() {
     return automemCfg().keywords.split(/[,，、;；\s]+/).map(function (x) { return x.trim(); })
       .filter(function (x) { return x.length >= 2; }).slice(0, 30);
@@ -588,15 +588,15 @@
     var c = automemCfg();
     function esc(x) { return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
     var st = 'width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:13.5px;box-sizing:border-box;margin-bottom:7px';
-    return '<div style="font-size:12.5px;opacity:.8;padding:0 4px 6px">必须记清单（默认就有）：🎂生日纪念日 ❤️喜好 🚫忌讳 🤝约定 ⭐重要事件 💗情绪转折 🪪身份——出现它就主动记。还可以自己加：</div>' +
-      '<input id="pautomemKeywords" value="' + esc(c.keywords) + '" placeholder="自定义必须记关键词，逗号分隔，如：考研, 奶奶, 吉他" autocapitalize="off" style="' + st + '">' +
-      '<textarea id="pautomemRules" rows="2" maxlength="500" placeholder="自定义记事规则，如：提到我奶奶的事都要记；我熬夜超过两点记下来提醒我" style="' + st + '">' + esc(c.rules) + '</textarea>' +
-      '<button class="pent-btn" style="width:100%;margin-bottom:8px" onclick="pautomemSaveUI()">💾 保存必须记清单</button>';
+    return "<div style=\"font-size:12.5px;opacity:.8;padding:0 4px 6px\"><!--pi:f0faaffbd0715f-->必须记清单（默认就有）：🎂生日纪念日 ❤️喜好 🚫忌讳 🤝约定 ⭐重要事件 💗情绪转折 🪪身份——出现它就主动记。还可以自己加：<!--/pi--></div>" +
+      '<input id="pautomemKeywords" value="' + esc(c.keywords) + "\" placeholder=\"自定义必须记关键词，逗号分隔，如：考研, 奶奶, 吉他\" data-pi-placeholder=\"277a428d30411a\" autocapitalize=\"off\" style=\"" + st + '">' +
+      "<textarea id=\"pautomemRules\" rows=\"2\" maxlength=\"500\" placeholder=\"自定义记事规则，如：提到我奶奶的事都要记；我熬夜超过两点记下来提醒我\" data-pi-placeholder=\"642fe5da79b708\" style=\"" + st + '">' + esc(c.rules) + '</textarea>' +
+      "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:8px\" onclick=\"pautomemSaveUI()\"><!--pi:f4e67638dc27b3-->💾 保存必须记清单<!--/pi--></button>";
   };
   window.pautomemSaveUI = function () {
     function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
     automemSaveCfg({ keywords: v('pautomemKeywords').slice(0, 300), rules: v('pautomemRules').slice(0, 500) });
-    toast('🧠 必须记清单已保存：关键词 ' + automemKeywordList().length + ' 个，它聊天时会照着记');
+    toast(PI18n.t("d307794b081846") + automemKeywordList().length + PI18n.t("9c99e18703da9c"));
   };
   function parseRemember(text) {
     var items = [], re = /\[REMEMBER\]([\s\S]*?)\[\/REMEMBER\]/gi, m;
@@ -646,7 +646,7 @@
         }
       }
       if (saved) save(aid, rid, d);
-      if (saved && opts.hint) toast('🧠 它记下了 ' + saved + ' 件事（记忆宫殿里能看能删）');
+      if (saved && opts.hint) toast(PI18n.t("61f8f25cbbb083") + saved + PI18n.t("96573fc335f606"));
     }
     return { cleanText: parsed.cleanText, saved: saved };
   };
@@ -702,7 +702,7 @@
   var _peekBusy = false, _peekLast = 0;
   window.ppeekDiary = function () {
     if (_peekBusy) return;
-    if (Date.now() - _peekLast < 5000) { toast('📔 刚偷看完，缓一缓再来'); return; }
+    if (Date.now() - _peekLast < 5000) { toast(PI18n.t("8bd14061aa7154")); return; }
     _peekBusy = true; _peekLast = Date.now();
     var c = cur(), d = load(c.aid, c.rid);
     var out = peekOutcome(d.peekCount);
@@ -714,14 +714,14 @@
     var diaryHint = '';
     try {
       if (typeof diaryEntries !== 'undefined' && Array.isArray(diaryEntries) && diaryEntries.length)
-        diaryHint = '<div style="font-size:12.5px;opacity:.75;margin-top:8px">（它真日记本里有 ' + diaryEntries.length + ' 篇，这页是它藏起来的碎碎念）</div>';
+        diaryHint = "<div style=\"font-size:12.5px;opacity:.75;margin-top:8px\"><!--pi:70d14067017dd3-->（它真日记本里有<!--/pi--> " + diaryEntries.length + " <!--pi:0769763a817cc9-->篇，这页是它藏起来的碎碎念）<!--/pi--></div>";
     } catch (e) {}
     showPlot(
       out.caught ? '🫣 被抓包了！' : '🤫 偷看成功',
       '<div style="background:var(--cream-card,#fff);border:1px dashed var(--border-color,#ccc);border-radius:14px;padding:14px;line-height:1.7">「' + esc(out.secret) + '」</div>' + diaryHint +
       (out.caught
-        ? '<div style="margin-top:12px;line-height:1.7">' + esc(agentName()) + '站在你身后，幽幽地说：「看够了吗？」<br>你决定——</div>'
-        : '<div style="margin-top:12px;line-height:1.7">它还没发现。你合上日记，心跳有点快。</div>'),
+        ? '<div style="margin-top:12px;line-height:1.7">' + esc(agentName()) + "<!--pi:5d9854046e939a-->站在你身后，幽幽地说：「看够了吗？」<!--/pi--><br><!--pi:7bfefd0ee58c7a-->你决定——<!--/pi--></div>"
+        : "<div style=\"margin-top:12px;line-height:1.7\"><!--pi:37594f04aff2a3-->它还没发现。你合上日记，心跳有点快。<!--/pi--></div>"),
       out.caught ? [
         ['🥺 道歉求饶', function () { peekReply(c, '你道歉了，它板着脸三秒就破功：「下次……想看就直说。」'); }],
         ['😏 反客为主', function () { peekReply(c, '你理直气壮，它耳朵红了：「你、你偷看还有理了！」'); }],
@@ -745,14 +745,14 @@
     ov.id = 'pplotOv';
     ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box';
     ov.innerHTML = '<div style="width:100%;max-width:460px;max-height:86%;overflow-y:auto;background:var(--cream,#f7f4e3);color:var(--ink,#333);border-radius:22px;padding:20px;box-sizing:border-box">' +
-      '<div style="font-size:19px;font-weight:800;margin-bottom:12px">' + esc(title) + '</div>' + bodyHtml +
+      '<div style="font-size:19px;font-weight:800;margin-bottom:12px">' + esc(PI18n.s(title)) + '</div>' + bodyHtml +
       '<div id="pplotBtns" style="display:flex;flex-direction:column;gap:8px;margin-top:16px"></div></div>';
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
     document.body.appendChild(ov);
     var box = ov.querySelector('#pplotBtns');
     (buttons || [['好', null]]).forEach(function (b) {
       var btn = document.createElement('button');
-      btn.className = 'pent-btn'; btn.textContent = b[0]; btn.style.padding = '12px';
+      btn.className = 'pent-btn'; btn.textContent = PI18n.s(b[0]); btn.style.padding = '12px';
       btn.onclick = function () { ov.remove(); if (b[1]) b[1](); };
       box.appendChild(btn);
     });
@@ -769,9 +769,9 @@
       while (keys.length > 40) delete d.festivalSeen[keys.shift()];
       save(c.aid, c.rid, d);
       unlock('festival_surprise');
-      showPlot(fest.icon + ' ' + fest.name + '限定剧情',
-        '<div style="line-height:1.8">' + esc(agentName()) + '凑过来：「' + esc(pick(fest.lines)) + '」</div>' +
-        '<div style="margin-top:10px;font-size:13px;opacity:.8">节日限定台词，本地模板不烧 API。错过今天，明年再见。</div>',
+      showPlot(fest.icon + ' ' + PI18n.s(fest.name) + PI18n.s('限定剧情'),
+        '<div style="line-height:1.8">' + esc(agentName()) + PI18n.t("a78892d2ac9ca9") + esc(PI18n.lang()==='en'&&LUNAR[today]?'Happy '+PI18n.s(fest.name)+'! I’m here with you.':PI18n.s(pick(fest.lines))) + '」</div>' +
+        "<div style=\"margin-top:10px;font-size:13px;opacity:.8\"><!--pi:3d4c9000a93679-->节日限定台词，本地模板不烧 API。错过今天，明年再见。<!--/pi--></div>",
         [['🎉 收下祝福', null], ['💬 去聊天回它', function () { if (typeof popenApp === 'function') popenApp('phone'); }]]);
       return true;
     }
@@ -787,13 +787,13 @@
         showPlot('🎂 生日惊喜',
           '<div style="text-align:center;font-size:52px">🎂🎉🎈</div>' +
           '<div style="line-height:1.8;margin-top:8px">' + (who === 'user'
-            ? esc(agentName()) + '捧着蛋糕出现：「' + esc(pick(BDAY_LINES)) + '」<br>送你：<b>' + esc(d.claimed[claimKey]) + '</b>'
-            : '今天是' + esc(agentName()) + '的生日！它假装不在意，其实等你祝福等了一天。') + '</div>',
+            ? esc(agentName()) + PI18n.t("5db521fa3993d0") + esc(PI18n.s(pick(BDAY_LINES))) + "」<br><!--pi:b074a75c395263-->送你：<!--/pi--><b>" + esc(d.claimed[claimKey]) + '</b>'
+            : PI18n.t("956ef5f9dc7b02") + esc(agentName()) + PI18n.t("f748fc3e74f4f5")) + '</div>',
           [['🎁 收下惊喜', null], ['💬 去聊天', function () { if (typeof popenApp === 'function') popenApp('phone'); }]]);
         return true;
       }
     }
-    if (manual) toast('🎉 今天没有节日/生日惊喜，下一个节日见');
+    if (manual) toast(PI18n.t("d5f2d29a803f22"));
     return false;
   }
   window.pcheckSurprises = function () { checkSurprises(true); };
@@ -809,51 +809,51 @@
     var h = '<div style="padding:14px 16px 28px">' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">' +
       tabs.map(function (t) {
-        return '<button class="pent-btn" style="flex:1;min-width:62px;padding:10px 2px;' + (_tab === t[0] ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="psurpriseTab(\'' + t[0] + '\')">' + t[1] + '</button>';
+        return '<button class="pent-btn" style="flex:1;min-width:62px;padding:10px 2px;' + (_tab === t[0] ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="psurpriseTab(\'' + t[0] + '\')">' + PI18n.s(t[1]) + '</button>';
       }).join('') + '</div>';
     if (_tab === 'song') {
-      h += '<b>🎵 它给你写歌</b><div style="font-size:13px;opacity:.8;margin:6px 0 10px">输入一句话、一段话或一段词（最多 ' + SONG_INPUT_MAX + ' 字），它照着写。本地歌词免费；模型版现写烧一点 API。旋律是本地小调，不联网。</div>' +
-        '<textarea id="psongTheme" rows="3" maxlength="' + SONG_INPUT_MAX + '" placeholder="如：熬夜想你 / 一段你想让它唱的话 / 一段词…" oninput="psongCount()" style="' + inputStyle() + ';resize:vertical"></textarea>' +
+      h += "<b><!--pi:31cf1e4dc9ad74-->🎵 它给你写歌<!--/pi--></b><div style=\"font-size:13px;opacity:.8;margin:6px 0 10px\"><!--pi:156ec1e6dc6846-->输入一句话、一段话或一段词（最多<!--/pi--> " + SONG_INPUT_MAX + " <!--pi:f41ecc84771036-->字），它照着写。本地歌词免费；模型版现写烧一点 API。旋律是本地小调，不联网。<!--/pi--></div>" +
+        '<textarea id="psongTheme" rows="3" maxlength="' + SONG_INPUT_MAX + "\" placeholder=\"如：熬夜想你 / 一段你想让它唱的话 / 一段词…\" data-pi-placeholder=\"5ae68ced17e8ee\" oninput=\"psongCount()\" style=\"" + inputStyle() + ';resize:vertical"></textarea>' +
         '<div id="psongCount" style="font-size:12px;opacity:.65;text-align:right;margin-top:4px">0 / ' + SONG_INPUT_MAX + '</div>' +
-        '<div style="display:flex;gap:8px;margin-top:6px"><button class="pent-btn" style="flex:1;padding:12px" onclick="psongGen(false)">🎵 本地写一首</button>' +
-        '<button class="pent-btn" style="flex:1;padding:12px" onclick="psongGen(true)">✨ 模型写（烧 API）</button></div>' +
-        '<div style="font-size:12.5px;opacity:.75;margin-top:10px">🎵 已存 ' + d.songs.length + '/' + SONG_CAP + ' 首（每话题上限 ' + SONG_CAP + ' 首，满了新歌会挤掉最旧的，舍不得先导出）' +
-        (d.songs.length ? ' <button class="pent-btn" style="padding:5px 10px;font-size:12px" onclick="psongExportAll()">📤 全部导出</button>' : '') + '</div>' +
+        "<div style=\"display:flex;gap:8px;margin-top:6px\"><button class=\"pent-btn\" style=\"flex:1;padding:12px\" onclick=\"psongGen(false)\"><!--pi:ef10925aa38ea7-->🎵 本地写一首<!--/pi--></button>" +
+        "<button class=\"pent-btn\" style=\"flex:1;padding:12px\" onclick=\"psongGen(true)\"><!--pi:65bad8e23b1da2-->✨ 模型写（烧 API）<!--/pi--></button></div>" +
+        "<div style=\"font-size:12.5px;opacity:.75;margin-top:10px\"><!--pi:eab4fdc42fe469-->🎵 已存<!--/pi--> " + d.songs.length + '/' + SONG_CAP + PI18n.t("ceaf188d0b2ca7") + SONG_CAP + PI18n.t("d26d4b079493e1") +
+        (d.songs.length ? " <button class=\"pent-btn\" style=\"padding:5px 10px;font-size:12px\" onclick=\"psongExportAll()\"><!--pi:a5656480d0d821-->📤 全部导出<!--/pi--></button>" : '') + '</div>' +
         d.songs.slice().reverse().slice(0, _songShown).map(function (s, i) {
           var idx = d.songs.length - 1 - i;
           return '<div style="margin-top:14px;background:var(--cream-card,#fff);border:1px solid var(--border-color,#e8e8e8);border-radius:16px;padding:14px">' +
-            '<b>' + esc(s.title) + '</b> <span style="font-size:12px;opacity:.65">' + (s.by === 'model' ? '模型现写' : '本地歌词') + (s.time ? ' · ' + new Date(s.time).toLocaleDateString('zh-CN') : '') + '</span>' +
+            '<b>' + esc(s.title) + '</b> <span style="font-size:12px;opacity:.65">' + (s.by === 'model' ? PI18n.t("6ee2945e0b5361") : PI18n.t("8752254c1abdc3")) + (s.time ? ' · ' + new Date(s.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') : '') + '</span>' +
             '<div style="white-space:pre-wrap;line-height:1.75;margin-top:8px;font-size:14px">' + esc(s.lyrics) + '</div>' +
             '<div style="display:flex;gap:6px;margin-top:10px"><button class="pent-btn" style="flex:1;padding:8px 2px" onclick="psongPlay(' + idx + ')">▶️ 本地旋律</button>' +
             '<button class="pent-btn" style="flex:1;padding:8px 2px" onclick="psongExport(' + idx + ')">📤 导出</button>' +
             '<button class="pent-btn" style="flex:1;padding:8px 2px;color:#ff3b30" onclick="psongDelete(' + idx + ')">🗑️ 删</button></div></div>';
         }).join('') +
-        (d.songs.length > _songShown ? '<button class="pent-btn" style="width:100%;padding:12px;margin-top:14px" onclick="psongMore()">⬇️ 加载更早的歌（已显示 ' + Math.min(_songShown, d.songs.length) + ' / ' + d.songs.length + ' 首）</button>'
-          : (d.songs.length > SONG_PAGE ? '<div style="text-align:center;font-size:12.5px;opacity:.65;margin-top:12px">已显示全部 ' + d.songs.length + ' 首</div>' : ''));
+        (d.songs.length > _songShown ? "<button class=\"pent-btn\" style=\"width:100%;padding:12px;margin-top:14px\" onclick=\"psongMore()\"><!--pi:dafe671a7e7c0a-->⬇️ 加载更早的歌（已显示<!--/pi--> " + Math.min(_songShown, d.songs.length) + ' / ' + d.songs.length + " <!--pi:b39295647271b5-->首）<!--/pi--></button>"
+          : (d.songs.length > SONG_PAGE ? "<div style=\"text-align:center;font-size:12.5px;opacity:.65;margin-top:12px\"><!--pi:80de9ed46bbddc-->已显示全部<!--/pi--> " + d.songs.length + " <!--pi:6b648d7bd1e4fe-->首<!--/pi--></div>" : ''));
     } else if (_tab === 'avatar') {
-      h += '<b>🎨 画头像</b><div style="font-size:13px;opacity:.8;margin:6px 0 10px">写提示词，选给谁画，它带着人设和记忆去画：填了生图 API 就真生图（按你的渠道计费），没填用代码头像。画好或导入后会自动设为全局头像，微信聊天、通话双方头像、朋友圈一起同步，不再是抽象图各用各的；收藏里也可点「设为头像」换回旧的。可下载、存相册、删除。</div>' +
+      h += "<b><!--pi:b5616cf2060a9d-->🎨 画头像<!--/pi--></b><div style=\"font-size:13px;opacity:.8;margin:6px 0 10px\"><!--pi:770d08238ac72b-->写提示词，选给谁画，它带着人设和记忆去画：填了生图 API 就真生图（按你的渠道计费），没填用代码头像。画好或导入后会自动设为全局头像，微信聊天、通话双方头像、朋友圈一起同步，不再是抽象图各用各的；收藏里也可点「设为头像」换回旧的。可下载、存相册、删除。<!--/pi--></div>" +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + Object.keys(AV_TARGETS).map(function (t) {
-          return '<button class="pent-btn" style="flex:1;padding:10px 2px;' + (_avTarget === t ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="pavTarget(\'' + t + '\')">' + AV_TARGETS[t] + '</button>';
+          return '<button class="pent-btn" style="flex:1;padding:10px 2px;' + (_avTarget === t ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="pavTarget(\'' + t + '\')">' + PI18n.s(AV_TARGETS[t]) + '</button>';
         }).join('') + '</div>' +
-        '<textarea id="pavPrompt" rows="2" maxlength="300" placeholder="提示词，如：银白短发猫耳少年，酒红马甲，月夜背景，笑着" style="' + inputStyle() + ';resize:vertical"></textarea>' +
+        "<textarea id=\"pavPrompt\" rows=\"2\" maxlength=\"300\" placeholder=\"提示词，如：银白短发猫耳少年，酒红马甲，月夜背景，笑着\" data-pi-placeholder=\"2aa33ae89fae04\" style=\"" + inputStyle() + ';resize:vertical"></textarea>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">' + AV_STYLES.map(function (s) {
-          return '<button class="pent-btn" style="padding:9px 10px;' + (_avStyle === s.id ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="pavStyle(\'' + s.id + '\')">' + s.label + '</button>';
+          return '<button class="pent-btn" style="padding:9px 10px;' + (_avStyle === s.id ? 'font-weight:800;outline:2px solid var(--accent,#7ab)' : '') + '" onclick="pavStyle(\'' + s.id + '\')">' + PI18n.s(s.label) + '</button>';
         }).join('') + '</div>' +
         '<div style="text-align:center;margin:16px 0"><img alt="" src="' + codeAvatarSVG(_avStyle, agentName() + _avStyle + d.avatars.length) + '" style="width:150px;height:150px;border-radius:28px;border:1px solid var(--border-color,#ddd)"></div>' +
-        '<div style="display:flex;gap:8px"><button class="pent-btn" style="flex:1;padding:12px" onclick="pavGen(true)">✨ 让它画（带人设记忆）</button>' +
-        '<button class="pent-btn" style="flex:1;padding:12px" onclick="pavGen(false)">🎨 代码画一张</button></div>' +
-        '<label class="pent-btn" style="display:block;text-align:center;padding:12px;margin-top:8px;cursor:pointer">🖼️ 自己导入图片<input type="file" accept="image/*" style="display:none" onchange="pavImport(this)"></label>' +
-        '<details style="margin-top:14px"><summary style="cursor:pointer;font-size:13.5px">🔑 生图 API 设置（可选，自己填）</summary>' +
+        "<div style=\"display:flex;gap:8px\"><button class=\"pent-btn\" style=\"flex:1;padding:12px\" onclick=\"pavGen(true)\"><!--pi:748a0d23007223-->✨ 让它画（带人设记忆）<!--/pi--></button>" +
+        "<button class=\"pent-btn\" style=\"flex:1;padding:12px\" onclick=\"pavGen(false)\"><!--pi:1ca6c167b88cba-->🎨 代码画一张<!--/pi--></button></div>" +
+        "<label class=\"pent-btn\" style=\"display:block;text-align:center;padding:12px;margin-top:8px;cursor:pointer\"><!--pi:57f4f7364c2799-->🖼️ 自己导入图片<!--/pi--><input type=\"file\" accept=\"image/*\" style=\"display:none\" onchange=\"pavImport(this)\"></label>" +
+        "<details style=\"margin-top:14px\"><summary style=\"cursor:pointer;font-size:13.5px\"><!--pi:c9256d4a133c26-->🔑 生图 API 设置（可选，自己填）<!--/pi--></summary>" +
         '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">' +
-        '<input id="pimgBase" placeholder="Base URL，如 https://api.openai.com/v1" value="' + esc(cfg.base) + '" style="' + inputStyle() + '">' +
-        '<input id="pimgKey" type="password" placeholder="API Key（只存本机，备份含密钥别外传）" value="' + esc(cfg.key) + '" style="' + inputStyle() + '">' +
-        '<input id="pimgModel" placeholder="模型，如 gpt-image-1" value="' + esc(cfg.model) + '" style="' + inputStyle() + '">' +
-        '<button class="pent-btn" style="padding:11px" onclick="pimgSave()">保存生图设置</button></div></details>' +
-        (d.avatars.length ? '<div style="margin-top:16px"><b>🖼️ 头像收藏</b><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px">' +
+        "<input id=\"pimgBase\" placeholder=\"Base URL，如 https://api.openai.com/v1\" data-pi-placeholder=\"2e99ec0eee3d9a\" value=\"" + esc(cfg.base) + '" style="' + inputStyle() + '">' +
+        "<input id=\"pimgKey\" type=\"password\" placeholder=\"API Key（只存本机，备份含密钥别外传）\" data-pi-placeholder=\"7cb531df51eeab\" value=\"" + esc(cfg.key) + '" style="' + inputStyle() + '">' +
+        "<input id=\"pimgModel\" placeholder=\"模型，如 gpt-image-1\" data-pi-placeholder=\"92f7c38a52975c\" value=\"" + esc(cfg.model) + '" style="' + inputStyle() + '">' +
+        "<button class=\"pent-btn\" style=\"padding:11px\" onclick=\"pimgSave()\"><!--pi:85e04fb3a1c5b7-->保存生图设置<!--/pi--></button></div></details>" +
+        (d.avatars.length ? "<div style=\"margin-top:16px\"><b><!--pi:a2142205a9d8e4-->🖼️ 头像收藏<!--/pi--></b><div style=\"display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px\">" +
           d.avatars.slice().reverse().slice(0, 18).map(function (a, i) {
             var idx = d.avatars.length - 1 - i;
             return '<div style="text-align:center"><img alt="" src="' + esc(a.src) + '" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;border:1px solid var(--border-color,#ddd)">' +
-              '<div style="font-size:11px;opacity:.65;margin-top:4px">' + esc(AV_TARGETS[a.target] || '给它画') + (a.by === 'api' ? ' · 生图' : a.by === 'import' ? ' · 导入' : ' · 代码') + '</div>' +
+              '<div style="font-size:11px;opacity:.65;margin-top:4px">' + esc(PI18n.s(AV_TARGETS[a.target] || '给它画')) + (a.by === 'api' ? PI18n.t("a2bad35a49f211") : a.by === 'import' ? PI18n.t("4aad08a7b7c567") : PI18n.t("fa8d53db5221eb")) + '</div>' +
               '<div style="display:flex;gap:4px;margin-top:5px">' +
               '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px" onclick="pavApply(' + idx + ')">✅设为头像</button>' +
               '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px" onclick="pavDownload(' + idx + ')">⬇️下载</button>' +
@@ -861,32 +861,32 @@
               '<button class="pent-btn" style="flex:1;padding:6px 1px;font-size:11.5px;color:#ff3b30" onclick="pavDelete(' + idx + ')">🗑️删</button></div></div>';
           }).join('') + '</div></div>' : '');
     } else if (_tab === 'fest') {
-      h += '<b>🎉 节日限定 + 🎂 生日惊喜</b>' +
+      h += "<b><!--pi:964961fdd0b566-->🎉 节日限定 + 🎂 生日惊喜<!--/pi--></b>" +
         '<div style="margin:10px 0;line-height:1.8;background:var(--cream-card,#fff);border:1px solid var(--border-color,#e8e8e8);border-radius:16px;padding:14px">' +
-        (fest ? '今天是 ' + fest.icon + ' <b>' + esc(fest.name) + '</b>，有限定剧情！' : '今天没有节日。') +
-        (next ? '<br>下一个节日：' + next.icon + ' ' + esc(next.name) + '（' + next.date + '，还有 ' + next.days + ' 天）' : '') + '</div>' +
-        '<button class="pent-btn" style="width:100%;padding:12px" onclick="pcheckSurprises()">🎉 检查今日惊喜</button>' +
+        (fest ? PI18n.t("43a9e4c6726545") + fest.icon + ' <b>' + esc(PI18n.s(fest.name)) + "</b><!--pi:7ea1d9c13ea1ae-->，有限定剧情！<!--/pi-->" : PI18n.t("8c2523e28e872e")) +
+        (next ? "<br><!--pi:b18af19bfb8a11-->下一个节日：<!--/pi-->" + next.icon + ' ' + esc(PI18n.s(next.name)) + (PI18n.lang()==='en'?' ('+next.date+' · '+next.days+(next.days===1?' day)':' days)'):'（'+next.date+' · 还有 '+next.days+' 天）') : '') + '</div>' +
+        "<button class=\"pent-btn\" style=\"width:100%;padding:12px\" onclick=\"pcheckSurprises()\"><!--pi:c20a74acb800b4-->🎉 检查今日惊喜<!--/pi--></button>" +
         '<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">' +
-        '<label style="font-size:13.5px">你的生日（月-日，如 03-15）<input id="pbdayUser" maxlength="5" placeholder="MM-DD" value="' + esc(d.userBirthday) + '" style="' + inputStyle() + ';margin-top:6px"></label>' +
-        '<label style="font-size:13.5px">它的生日（月-日）<input id="pbdayAgent" maxlength="5" placeholder="MM-DD" value="' + esc(d.agentBirthday) + '" style="' + inputStyle() + ';margin-top:6px"></label>' +
-        '<button class="pent-btn" style="padding:12px" onclick="pbdaySave()">💾 保存生日</button>' +
+        '<label style="font-size:13.5px"><!--pi:febddb9f2777d7-->你的生日（月-日，如 03-15）<!--/pi--><input id="pbdayUser" maxlength="5" placeholder="MM-DD" value="' + esc(d.userBirthday) + '" style="' + inputStyle() + ';margin-top:6px"></label>' +
+        '<label style="font-size:13.5px"><!--pi:e8f624905b7b9a-->它的生日（月-日）<!--/pi--><input id="pbdayAgent" maxlength="5" placeholder="MM-DD" value="' + esc(d.agentBirthday) + '" style="' + inputStyle() + ';margin-top:6px"></label>' +
+        "<button class=\"pent-btn\" style=\"padding:12px\" onclick=\"pbdaySave()\"><!--pi:04f926e007b008-->💾 保存生日<!--/pi--></button>" +
         '<div style="font-size:13px;opacity:.8;line-height:1.7">' +
-        (d.userBirthday ? '你的生日还有 ' + daysUntilMD(d.userBirthday) + ' 天。' : '还没填你的生日。') +
-        (d.agentBirthday ? '它的生日还有 ' + daysUntilMD(d.agentBirthday) + ' 天。' : '还没填它的生日。') +
-        '<br>生日当天打开「惊喜」或点检查，会触发惊喜剧情（每年一次礼物）。按话题隔离。</div></div>';
+        (d.userBirthday ? PI18n.t("5efc7662fa14de") + daysUntilMD(d.userBirthday) + PI18n.t("96858e67642822") : PI18n.t("7718503c6d237d")) +
+        (d.agentBirthday ? PI18n.t("4c342de659952c") + daysUntilMD(d.agentBirthday) + PI18n.t("96858e67642822") : PI18n.t("0bfceae8579573")) +
+        "<br><!--pi:a8fe590c9d3c14-->生日当天打开「惊喜」或点检查，会触发惊喜剧情（每年一次礼物）。按话题隔离。<!--/pi--></div></div>";
     } else if (_tab === 'call') {
-      h += '<b>📞 和它通话</b><div style="font-size:13px;opacity:.8;margin:6px 0 12px;line-height:1.7">聊天加号里也能打。通话里打字跟它聊，它带人设记忆回你（配了模型烧一点 API，没配本地台词）；开了 TTS 它说话会朗读，没开就是纯打字。它也可能主动打给你，挂太快它还会再拨。</div>' +
-        '<div style="display:flex;gap:8px"><button class="pent-btn" style="flex:1;padding:16px" onclick="pcallStart(\'voice\')">📞 语音通话</button>' +
-        '<button class="pent-btn" style="flex:1;padding:16px" onclick="pcallStart(\'video\')">📹 视频通话</button></div>' +
-        '<button class="pent-btn" style="width:100%;padding:13px;margin-top:8px" onclick="pcallIncoming(\'voice\')">📲 让它打给我</button>' +
-        (d.calls.length ? '<div style="margin-top:16px"><b>🕘 通话记录</b>' + d.calls.slice().reverse().slice(0, 20).map(function (x) {
-          return '<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border-color,#ddd);font-size:13.5px"><span>' + (x.kind === 'video' ? '📹' : '📞') + '</span><span style="flex:1">' + esc(agentName()) + '</span><span style="opacity:.7">' + (x.dur ? x.dur + ' 秒' : '未接通') + '</span></div>';
+      h += "<b><!--pi:0fc2377523d418-->📞 和它通话<!--/pi--></b><div style=\"font-size:13px;opacity:.8;margin:6px 0 12px;line-height:1.7\"><!--pi:34bebc0fedf662-->聊天加号里也能打。通话里打字跟它聊，它带人设记忆回你（配了模型烧一点 API，没配本地台词）；开了 TTS 它说话会朗读，没开就是纯打字。它也可能主动打给你，挂太快它还会再拨。<!--/pi--></div>" +
+        "<div style=\"display:flex;gap:8px\"><button class=\"pent-btn\" style=\"flex:1;padding:16px\" onclick=\"pcallStart('voice')\"><!--pi:111907b416e51a-->📞 语音通话<!--/pi--></button>" +
+        "<button class=\"pent-btn\" style=\"flex:1;padding:16px\" onclick=\"pcallStart('video')\"><!--pi:3e4af1831e1e78-->📹 视频通话<!--/pi--></button></div>" +
+        "<button class=\"pent-btn\" style=\"width:100%;padding:13px;margin-top:8px\" onclick=\"pcallIncoming('voice')\"><!--pi:33490383ffa54b-->📲 让它打给我<!--/pi--></button>" +
+        (d.calls.length ? "<div style=\"margin-top:16px\"><b><!--pi:7f928d3b9d07f3-->🕘 通话记录<!--/pi--></b>" + d.calls.slice().reverse().slice(0, 20).map(function (x) {
+          return '<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border-color,#ddd);font-size:13.5px"><span>' + (x.kind === 'video' ? '📹' : '📞') + '</span><span style="flex:1">' + esc(agentName()) + '</span><span style="opacity:.7">' + (x.dur ? x.dur + PI18n.t("00fe8dda1fd70f") : PI18n.t("d6e805a2b1c334")) + '</span></div>';
         }).join('') + '</div>' : '');
     } else {
-      h += '<b>📔 偷看它的日记</b><div style="font-size:13px;opacity:.8;margin:6px 0 12px;line-height:1.7">它藏了一页碎碎念。偷看有概率被抓包，偷看次数越多越容易被抓。被抓后三选一收场。本地剧情不烧 API。</div>' +
-        '<button class="pent-btn" style="width:100%;padding:16px" onclick="ppeekDiary()">🤫 悄悄翻开日记</button>' +
-        '<div style="margin-top:12px;font-size:13px;opacity:.85">已偷看 ' + d.peekCount + ' 次 · 被抓包 ' + d.peekCaught + ' 次</div>' +
-        (d.peekLog.length ? '<div style="margin-top:14px"><b>📒 偷看记录</b>' + d.peekLog.slice().reverse().slice(0, 15).map(function (x) {
+      h += "<b><!--pi:1d91db01b61692-->📔 偷看它的日记<!--/pi--></b><div style=\"font-size:13px;opacity:.8;margin:6px 0 12px;line-height:1.7\"><!--pi:5ab6d91a53a44e-->它藏了一页碎碎念。偷看有概率被抓包，偷看次数越多越容易被抓。被抓后三选一收场。本地剧情不烧 API。<!--/pi--></div>" +
+        "<button class=\"pent-btn\" style=\"width:100%;padding:16px\" onclick=\"ppeekDiary()\"><!--pi:ccd7c8c2b5fe37-->🤫 悄悄翻开日记<!--/pi--></button>" +
+        "<div style=\"margin-top:12px;font-size:13px;opacity:.85\"><!--pi:7295e3f45c2f88-->已偷看<!--/pi--> " + d.peekCount + PI18n.t("a048136ae3af8a") + d.peekCaught + " <!--pi:172fb7e67b9b09-->次<!--/pi--></div>" +
+        (d.peekLog.length ? "<div style=\"margin-top:14px\"><b><!--pi:cf9afa25535b76-->📒 偷看记录<!--/pi--></b>" + d.peekLog.slice().reverse().slice(0, 15).map(function (x) {
           return '<div style="font-size:13px;line-height:1.6;padding:7px 0;border-bottom:1px dashed var(--border-color,#ddd)">' + esc(x.text) + '</div>';
         }).join('') + '</div>' : '');
     }
@@ -909,12 +909,12 @@
   window.psongGen = async function (useModel) {
     if (_songBusy) return;
     var raw = ((document.getElementById('psongTheme') || {}).value || '').trim();
-    if (raw.length > SONG_INPUT_MAX) { toast('🎵 输入太长了，最多 ' + SONG_INPUT_MAX + ' 字'); return; }
+    if (raw.length > SONG_INPUT_MAX) { toast(PI18n.t("75c2fc8f6bbc2c") + SONG_INPUT_MAX + PI18n.t("457271dfe88bbb")); return; }
     var theme = raw || '想你';
     var c = cur(), song = null;
     if (useModel) {
-      if (!hasModel()) { toast('⚠️ 先配模型渠道，或用本地写歌（免费）'); return; }
-      _songBusy = true; toast('🎵 它在写歌…（烧一点 API）');
+      if (!hasModel()) { toast(PI18n.t("ed66fbad43004c")); return; }
+      _songBusy = true; toast(PI18n.t("86c939d0dfac68"));
       try {
         var out = await modelText(
           personaMemoryContext() + '\n\n【写歌任务】你给喜欢的人写一首短歌。第一行歌名《…》，之后分【主歌】【副歌】【尾声】，总共12行内，温柔口语，把她给你的话/词自然织进歌里，别提自己是AI。',
@@ -925,26 +925,26 @@
         }
       } catch (e) { song = null; }
       _songBusy = false;
-      if (!song) toast('⚠️ 模型没接上，改本地写歌');
+      if (!song) toast(PI18n.t("4b2024d329ef3a"));
       if (c.aid !== cur().aid || c.rid !== cur().rid) return;
     }
     if (!song) song = localSong(theme, agentName(), userName(), theme + Date.now());
     var d = load(c.aid, c.rid);
     var _songFull = d.songs.length >= SONG_CAP;
     d.songs.push(song); save(c.aid, c.rid, d);
-    if (_songFull) toast('🎵 歌单满 ' + SONG_CAP + ' 首，最旧的一首被挤掉了');
+    if (_songFull) toast(PI18n.t("3770a8c334c835") + SONG_CAP + PI18n.t("b7cb2cb8577898"));
     unlock('song_first');
-    toast('🎵 新歌写好了：' + song.title);
+    toast(PI18n.t("2215c3ff44d410") + song.title);
     window.prSurpriseContent();
   };
   window.psongPlay = function (idx) {
-    if (_melodyTimer) { stopMelody(); toast('🎵 旋律停了'); return; }
+    if (_melodyTimer) { stopMelody(); toast(PI18n.t("2f5d6e150c0cc6")); return; }
     var c = cur(), d = load(c.aid, c.rid), s = d.songs[idx];
     playMelody(s ? s.title + s.theme : 'song');
   };
   function songText(s) {
     return s.title + '\n' + (s.by === 'model' ? '模型现写' : '本地歌词') +
-      (s.time ? ' · ' + new Date(s.time).toLocaleString('zh-CN') : '') +
+      (s.time ? ' · ' + new Date(s.time).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') : '') +
       (s.theme ? '\n素材：' + s.theme : '') + '\n\n' + s.lyrics;
   }
   function songDownload(fname, text) {
@@ -956,9 +956,9 @@
   window.psongDelete = function (idx) {
     var c = cur(), d = load(c.aid, c.rid);
     if (!d.songs[idx]) return;
-    if (typeof confirm === 'function' && !confirm('删掉这首歌「' + d.songs[idx].title + '」？')) return;
+    if (typeof confirm === 'function' && !confirm(PI18n.t("c29396fd3a1958") + d.songs[idx].title + '」？')) return;
     d.songs.splice(idx, 1); save(c.aid, c.rid, d);
-    toast('🗑️ 歌已删除（还剩 ' + d.songs.length + '/' + SONG_CAP + ' 首）');
+    toast(PI18n.t("24a0597a1cdcf9") + d.songs.length + '/' + SONG_CAP + PI18n.t("4c955aed37cd19"));
     window.prSurpriseContent();
   };
   window.psongExport = function (idx) {
@@ -968,7 +968,7 @@
   };
   window.psongExportAll = function () {
     var c = cur(), d = load(c.aid, c.rid);
-    if (!d.songs.length) { toast('🎵 还没有歌'); return; }
+    if (!d.songs.length) { toast(PI18n.t("43f0065cd0db44")); return; }
     var text = '🎵 ' + agentName() + ' 的歌单（' + d.songs.length + ' 首）\n\n' +
       d.songs.slice().reverse().map(songText).join('\n\n———\n\n');
     songDownload('歌单_' + agentName() + '_' + d.songs.length + '首.txt', text);
@@ -977,7 +977,7 @@
     var base = ((document.getElementById('pimgBase') || {}).value || '').trim().slice(0, 300);
     var key = ((document.getElementById('pimgKey') || {}).value || '').trim().slice(0, 300);
     var model = ((document.getElementById('pimgModel') || {}).value || '').trim().slice(0, 100);
-    if (base && !validImgBase(base)) { toast('⚠️ 生图 API 地址必须是 https:// 开头'); return; }
+    if (base && !validImgBase(base)) { toast(PI18n.t("76c90bfd5b1a26")); return; }
     var _saveKey = key;
     if (typeof PKeyVault !== 'undefined' && PKeyVault.available() && !PKeyVault.tokenReady()) {
       var _oldImg = lsGet('pent_imgapi_cfg', null);
@@ -987,7 +987,7 @@
       else if (PKeyVault.set('imgapi:key', key)) _saveKey = '';
     }
     lsSet('pent_imgapi_cfg', { base: base, key: _saveKey, model: model });
-    toast(base && key ? '🔑 生图设置已保存（只存本机）' : '🎨 已清空，继续用代码头像');
+    toast(base && key ? PI18n.t("ac5e2802645c22") : PI18n.t("eafff93862edeb"));
   };
   window.pavGen = async function (useAPI) {
     if (_avBusy) return;
@@ -996,14 +996,14 @@
     var style = AV_STYLES.find(function (x) { return x.id === _avStyle; }) || AV_STYLES[0];
     if (useAPI) {
       var cfg = imgCfg();
-      if (!cfg.base || !cfg.key) { toast('🎨 还没填生图 API，先给你代码头像（展开下面设置可填）'); }
+      if (!cfg.base || !cfg.key) { toast(PI18n.t("1bebbb806b23cc")); }
       else {
-        _avBusy = true; toast('🎨 它带着人设记忆画画中…（生图按你的渠道计费）');
+        _avBusy = true; toast(PI18n.t("65e4a2547d208b"));
         try {
           var finalPrompt = await buildAvatarPrompt(target, prompt, style.label);
           if (c.aid !== cur().aid || c.rid !== cur().rid) { _avBusy = false; return; }
           src = await genAvatarAPI(style.label, finalPrompt); by = 'api';
-        } catch (e) { toast('⚠️ 生图失败（' + (e.message || '网络错误') + '），改代码头像'); src = ''; }
+        } catch (e) { toast(PI18n.t("c886c3b58c0fff") + (e.message || PI18n.t("88c035ff99b670")) + PI18n.t("fa17f33ddf6e2a")); src = ''; }
         _avBusy = false;
         if (c.aid !== cur().aid || c.rid !== cur().rid) return;
       }
@@ -1013,7 +1013,7 @@
     d.avatars.push({ style: _avStyle, src: src, by: by, target: target, prompt: prompt, time: Date.now() });
     save(c.aid, c.rid, d);
     unlock('avatar_draw');
-    pavApplyAvatar(src, target, c.aid); toast('🎨 头像画好了，已设为全局头像（' + AV_TARGETS[target] + '），聊天和通话一起同步');
+    pavApplyAvatar(src, target, c.aid); toast(PI18n.t("9c558e126cf8f3") + AV_TARGETS[target] + PI18n.t("5f824a05c377dd"));
     window.prSurpriseContent();
   };
 
@@ -1037,14 +1037,14 @@
   }
   window.pavApply = function (idx) {
     var c = cur(), d = load(c.aid, c.rid), a = d.avatars[idx];
-    if (a && pavApplyAvatar(a.src, a.target, c.aid)) toast('✅ 已设为全局头像，聊天和通话一起同步');
+    if (a && pavApplyAvatar(a.src, a.target, c.aid)) toast(PI18n.t("5f3f7345b46d19"));
   };
   window.pavDelete = function (idx) {
     var c = cur(), d = load(c.aid, c.rid);
     if (!d.avatars[idx]) return;
-    if (typeof confirm === 'function' && !confirm('删掉这张头像？')) return;
+    if (typeof confirm === 'function' && !confirm(PI18n.t("5c28988bd15230"))) return;
     d.avatars.splice(idx, 1); save(c.aid, c.rid, d);
-    toast('🗑️ 头像已删除');
+    toast(PI18n.t("c121189cb63310"));
     window.prSurpriseContent();
   };
   function avatarToPngData(src) {
@@ -1070,10 +1070,10 @@
       var link = document.createElement('a');
       link.href = data; link.download = 'avatar-' + (a.target || 'ai') + '-' + Date.now() + '.png';
       document.body.appendChild(link); link.click(); link.remove();
-      toast('⬇️ 头像已下载');
+      toast(PI18n.t("53c61539b3204c"));
     } catch (e) {
       if (/^https:/.test(a.src)) window.open(a.src, '_blank');
-      else toast('⬇️ 下载失败，试试存相册');
+      else toast(PI18n.t("0b05e5d46c606a"));
     }
   };
   window.pavToAlbum = async function (idx) {
@@ -1089,27 +1089,27 @@
         album.unshift({ id: 'ph_' + Date.now().toString(36), d: data, t: Date.now() });
         await idbPut('pent_photos', album);
       } else throw new Error('no album');
-      toast('📷 已存到小手机相册');
-    } catch (e) { toast(e && e.code === 'cap' || (e && e.message === 'cap') ? '📷 相册已满，先删几张' : '📷 存相册失败，试试下载'); }
+      toast(PI18n.t("ebf45ce5e1c763"));
+    } catch (e) { toast(e && e.code === 'cap' || (e && e.message === 'cap') ? PI18n.t("cdadda61f4b77d") : PI18n.t("4d14926fd5ea11")); }
   };
   window.pavImport = function (input) {
     var f = input && input.files && input.files[0];
     if (!f) return;
-    if (f.size > 10 * 1024 * 1024) { toast('🖼️ 图片太大了（上限10MB）'); return; }
+    if (f.size > 10 * 1024 * 1024) { toast(PI18n.t("c8b16fc04c588b")); return; }
     var c = cur(), target = _avTarget;
     var done = function (data) {
       data = sanitizeImgSrc(data);
-      if (!data) { toast('🖼️ 这张图存不下，换一张试试'); return; }
+      if (!data) { toast(PI18n.t("fa9bc0dc32a632")); return; }
       var d = load(c.aid, c.rid);
       d.avatars.push({ style: 'import', src: data, by: 'import', target: target, prompt: '', time: Date.now() });
       save(c.aid, c.rid, d);
-      pavApplyAvatar(data, target, c.aid); toast('🖼️ 已导入并设为全局头像，聊天和通话一起同步');
+      pavApplyAvatar(data, target, c.aid); toast(PI18n.t("34272f286f0374"));
       window.prSurpriseContent();
     };
-    if (typeof _pimgToData === 'function') _pimgToData(f, 512).then(done).catch(function () { toast('🖼️ 导入失败，换一张试试'); });
+    if (typeof _pimgToData === 'function') _pimgToData(f, 512).then(done).catch(function () { toast(PI18n.t("af2cc073788c3a")); });
     else {
       var r = new FileReader();
-      r.onload = function () { avatarToPngData(r.result).then(done).catch(function () { toast('🖼️ 导入失败'); }); };
+      r.onload = function () { avatarToPngData(r.result).then(done).catch(function () { toast(PI18n.t("005f863560db6f")); }); };
       r.readAsDataURL(f);
     }
     input.value = '';
@@ -1119,11 +1119,11 @@
     var a = normMD((document.getElementById('pbdayAgent') || {}).value);
     var uRaw = ((document.getElementById('pbdayUser') || {}).value || '').trim();
     var aRaw = ((document.getElementById('pbdayAgent') || {}).value || '').trim();
-    if ((uRaw && !u) || (aRaw && !a)) { toast('🎂 生日格式不对，填月-日如 03-15'); return; }
+    if ((uRaw && !u) || (aRaw && !a)) { toast(PI18n.t("eb8e362703487b")); return; }
     var c = cur(), d = load(c.aid, c.rid);
     d.userBirthday = u; d.agentBirthday = a;
     save(c.aid, c.rid, d);
-    toast('🎂 生日已保存，生日当天有惊喜');
+    toast(PI18n.t("d149c264f5f33f"));
     window.prSurpriseContent();
     checkSurprises(false);
   };

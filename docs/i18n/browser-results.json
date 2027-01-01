@@ -1,0 +1,368 @@
+{
+  "cases": [
+    {
+      "name": "fresh en browser selects English",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "desktop English labels",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "settings language selector visible",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "switch en to zh without reload",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "independent reply choice",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "source request unchanged",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "unmarked user data preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "locale persisted across reload",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "390px paPhotos",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paFiles",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paMusic",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paNotify",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paMemo",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paCalendar",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paClock",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paCalc",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paWeather",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paCheck",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paReverse",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paForum",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paSettings",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paStore",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paDialer",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paGames",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paMessages",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paMaps",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paCottage",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paPet",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paGroup",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paSurprise",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paCustom",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paCardShop",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paGuide",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paWorldbook",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paMcp",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "390px paMemory",
+      "ok": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "embedded rescue visible",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "rescue no credentials",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "existing install defaults Chinese",
+      "ok": true,
+      "detail": null
+    }
+  ],
+  "errors": [],
+  "residual": {
+    "desktop": [],
+    "paPhotos": [],
+    "paFiles": [],
+    "paMusic": [
+      "AI助手 Companion / Local comments are free. • Default level",
+      "When it opens AI助手 will listen with you. Local comments are free. 🎶"
+    ],
+    "paNotify": [],
+    "paMemo": [],
+    "paCalendar": [],
+    "paClock": [],
+    "paCalc": [],
+    "paWeather": [],
+    "paCheck": [
+      "🏠 🤖 AI助手",
+      "💬 日常"
+    ],
+    "paReverse": [
+      "🏠 🤖 AI助手",
+      "💬 日常",
+      "🤖 AI助手 's phone · 日常",
+      "📱 AI phone · 🏠 AI助手 → 💬 日常 · 1/1 05:44"
+    ],
+    "paForum": [],
+    "paSettings": [
+      "我的渠道 ·",
+      "Current topic:AI助手 · 日常. The application lock isLet AI lock it.: You choose whether to grant permission and which apps the character may lock;Core apps such as Chat, Settings, Notifications and Camera cannot be locked by AI. Permission is separate for each topic.Limits: maximum locking at the same time 5 apps, automatically released after at most two hours. Lock and unlock actions have a cooldown. You can force-unlock apps or revoke permission at any time; revoking it clears all locks."
+    ],
+    "paStore": [],
+    "paDialer": [],
+    "paGames": [],
+    "paMessages": [],
+    "paMaps": [],
+    "paCottage": [
+      "你",
+      "AI助手"
+    ],
+    "paPet": [
+      "You and...AI助手Together, we're isolated: the other one. Feeding the bends will grow and getting tired of hunger will get sick."
+    ],
+    "paGroup": [],
+    "paSurprise": [],
+    "paCustom": [],
+    "paCardShop": [],
+    "paGuide": [],
+    "paWorldbook": [
+      "Current role:AI助手 • Export will bring the world book that it has loaded with. Importing characters will automatically create new roles and switch pasts to start with new topics."
+    ],
+    "paMcp": [],
+    "paMemory": [
+      "🏠 AI助手",
+      "日常 0"
+    ],
+    "rescue": []
+  }
+}

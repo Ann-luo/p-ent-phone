@@ -1,3 +1,4 @@
+import i18nHarness from "../tests/i18n-harness.cjs";
 // Vue 试点页假 DOM 实测（jsdom + 假数据，不用真 Key）：挂载/新增/搜索/置顶/删除/XSS/切旧版
 import { JSDOM } from 'jsdom';
 import { readFileSync } from 'node:fs';
@@ -6,7 +7,7 @@ const dom = new JSDOM('<!DOCTYPE html><body><div id="pdt"></div><div id="pls"></
   url: 'https://localhost/',
   runScripts: 'dangerously',
 });
-const { window } = dom;
+const { window } = dom; i18nHarness.bind(window);
 let pass = 0, fail = 0;
 const ok = (c, n) => { if (c) { pass++; console.log('  ✓ ' + n); } else { fail++; console.log('  ✗ FAIL: ' + n); } };
 

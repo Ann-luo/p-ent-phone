@@ -2,7 +2,7 @@
 // 纯逻辑尽量无 DOM 依赖，tests/smoke.js 可在 Node 里直接加载验证。
 (function (global) {
   'use strict';
-  var APP_VERSION = '4.6.9';
+  var APP_VERSION = '4.7.5';
   var BACKUP_SCHEMA = 3;
 
   // ── 内部触发守卫：文件选择/相机等系统界面不算切后台 ──────────────
@@ -214,6 +214,17 @@
     var msgs = (messages || []).slice();
     var total = msgs.reduce(function (a, m) { return a + msgText(m).length; }, 0);
     if (total <= cap) return msgs;
+    // MCP: keep assistant tool_calls and every matching tool result together.
+    // Compress only dialogue before this tool turn; splitting a protocol pair
+    // makes OpenAI/Claude/Gemini reject the request or lose the result.
+    var firstTool=msgs.findIndex(function(m){return m&&(m.role==='tool'||(m.role==='assistant'&&Array.isArray(m.toolCalls)&&m.toolCalls.length));});
+    if(firstTool>=0){
+      var start=firstTool;while(start>0&&msgs[start].role!=='user')start--;
+      var chain=msgs.slice(start);
+      var chainLen=chain.reduce(function(n,m){return n+msgText(m).length},0);
+      var prefix=msgs.slice(0,start);
+      return compressMessages(prefix,Math.max(2000,cap-chainLen)).concat(chain);
+    }
     var systems = msgs.filter(function (m) { return m.role === 'system'; });
     var rest = msgs.filter(function (m) { return m.role !== 'system'; });
     var sysLen = systems.reduce(function (a, m) { return a + msgText(m).length; }, 0);
@@ -334,12 +345,12 @@
     var c = setCtxCfg(patch);
     if (typeof invalidatePromptCache === 'function') invalidatePromptCache();
     if (typeof psmsUpdateAllContext === 'function') psmsUpdateAllContext();
-    if (typeof showToast === 'function') showToast('🎚️ 上下文上限已保存：' + key + ' = ' + c[key] + '（默认 ' + CTX_DEFAULTS[key] + '）');
+    if (typeof showToast === 'function') showToast(PI18n.t("74f77949633cbf") + key + ' = ' + c[key] + PI18n.t("764a44db32a2b7") + CTX_DEFAULTS[key] + '）');
     return c[key];
   };
   global.phardSetBudget = function (key, val) {
     var patch = {}; patch[key] = parseInt(val, 10) || 0;
     setBudgetCfg(patch);
-    if (typeof showToast === 'function') showToast('💰 Token 预算已保存（0=不限）');
+    if (typeof showToast === 'function') showToast(PI18n.t("85be2213c75f84"));
   };
 })(typeof window !== 'undefined' ? window : globalThis);

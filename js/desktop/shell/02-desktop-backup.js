@@ -1,6 +1,6 @@
 
-function pfolderOpen(fid){var folders=[];try{folders=JSON.parse(PStore.ls.getRaw('pent_folders')||'[]')}catch(e){}var fld=null;for(var i=0;i<folders.length;i++){if(folders[i].id===fid){fld=folders[i];break}}if(!fld)return;var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(0,0,0,.96);display:flex;flex-direction:column';var hd=document.createElement('div');hd.style.cssText='display:flex;align-items:center;padding:12px 16px;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)';hd.innerHTML='<span onclick="this.parentElement.parentElement.remove()" style="cursor:pointer;color:#fff;font-size:22px">‹</span><span style="color:#fff;font-size:16px;flex:1">📁 '+fld.name+'</span><span onclick="this.parentElement.parentElement.remove();pfolderDelete(\''+fid+'\')" style="cursor:pointer;color:#ff3b30;font-size:14px">🗑️ 删除</span>';var body=document.createElement('div');body.style.cssText='flex:1;overflow-y:auto;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-content:start';var apps=fld.appIds.map(function(id){return PAPPS.find(function(x){return x.id===id})}).filter(Boolean);if(!apps.length){body.innerHTML='<div style="color:#888;text-align:center;padding:40px;grid-column:1/-1">文件夹是空的<br><span style="font-size:12px">长按下方App可移入</span></div>'}else{for(var j=0;j<apps.length;j++){(function(app){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:8px 4px;border-radius:16px';d.setAttribute('data-app',app.id);d.innerHTML='<div style="width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,255,255,.15)">'+app.icon+'</div><div style="font-size:11px;color:#fff;text-align:center">'+app.label+'</div><div style="font-size:10px;color:#4da3ff">长按移出</div>';var lpTimer=null;d.addEventListener('touchstart',function(ev){ev.stopPropagation();clearTimeout(lpTimer);lpTimer=setTimeout(function(){pfolderMenu(app.id);ov.remove()},500)},{passive:true});d.addEventListener('mousedown',function(ev){ev.stopPropagation();clearTimeout(lpTimer);lpTimer=setTimeout(function(){pfolderMenu(app.id);ov.remove()},500)});d.addEventListener('touchend',function(){clearTimeout(lpTimer)},{passive:true});d.addEventListener('mouseup',function(){clearTimeout(lpTimer)});d.onclick=function(){popenApp(app.id);ov.remove()};body.appendChild(d)})(apps[j])}}ov.appendChild(hd);ov.appendChild(body);document.body.appendChild(ov)}
-function pfolderDelete(fid){if(!confirm('删除文件夹？里面的App会回到桌面。'))return;var folders=[];try{folders=JSON.parse(PStore.ls.getRaw('pent_folders')||'[]')}catch(e){}folders=folders.filter(function(f){return f.id!==fid});PStore.ls.setRaw('pent_folders',JSON.stringify(folders));prenderDT();pnotify({title:'🗑️ 文件夹已删除',text:'App已回到桌面',icon:'🗑️'})}
+function pfolderOpen(fid){var folders=[];try{folders=JSON.parse(PStore.ls.getRaw('pent_folders')||'[]')}catch(e){}var fld=null;for(var i=0;i<folders.length;i++){if(folders[i].id===fid){fld=folders[i];break}}if(!fld)return;var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:999998;background:rgba(0,0,0,.96);display:flex;flex-direction:column';var hd=document.createElement('div');hd.style.cssText='display:flex;align-items:center;padding:12px 16px;gap:12px;border-bottom:1px solid rgba(255,255,255,.1)';hd.innerHTML='<span onclick="this.parentElement.parentElement.remove()" style="cursor:pointer;color:#fff;font-size:22px">‹</span><span style="color:#fff;font-size:16px;flex:1">📁 '+fld.name+'</span><span onclick="this.parentElement.parentElement.remove();pfolderDelete(\''+fid+'\')" style="cursor:pointer;color:#ff3b30;font-size:14px">🗑️ 删除</span>';var body=document.createElement('div');body.style.cssText='flex:1;overflow-y:auto;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-content:start';var apps=fld.appIds.map(function(id){return PAPPS.find(function(x){return x.id===id})}).filter(Boolean);if(!apps.length){body.innerHTML="<div style=\"color:#888;text-align:center;padding:40px;grid-column:1/-1\"><!--pi:f92a9df7c40175-->文件夹是空的<!--/pi--><br><span style=\"font-size:12px\"><!--pi:2145d546a3af4c-->长按下方App可移入<!--/pi--></span></div>"}else{for(var j=0;j<apps.length;j++){(function(app){var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:8px 4px;border-radius:16px';d.setAttribute('data-app',app.id);d.innerHTML='<div style="width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;background:rgba(255,255,255,.15)">'+app.icon+'</div><div style="font-size:11px;color:#fff;text-align:center">'+app.label+"</div><div style=\"font-size:10px;color:#4da3ff\"><!--pi:aba6d1147a6204-->长按移出<!--/pi--></div>";var lpTimer=null;d.addEventListener('touchstart',function(ev){ev.stopPropagation();clearTimeout(lpTimer);lpTimer=setTimeout(function(){pfolderMenu(app.id);ov.remove()},500)},{passive:true});d.addEventListener('mousedown',function(ev){ev.stopPropagation();clearTimeout(lpTimer);lpTimer=setTimeout(function(){pfolderMenu(app.id);ov.remove()},500)});d.addEventListener('touchend',function(){clearTimeout(lpTimer)},{passive:true});d.addEventListener('mouseup',function(){clearTimeout(lpTimer)});d.onclick=function(){popenApp(app.id);ov.remove()};body.appendChild(d)})(apps[j])}}ov.appendChild(hd);ov.appendChild(body);document.body.appendChild(ov)}
+function pfolderDelete(fid){if(!confirm(PI18n.t("fc41eeb153dd21")))return;var folders=[];try{folders=JSON.parse(PStore.ls.getRaw('pent_folders')||'[]')}catch(e){}folders=folders.filter(function(f){return f.id!==fid});PStore.ls.setRaw('pent_folders',JSON.stringify(folders));prenderDT();pnotify({title:PI18n.t("6c52447718a705"),text:PI18n.t("31543b968fc8a5"),icon:'🗑️'})}
 function pdetachLongPress(){
   if(document._pfBound)return;document._pfBound=true;
   var press=null,suppressUntil=0,holdApp=null;
@@ -53,10 +53,10 @@ function pdetachLongPress(){
 pdetachLongPress();
 
 function pstoreClick(id,label){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}if(r.indexOf(id)>=0)preinstallApp(id);else premoveConfirm(id,label)}
-function premoveConfirm(id,label){var prot=['phone','paStore','paSettings','paNotify','camera','paMemory','paWorldbook','paMcp'];if(prot.indexOf(id)>=0){pnotify({title:'无法删除',text:label+' 是系统核心应用',icon:'🔒'});return}if(confirm('确定删除 '+label+'？可以在商店重新下载。')){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}if(r.indexOf(id)<0)r.push(id);PStore.ls.setRaw('pent_removed',JSON.stringify(r));prenderDT();if(typeof prStore==='function')prStore();pnotify({title:'已删除',text:label,icon:'🗑️'})}}function preinstallApp(id){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}r=r.filter(function(x){return x!==id});PStore.ls.setRaw('pent_removed',JSON.stringify(r));prenderDT();var a=PAPPS.find(function(x){return x.id===id});pnotify({title:'已安装',text:a?a.label:id,icon:'📥'});if(typeof prStore==='function')prStore()}
+function premoveConfirm(id,label){var prot=['phone','paStore','paSettings','paNotify','camera','paMemory','paWorldbook','paMcp'];if(prot.indexOf(id)>=0){pnotify({title:PI18n.t("8200c383b46617"),text:label+PI18n.t("9f949653cb7bfa"),icon:'🔒'});return}if(confirm(PI18n.t("6fa91af954cdf2")+label+PI18n.t("91bdf05c90162c"))){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}if(r.indexOf(id)<0)r.push(id);PStore.ls.setRaw('pent_removed',JSON.stringify(r));prenderDT();if(typeof prStore==='function')prStore();pnotify({title:PI18n.t("077a6d37719a0e"),text:label,icon:'🗑️'})}}function preinstallApp(id){var r=[];try{r=JSON.parse(PStore.ls.getRaw('pent_removed')||'[]')}catch(e){}r=r.filter(function(x){return x!==id});PStore.ls.setRaw('pent_removed',JSON.stringify(r));prenderDT();var a=PAPPS.find(function(x){return x.id===id});pnotify({title:PI18n.t("a8b6c39dcabfc1"),text:a?a.label:id,icon:'📥'});if(typeof prStore==='function')prStore()}
 var _pcurApp=null;
-function popenApp(id){if(window.pwlIsLocked&&window.pwlIsLocked()){if(window.pwlOpenTarget)window.pwlOpenTarget(id);return}if(_plsLocked){window._pPendingAfterDesktop=id;return}if(typeof PLazy!=='undefined'&&PLazy.needsLoad(id)){PLazy.loadApp(id).then(function(){_popenAppNow(id)}).catch(function(e){if(typeof pnotify==='function')pnotify({title:'打开失败',text:e.message,icon:'⚠️'})});return}_popenAppNow(id)}
-function _popenAppNow(id){if(_pcurApp==='paSettings'&&id!=='paSettings'&&typeof pSettingsClearSubpage==='function')pSettingsClearSubpage();if(_pcurApp==='phone'&&id!=='phone'){try{if(typeof lockArm==='function')lockArm()}catch(e){}}if(_pcurApp==='paReverse'&&id!=='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();var _restorePage=(id==='phone')?(window._pRestorePhonePage||null):null;if(typeof PRouter!=='undefined'&&id!=='camera'&&!(id&&id.indexOf('pgame_')===0))PRouter.go(id==='phone'?'phone:'+(_restorePage||'chat'):'app:'+id);if(id==='phone'){if(typeof lockConfig!=='undefined'&&lockConfig.enabled&&typeof lockActive!=='undefined'&&!lockActive&&typeof lockNow==='function'&&lockNow()){_pcurApp='phone'}else{_pcurApp='phone';_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});try{var _pm=document.getElementById('messages');if(_pm)_pm.classList.add('pent-positioning')}catch(e){}document.getElementById('app').classList.add('pent-show');document.getElementById('pnavbar').classList.remove('show');if(typeof phealChatPage==='function')phealChatPage(_restorePage||'chat');if(typeof lockActive!=='undefined'&&lockActive){/* 聊天锁还挡着:保留待恢复子页,unlockScreen 解锁后恢复 */}else{window._pRestorePhonePage=null;if(_restorePage&&_restorePage!=='chat'&&typeof switchPage==='function')switchPage(_restorePage);else if(typeof renderPageChat==='function')renderPageChat()}}}else if(id==='camera'){pcam()}else if(id&&id.indexOf('pgame_')===0){popenGame(id)}else{_pcurApp=id;_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){if(p.id!==id)p.classList.remove('show')});var _appEl=document.getElementById('app');if(_appEl)_appEl.classList.remove('pent-show');document.getElementById(id&&id.indexOf('pcustom_')===0?'paCustom':id).classList.add('show');document.getElementById('pnavbar').classList.add('show');if(id==='paPhotos')prPhotos();else if(id==='paFiles')prFiles();else if(id==='paMusic')prMusic();else if(id==='paMemo')prMemo();else if(id==='paCalendar')prCal();else if(id==='paClock')prClock();else if(id==='paCalc')prCalc();else if(id==='paWeather')prWeather();else if(id==='paNotify')prNotify();else if(id==='paSettings')prSettings();else if(id==='paStore')prStore();else if(id==='paDialer')prDialer();else if(id==='paMessages')prMessages();else if(id==='paGames')prGames();else if(id==='paCheck')prCheck();else if(id==='paReverse')prReverse();else if(id==='paForum')prForum();else if(id==='paMaps')prMaps();else if(id==='paMemory')prMemoryManager();else if(id==='paCottage')prCottage();else if(id==='paPet')prPet();else if(id==='paSurprise')prSurprise();else if(id==='paGroup')prGroup();else if(id==='paWorldbook')prWorldbook();else if(id==='paCardShop')prCardShop();else if(id==='paGuide')prGuide();else if(id==='paMcp')prMcpManager();else if(id==='paCustom')prCustom();else if(id&&id.indexOf('pcustom_')===0)prCustomApp(id.slice(8))}}
+function popenApp(id){if(window.pwlIsLocked&&window.pwlIsLocked()){if(window.pwlOpenTarget)window.pwlOpenTarget(id);return}if(_plsLocked){window._pPendingAfterDesktop=id;return}if(typeof PLazy!=='undefined'&&PLazy.needsLoad(id)){PLazy.loadApp(id).then(function(){_popenAppNow(id)}).catch(function(e){if(typeof pnotify==='function')pnotify({title:PI18n.t("24343a2096988d"),text:e.message,icon:'⚠️'})});return}_popenAppNow(id)}
+function _popenAppNow(id){if(_pcurApp==='paSettings'&&id!=='paSettings'&&typeof pSettingsClearSubpage==='function')pSettingsClearSubpage();if(_pcurApp==='phone'&&id!=='phone'){try{if(typeof lockArm==='function')lockArm()}catch(e){}}if(_pcurApp==='paReverse'&&id!=='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();var _restorePage=(id==='phone')?(window._pRestorePhonePage||null):null;if(typeof PRouter!=='undefined'&&id!=='camera'&&!(id&&id.indexOf('pgame_')===0))PRouter.go(id==='phone'?'phone:'+(_restorePage||'chat'):'app:'+id);if(id==='phone'){if(typeof lockConfig!=='undefined'&&lockConfig.enabled&&typeof lockActive!=='undefined'&&!lockActive&&typeof lockNow==='function'&&lockNow()){_pcurApp='phone'}else{_pcurApp='phone';_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});try{var _pm=document.getElementById('messages');if(_pm)_pm.classList.add('pent-positioning')}catch(e){}document.getElementById('app').classList.add('pent-show');document.getElementById('pnavbar').classList.remove('show');if(typeof phealChatPage==='function')phealChatPage(_restorePage||'chat');if(typeof lockActive!=='undefined'&&lockActive){/* 聊天锁还挡着:保留待恢复子页,unlockScreen 解锁后恢复 */}else{window._pRestorePhonePage=null;if(_restorePage&&_restorePage!=='chat'&&typeof switchPage==='function')switchPage(_restorePage);else if(typeof renderPageChat==='function')renderPageChat()}}}else if(id==='camera'){pcam()}else if(id&&id.indexOf('pgame_')===0){popenGame(id)}else{_pcurApp=id;_pdt.classList.remove('show');document.querySelectorAll('.pent-app.show').forEach(function(p){if(p.id!==id)p.classList.remove('show')});var _appEl=document.getElementById('app');if(_appEl)_appEl.classList.remove('pent-show');document.getElementById(id&&id.indexOf('pcustom_')===0?'paCustom':id).classList.add('show');document.getElementById('pnavbar').classList.add('show');if(id==='paPhotos')prPhotos();else if(id==='paFiles')prFiles();else if(id==='paMusic')prMusic();else if(id==='paMemo')prMemo();else if(id==='paCalendar')prCal();else if(id==='paClock')prClock();else if(id==='paCalc')prCalc();else if(id==='paWeather')prWeather();else if(id==='paNotify')prNotify();else if(id==='paSettings')prSettings();else if(id==='paStore')prStore();else if(id==='paDialer')prDialer();else if(id==='paMessages')prMessages();else if(id==='paGames')prGames();else if(id==='paCheck')prCheck();else if(id==='paReverse')prReverse();else if(id==='paForum')prForum();else if(id==='paMaps')prMaps();else if(id==='paMemory')prMemoryManager();else if(id==='paCottage')prCottage();else if(id==='paPet')prPet();else if(id==='paSurprise')prSurprise();else if(id==='paGroup')prGroup();else if(id==='paWorldbook')prWorldbook();else if(id==='paCardShop')prCardShop();else if(id==='paGuide')prGuide();else if(id==='paMcp')pmcpOpenManager();else if(id==='paCustom')prCustom();else if(id&&id.indexOf('pcustom_')===0)prCustomApp(id.slice(8))}}
 function pcloseApp(){if(_pcurApp==='paSettings'&&typeof pSettingsBackFromHelp==='function'&&pSettingsBackFromHelp())return;if(_pcurApp==='paReverse'&&typeof window.prevRelock==='function')window.prevRelock();if(typeof PRouter!=='undefined')PRouter.go('desktop');if(_pcurApp==='phone'){try{if(typeof lockNow==='function')lockNow()}catch(e){}_pcurApp=null;document.getElementById('app').classList.remove('pent-show');document.getElementById('pnavbar').classList.remove('show');_pdt.classList.add('show')}else{_pcurApp=null;document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')});_pdt.classList.add('show');document.getElementById('pnavbar').classList.remove('show')}}
 function _pgoHome(){if(typeof pSettingsClearSubpage==='function')pSettingsClearSubpage();if(typeof window.prevRelock==='function')window.prevRelock();try{if(typeof lockArm==='function')lockArm()}catch(e){}if(typeof PRouter!=='undefined')PRouter.go('desktop');_pcurApp=null;document.getElementById('app').classList.remove('pent-show');document.getElementById('pnavbar').classList.remove('show');_pdt.classList.add('show');document.querySelectorAll('.pent-app.show').forEach(function(p){p.classList.remove('show')})}
 // 聊天页返回桌面改走标题栏左上角 ‹（index.html .chat-header .back → _pgoHome），不再用悬浮小屋钮
@@ -88,7 +88,7 @@ var _psy=0;document.addEventListener('touchstart',function(e){_psy=e.touches[0].
 
 
 
-async function pdtUpdateWidgets(){try{if(typeof pcherryRefreshDesktop==='function')pcherryRefreshDesktop();var n=new Date();var h=n.getHours().toString().padStart(2,'0');var m=n.getMinutes().toString().padStart(2,'0');var te=document.getElementById('pdtwtime');var _ts=h+':'+m;if(te&&te.textContent!==_ts)te.textContent=_ts;var de=document.getElementById('pdtwdate');if(de){var dw=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];var dm=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];var _ds=dw[n.getDay()]+'<br><b>'+n.getDate()+'</b> '+dm[n.getMonth()];if(de._pdtV!==_ds){de._pdtV=_ds;de.innerHTML=_ds}}var ge=document.getElementById('pdtwgreet');if(ge){var hh=n.getHours();var _gs=hh<5?'GOOD NIGHT':hh<12?'GOOD MORNING':hh<18?'GOOD AFTERNOON':'GOOD EVENING';if(ge.textContent!==_gs)ge.textContent=_gs}var ye=document.getElementById('pdtwyear');if(ye&&ye.textContent!=n.getFullYear())ye.textContent=n.getFullYear();var we=document.getElementById('pdtwweather');if(we&&typeof pgetWeather==='function'){var _snap=(typeof pwxSnapshot==='function')?pwxSnapshot():null;var w2=pgetWeather();var _wIcon=w2.icon,_wTemp=w2.high+'°',_wTitle='虚拟天气';if(_snap&&_snap.real){if(_snap.ctx&&!_snap.expired){_wIcon='🌤️';_wTemp=_snap.ctx.temp+'°';_wTitle='真实天气 · '+(_snap.ctx.area||_snap.city||'当地')+' · '+(_snap.ctx.desc||'')}else{_wIcon='🌤️';_wTemp='—°';_wTitle='真实天气获取中';if(typeof pwxRefreshSilent==='function')pwxRefreshSilent()}}var _ws='<div class="pdt-w-icon">'+_wIcon+'</div><div class="pdt-w-temp">'+_wTemp+'</div>';if(we._pdtV!==_ws){we._pdtV=_ws;we.innerHTML=_ws}we.title=_wTitle}var ce=document.getElementById('pdtwcal');if(ce){var ds2=['日','一','二','三','四','五','六'];var _cs='<div class="pdt-w-caldate">'+(n.getMonth()+1)+'月'+n.getDate()+'日</div><div class="pdt-w-calweek">周'+ds2[n.getDay()]+'</div>';if(ce._pdtV!==_cs){ce._pdtV=_cs;ce.innerHTML=_cs}}var tod=document.getElementById('pdtwtodo');if(tod){var tcount=0;try{var trk='room_'+activeAgentId+'_'+activeRoomId;var trd=await idbGet(trk);if(trd&&trd.todos){tcount=trd.todos.filter(function(t){return !t.done}).length}}catch(e){}var _tos='<div class="pdt-w-todocount">'+tcount+'</div><div class="pdt-w-todolabel">待办</div>';if(tod._pdtV!==_tos){tod._pdtV=_tos;tod.innerHTML=_tos}}var _md=document.getElementById('pdtmiddate');if(_md){var _dw=['日','一','二','三','四','五','六'];var _qs=['慢慢来，也是一种前进。','把今天过好，就是很好的计划。','先完成，再完美。','休息一下，也没关系。','小步子，也能走很远。','好奇心是最好的导航。','愿今天有好消息。'];var _mv=(n.getMonth()+1)+'月'+n.getDate()+'日 · 周'+_dw[n.getDay()]+'|'+_qs[n.getDay()]+'|'+((typeof pmottoGet==='function')?pmottoGet():'')+'|'+(typeof tcount==='number'?tcount:0)+'|'+((typeof trd!=='undefined'&&trd&&trd.memoryStore)?trd.memoryStore.length:0);if(_md._pdtV!==_mv){_md._pdtV=_mv;_md.textContent=(n.getMonth()+1)+'月'+n.getDate()+'日 · 周'+_dw[n.getDay()];var _mq=document.getElementById('pdtmidquote');if(_mq)_mq.textContent=(typeof pmottoGet==='function'&&pmottoGet())?pmottoGet():((typeof pannText==='function'&&pannText())?pannText():_qs[n.getDay()]);var _ms=document.getElementById('pdtmidsum');if(_ms){var _mm=(typeof trd!=='undefined'&&trd&&trd.memoryStore)?trd.memoryStore.length:0;_ms.textContent='待办 '+(typeof tcount==='number'?tcount:0)+(_mm?' · 记忆 '+_mm:'')}}}}catch(e){}}
+async function pdtUpdateWidgets(){try{if(typeof pcherryRefreshDesktop==='function')pcherryRefreshDesktop();var n=new Date();var h=n.getHours().toString().padStart(2,'0');var m=n.getMinutes().toString().padStart(2,'0');var te=document.getElementById('pdtwtime');var _ts=h+':'+m;if(te&&te.textContent!==_ts)te.textContent=_ts;var de=document.getElementById('pdtwdate');if(de){var dw=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];var dm=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];var _ds=dw[n.getDay()]+'<br><b>'+n.getDate()+'</b> '+dm[n.getMonth()];if(de._pdtV!==_ds){de._pdtV=_ds;de.innerHTML=_ds}}var ge=document.getElementById('pdtwgreet');if(ge){var hh=n.getHours();var _gs=hh<5?'GOOD NIGHT':hh<12?'GOOD MORNING':hh<18?'GOOD AFTERNOON':'GOOD EVENING';if(ge.textContent!==_gs)ge.textContent=_gs}var ye=document.getElementById('pdtwyear');if(ye&&ye.textContent!=n.getFullYear())ye.textContent=n.getFullYear();var we=document.getElementById('pdtwweather');if(we&&typeof pgetWeather==='function'){var _snap=(typeof pwxSnapshot==='function')?pwxSnapshot():null;var w2=pgetWeather();var _wIcon=w2.icon,_wTemp=w2.high+'°',_wTitle='虚拟天气';if(_snap&&_snap.real){if(_snap.ctx&&!_snap.expired){_wIcon='🌤️';_wTemp=_snap.ctx.temp+'°';_wTitle=PI18n.s('真实天气 · ')+(_snap.ctx.area||_snap.city||PI18n.s('当地'))+' · '+pwxDisplayDesc(_snap.ctx)}else{_wIcon='🌤️';_wTemp='—°';_wTitle=PI18n.s('真实天气获取中');if(typeof pwxRefreshSilent==='function')pwxRefreshSilent()}}var _ws='<div class="pdt-w-icon">'+_wIcon+'</div><div class="pdt-w-temp">'+_wTemp+'</div>';if(we._pdtV!==_ws){we._pdtV=_ws;we.innerHTML=_ws}we.title=_wTitle}var ce=document.getElementById('pdtwcal');if(ce){var ds2=['日','一','二','三','四','五','六'];var _cs='<div class="pdt-w-caldate">'+(n.getMonth()+1)+PI18n.t("1625179badc027")+n.getDate()+"<!--pi:85217f7aff7784-->日<!--/pi--></div><div class=\"pdt-w-calweek\"><!--pi:5c553ec3f6db54-->周<!--/pi-->"+(PI18n.lang()==='en'?PI18n.date(n,{weekday:'short'}):ds2[n.getDay()])+'</div>';if(ce._pdtV!==_cs){ce._pdtV=_cs;ce.innerHTML=_cs}}var tod=document.getElementById('pdtwtodo');if(tod){var tcount=0;try{var trk='room_'+activeAgentId+'_'+activeRoomId;var trd=await idbGet(trk);if(trd&&trd.todos){tcount=trd.todos.filter(function(t){return !t.done}).length}}catch(e){}var _tos='<div class="pdt-w-todocount">'+tcount+"</div><div class=\"pdt-w-todolabel\"><!--pi:52fdbbaeda4c94-->待办<!--/pi--></div>";if(tod._pdtV!==_tos){tod._pdtV=_tos;tod.innerHTML=_tos}}var _md=document.getElementById('pdtmiddate');if(_md){var _dw=['日','一','二','三','四','五','六'];var _qs=['慢慢来，也是一种前进。','把今天过好，就是很好的计划。','先完成，再完美。','休息一下，也没关系。','小步子，也能走很远。','好奇心是最好的导航。','愿今天有好消息。'];var _mv=(n.getMonth()+1)+'月'+n.getDate()+'日 · 周'+_dw[n.getDay()]+'|'+_qs[n.getDay()]+'|'+((typeof pmottoGet==='function')?pmottoGet():'')+'|'+(typeof tcount==='number'?tcount:0)+'|'+((typeof trd!=='undefined'&&trd&&trd.memoryStore)?trd.memoryStore.length:0);if(_md._pdtV!==_mv){_md._pdtV=_mv;_md.textContent=(n.getMonth()+1)+PI18n.t("1625179badc027")+n.getDate()+PI18n.t("7b14191b8eeeb6")+_dw[n.getDay()];var _mq=document.getElementById('pdtmidquote');if(_mq)_mq.textContent=(typeof pmottoGet==='function'&&pmottoGet())?pmottoGet():((typeof pannText==='function'&&pannText())?pannText():_qs[n.getDay()]);var _ms=document.getElementById('pdtmidsum');if(_ms){var _mm=(typeof trd!=='undefined'&&trd&&trd.memoryStore)?trd.memoryStore.length:0;_ms.textContent=PI18n.t("930579fb3d5ebe")+(typeof tcount==='number'?tcount:0)+(_mm?PI18n.t("f8ab5da2ca5d26")+_mm:'')}}}}catch(e){}}
 function popenTodo(){if(typeof PRouter!=='undefined')PRouter.go('phone:todo');if(typeof lockConfig!=='undefined'&&lockConfig.enabled&&typeof lockActive!=='undefined'&&!lockActive&&typeof lockNow==='function'&&lockNow()){return}_pdt.classList.remove('show');document.getElementById('app').classList.add('pent-show');document.getElementById('pnavbar').classList.remove('show');if(typeof phealChatPage==='function')phealChatPage('todo');if(typeof switchPage==='function')setTimeout(function(){switchPage('todo')},100)}
 function _psearchAgents(){
   // 桌面搜索每次合并内存 agents 与持久化 pent_agents_list：新增/导入角色后
@@ -109,7 +109,7 @@ function _psearchAgents(){
 function _psearchNorm(t){return String(t==null?'':t).trim().toLowerCase().replace(/\s+/g,'')}
 function psearch(q){var res=document.getElementById('pdtsearchres');if(!res)return;var raw=(q||'').trim();q=_psearchNorm(raw);if(!q){res.innerHTML='';res.style.display='none';return}var appResults=[],agentResults=[];for(var i=0;i<PAPPS.length;i++){var a=PAPPS[i];if(_psearchNorm(a.label).indexOf(q)>=0||_psearchNorm(a.id).indexOf(q)>=0||(a.id==='phone'&&'聊天phone'.indexOf(q)>=0)||(a.id==='paDialer'&&'电话dialer'.indexOf(q)>=0))appResults.push({type:'app',icon:a.icon,label:a.label,id:a.id})}var _ags=_psearchAgents();for(var f=0;f<_ags.length;f++){var ag=_ags[f];var nm=String(ag.name||'').trim();if(_psearchNorm(nm).indexOf(q)>=0)agentResults.push({type:'agent',icon:ag.avatar||'🤖',label:nm+' · 聊天',id:String(ag.id)})}
   // 联系人优先且单独留名额，避免 App 结果把新增角色挤出前 20 条
-  var results=agentResults.concat(appResults);var h='';for(var j=0;j<results.length&&j<20;j++){var r=results[j];h+='<div data-type="'+psmsEsc(r.type)+'" data-id="'+psmsEsc(r.id)+'" onclick="psearchGo(this)"><span style="font-size:22px">'+(r.type==='agent'?pavatarHTML(r.icon,'🤖',22):r.icon)+'</span><span style="flex:1">'+psmsEsc(r.label)+'</span><span style="font-size:11px;color:#888">'+(r.type==='app'?'App':r.type==='agent'?'联系人':'')+'</span></div>'}if(!h)h+='<div style="color:#888;text-align:center;padding:16px">无结果</div>';res.innerHTML=h;res.style.display='block'}
+  var results=agentResults.concat(appResults);var h='';for(var j=0;j<results.length&&j<20;j++){var r=results[j];h+='<div data-type="'+psmsEsc(r.type)+'" data-id="'+psmsEsc(r.id)+'" onclick="psearchGo(this)"><span style="font-size:22px">'+(r.type==='agent'?pavatarHTML(r.icon,'🤖',22):r.icon)+'</span><span style="flex:1">'+psmsEsc(r.label)+'</span><span style="font-size:11px;color:#888">'+(r.type==='app'?'App':r.type==='agent'?PI18n.t("3303b56982a00f"):'')+'</span></div>'}if(!h)h+="<div style=\"color:#888;text-align:center;padding:16px\"><!--pi:f1c9cc430f6e67-->无结果<!--/pi--></div>";res.innerHTML=h;res.style.display='block'}
 function psearchGo(el){var t=el.getAttribute('data-type');var id=el.getAttribute('data-id');var res=document.getElementById('pdtsearchres');res.innerHTML='';res.style.display='none';var inp=document.getElementById('pdtsearchInp');if(inp)inp.value='';if(t==='app'){popenApp(id)}else if(t==='agent'){popenApp('phone');setTimeout(function(){if(typeof switchAgent==='function')switchAgent(id)},150)}}
 document.addEventListener('click',function(e){var res=document.getElementById('pdtsearchres');var inp=document.getElementById('pdtsearchInp');if(res&&inp&&e.target!==res&&!res.contains(e.target)&&e.target!==inp){res.style.display='none'}})
 
@@ -156,10 +156,10 @@ function _pbackupSecrets(data) {
   return found;
 }
 async function pbackup() {
-  if (_pbackupBusy) { pnotify({ title: '⏳ 正在导出，请稍候', icon: '💾' }); return; }
+  if (_pbackupBusy) { pnotify({ title: PI18n.t("dae1cbb04d8493"), icon: '💾' }); return; }
   _pbackupBusy = true;
   try {
-    pnotify({ title: '⏳ 正在导出...', icon: '💾' });
+    pnotify({ title: PI18n.t("54b9cbce24b79d"), icon: '💾' });
     // 先把待落盘的保存等完，备份才包含最新消息/设置
     var flushWarn = '';
     if (typeof flushSaves === 'function') {
@@ -170,7 +170,7 @@ async function pbackup() {
     var _pref = ['pent_', 'bles_', 'agent_', 'rooms_'];
     PStore.ls.keys().forEach(function (k) {
       // AI 小手机密码不进备份（它自己设的，换机后重新设），避免明文/混淆串外流
-      if (k.indexOf('pent_aiphone_lock_') === 0) return;
+      if (k.indexOf('pent_aiphone_lock_') === 0 || k==='pent_mcp_history_v1') return;
       if (k.indexOf('pent_memvec_') === 0 && k !== 'pent_memvec_cfg') return; // 向量缓存可重建，不进备份撑体积
       if (_pref.some(function (x) { return k.indexOf(x) === 0; }) && k !== 'pent_wp' && k !== 'pent_ls_wp') {
         var v = PStore.ls.getRaw(k);
@@ -204,33 +204,33 @@ async function pbackup() {
     if (typeof phard !== 'undefined') phard.stampBackup(data);
     var secrets = _pbackupSecrets(data);
     if (secrets.length && !confirm(
-      '⚠️ 这份备份包含敏感信息：' + secrets.join('、') + '\n\n' +
-      '请只保存在自己手里，不要发给他人、不要传到公开网盘/群聊。\n\n确定继续导出？')) {
-      pnotify({ title: '已取消导出', icon: '💾' });
+      PI18n.t("9125388ad2eac6") + secrets.join('、') + '\n\n' +
+      PI18n.t("f4a27512ed5018"))) {
+      pnotify({ title: PI18n.t("7b376795bbcabb"), icon: '💾' });
       return;
     }
     // 第5步: 可选密码加密。留空=普通备份兼容旧版; 设了密码忘了找不回来。
     var _pw = prompt(
-      '给这份备份设密码吗？\n\n' +
-      '· 留空直接确定 = 普通备份（没加密，旧版也能导入）\n' +
-      '· 填了密码 = 加密备份，导入时要输这个密码\n' +
-      '⚠️ 密码忘了备份就打不开、找不回来，请记牢。\n' +
-      '备份不含任何 API Key，换手机导入后重新填 Key。', '');
-    if (_pw === null) { pnotify({ title: '已取消导出', icon: '💾' }); return; }
+      PI18n.t("ed198405f038d9") +
+      PI18n.t("582419e78c627b") +
+      PI18n.t("b8848676c38c75") +
+      PI18n.t("f1a3f955f36102") +
+      PI18n.t("8a924df673ff39"), '');
+    if (_pw === null) { pnotify({ title: PI18n.t("7b376795bbcabb"), icon: '💾' }); return; }
     var json, fname;
     if (_pw) {
-      var _pw2 = prompt('再输一次密码确认（两次要一样）：', '');
-      if (_pw2 === null) { pnotify({ title: '已取消导出', icon: '💾' }); return; }
+      var _pw2 = prompt(PI18n.t("7bdf5791bc1695"), '');
+      if (_pw2 === null) { pnotify({ title: PI18n.t("7b376795bbcabb"), icon: '💾' }); return; }
       if (_pw2 !== _pw) {
-        pnotify({ title: '❌ 两次密码不一样', text: '已取消导出，数据没动。重新导出再设。', icon: '⚠️' });
+        pnotify({ title: PI18n.t("98e42a0d138d6d"), text: PI18n.t("f0d9f2bc327804"), icon: '⚠️' });
         return;
       }
       if (typeof PKeyVault === 'undefined' || !PKeyVault.cryptoAvailable()) {
-        pnotify({ title: '❌ 当前环境不支持加密', text: '可以改用普通备份（留空密码），或换个浏览器/App 再导出。', icon: '⚠️' });
+        pnotify({ title: PI18n.t("4a26e6182949a1"), text: PI18n.t("81a34a7b7608cc"), icon: '⚠️' });
         return;
       }
       if (JSON.stringify(data).length > 45 * 1024 * 1024) {
-        pnotify({ title: '❌ 备份太大', text: '加密后会超过导入上限 64MB。这次请改用普通备份（留空密码），或先清理旧话题再加密导出。', icon: '⚠️' });
+        pnotify({ title: PI18n.t("f3f3664dc7be5a"), text: PI18n.t("1131d96af68fcd"), icon: '⚠️' });
         return;
       }
       var _enc = await PKeyVault.encryptBackup(data, _pw);
@@ -249,15 +249,15 @@ async function pbackup() {
     }
     if (saved) {
       if (typeof penhMarkBackup === 'function') penhMarkBackup();
-      pnotify({ title: '💾 备份已导出', text: fname + note, icon: '💾' });
+      pnotify({ title: PI18n.t("64955e4f951943"), text: fname + note, icon: '💾' });
     } else if (typeof pbackupShare === 'function') {
       pbackupShare(json, fname);
       if (typeof penhMarkBackup === 'function') penhMarkBackup();
     } else {
-      pnotify({ title: '❌ 导出失败', text: '当前环境不支持保存文件', icon: '⚠️' });
+      pnotify({ title: PI18n.t("a06b45bfd3d49d"), text: PI18n.t("f3fe33ac1bb70b"), icon: '⚠️' });
     }
   } catch (e) {
-    pnotify({ title: '❌ 导出失败', text: (e && e.message) || '未知错误', icon: '⚠️' });
+    pnotify({ title: PI18n.t("a06b45bfd3d49d"), text: (e && e.message) || PI18n.t("13a46616e16fe5"), icon: '⚠️' });
   } finally {
     _pbackupBusy = false;
   }
@@ -266,7 +266,7 @@ async function pbackup() {
 var _prestoreBusy = false;
 var _PRESTORE_MAX_FILE = 64 * 1024 * 1024;
 function _prestoreLsKeyOk(k) {
-  if (k === 'pent_vue_pilot_cfg' || k === 'pent_safe_mode') return false;
+  if (k === 'pent_vue_pilot_cfg' || k === 'pent_safe_mode' || k==='pent_mcp_history_v1') return false;
   if (typeof k === 'string' && k.indexOf('pent_aiphone_lock_') === 0) return false;
   if (typeof k === 'string' && k.indexOf('pent_memvec_') === 0 && k !== 'pent_memvec_cfg') return false;
   return typeof k === 'string' && k.length <= 200 &&
@@ -409,12 +409,12 @@ async function _prestoreApply(rawData) {
 async function pbackupDrill() {
   var lines = [];
   try {
-    pnotify({ title: '🧪 恢复演练中…', icon: '💾' });
+    pnotify({ title: PI18n.t("d7c517f9a20676"), icon: '💾' });
     if (typeof flushSaves === 'function') { try { await flushSaves(); } catch (e) {} }
     var data = { v: 3, ls: {}, idb: {}, t: Date.now() };
     var _pref = ['pent_', 'bles_', 'agent_', 'rooms_'];
     PStore.ls.keys().forEach(function (k) {
-      if (k.indexOf('pent_aiphone_lock_') === 0) return;
+      if (k.indexOf('pent_aiphone_lock_') === 0 || k==='pent_mcp_history_v1') return;
       if (_pref.some(function (x) { return k.indexOf(x) === 0; }) && k !== 'pent_wp' && k !== 'pent_ls_wp') {
         var v = PStore.ls.getRaw(k);
         if (v !== null) data.ls[k] = v;
@@ -475,17 +475,17 @@ async function pbackupDrill() {
     } else {
       lines.push('⑥ 加密备份：当前环境不支持 WebCrypto，只能导普通备份');
     }
-    alert((pass ? '✅ 恢复演练通过\n\n' : '⚠️ 恢复演练有异常\n\n') + lines.join('\n') +
-      '\n\n演练全程只读，不会改动你的数据。真换机时：导出备份 → 新机导入即可。');
+    alert((pass ? PI18n.t("53b74703bfdc26") : PI18n.t("874e2f0632a9cb")) + lines.join('\n') +
+      PI18n.t("6542e9d650eff7"));
     return { pass: pass, lines: lines };
   } catch (e) {
-    alert('❌ 恢复演练失败：' + ((e && e.message) || e) + '\n\n' + lines.join('\n') +
-      '\n\n先别清数据/卸载，导出一份备份再排查。');
+    alert(PI18n.t("50a0125f601842") + ((e && e.message) || e) + '\n\n' + lines.join('\n') +
+      PI18n.t("cf0965306a6de2"));
     return { pass: false, lines: lines, error: String((e && e.message) || e) };
   }
 }
 function prestore() {
-  if (_prestoreBusy) { pnotify({ title: '⏳ 正在导入，请稍候', icon: '📥' }); return; }
+  if (_prestoreBusy) { pnotify({ title: PI18n.t("e3a3940bed9a2b"), icon: '📥' }); return; }
   var inp = document.createElement('input');
   inp.type = 'file';
   inp.accept = 'application/json,.json,text/plain,*/*';
@@ -493,40 +493,40 @@ function prestore() {
     var f = inp.files && inp.files[0];
     if (!f) return;
     if (f.size > _PRESTORE_MAX_FILE) {
-      pnotify({ title: '❌ 导入失败', text: '文件过大（上限 64MB）', icon: '⚠️' });
+      pnotify({ title: PI18n.t("db2d032b82645f"), text: PI18n.t("cdea44f2dc5d52"), icon: '⚠️' });
       return;
     }
     _prestoreBusy = true;
     var r = new FileReader();
     r.onerror = function () {
       _prestoreBusy = false;
-      pnotify({ title: '❌ 导入失败', text: '文件无法读取', icon: '⚠️' });
+      pnotify({ title: PI18n.t("db2d032b82645f"), text: PI18n.t("03854dd7415aa4"), icon: '⚠️' });
     };
     r.onload = async function (e) {
       try {
         var data = JSON.parse(e.target.result);
         if (typeof PKeyVault !== 'undefined' && PKeyVault.isEncryptedBackup(data)) {
-          var _ipw = prompt('这份备份设了密码，请输入密码导入：\n（密码不对不会覆盖你现在的数据）', '');
+          var _ipw = prompt(PI18n.t("da864f4fe4e65f"), '');
           if (_ipw === null) {
-            pnotify({ title: '已取消导入', icon: '📥' });
+            pnotify({ title: PI18n.t("08d7a98d788a68"), icon: '📥' });
             return;
           }
           data = await PKeyVault.decryptBackup(data, _ipw);
         }
         var res = await _prestoreApply(data);
         if (res.cancelled) {
-          pnotify({ title: '已取消导入', icon: '📥' });
+          pnotify({ title: PI18n.t("08d7a98d788a68"), icon: '📥' });
           return;
         }
         pnotify({
-          title: '✅ 已导入',
-          text: '恢复 ' + res.ls + ' 项设置、' + res.idb + ' 项数据' +
-            (res.skipped ? '，跳过 ' + res.skipped + ' 项' : '') + '，即将刷新',
+          title: PI18n.t("95a960676fd661"),
+          text: PI18n.t("0a6a2ca361d9a8") + res.ls + PI18n.t("4597436ab067d2") + res.idb + PI18n.t("47b97e69478478") +
+            (res.skipped ? PI18n.t("af3c221a116ea4") + res.skipped + PI18n.t("f9d529eacdf392") : '') + PI18n.t("b3aff735ff49c2"),
           icon: '✅',
         });
         setTimeout(function () { location.reload(); }, 600);
       } catch (ex) {
-        pnotify({ title: '❌ 导入失败', text: (ex && ex.message) || '未知错误', icon: '⚠️' });
+        pnotify({ title: PI18n.t("db2d032b82645f"), text: (ex && ex.message) || PI18n.t("13a46616e16fe5"), icon: '⚠️' });
       } finally {
         _prestoreBusy = false;
       }

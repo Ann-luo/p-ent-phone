@@ -58,7 +58,7 @@ function _pmNotifyState(force) {
 function _pmSyncAppControls() {
   var st = pmusicState();
   var btn = document.getElementById('pmPlayBtn');
-  if (btn) { btn.textContent = st.playing ? '⏸' : '▶️'; if(btn.setAttribute){btn.setAttribute('data-playing',String(st.playing));btn.setAttribute('aria-label',st.playing?'暂停':'播放');} }
+  if (btn) { btn.textContent = st.playing ? '⏸' : '▶️'; if(btn.setAttribute){btn.setAttribute('data-playing',String(st.playing));btn.setAttribute('aria-label',st.playing?PI18n.t("8d12fc0d4eb260"):PI18n.t("c3396195e91ccd"));} }
   var seek = document.getElementById('pmSeek');
   if (seek && document.activeElement !== seek) seek.value = st.duration ? st.currentTime / st.duration * 100 : 0;
   var tm = document.getElementById('pmTime');
@@ -122,39 +122,39 @@ function _pmEmbedSrc(t) {
   return ok && ok.test(src) ? src : '';
 }
 function _pmReadFail() {
-  pnotify({ title: '读取失败', text: '音乐数据没读出来，已取消操作（不会覆盖原数据）', icon: '⚠️' });
+  pnotify({ title: PI18n.t("6aa27f14bff16f"), text: PI18n.t("c84da26c74054f"), icon: '⚠️' });
 }
 async function prMusicContent() {
   var el = document.getElementById('pvueMusicHost'); if (!el) return;
   var a = await _pmList();
   if (!a) {
-    PUI.setHTML(el, '<div style="color:#888;text-align:center;padding:40px">⚠️ 音乐读取失败<br>' +
-      '<button class="pent-btn" style="margin-top:12px" onclick="prMusic()">重试</button></div>', 'music');
+    PUI.setHTML(el, "<div style=\"color:#888;text-align:center;padding:40px\"><!--pi:9fcfff946332b1-->⚠️ 音乐读取失败<!--/pi--><br>" +
+      "<button class=\"pent-btn\" style=\"margin-top:12px\" onclick=\"prMusic()\"><!--pi:b8784c8dd5636f-->重试<!--/pi--></button></div>", 'music');
     return;
   }
   var ids = _pmIds(a);
   _pmCacheMeta(a);
-  var h = '<div class="af-hero" id="afMusicIdle"' + (_pcurTrack ? ' hidden' : '') + '><div class="af-hero-copy"><small>YOUR MUSIC</small><strong>音乐收藏</strong><p>' + a.length + ' 首曲目 · 点一首开始播放</p></div><span class="af-hero-glyph" aria-hidden="true">♫</span></div>' +
+  var h = '<div class="af-hero" id="afMusicIdle"' + (_pcurTrack ? ' hidden' : '') + "><div class=\"af-hero-copy\"><small>YOUR MUSIC</small><strong><!--pi:18b45e63f215ed-->音乐收藏<!--/pi--></strong><p>" + a.length + " <!--pi:cdffe91f3f9262-->首曲目 · 点一首开始播放<!--/pi--></p></div><span class=\"af-hero-glyph\" aria-hidden=\"true\">♫</span></div>" +
     '<div class="af-flow" style="margin-bottom:12px">' +
-    '<button class="pent-btn" onclick="paddMusic()" style="flex:1">🎵 导入音乐</button>' +
-    '<button class="pent-btn af-secondary" onclick="paddMusicURL()" style="flex:1">🔗 添加链接</button></div>';
+    "<button class=\"pent-btn\" onclick=\"paddMusic()\" style=\"flex:1\"><!--pi:e3d9cd8054846b-->🎵 导入音乐<!--/pi--></button>" +
+    "<button class=\"pent-btn af-secondary\" onclick=\"paddMusicURL()\" style=\"flex:1\"><!--pi:b9ae62a16c2566-->🔗 添加链接<!--/pi--></button></div>";
   h += '<div id="pmPlayer" class="af-music-player" style="display:none">' +
-    '<div class="af-nowrow"><div class="af-music-art" aria-hidden="true"></div><div class="af-nowcopy"><small>NOW PLAYING · 正在播放</small><div id="pmNow"></div></div></div>' +
+    "<div class=\"af-nowrow\"><div class=\"af-music-art\" aria-hidden=\"true\"></div><div class=\"af-nowcopy\"><small><!--pi:edd3b9b0ce0859-->NOW PLAYING · 正在播放<!--/pi--></small><div id=\"pmNow\"></div></div></div>" +
     '<div id="pmVid" style="display:none;width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;margin-bottom:8px"></div>' +
     '<div style="display:flex;align-items:center;gap:12px"><input type="range" id="pmSeek" min="0" max="100" value="0" style="flex:1;accent-color:#07c160" oninput="pseek(this.value)">' +
     '<span id="pmTime" style="font-size:11px;color:#888;min-width:80px;text-align:right">0:00 / 0:00</span></div>' +
     '<div class="af-transport">' +
-    '<button onclick="pprevTrack()" class="pent-btn af-secondary" aria-label="上一首">⏮</button>' +
-    '<button onclick="ptogglePlay()" class="pent-btn" id="pmPlayBtn" aria-label="播放" data-playing="false">▶️</button>' +
-    '<button onclick="pnextTrack()" class="pent-btn af-secondary" aria-label="下一首">⏭</button>' +
-    '<button onclick="pmCycleMode()" class="pent-btn af-secondary" id="pmModeBtn" title="播放模式">' + pmModeLabel().replace(/^\S+\s+/, '') + '</button></div></div>';
+    "<button onclick=\"pprevTrack()\" class=\"pent-btn af-secondary\" aria-label=\"上一首\" data-pi-aria-label=\"8c747908bf69fc\">⏮</button>" +
+    "<button onclick=\"ptogglePlay()\" class=\"pent-btn\" id=\"pmPlayBtn\" aria-label=\"播放\" data-playing=\"false\" data-pi-aria-label=\"c3396195e91ccd\">▶️</button>" +
+    "<button onclick=\"pnextTrack()\" class=\"pent-btn af-secondary\" aria-label=\"下一首\" data-pi-aria-label=\"486e42475adb45\">⏭</button>" +
+    "<button onclick=\"pmCycleMode()\" class=\"pent-btn af-secondary\" id=\"pmModeBtn\" title=\"播放模式\" data-pi-title=\"e6feabea2ca5bb\">" + pmModeLabel().replace(/^\S+\s+/, '') + '</button></div></div>';
   if (typeof window.plistenBarHtml === 'function') h += '<div id="pmListenBarWrap">' + window.plistenBarHtml('pmListenBar') + '</div>';
   if (a.length) {
-    h += '<div class="af-section-label">曲库 · ' + a.length + ' 首</div>';
+    h += "<div class=\"af-section-label\"><!--pi:e39e2bd18e8aeb-->曲库 ·<!--/pi--> " + a.length + " <!--pi:6b648d7bd1e4fe-->首<!--/pi--></div>";
     var _mq = String(window._pmSearch || '').trim().toLowerCase();
     h += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">'
-      + '<input id="pmSearchInput" type="text" placeholder="🔍 搜曲名" value="' + _pmEsc2(window._pmSearch || '') + '" oninput="window._pmSearch=this.value;var p=this.selectionStart;prMusic().then(function(){var e=document.getElementById(\'pmSearchInput\');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}})" style="flex:1;padding:8px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:14px;outline:none;box-sizing:border-box">'
-      + '<span style="font-size:12px;color:#888;white-space:nowrap">' + a.length + ' / ' + _P_MUSIC_CAP + ' 首</span></div>';
+      + "<input id=\"pmSearchInput\" type=\"text\" placeholder=\"🔍 搜曲名\" data-pi-placeholder=\"a750de709e01f6\" value=\"" + _pmEsc2(window._pmSearch || '') + '" oninput="window._pmSearch=this.value;var p=this.selectionStart;prMusic().then(function(){var e=document.getElementById(\'pmSearchInput\');if(e){e.focus();try{e.setSelectionRange(p,p)}catch(x){}}})" style="flex:1;padding:8px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:14px;outline:none;box-sizing:border-box">'
+      + '<span style="font-size:12px;color:#888;white-space:nowrap">' + a.length + ' / ' + _P_MUSIC_CAP + " <!--pi:6b648d7bd1e4fe-->首<!--/pi--></span></div>";
     var _shown = 0;
     a.forEach(function (t, i) {
       if (_mq && String((t && t.name) || '').toLowerCase().indexOf(_mq) < 0) return;
@@ -167,12 +167,12 @@ async function prMusicContent() {
         '<span class="af-track-art" aria-hidden="true"></span>' +
         '<span class="af-track-title">' + _pmEsc2(t && t.name) + '</span>' +
         '<span style="font-size:11px;color:#888">' + badge + '</span>' +
-        '<span class="af-track-remove" onclick="event.stopPropagation();pdelTrack(decodeURIComponent(\'' + _pmArg(ids[i]) + '\'))" style="cursor:pointer" role="button" aria-label="移除曲目">✕</span></div>';
+        '<span class="af-track-remove" onclick="event.stopPropagation();pdelTrack(decodeURIComponent(\'' + _pmArg(ids[i]) + "'))\" style=\"cursor:pointer\" role=\"button\" aria-label=\"移除曲目\" data-pi-aria-label=\"72dee207f2c256\">✕</span></div>";
     });
-    if (!_shown) h += '<div style="color:#888;text-align:center;padding:24px">没找到这首 🔍</div>';
-    h += '<div style="margin-top:8px"><button class="pent-btn" onclick="pshuffleAll()" style="width:100%">🔀 随机播放全部</button></div>';
+    if (!_shown) h += "<div style=\"color:#888;text-align:center;padding:24px\"><!--pi:8ceb1104dfff03-->没找到这首 🔍<!--/pi--></div>";
+    h += "<div style=\"margin-top:8px\"><button class=\"pent-btn\" onclick=\"pshuffleAll()\" style=\"width:100%\"><!--pi:9349f28e244e05-->🔀 随机播放全部<!--/pi--></button></div>";
   } else {
-    h += '<div class="af-section-label">曲库</div>' + PUI.empty('🎵','曲库空着','导入 MP3/MP4 或添加在线链接');
+    h += "<div class=\"af-section-label\"><!--pi:2641d6c21f022b-->曲库<!--/pi--></div>" + PUI.empty('🎵',PI18n.t("7c116f5035b6fc"),PI18n.t("e9034eacde3241"));
   }
   PUI.setHTML(el, h, 'music');
   if (_pcurTrack !== null) prenderPlayer();
@@ -181,21 +181,21 @@ async function _pmAdd(item) {
   var a = await _pmList();
   if (!a) { _pmReadFail(); return false; }
   if (a.length >= _P_MUSIC_CAP) {
-    pnotify({ title: '🎵 曲库已满', text: '最多 ' + _P_MUSIC_CAP + ' 首，先删几首再添加', icon: '⚠️' });
+    pnotify({ title: PI18n.t("37c3b5ab5dfa2f"), text: PI18n.t("c6807d67c7d9c2") + _P_MUSIC_CAP + PI18n.t("b5dd84d134c608"), icon: '⚠️' });
     return false;
   }
   var _dupIdx = a.findIndex(function (t) {
     return (item.src && t.src && t.src === item.src) || (item.size && t.size === item.size && t.name === item.name);
   });
   if (_dupIdx >= 0) {
-    pnotify({ title: '🎵 已经有了', text: '这首已在曲库里，直接播放已有那首', icon: '🎵' });
+    pnotify({ title: PI18n.t("13f97f8b529e7f"), text: PI18n.t("b66fc1d2ea9f88"), icon: '🎵' });
     _pmCacheMeta(a);
     return _pmIds(a)[_dupIdx];
   }
   item.id = 'mu_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9);
   a.unshift(item);
   try { await idbPut('pent_music', a); } catch (e) {
-    pnotify({ title: '存储失败', text: '文件太大，请尝试更小的文件', icon: '⚠️' });
+    pnotify({ title: PI18n.t("c0f97d5bfbfa95"), text: PI18n.t("45b35f6734a9be"), icon: '⚠️' });
     return false;
   }
   _pmCacheMeta(a);
@@ -207,15 +207,15 @@ function paddMusic(onDone) {
   inp.type = 'file'; inp.accept = 'audio/*,video/*';
   inp.onchange = function () {
     var f = inp.files && inp.files[0]; if (!f) { if (onDone) onDone(false); return; }
-    if (f.size > 200 * 1024 * 1024) { pnotify({ title: '文件过大', text: '不能超过 200MB', icon: '⚠️' }); if (onDone) onDone(false); return; }
-    pnotify({ title: '⏳ 导入中...', text: f.name, icon: '🎵' });
+    if (f.size > 200 * 1024 * 1024) { pnotify({ title: PI18n.t("5bfcab76a60145"), text: PI18n.t("8866603ef82f75"), icon: '⚠️' }); if (onDone) onDone(false); return; }
+    pnotify({ title: PI18n.t("b065cf2948814c"), text: f.name, icon: '🎵' });
     var r = new FileReader();
-    r.onerror = function () { pnotify({ title: '读取文件失败', icon: '⚠️' }); if (onDone) onDone(false); };
+    r.onerror = function () { pnotify({ title: PI18n.t("0fec6e87c85a61"), icon: '⚠️' }); if (onDone) onDone(false); };
     r.onload = async function (e) {
       var addedId = await _pmAdd({ name: f.name, size: f.size, data: e.target.result, src: '', time: Date.now() });
       if (addedId) {
         if (document.getElementById('pvueMusicHost')) prMusic();
-        pnotify({ title: '🎵 已导入', text: f.name, icon: '🎵' });
+        pnotify({ title: PI18n.t("847a6ec04784b2"), text: f.name, icon: '🎵' });
       }
       if (onDone) onDone(addedId || false);
     };
@@ -224,11 +224,11 @@ function paddMusic(onDone) {
   inp.click();
 }
 function paddMusicURL() {
-  var url = prompt('粘贴链接（网易云/QQ/B站/YouTube可内嵌播放；酷狗/酷我/抖音/汽水音乐无官方内嵌播放器，添加后点歌会明确提示跳转去原平台听；MP3/MP4直链在App内播放）:');
+  var url = prompt(PI18n.t("bf0773ae78ee19"));
   if (!url || !url.trim()) return;
   url = url.trim();
   if (!/^https?:\/\//i.test(url)) {
-    pnotify({ title: '🔗 链接不合法', text: '只支持 http/https 链接', icon: '⚠️' });
+    pnotify({ title: PI18n.t("036478c6ac8da8"), text: PI18n.t("859b00c205b457"), icon: '⚠️' });
     return;
   }
   var name = '', type = '', src = '';
@@ -277,12 +277,12 @@ async function pdelTrack(id) {
   var removedId = _pmIds(a)[i];
   var removed = a[i];
   a.splice(i, 1);
-  try { await idbPut('pent_music', a); } catch (e) { pnotify({ title: '删除失败', icon: '⚠️' }); return; }
+  try { await idbPut('pent_music', a); } catch (e) { pnotify({ title: PI18n.t("c228558cf257fc"), icon: '⚠️' }); return; }
   _pmCacheMeta(a);
   if (_pcurTrack === removedId) { _pPlayGen++; pstop(); _pcurTrack = null; _pcurMeta = null; _pPlayKind = ''; if (typeof window.plistenStop === 'function') window.plistenStop(); }
   _pmNotifyState(true);
   prMusic();
-  if (typeof window.pUndoToast === 'function') window.pUndoToast('已删除《' + String(removed.name || '').slice(0, 20) + '》', async function () {
+  if (typeof window.pUndoToast === 'function') window.pUndoToast(PI18n.t("57ad96c91a99d5") + String(removed.name || '').slice(0, 20) + '》', async function () {
     var cur = await _pmList(); if (!cur) return;
     cur.splice(Math.min(i, cur.length), 0, removed);
     try { await idbPut('pent_music', cur); } catch (e) { return; }
@@ -299,7 +299,7 @@ async function pplayTrack(id, opts) {
   _pmCacheMeta(a);
   var i = _pmFind(a, id);
   var t = i >= 0 ? a[i] : null;
-  if (!t) { pnotify({ title: '🎵 这首已不存在', icon: '⚠️' }); return false; }
+  if (!t) { pnotify({ title: PI18n.t("e3f8f5d797ed2d"), icon: '⚠️' }); return false; }
   _pcurTrack = _pmIds(a)[i];
   _pcurMeta = _pmMetaOf(t, _pcurTrack);
   _pPlayError = '';
@@ -314,7 +314,7 @@ async function pplayTrack(id, opts) {
     if (vid) {
       vid.style.display = 'block';
       vid.style.background = '#000';
-      vid.innerHTML = '<iframe src="' + _pmEsc2(src) + '" title="播放器" width="100%" ' + heightStyle +
+      vid.innerHTML = '<iframe src="' + _pmEsc2(src) + "\" title=\"播放器\" data-pi-title=\"deed64d8463284\" width=\"100%\" " + heightStyle +
         ' frameborder="0" referrerpolicy="strict-origin-when-cross-origin"' +
         ' sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"' +
         (allowFull ? ' allowfullscreen' : '') + '></iframe>';
@@ -337,11 +337,11 @@ async function pplayTrack(id, opts) {
       vid.style.background = 'var(--cream-card,#fff)';
       vid.innerHTML = '<div style="text-align:center;padding:20px;color:var(--ink-soft,#aaa);line-height:1.7">' +
         '<div style="font-size:40px;margin-bottom:8px">🔗</div>' +
-        '<div style="margin-bottom:6px;color:var(--ink,#fff);font-weight:700">' + _pmEsc2(t.name) + (plat ? '（跳转播放）' : '') + '</div>' +
+        '<div style="margin-bottom:6px;color:var(--ink,#fff);font-weight:700">' + _pmEsc2(t.name) + (plat ? PI18n.t("939f8e03ea2f4f") : '') + '</div>' +
         '<div style="font-size:13px;margin-bottom:14px">' + _pmEsc2(why) + '</div>' +
         (src ? '<a href="' + _pmEsc2(src) + '" target="_blank" rel="noopener noreferrer" ' +
-          'style="display:inline-block;color:#fff;background:var(--accent,#007aff);font-size:15px;font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none">↗ 去' + (plat || '浏览器') + (plat === '抖音' ? '看' : '听') + '（跳转）</a>'
-          : '<div>链接不合法，无法打开</div>') + '</div>';
+          'style="display:inline-block;color:#fff;background:var(--accent,#007aff);font-size:15px;font-weight:700;padding:12px 28px;border-radius:999px;text-decoration:none">↗ 去' + (plat || PI18n.t("e19c3b9e266c69")) + (plat === '抖音' ? PI18n.t("61f43315f98a4b") : PI18n.t("1f2eb2608d2362")) + "<!--pi:bcbfad7b93823f-->（跳转）<!--/pi--></a>"
+          : "<div><!--pi:2109cdd0dc137f-->链接不合法，无法打开<!--/pi--></div>") + '</div>';
     } else if (opts.openEmbed !== false && typeof popenApp === 'function') {
       setTimeout(function () { if (gen === _pPlayGen) popenApp('paMusic'); }, 0);
     }
@@ -362,7 +362,7 @@ async function pplayTrack(id, opts) {
       if (gen !== _pPlayGen || _pAudio !== el) return;
       _pPlayError = '这首没能播放，文件或链接可能已失效';
       _pmSyncAppControls(); _pmNotifyState(true);
-      pnotify({ title: '🎵 播放失败', text: _pPlayError, icon: '⚠️' });
+      pnotify({ title: PI18n.t("74c5398587147b"), text: _pPlayError, icon: '⚠️' });
     };
   }
 
@@ -415,7 +415,7 @@ function pmCycleMode() {
   var next = order[(order.indexOf(pmMode()) + 1) % 3];
   try { PStore.ls.setRaw('pent_music_mode', next); } catch (e) {}
   _pmSyncAppControls(); _pmNotifyState(true);
-  if (typeof showToast === 'function') showToast('播放模式：' + pmModeLabel());
+  if (typeof showToast === 'function') showToast(PI18n.t("de90451912b9b6") + pmModeLabel());
   return next;
 }
 window.pmCycleMode = pmCycleMode; window.pmMode = pmMode;
@@ -434,7 +434,7 @@ async function ptogglePlay() {
     }
     var a = await _pmList();
     if (!a || !a.length) {
-      pnotify({ title: '🎵 还没有歌曲', text: '先导入一首 MP3 再播放', icon: '🎵' });
+      pnotify({ title: PI18n.t("f124eed2e55067"), text: PI18n.t("1ecaf16bd04a39"), icon: '🎵' });
       return false;
     }
     _pmCacheMeta(a);
@@ -443,7 +443,7 @@ async function ptogglePlay() {
   if (_pAudio.paused) {
     try { await _pAudio.play(); } catch (e) {
       _pPlayError = '这首没能播放，点开音乐 App 看看文件或链接';
-      pnotify({ title: '🎵 播放失败', text: _pPlayError, icon: '⚠️' });
+      pnotify({ title: PI18n.t("74c5398587147b"), text: _pPlayError, icon: '⚠️' });
     }
     if (typeof window.plistenEvent === 'function') window.plistenEvent('resume');
   } else {
@@ -479,7 +479,7 @@ function pft(sec) {
 }
 async function _pmStep(delta) {
   var a = await _pmList();
-  if (!a || !a.length) { pnotify({ title: '🎵 还没有歌曲', text: '先导入一首 MP3', icon: '🎵' }); return false; }
+  if (!a || !a.length) { pnotify({ title: PI18n.t("f124eed2e55067"), text: PI18n.t("50c3f92fb212a7"), icon: '🎵' }); return false; }
   _pmCacheMeta(a);
   var ids = _pmIds(a);
   var cur = ids.indexOf(_pcurTrack);

@@ -1,0 +1,618 @@
+{
+  "cases": [
+    {
+      "lang": "en",
+      "page": "mcp-edit",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": ""
+        },
+        {
+          "text": "日常",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": ""
+        }
+      ],
+      "expected": [
+        "New server",
+        "Server URL"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "mcp-card",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": ""
+        },
+        {
+          "text": "日常",
+          "kind": "option",
+          "tag": "OPTION",
+          "id": ""
+        }
+      ],
+      "expected": [
+        "Fetch tools"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "group-chat",
+      "residual": [],
+      "expected": [
+        "Send",
+        "Manage group"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "group-management",
+      "residual": [],
+      "expected": [
+        "Save rules",
+        "Mute",
+        "Remove"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "group-member-actions",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "group-save",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "forum-board",
+      "residual": [],
+      "expected": [
+        "Popular",
+        "Recent activity"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "forum-compose",
+      "residual": [
+        {
+          "text": "⛅ 情绪多云转晴",
+          "kind": "title",
+          "tag": "DIV",
+          "id": "pentMoodWx"
+        }
+      ],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "weather-legacy-cache",
+      "residual": [],
+      "expected": [
+        "Feels like",
+        "Today",
+        "Back to simulated weather"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "weather-live-mock",
+      "residual": [],
+      "expected": [
+        "Smoky haze",
+        "Feels like"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "cottage",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": ""
+        }
+      ],
+      "expected": [
+        "Living room",
+        "Actions"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "cottage-garden",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": ""
+        }
+      ],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "cottage-dress",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": ""
+        },
+        {
+          "text": "🤖 AI助手 ’s avatar",
+          "kind": "text",
+          "tag": "DIV",
+          "id": ""
+        }
+      ],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "cottage-dress-options",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": ""
+        },
+        {
+          "text": "🤖 AI助手 ’s avatar",
+          "kind": "text",
+          "tag": "DIV",
+          "id": ""
+        }
+      ],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "cottage-settings",
+      "residual": [
+        {
+          "text": "AI助手",
+          "kind": "text",
+          "tag": "SPAN",
+          "id": ""
+        }
+      ],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "profile",
+      "residual": [
+        {
+          "text": "我",
+          "kind": "text",
+          "tag": "DIV",
+          "id": "pcName"
+        }
+      ],
+      "expected": [
+        "Play",
+        "Weather",
+        "Time"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-2048",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-gomoku",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-guess",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "guess-play",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-rps",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-bj",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-snake",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-minesweeper",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "minesweeper-flag",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "minesweeper-play",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-drawguess",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "drawguess-ai-draw",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "drawguess-answer",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "drawguess-user-draw",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "drawguess-blank",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "game-flight",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "en",
+      "page": "flight-play",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "mcp-edit",
+      "residual": [],
+      "expected": [
+        "新服务器",
+        "服务器地址"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "mcp-card",
+      "residual": [],
+      "expected": [
+        "拉取工具"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "group-chat",
+      "residual": [],
+      "expected": [
+        "发送",
+        "群管理"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "group-management",
+      "residual": [],
+      "expected": [
+        "保存规则",
+        "禁言",
+        "踢出"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "group-member-actions",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "group-save",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "forum-board",
+      "residual": [],
+      "expected": [
+        "热度",
+        "最新活跃"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "forum-compose",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "weather-legacy-cache",
+      "residual": [],
+      "expected": [
+        "体感",
+        "今天",
+        "返回随机天气"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "weather-live-mock",
+      "residual": [],
+      "expected": [
+        "烟霾",
+        "体感"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "cottage",
+      "residual": [],
+      "expected": [
+        "客厅",
+        "动作"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "cottage-garden",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "cottage-dress",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "cottage-dress-options",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "cottage-settings",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "profile",
+      "residual": [],
+      "expected": [
+        "玩耍",
+        "天气",
+        "时间"
+      ],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-2048",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-gomoku",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-guess",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "guess-play",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-rps",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-bj",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-snake",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-minesweeper",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "minesweeper-flag",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "minesweeper-play",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-drawguess",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "drawguess-ai-draw",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "drawguess-answer",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "drawguess-user-draw",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "drawguess-blank",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "game-flight",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    },
+    {
+      "lang": "zh-CN",
+      "page": "flight-play",
+      "residual": [],
+      "expected": [],
+      "verified": true
+    }
+  ],
+  "errors": [],
+  "network": [
+    "mock-weather",
+    "mock-weather",
+    "mock-weather",
+    "mock-weather"
+  ]
+}

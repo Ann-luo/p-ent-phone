@@ -1,0 +1,45 @@
+  ✓ 独立救急页 assets/rescue.html 存在(APK内含)
+  ✓ 救急核心功能含 pentRescueBtnExport
+  ✓ 救急核心功能含 pentRescueBtnSafe
+  ✓ 救急核心功能含 pentRescueBtnRestart
+  ✓ 救急核心功能含 pentRescueBtnDiag
+  ✓ 救急核心功能含 __pentRescueRefresh
+  ✓ 救急核心功能含 pent_vue_pilot_cfg
+  ✓ 救急页零外部依赖
+  ✓ 救急安全模式且无旧版按钮
+  ✓ 统一入口 pentOpenRescue + 独立页回退
+  ✓ #rescue独立入口 + 看门狗
+  ✓ 主程序安全模式+退出入口
+  ✓ 桌面/聊天锁屏救急入口保留
+  ✓ 设置救急入口保留
+  ✓ Vue锁屏救急入口保留
+  ✓ 设置最上方备份救急大横幅保留
+  ✓ 帮助开头备份救急醒目入口保留
+  ✓ 单HTML懒加载内嵌注册表支持
+  ✓ 单HTML构建内嵌救急overlay
+RESCUE CHECK OK
+  ✓ 独立救急页 assets/rescue.html 存在(APK内含)
+  ✓ 救急核心功能含 pentRescueBtnExport
+  ✓ 救急核心功能含 pentRescueBtnSafe
+  ✓ 救急核心功能含 pentRescueBtnRestart
+  ✓ 救急核心功能含 pentRescueBtnDiag
+  ✓ 救急核心功能含 __pentRescueRefresh
+  ✓ 救急核心功能含 pent_vue_pilot_cfg
+  ✓ 救急页零外部依赖
+  ✓ 救急安全模式且无旧版按钮
+  ✓ 统一入口 pentOpenRescue + 独立页回退
+  ✓ #rescue独立入口 + 看门狗
+  ✓ 主程序安全模式+退出入口
+  ✓ 桌面/聊天锁屏救急入口保留
+  ✓ 设置救急入口保留
+  ✓ Vue锁屏救急入口保留
+  ✓ 设置最上方备份救急大横幅保留
+  ✓ 帮助开头备份救急醒目入口保留
+  ✓ 单HTML懒加载内嵌注册表支持
+  ✓ 单HTML构建内嵌救急overlay
+  ✓ 单HTML产物含内嵌救急overlay
+  ✓ 单HTML产物含救急核心功能且无旧版按钮
+  ✓ 单HTML产物无外部脚本
+  ✓ 单HTML救急在主界面之前执行
+RESCUE CHECK OK
+single-html OK -> /workspace/scratch/cbd0303309d5/phone/p-ent-phone-4.7.1/dist/p-ent-phone.html (5160 KB, 内联脚本 59, 懒加载模块 29, 救急页已内嵌)

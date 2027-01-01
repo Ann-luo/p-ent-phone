@@ -1,0 +1,72 @@
+PASS no key 0 visible and window aligned {'id': 'msg_1798809546597_oiy9', 'text': '连续无Key 0', 'state': 'failed', 'error': 'noKey', 'visible': True, 'status': '尚未配置 API Key\n重试回复', 'window': {'start': 0, 'end': 21, 'total': 21, 'follow': True}, 'count': 1}
+PASS no key 0 original message durable 
+PASS no key 0 no blank pending bubble or stuck sending 
+PASS no-key explicit retry 
+PASS no key 1 visible and window aligned {'id': 'msg_1798809548916_7pvl', 'text': '连续无Key 1', 'state': 'failed', 'error': 'noKey', 'visible': True, 'status': '尚未配置 API Key\n重试回复', 'window': {'start': 0, 'end': 22, 'total': 22, 'follow': True}, 'count': 1}
+PASS no key 1 original message durable 
+PASS no key 1 no blank pending bubble or stuck sending 
+PASS no-key explicit retry 
+PASS no key 2 visible and window aligned {'id': 'msg_1798809550426_5vru', 'text': '连续无Key 2', 'state': 'failed', 'error': 'noKey', 'visible': True, 'status': '尚未配置 API Key\n重试回复', 'window': {'start': 0, 'end': 23, 'total': 23, 'follow': True}, 'count': 1}
+PASS no key 2 original message durable 
+PASS no key 2 no blank pending bubble or stuck sending 
+PASS no-key explicit retry 
+PASS no key 3 visible and window aligned {'id': 'msg_1798809551288_w8sm', 'text': '连续无Key 3', 'state': 'failed', 'error': 'noKey', 'visible': True, 'status': '尚未配置 API Key\n重试回复', 'window': {'start': 0, 'end': 24, 'total': 24, 'follow': True}, 'count': 1}
+PASS no key 3 original message durable 
+PASS no key 3 no blank pending bubble or stuck sending 
+PASS no-key explicit retry 
+PASS all four messages retained 
+PASS commit gate blocks request, preserves original draft 
+PASS request observes committed original message 
+PASS commit success visible and window aligned {'id': 'msg_1798809552718_wufi', 'text': '先写盘后调用', 'state': '', 'error': '', 'visible': True, 'status': '', 'window': {'start': 0, 'end': 26, 'total': 26, 'follow': True}, 'count': 1}
+PASS commit success original message durable 
+PASS commit success no blank pending bubble or stuck sending 
+PASS storage failure leaves visible message and draft; zero model calls {'id': 'msg_1798809553978_zz7b', 'text': '保存失败时保留', 'state': 'failed', 'error': 'save', 'visible': True, 'status': '本地保存失败，尚未请求 API\n重试回复', 'window': {'start': 0, 'end': 27, 'total': 27, 'follow': True}, 'count': 1}
+PASS manual retry uses same user message ID {'id': 'msg_1798809553978_zz7b', 'text': '保存失败时保留', 'state': '', 'error': '', 'visible': True, 'status': '', 'window': {'start': 0, 'end': 28, 'total': 28, 'follow': True}, 'count': 1}
+PASS retry visible and window aligned {'id': 'msg_1798809553978_zz7b', 'text': '保存失败时保留', 'state': '', 'error': '', 'visible': True, 'status': '', 'window': {'start': 0, 'end': 28, 'total': 28, 'follow': True}, 'count': 1}
+PASS retry original message durable 
+PASS retry no blank pending bubble or stuck sending 
+PASS HTTP 401 classified {'id': 'msg_1798809556074_q9pw', 'text': '模拟 HTTP 401', 'state': 'failed', 'error': 'key', 'visible': True, 'status': 'API Key 未通过验证\n重试回复', 'window': {'start': 0, 'end': 29, 'total': 29, 'follow': True}, 'count': 1}
+PASS HTTP 401 visible and window aligned {'id': 'msg_1798809556074_q9pw', 'text': '模拟 HTTP 401', 'state': 'failed', 'error': 'key', 'visible': True, 'status': 'API Key 未通过验证\n重试回复', 'window': {'start': 0, 'end': 29, 'total': 29, 'follow': True}, 'count': 1}
+PASS HTTP 401 original message durable 
+PASS HTTP 401 no blank pending bubble or stuck sending 
+PASS HTTP 403 classified {'id': 'msg_1798809556834_6snm', 'text': '模拟 HTTP 403', 'state': 'failed', 'error': 'key', 'visible': True, 'status': 'API Key 未通过验证\n重试回复', 'window': {'start': 0, 'end': 30, 'total': 30, 'follow': True}, 'count': 1}
+PASS HTTP 403 visible and window aligned {'id': 'msg_1798809556834_6snm', 'text': '模拟 HTTP 403', 'state': 'failed', 'error': 'key', 'visible': True, 'status': 'API Key 未通过验证\n重试回复', 'window': {'start': 0, 'end': 30, 'total': 30, 'follow': True}, 'count': 1}
+PASS HTTP 403 original message durable 
+PASS HTTP 403 no blank pending bubble or stuck sending 
+PASS HTTP 429 classified {'id': 'msg_1798809557513_jfse', 'text': '模拟 HTTP 429', 'state': 'failed', 'error': 'busy', 'visible': True, 'status': 'API 请求过于频繁\n重试回复', 'window': {'start': 0, 'end': 31, 'total': 31, 'follow': True}, 'count': 1}
+PASS HTTP 429 visible and window aligned {'id': 'msg_1798809557513_jfse', 'text': '模拟 HTTP 429', 'state': 'failed', 'error': 'busy', 'visible': True, 'status': 'API 请求过于频繁\n重试回复', 'window': {'start': 0, 'end': 31, 'total': 31, 'follow': True}, 'count': 1}
+PASS HTTP 429 original message durable 
+PASS HTTP 429 no blank pending bubble or stuck sending 
+PASS HTTP 500 classified {'id': 'msg_1798809558604_15ww', 'text': '模拟 HTTP 500', 'state': 'failed', 'error': 'server', 'visible': True, 'status': 'API 服务出错\n重试回复', 'window': {'start': 0, 'end': 32, 'total': 32, 'follow': True}, 'count': 1}
+PASS HTTP 500 visible and window aligned {'id': 'msg_1798809558604_15ww', 'text': '模拟 HTTP 500', 'state': 'failed', 'error': 'server', 'visible': True, 'status': 'API 服务出错\n重试回复', 'window': {'start': 0, 'end': 32, 'total': 32, 'follow': True}, 'count': 1}
+PASS HTTP 500 original message durable 
+PASS HTTP 500 no blank pending bubble or stuck sending 
+PASS SSE in-band error classified {'id': 'msg_1798809559090_dqct', 'text': 'SSE 错误', 'state': 'failed', 'error': 'busy', 'visible': True, 'status': 'API 请求过于频繁\n重试回复', 'window': {'start': 0, 'end': 33, 'total': 33, 'follow': True}, 'count': 1}
+PASS SSE error visible and window aligned {'id': 'msg_1798809559090_dqct', 'text': 'SSE 错误', 'state': 'failed', 'error': 'busy', 'visible': True, 'status': 'API 请求过于频繁\n重试回复', 'window': {'start': 0, 'end': 33, 'total': 33, 'follow': True}, 'count': 1}
+PASS SSE error original message durable 
+PASS SSE error no blank pending bubble or stuck sending 
+PASS partial output preserved and excluded from context {'id': 'msg_1798809559510_d1ya', 'text': '部分回复', 'state': 'failed', 'error': 'server', 'visible': True, 'status': 'API 服务出错\n重试回复', 'window': {'start': 0, 'end': 35, 'total': 35, 'follow': True}, 'count': 1}
+PASS partial output visible and window aligned {'id': 'msg_1798809559510_d1ya', 'text': '部分回复', 'state': 'failed', 'error': 'server', 'visible': True, 'status': 'API 服务出错\n重试回复', 'window': {'start': 0, 'end': 35, 'total': 35, 'follow': True}, 'count': 1}
+PASS partial output original message durable 
+PASS partial output no blank pending bubble or stuck sending 
+PASS empty response is explicitly retryable {'id': 'msg_1798809559926_d9k2', 'text': '空输出', 'state': 'failed', 'error': 'empty', 'visible': True, 'status': 'API 未返回有效内容\n重试回复', 'window': {'start': 0, 'end': 36, 'total': 36, 'follow': True}, 'count': 1}
+PASS empty visible and window aligned {'id': 'msg_1798809559926_d9k2', 'text': '空输出', 'state': 'failed', 'error': 'empty', 'visible': True, 'status': 'API 未返回有效内容\n重试回复', 'window': {'start': 0, 'end': 36, 'total': 36, 'follow': True}, 'count': 1}
+PASS empty original message durable 
+PASS empty no blank pending bubble or stuck sending 
+PASS 200 JSON response works on same retry {'id': 'msg_1798809559926_d9k2', 'text': '空输出', 'state': '', 'error': '', 'visible': True, 'status': '', 'window': {'start': 0, 'end': 37, 'total': 37, 'follow': True}, 'count': 1}
+PASS JSON recovery visible and window aligned {'id': 'msg_1798809559926_d9k2', 'text': '空输出', 'state': '', 'error': '', 'visible': True, 'status': '', 'window': {'start': 0, 'end': 37, 'total': 37, 'follow': True}, 'count': 1}
+PASS JSON recovery original message durable 
+PASS JSON recovery no blank pending bubble or stuck sending 
+PASS timeout classified {'id': 'msg_1798809561427_zkyj', 'text': '超时测试', 'state': 'failed', 'error': 'timeout', 'visible': True, 'status': 'API 请求超时\n重试回复', 'window': {'start': 0, 'end': 38, 'total': 38, 'follow': True}, 'count': 1}
+PASS timeout visible and window aligned {'id': 'msg_1798809561427_zkyj', 'text': '超时测试', 'state': 'failed', 'error': 'timeout', 'visible': True, 'status': 'API 请求超时\n重试回复', 'window': {'start': 0, 'end': 38, 'total': 38, 'follow': True}, 'count': 1}
+PASS timeout original message durable 
+PASS timeout no blank pending bubble or stuck sending 
+PASS cancel immediately restores UI and keeps user 
+PASS late cancelled reply cannot overwrite explicit retry 
+PASS intentional silent visible and window aligned {'id': 'msg_1798809562859_9naa', 'text': '模拟已读不回', 'state': '', 'error': '', 'visible': True, 'status': '', 'window': {'start': 0, 'end': 42, 'total': 42, 'follow': True}, 'count': 1}
+PASS intentional silent original message durable 
+PASS intentional silent no blank pending bubble or stuck sending 
+PASS sticker uses same no-loss path 
+PASS restart recovers committed message with retry, no empty placeholder 
+PASS no JS errors 
+TOTAL 71 / 71

@@ -1,0 +1,1625 @@
+{
+  "cases": [
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "matcha",
+      "updateRow": {
+        "height": 76,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": ""
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Feed",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Diary",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "History",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "To-do",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Playlist",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Wallet",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Me",
+          "width": 35,
+          "scroll": 35
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "moonlight",
+      "updateRow": {
+        "height": 103,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Feed",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Diary",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "History",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "To-do",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Playlist",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Wallet",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Me",
+          "width": 35,
+          "scroll": 35
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "mist",
+      "updateRow": {
+        "height": 103,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Feed",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Diary",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "History",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "To-do",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Playlist",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Wallet",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Me",
+          "width": 35,
+          "scroll": 35
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "pixel",
+      "updateRow": {
+        "height": 103,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Feed",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Diary",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "History",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "To-do",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Playlist",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Wallet",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "Me",
+          "width": 35,
+          "scroll": 35
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "theme": "cherry",
+      "updateRow": {
+        "height": 103,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "Feed",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "Diary",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "History",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "To-do",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "Playlist",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "Wallet",
+          "width": 37,
+          "scroll": 37
+        },
+        {
+          "text": "Me",
+          "width": 37,
+          "scroll": 37
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "zh-CN",
+      "theme": "matcha",
+      "updateRow": {
+        "height": 67,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "朋友圈",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "日记",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "回忆",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "待办",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "歌单",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "钱包",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "我",
+          "width": 33,
+          "scroll": 33
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "zh-CN",
+      "theme": "moonlight",
+      "updateRow": {
+        "height": 67,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "朋友圈",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "日记",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "回忆",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "待办",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "歌单",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "钱包",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "我",
+          "width": 33,
+          "scroll": 33
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "zh-CN",
+      "theme": "mist",
+      "updateRow": {
+        "height": 67,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "朋友圈",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "日记",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "回忆",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "待办",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "歌单",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "钱包",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "我",
+          "width": 33,
+          "scroll": 33
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "zh-CN",
+      "theme": "pixel",
+      "updateRow": {
+        "height": 67,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "朋友圈",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "日记",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "回忆",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "待办",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "歌单",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "钱包",
+          "width": 33,
+          "scroll": 33
+        },
+        {
+          "text": "我",
+          "width": 33,
+          "scroll": 33
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 320,
+      "lang": "zh-CN",
+      "theme": "cherry",
+      "updateRow": {
+        "height": 67,
+        "scrollWidth": 300,
+        "width": 300,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "朋友圈",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "日记",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "回忆",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "待办",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "歌单",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "钱包",
+          "width": 35,
+          "scroll": 35
+        },
+        {
+          "text": "我",
+          "width": 35,
+          "scroll": 35
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "matcha",
+      "updateRow": {
+        "height": 76,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": ""
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Feed",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Diary",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "History",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "To-do",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Playlist",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Wallet",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Me",
+          "width": 44,
+          "scroll": 44
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "moonlight",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Feed",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Diary",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "History",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "To-do",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Playlist",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Wallet",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Me",
+          "width": 44,
+          "scroll": 44
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "mist",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Feed",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Diary",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "History",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "To-do",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Playlist",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Wallet",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Me",
+          "width": 44,
+          "scroll": 44
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "pixel",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Feed",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Diary",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "History",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "To-do",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Playlist",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Wallet",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "Me",
+          "width": 44,
+          "scroll": 44
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "theme": "cherry",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "Feed",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "Diary",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "History",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "To-do",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "Playlist",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "Wallet",
+          "width": 45,
+          "scroll": 45
+        },
+        {
+          "text": "Me",
+          "width": 45,
+          "scroll": 45
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "zh-CN",
+      "theme": "matcha",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "朋友圈",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "日记",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "回忆",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "待办",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "歌单",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "钱包",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "我",
+          "width": 42,
+          "scroll": 42
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "zh-CN",
+      "theme": "moonlight",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "朋友圈",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "日记",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "回忆",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "待办",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "歌单",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "钱包",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "我",
+          "width": 42,
+          "scroll": 42
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "zh-CN",
+      "theme": "mist",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "朋友圈",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "日记",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "回忆",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "待办",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "歌单",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "钱包",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "我",
+          "width": 42,
+          "scroll": 42
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "zh-CN",
+      "theme": "pixel",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "朋友圈",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "日记",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "回忆",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "待办",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "歌单",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "钱包",
+          "width": 42,
+          "scroll": 42
+        },
+        {
+          "text": "我",
+          "width": 42,
+          "scroll": 42
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 390,
+      "lang": "zh-CN",
+      "theme": "cherry",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 360,
+        "width": 360,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "朋友圈",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "日记",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "回忆",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "待办",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "歌单",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "钱包",
+          "width": 44,
+          "scroll": 44
+        },
+        {
+          "text": "我",
+          "width": 44,
+          "scroll": 44
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "theme": "matcha",
+      "updateRow": {
+        "height": 76,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": ""
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Feed",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Diary",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "History",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "To-do",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Playlist",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Wallet",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Me",
+          "width": 49,
+          "scroll": 49
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "theme": "moonlight",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Feed",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Diary",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "History",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "To-do",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Playlist",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Wallet",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Me",
+          "width": 49,
+          "scroll": 49
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "theme": "mist",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Feed",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Diary",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "History",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "To-do",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Playlist",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Wallet",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Me",
+          "width": 49,
+          "scroll": 49
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "theme": "pixel",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "Check for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Feed",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Diary",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "History",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "To-do",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Playlist",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Wallet",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "Me",
+          "width": 49,
+          "scroll": 49
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "en",
+      "theme": "cherry",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "🔎\nCheck for updates\nCheck GitHub Releases"
+      },
+      "nav": [
+        {
+          "text": "Chat",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "Feed",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "Diary",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "History",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "To-do",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "Playlist",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "Wallet",
+          "width": 50,
+          "scroll": 50
+        },
+        {
+          "text": "Me",
+          "width": 50,
+          "scroll": 50
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "zh-CN",
+      "theme": "matcha",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "🔎\n检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "朋友圈",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "日记",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "回忆",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "待办",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "歌单",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "钱包",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "我",
+          "width": 47,
+          "scroll": 47
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "zh-CN",
+      "theme": "moonlight",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "朋友圈",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "日记",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "回忆",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "待办",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "歌单",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "钱包",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "我",
+          "width": 47,
+          "scroll": 47
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "zh-CN",
+      "theme": "mist",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "朋友圈",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "日记",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "回忆",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "待办",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "歌单",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "钱包",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "我",
+          "width": 47,
+          "scroll": 47
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "zh-CN",
+      "theme": "pixel",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "朋友圈",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "日记",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "回忆",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "待办",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "歌单",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "钱包",
+          "width": 47,
+          "scroll": 47
+        },
+        {
+          "text": "我",
+          "width": 47,
+          "scroll": 47
+        }
+      ],
+      "ok": true
+    },
+    {
+      "width": 430,
+      "lang": "zh-CN",
+      "theme": "cherry",
+      "updateRow": {
+        "height": 58,
+        "scrollWidth": 400,
+        "width": 400,
+        "text": "检查更新\n查 GitHub Release，可下载安装"
+      },
+      "nav": [
+        {
+          "text": "微信",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "朋友圈",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "日记",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "回忆",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "待办",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "歌单",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "钱包",
+          "width": 49,
+          "scroll": 49
+        },
+        {
+          "text": "我",
+          "width": 49,
+          "scroll": 49
+        }
+      ],
+      "ok": true
+    }
+  ],
+  "errors": []
+}

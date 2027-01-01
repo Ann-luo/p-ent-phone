@@ -424,44 +424,44 @@ function pmemVecSettingsHTML() {
   var c = pmemVecCfg();
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
   var inp = function (id, val, ph, type) {
-    return '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(ph) +
+    return '<input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(PI18n.s(ph)) +
       '" autocapitalize="off" autocorrect="off" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:13.5px;box-sizing:border-box;margin-bottom:7px">';
   };
-  var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🧭 记忆向量检索（可选）')
-    : '<div style="font-weight:700;margin:12px 0 8px">🧭 记忆向量检索（可选）</div>';
+  var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("b4fef045d928ad"))
+    : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:b4fef045d928ad-->🧭 记忆向量检索（可选）<!--/pi--></div>";
   h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
     '<input type="checkbox" ' + (c.on ? 'checked' : '') + ' onchange="pmemVecToggle(this.checked)" style="width:20px;height:20px;margin-top:2px">' +
-    '<span><b>语义找记忆</b><br><span style="font-size:12.5px;opacity:.78">默认关。关着/没填 API 时用本地打分（关键词+重要度+情感+衰减，免费）。' +
-    '开了并填好下面的 embedding 接口后，找记忆会多一层语义理解（说法不同也能想起来），⚠️ 按你的渠道计费：每条消息约 1 次小调用，' +
-    '新记忆分批建向量；Token 硬预算同样管得住。记忆原文只发给你自己填的接口，向量只存本机。</span></span></label>';
+    "<span><b><!--pi:532b1933f4c6db-->语义找记忆<!--/pi--></b><br><span style=\"font-size:12.5px;opacity:.78\"><!--pi:29a5e547c8b0ee-->默认关。关着/没填 API 时用本地打分（关键词+重要度+情感+衰减，免费）。<!--/pi-->" +
+    PI18n.t("21c4bb271f9032") +
+    "<!--pi:706cefb7b22404-->新记忆分批建向量；Token 硬预算同样管得住。记忆原文只发给你自己填的接口，向量只存本机。<!--/pi--></span></span></label>";
   h += inp('pmemVecBase', c.base, 'Embedding API Base URL（https），如 https://api.openai.com/v1');
   h += inp('pmemVecKey', c.key, 'Embedding API Key', 'password');
   h += inp('pmemVecModel', c.model, 'Embedding 模型，如 text-embedding-3-small');
-  h += '<div style="display:flex;gap:8px;margin-bottom:6px"><button class="pent-btn" style="flex:1" onclick="pmemVecSaveUI()">💾 保存向量设置</button>' +
-    '<button class="pent-btn" style="flex:1" onclick="pmemVecTestUI()">🧪 测试接口</button>' +
-    '<button class="pent-btn" style="flex:1" onclick="pmemVecClearUI()">🧹 清向量缓存</button></div>';
+  h += "<div style=\"display:flex;gap:8px;margin-bottom:6px\"><button class=\"pent-btn\" style=\"flex:1\" onclick=\"pmemVecSaveUI()\"><!--pi:0d9e32d17c1014-->💾 保存向量设置<!--/pi--></button>" +
+    "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"pmemVecTestUI()\"><!--pi:01f7d120c49898-->🧪 测试接口<!--/pi--></button>" +
+    "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"pmemVecClearUI()\"><!--pi:acfd6641649102-->🧹 清向量缓存<!--/pi--></button></div>";
   return h;
 }
 function pmemVecToggle(on) {
   pmemVecSaveCfg({ on: !!on });
   if (typeof showToast === 'function') showToast(on
-    ? (pmemVecReady() ? '🧭 向量检索已开，找记忆多一层语义（按渠道计费）' : '🧭 已开，但还没填好 https 接口/Key，先用本地打分')
-    : '🧭 向量检索已关，回到本地打分（免费）');
+    ? (pmemVecReady() ? PI18n.t("90784f7812b045") : PI18n.t("ded90bf18a9b21"))
+    : PI18n.t("dc254482079029"));
 }
 function pmemVecSaveUI() {
   function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
   pmemVecSaveCfg({ base: v('pmemVecBase'), key: v('pmemVecKey'), model: v('pmemVecModel') || 'text-embedding-3-small' });
   if (typeof showToast === 'function') showToast(pmemVecReady() || !pmemVecCfg().on
-    ? '💾 向量设置已保存' : '⚠️ 接口地址要 https 开头且填 Key，不然还是本地打分');
+    ? PI18n.t("9c75d832f8fa7b") : PI18n.t("1989593b003bd0"));
 }
 async function pmemVecTestUI() {
   pmemVecSaveUI();
   if (!pmemVecCfg().on) pmemVecSaveCfg({ on: true });
-  if (typeof showToast === 'function') showToast('🧪 正在测 embedding 接口…');
+  if (typeof showToast === 'function') showToast(PI18n.t("f0c8e85a313fd2"));
   var vecs = await _pmemVecEmbed(['你好，这是一条测试']);
   if (typeof showToast === 'function') showToast(vecs
-    ? '✅ 接口通了，向量 ' + vecs[0].length + ' 维，语义找记忆可用'
-    : '❌ 没通：查地址/Key/模型名/余额，先继续本地打分不影响聊天');
+    ? PI18n.t("86e5211f2cfd2e") + vecs[0].length + PI18n.t("4809f25646d499")
+    : PI18n.t("c3669a20f88547"));
 }
 function pmemVecClearUI() {
   var n = 0;
@@ -470,7 +470,7 @@ function pmemVecClearUI() {
     keys.forEach(function (k) { PStore.ls.remove(k); n++; });
   } catch (e) {}
   _pmemVecSimCache = {};
-  if (typeof showToast === 'function') showToast('🧹 已清 ' + n + ' 个话题的向量缓存，记忆本身没动');
+  if (typeof showToast === 'function') showToast(PI18n.t("cfa04fe918cc81") + n + PI18n.t("a012f3f4f08ccc"));
 }
 
 // ── 召回：加权打分，统计只在真正发送时计 ───────────────────────────

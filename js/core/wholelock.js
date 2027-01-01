@@ -74,10 +74,10 @@
   function credInputHTML(mode, idPrefix) {
     if (mode === 'pattern') return dotsHTML(idPrefix === 'pwlReset' ? 'pwlResetTap' : 'pwlUnlockTap', idPrefix + 'Dots');
     if (mode === 'pin') return keypadHTML();
-    return '<input id="' + idPrefix + 'Text" type="password" placeholder="输入文字密码" autocomplete="off" ' +
+    return '<input id="' + idPrefix + "Text\" type=\"password\" placeholder=\"输入文字密码\" data-pi-placeholder=\"e3c3239a64112e\" autocomplete=\"off\" " +
       'style="width:100%;max-width:280px;padding:13px;border-radius:12px;border:1px solid var(--line,#ccc);' +
       'background:var(--cream-card,#fff);color:var(--ink,#333);font-size:16px;text-align:center;box-sizing:border-box">' +
-      '<br><button class="pent-btn" style="width:100%;max-width:280px;margin-top:12px" onclick="pwlTextGo()">解锁</button>';
+      "<br><button class=\"pent-btn\" style=\"width:100%;max-width:280px;margin-top:12px\" onclick=\"pwlTextGo()\"><!--pi:70fba17fffb72f-->解锁<!--/pi--></button>";
   }
 
   function render() {
@@ -85,28 +85,28 @@
     var c = cfg();
     var h = '<div style="text-align:center;padding:24px 20px;width:100%;max-width:360px;box-sizing:border-box">' +
       '<div style="font-size:44px">🔐</div>' +
-      '<div style="font-weight:700;font-size:19px;margin:8px 0 2px;color:var(--ink,#333)">p-ent-phone 已锁定</div>';
+      "<div style=\"font-weight:700;font-size:19px;margin:8px 0 2px;color:var(--ink,#333)\"><!--pi:d8af1b76c61a65-->p-ent-phone 已锁定<!--/pi--></div>";
     if (_view === 'unlock') {
-      h += '<div style="font-size:13px;opacity:.75;margin-bottom:18px;color:var(--ink,#333)">输入' +
-        (c.mode === 'pattern' ? '图案' : c.mode === 'text' ? '文字密码' : 'PIN') + '进入</div>' +
+      h += "<div style=\"font-size:13px;opacity:.75;margin-bottom:18px;color:var(--ink,#333)\"><!--pi:2087c777c06fef-->输入<!--/pi-->" +
+        (c.mode === 'pattern' ? PI18n.t("9fbb8e9f1ade18") : c.mode === 'text' ? PI18n.t("ac6e1bbb6f4234") : 'PIN') + "<!--pi:f88182fcd575be-->进入<!--/pi--></div>" +
         credInputHTML(c.mode, 'pwlUnlock') +
         '<div id="pwlErr" style="color:#d33;font-size:13px;min-height:20px;margin-top:12px"></div>' +
         '<button type="button" onclick="pwlForgot()" style="border:none;background:none;color:var(--accent,#7ab648);' +
         'cursor:pointer;font-size:13.5px;padding:8px">忘记密码？用安全问题找回</button>';
     } else if (_view === 'forgot') {
-      h += '<div style="font-size:13px;opacity:.75;margin-bottom:14px;color:var(--ink,#333)">回答安全问题，答对就能重置密码</div>' +
+      h += "<div style=\"font-size:13px;opacity:.75;margin-bottom:14px;color:var(--ink,#333)\"><!--pi:ca36c31ddca46c-->回答安全问题，答对就能重置密码<!--/pi--></div>" +
         '<div style="font-weight:600;margin-bottom:10px;color:var(--ink,#333)">' + esc(c.q) + '</div>' +
-        '<input id="pwlAns" type="text" placeholder="你的答案" autocomplete="off" ' +
+        "<input id=\"pwlAns\" type=\"text\" placeholder=\"你的答案\" data-pi-placeholder=\"5f6e7cbfd5083b\" autocomplete=\"off\" " +
         'style="width:100%;max-width:280px;padding:13px;border-radius:12px;border:1px solid var(--line,#ccc);' +
         'background:var(--cream-card,#fff);color:var(--ink,#333);font-size:16px;text-align:center;box-sizing:border-box">' +
         '<div id="pwlErr" style="color:#d33;font-size:13px;min-height:20px;margin-top:10px"></div>' +
-        '<button class="pent-btn" style="width:100%;max-width:280px" onclick="pwlAnsGo()">验证答案</button>' +
-        '<br><button type="button" onclick="pwlBack()" style="border:none;background:none;color:var(--accent,#7ab648);cursor:pointer;font-size:13.5px;padding:8px">← 返回输入密码</button>';
+        "<button class=\"pent-btn\" style=\"width:100%;max-width:280px\" onclick=\"pwlAnsGo()\"><!--pi:578c3d9f8fa413-->验证答案<!--/pi--></button>" +
+        "<br><button type=\"button\" onclick=\"pwlBack()\" style=\"border:none;background:none;color:var(--accent,#7ab648);cursor:pointer;font-size:13.5px;padding:8px\"><!--pi:0ee46c3567d7d5-->← 返回输入密码<!--/pi--></button>";
     } else { // reset
-      h += '<div style="font-size:13px;opacity:.75;margin-bottom:14px;color:var(--ink,#333)">答案正确 ✅ 设置新密码（' + MODES[c.mode] + '）</div>';
+      h += "<div style=\"font-size:13px;opacity:.75;margin-bottom:14px;color:var(--ink,#333)\"><!--pi:aa92c4656c9d22-->答案正确 ✅ 设置新密码（<!--/pi-->" + PI18n.s(MODES[c.mode]) + '）</div>';
       if (c.mode === 'pattern') {
         h += dotsHTML('pwlResetTap', 'pwlResetDots') +
-          '<div id="pwlResetHint" style="font-size:12.5px;opacity:.75;margin-top:8px;color:var(--ink,#333)">依次点至少 4 个圆点</div>';
+          "<div id=\"pwlResetHint\" style=\"font-size:12.5px;opacity:.75;margin-top:8px;color:var(--ink,#333)\"><!--pi:8d08d0bcf8b938-->依次点至少 4 个圆点<!--/pi--></div>";
       } else {
         h += '<input id="pwlResetText" type="' + (c.mode === 'pin' ? 'password' : 'password') + '"' +
           (c.mode === 'pin' ? ' inputmode="numeric"' : '') +
@@ -115,7 +115,7 @@
           'background:var(--cream-card,#fff);color:var(--ink,#333);font-size:16px;text-align:center;box-sizing:border-box">';
       }
       h += '<div id="pwlErr" style="color:#d33;font-size:13px;min-height:20px;margin-top:10px"></div>' +
-        '<button class="pent-btn" style="width:100%;max-width:280px" onclick="pwlResetGo()">保存新密码并进入</button>';
+        "<button class=\"pent-btn\" style=\"width:100%;max-width:280px\" onclick=\"pwlResetGo()\"><!--pi:b8b062e8d47ff7-->保存新密码并进入<!--/pi--></button>";
     }
     h += '</div>';
     _ov.innerHTML = h;
@@ -252,7 +252,7 @@
     if (_resetSeq.indexOf(i) >= 0) return;
     _resetSeq.push(i); markDot(el, _resetSeq.length);
     var hint = document.getElementById('pwlResetHint');
-    if (hint) hint.textContent = '已选 ' + _resetSeq.length + ' 个点（至少 4 个），点保存';
+    if (hint) hint.textContent = PI18n.t("52c963128eab12") + _resetSeq.length + PI18n.t("5a6ac1e7470677");
   };
   function validateCred(mode, val) {
     if (mode === 'pin') return /^\d{4,6}$/.test(val) ? '' : 'PIN 要 4-6 位数字';
@@ -266,7 +266,7 @@
     var bad = validateCred(c.mode, val);
     if (bad) { err(bad); return; }
     save({ cred: hash(val) });
-    toast('🔐 新密码已保存');
+    toast(PI18n.t("4880a1db7a6bb2"));
     unlock();
   };
 
@@ -281,47 +281,47 @@
   var _setSeq = [];
   window.pwlSettingsHTML = function () {
     var c = cfg();
-    var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle('🔐 整 App 锁')
-      : '<div style="font-weight:700;margin:12px 0 8px">🔐 整 App 锁</div>';
-    h += '<div style="font-size:12.5px;opacity:.8;margin-bottom:8px">进 App 要输密码，切到后台再回来也要输。' +
-      '密码类型可选数字 PIN / 图案 / 文字密码；忘了可用安全问题找回重置。密码和答案只存哈希。</div>';
+    var h = (typeof PUI !== 'undefined' && PUI.sectionTitle) ? PUI.sectionTitle(PI18n.t("21f3289404b154"))
+      : "<div style=\"font-weight:700;margin:12px 0 8px\"><!--pi:21f3289404b154-->🔐 整 App 锁<!--/pi--></div>";
+    h += "<div style=\"font-size:12.5px;opacity:.8;margin-bottom:8px\"><!--pi:b0bc4439eb9d0d-->进 App 要输密码，切到后台再回来也要输。<!--/pi-->" +
+      "<!--pi:c9ca9644edfc61-->密码类型可选数字 PIN / 图案 / 文字密码；忘了可用安全问题找回重置。密码和答案只存哈希。<!--/pi--></div>";
     h += '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
       '<input type="checkbox" id="pwlEnableBox" ' + (c.enabled ? 'checked' : '') + ' onchange="pwlEnable(this.checked,this)" style="width:20px;height:20px;margin-top:2px">' +
-      '<span><b>启用整 App 锁</b><br><span id="pwlStatusText" style="font-size:12.5px;opacity:.78">' +
-      (ready(c) ? '已设' + MODES[c.mode] + ' + 安全问题' : '先在下面设密码和安全问题，再开启') + '</span></span></label>';
+      "<span><b><!--pi:243b2d1eecefb9-->启用整 App 锁<!--/pi--></b><br><span id=\"pwlStatusText\" style=\"font-size:12.5px;opacity:.78\">" +
+      (ready(c) ? PI18n.t("87dfbb8154ae2a") + PI18n.s(MODES[c.mode]) + PI18n.t("0693455b41449e") : PI18n.t("5d0d973d70d9be")) + '</span></span></label>';
     h += '<select onchange="pwlMode(this.value)" style="width:100%;padding:10px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:13.5px;margin-bottom:7px">' +
       Object.keys(MODES).map(function (m) {
-        return '<option value="' + m + '"' + (c.mode === m ? ' selected' : '') + '>' + MODES[m] + '</option>';
+        return '<option value="' + m + '"' + (c.mode === m ? ' selected' : '') + '>' + PI18n.s(MODES[m]) + '</option>';
       }).join('') + '</select>';
     if (c.mode === 'pattern') {
       h += '<div style="text-align:center;margin:6px 0">' + dotsHTML('pwlSetTap', 'pwlSetDots') +
-        '<div id="pwlSetHint" style="font-size:12px;opacity:.75">依次点至少 4 个圆点</div></div>';
+        "<div id=\"pwlSetHint\" style=\"font-size:12px;opacity:.75\"><!--pi:8d08d0bcf8b938-->依次点至少 4 个圆点<!--/pi--></div></div>";
     } else {
       h += '<input id="pwlSetCred" type="password" ' + (c.mode === 'pin' ? 'inputmode="numeric" ' : '') +
-        'placeholder="设置/修改' + (c.mode === 'pin' ? ' PIN（4-6 位数字）' : '文字密码（至少 4 位）') + '" autocomplete="off" ' +
+        'placeholder="' + esc(PI18n.s(c.mode === 'pin' ? '设置/修改 PIN（4-6 位数字）' : '设置/修改文字密码（至少 4 位）')) + '" autocomplete="off" ' +
         'style="width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:14px;margin-bottom:7px;box-sizing:border-box">';
     }
-    h += '<input id="pwlSetQ" type="text" value="' + esc(c.q) + '" placeholder="安全问题，如：我最喜欢的歌是？" ' +
+    h += '<input id="pwlSetQ" type="text" value="' + esc(c.q) + "\" placeholder=\"安全问题，如：我最喜欢的歌是？\" data-pi-placeholder=\"8af29366506de4\" " +
       'style="width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:14px;margin-bottom:7px;box-sizing:border-box">' +
-      '<input id="pwlSetA" type="text" placeholder="安全问题答案（找回时要答对）" autocomplete="off" ' +
+      "<input id=\"pwlSetA\" type=\"text\" placeholder=\"安全问题答案（找回时要答对）\" data-pi-placeholder=\"18a46854d7c5b6\" autocomplete=\"off\" " +
       'style="width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line,#ccc);background:var(--cream-card,#fff);color:var(--ink,#333);font-size:14px;margin-bottom:7px;box-sizing:border-box">' +
-      '<button class="pent-btn" style="width:100%;margin-bottom:8px" onclick="pwlSave()">🔐 保存并开启整 App 锁</button>' +
-      '<div style="font-size:12px;opacity:.75;margin-bottom:8px">保存后密码和答案输入框会清空（只存哈希，不回显），安全问题会保留显示；上面勾选自动打上就是已开启。</div>';
+      "<button class=\"pent-btn\" style=\"width:100%;margin-bottom:8px\" onclick=\"pwlSave()\"><!--pi:6c1aa29e8c4812-->🔐 保存并开启整 App 锁<!--/pi--></button>" +
+      "<div style=\"font-size:12px;opacity:.75;margin-bottom:8px\"><!--pi:fbe950304b5a4e-->保存后密码和答案输入框会清空（只存哈希，不回显），安全问题会保留显示；上面勾选自动打上就是已开启。<!--/pi--></div>";
     return h;
   };
   window.pwlSetTap = function (i, el) {
     if (_setSeq.indexOf(i) >= 0) return;
     _setSeq.push(i); markDot(el, _setSeq.length);
     var hint = document.getElementById('pwlSetHint');
-    if (hint) hint.textContent = '已选 ' + _setSeq.length + ' 个点（至少 4 个），点保存';
+    if (hint) hint.textContent = PI18n.t("52c963128eab12") + _setSeq.length + PI18n.t("5a6ac1e7470677");
   };
   function refreshSettings() { if (typeof prSettings === 'function') prSettings(); }
   function setStatusText() {
     var c = cfg();
     var el = document.getElementById('pwlStatusText');
     if (el) el.textContent = ready(c)
-      ? ('已设' + MODES[c.mode] + ' + 安全问题' + (c.enabled ? '，已开启 ✅' : '，勾选即可开启'))
-      : '先在下面设密码和安全问题，再开启';
+      ? (PI18n.t("87dfbb8154ae2a") + PI18n.s(MODES[c.mode]) + PI18n.t("0693455b41449e") + (c.enabled ? PI18n.t("ee0347826cf3b3") : PI18n.t("814270b85990e4")))
+      : PI18n.t("5d0d973d70d9be");
     var box = document.getElementById('pwlEnableBox');
     if (box) box.checked = !!c.enabled;
   }
@@ -331,17 +331,17 @@
       // 不重渲染整页：旧版 refreshSettings 会把刚填的密码/问题/答案全清掉，
       // 看起来像数据全没了、勾选也勾不上。只把勾选弹回去 + 提示。
       if (el) el.checked = false;
-      toast('🔐 先在下面填密码和安全问题，点「保存并开启」');
+      toast(PI18n.t("fed8e1796f2852"));
       var credEl = document.getElementById('pwlSetCred');
       if (credEl) credEl.focus();
       return;
     }
     if (!save({ enabled: !!on })) {
       if (el) el.checked = !on;
-      toast('🔐 保存失败：本地存储写不进去（可能空间满了），先导出备份清理一下');
+      toast(PI18n.t("6d4439112d0618"));
       return;
     }
-    toast(on ? '🔐 整 App 锁已开启，切后台回来要输密码' : '🔓 整 App 锁已关闭');
+    toast(on ? PI18n.t("2d209aafa8242c") : PI18n.t("56ca2f0252f789"));
     setStatusText();
   };
   window.pwlMode = function (mode) {
@@ -351,10 +351,10 @@
     var keepQ = qEl ? qEl.value : '', keepA = aEl ? aEl.value : '';
     _setSeq = [];
     if (!save({ mode: mode, cred: '', enabled: false })) {
-      toast('🔐 保存失败：本地存储写不进去（可能空间满了）');
+      toast(PI18n.t("529a5178674a0f"));
       return;
     }
-    toast('🔐 已切换密码类型，请重新设置密码后点保存');
+    toast(PI18n.t("a5449e2c8e534d"));
     refreshSettings();
     var q2 = document.getElementById('pwlSetQ'), a2 = document.getElementById('pwlSetA');
     if (q2 && keepQ) q2.value = keepQ;
@@ -369,15 +369,15 @@
     var patch = { enabled: true }; // 保存即开启，省得保存完再去勾选还勾不上
     if (val) {
       var bad = validateCred(c.mode, val);
-      if (bad) { toast('🔐 ' + bad + '（填的内容还在，改完再保存）'); return; }
+      if (bad) { toast('🔐 ' + bad + PI18n.t("9df02cbdf267de")); return; }
       patch.cred = hash(val);
-    } else if (!c.cred) { toast('🔐 先设置密码（填的内容还在）'); return; }
-    if (!q) { toast('🔐 安全问题不能为空（忘了密码靠它找回）'); return; }
+    } else if (!c.cred) { toast(PI18n.t("3c842f5b613f91")); return; }
+    if (!q) { toast(PI18n.t("309760e50a50d3")); return; }
     patch.q = q;
     if (normAns(a)) patch.aCred = hash(normAns(a));
-    else if (!c.aCred) { toast('🔐 安全问题答案不能为空'); return; }
+    else if (!c.aCred) { toast(PI18n.t("5d023c0dfba3c1")); return; }
     if (!save(patch)) {
-      toast('🔐 保存失败：本地存储写不进去（可能空间满了），填的内容还在，先导出备份清理一下');
+      toast(PI18n.t("57b8296c770e19"));
       return;
     }
     _setSeq = [];
@@ -390,7 +390,7 @@
       d.style.background = 'rgba(255,255,255,.08)'; d.style.color = 'var(--ink,#333)'; d.textContent = '●';
     });
     setStatusText();
-    toast('🔐 已保存并开启整 App 锁，切后台回来要输密码');
+    toast(PI18n.t("a359b9ef609ee4"));
   };
 
   window._pwl = { cfg: cfg, save: save, hash: hash, active: active, ready: ready };

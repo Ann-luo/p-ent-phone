@@ -1,0 +1,78 @@
+pixel zh-CN independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+pixel zh-CN live count True 🧰 2/3 个工具已启用
+pixel zh-CN label True 
+pixel zh-CN collapsed True 
+pixel zh-CN expanded True 
+pixel zh-CN reopen True 
+pixel zh-CN checkbox contrast True {'on': 'rgb(232, 204, 143)', 'off': 'rgb(65, 41, 77)', 'check': 'rgb(51, 34, 63)', 'mark': '"✓"', 'contrast': 9.34}
+pixel en independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+pixel en live count True 🧰 2/3 Tools enabled
+pixel en label True 
+pixel en collapsed True 
+pixel en expanded True 
+pixel en reopen True 
+pixel en checkbox contrast True {'on': 'rgb(232, 204, 143)', 'off': 'rgb(65, 41, 77)', 'check': 'rgb(51, 34, 63)', 'mark': '"✓"', 'contrast': 9.34}
+moonlight zh-CN independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+moonlight zh-CN live count True 🧰 2/3 个工具已启用
+moonlight zh-CN label True 
+moonlight zh-CN collapsed True 
+moonlight zh-CN expanded True 
+moonlight zh-CN reopen True 
+moonlight zh-CN checkbox contrast True {'on': 'rgb(229, 197, 131)', 'off': 'rgb(25, 34, 52)', 'check': 'rgb(43, 33, 25)', 'mark': '"✓"', 'contrast': 9.48}
+moonlight en independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+moonlight en live count True 🧰 2/3 Tools enabled
+moonlight en label True 
+moonlight en collapsed True 
+moonlight en expanded True 
+moonlight en reopen True 
+moonlight en checkbox contrast True {'on': 'rgb(229, 197, 131)', 'off': 'rgb(25, 34, 52)', 'check': 'rgb(43, 33, 25)', 'mark': '"✓"', 'contrast': 9.48}
+matcha zh-CN independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+matcha zh-CN live count True 🧰 2/3 个工具已启用
+matcha zh-CN label True 
+matcha zh-CN collapsed True 
+matcha zh-CN expanded True 
+matcha zh-CN reopen True 
+matcha zh-CN checkbox contrast True {'on': 'rgb(74, 96, 51)', 'off': 'rgb(255, 250, 240)', 'check': 'rgb(255, 253, 242)', 'mark': '"✓"', 'contrast': 6.83}
+matcha en independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+matcha en live count True 🧰 2/3 Tools enabled
+matcha en label True 
+matcha en collapsed True 
+matcha en expanded True 
+matcha en reopen True 
+matcha en checkbox contrast True {'on': 'rgb(74, 96, 51)', 'off': 'rgb(255, 250, 240)', 'check': 'rgb(255, 253, 242)', 'mark': '"✓"', 'contrast': 6.83}
+mist zh-CN independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+mist zh-CN live count True 🧰 2/3 个工具已启用
+mist zh-CN label True 
+mist zh-CN collapsed True 
+mist zh-CN expanded True 
+mist zh-CN reopen True 
+mist zh-CN checkbox contrast True {'on': 'rgb(52, 95, 128)', 'off': 'rgb(252, 254, 255)', 'check': 'rgb(255, 255, 255)', 'mark': '"✓"', 'contrast': 6.79}
+mist en independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+mist en live count True 🧰 2/3 Tools enabled
+mist en label True 
+mist en collapsed True 
+mist en expanded True 
+mist en reopen True 
+mist en checkbox contrast True {'on': 'rgb(52, 95, 128)', 'off': 'rgb(252, 254, 255)', 'check': 'rgb(255, 255, 255)', 'mark': '"✓"', 'contrast': 6.79}
+cherry zh-CN independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+cherry zh-CN live count True 🧰 2/3 个工具已启用
+cherry zh-CN label True 
+cherry zh-CN collapsed True 
+cherry zh-CN expanded True 
+cherry zh-CN reopen True 
+cherry zh-CN checkbox contrast True {'on': 'rgb(173, 51, 68)', 'off': 'rgb(255, 250, 242)', 'check': 'rgb(255, 249, 243)', 'mark': '"✓"', 'contrast': 6.03}
+cherry en independent toggle True {'tools': [True, True, False], 'stored': [True, True, False], 'other': True}
+cherry en live count True 🧰 2/3 Tools enabled
+cherry en label True 
+cherry en collapsed True 
+cherry en expanded True 
+cherry en reopen True 
+cherry en checkbox contrast True {'on': 'rgb(173, 51, 68)', 'off': 'rgb(255, 250, 242)', 'check': 'rgb(255, 249, 243)', 'mark': '"✓"', 'contrast': 6.03}
+late Android token persists independent toggles True {'tools': [True, True, True], 'stored': [True, True, True], 'other': True}
+late Android token reopen True 
+late token preserves previously stored legacy secret, no new secret copy True 
+reload retains 3 enabled tools True 
+Chinese running True 
+English called, raw preserved True 
+Chinese failed True 
+TOTAL 77 77 errors []

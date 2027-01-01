@@ -1,0 +1,181 @@
+{
+  "cases": [
+    {
+      "case": "history appears under correct user message",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN complete long content",
+      "ok": true
+    },
+    {
+      "case": "pixel en localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "pixel en complete long content",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN complete long content",
+      "ok": true
+    },
+    {
+      "case": "moonlight en localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "moonlight en complete long content",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN complete long content",
+      "ok": true
+    },
+    {
+      "case": "matcha en localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "matcha en complete long content",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN complete long content",
+      "ok": true
+    },
+    {
+      "case": "mist en localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "mist en complete long content",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN complete long content",
+      "ok": true
+    },
+    {
+      "case": "cherry en localized collapsed",
+      "ok": true
+    },
+    {
+      "case": "cherry en complete long content",
+      "ok": true
+    },
+    {
+      "case": "history separate from chat messages / context",
+      "ok": true
+    },
+    {
+      "case": "rerender retains call",
+      "ok": true
+    },
+    {
+      "case": "other topic cannot see history",
+      "ok": true
+    },
+    {
+      "case": "return topic restores call",
+      "ok": true
+    },
+    {
+      "case": "history persisted after full reload",
+      "ok": true
+    },
+    {
+      "case": "history displayed after full reload",
+      "ok": true
+    },
+    {
+      "case": "full tool result retained with resource and structured data",
+      "ok": true
+    },
+    {
+      "case": "model limit explicit",
+      "ok": true
+    },
+    {
+      "case": "real call loop returns answer",
+      "ok": true
+    },
+    {
+      "case": "actual outgoing mock model result capped and no history duplicates",
+      "ok": true
+    },
+    {
+      "case": "actual loop retains tail but not request args",
+      "ok": true
+    },
+    {
+      "case": "context compression keeps protocol chain intact",
+      "ok": true
+    },
+    {
+      "case": "export strips keys headers query and fragment",
+      "ok": true
+    },
+    {
+      "case": "expand button shown",
+      "ok": true
+    },
+    {
+      "case": "collapse button shown",
+      "ok": true
+    },
+    {
+      "case": "export file actually downloaded",
+      "ok": true
+    },
+    {
+      "case": "import adds disabled server without credential or tool activation",
+      "ok": true
+    },
+    {
+      "case": "duplicate import does not overwrite",
+      "ok": true
+    },
+    {
+      "case": "invalid URL rejection no partial changes",
+      "ok": true
+    },
+    {
+      "case": "history max 50 and bounded aggregate",
+      "ok": true
+    },
+    {
+      "case": "history not imported via whole backup",
+      "ok": true
+    },
+    {
+      "case": "key vault backup strip drops local history",
+      "ok": true
+    },
+    {
+      "case": "clear history persists without affecting configs",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

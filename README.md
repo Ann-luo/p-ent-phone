@@ -4,7 +4,7 @@
 
 给 AI 聊天加一整台手机：锁屏、多页桌面、20+ 个 App、9 个小游戏、AI 论坛、短信、记忆宫殿、像素小屋。点 Phone 图标进入完整 AI 聊天；每个「房间 → 话题」是一个独立世界，同位体互不串话。
 
-**v4.6.9**（versionCode 111）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
+**v4.7.5**（versionCode 117）· CC BY-NC 4.0 · [项目仓库](https://github.com/Ann-luo/p-ent-phone)
 
 > [!WARNING]
 > **使用前请先读 [《免责声明与使用协议》](DISCLAIMER.md)。**
@@ -12,18 +12,21 @@
 
 ## 📦 下载
 
-- **APK（安卓，正式签名）**：[GitHub Releases](https://github.com/Ann-luo/p-ent-phone/releases) —— 最新 [v4.6.9](https://github.com/Ann-luo/p-ent-phone/releases/tag/v4.6.9)（versionCode 111，`minSdk 24 / targetSdk 34`），附 `.sha256`
-- **HTML 单文件（免安装试玩）**：[p-ent-phone.html](https://github.com/Ann-luo/p-ent-phone/releases/download/v4.6.9/p-ent-phone.html) —— 浏览器直接打开就能逛界面；正式玩请下 APK
+- **APK（安卓，正式签名）**：[GitHub Releases](https://github.com/Ann-luo/p-ent-phone/releases) —— 最新 [v4.7.5](https://github.com/Ann-luo/p-ent-phone/releases/tag/v4.7.5)（versionCode 117，`minSdk 24 / targetSdk 34`），附 `.sha256`
+- **HTML 单文件（免安装试玩）**：[p-ent-phone.html](https://github.com/Ann-luo/p-ent-phone/releases/download/v4.7.5/p-ent-phone.html) —— 浏览器直接打开就能逛界面；正式玩请下 APK
 - **源码**：本仓库 `Code → Download ZIP` 或 `git clone`
 
 > HTML 版的数据存在浏览器的 localStorage / IndexedDB，和 APK 数据不互通；模型 API 受浏览器 CORS 限制，部分渠道可能连不上；通知、应用内更新等原生功能网页版用不了。**它是「免安装先逛界面」，不是全功能免安装版。**
+
+
+> 4.7.5 中英文复验版：见 [English README](README.en.md)、[国际化实施与验收报告](docs/4.7.3-国际化复验报告.md)、[MCP 调用历史报告](docs/i18n/mcp-history-4.7.4.md) 与 [MCP 面板验收](docs/i18n/mcp-panel-4.7.5.md)。英文界面仍在持续复验，部分动态文本、预设内容和次级页面仍为中文。
 
 ---
 
 ## ✨ 功能总览
 
 - 🃏 **角色卡商店**：内置原创预设角色（温柔姐姐/毒舌损友/清冷学长）与预设世界书（现代都市/校园时光/奇幻王国），一键导入；商店可锁可删
-- 📱 **HTML 单文件版**：CSS 样式分片、常驻 JS、懒加载模块、图标、五主题原创美术和救急页全部内联，浏览器双击打开即用（`file://` 可用），和 APK 同一份 v4.6.9 源码打包
+- 📱 **HTML 单文件版**：CSS 样式分片、常驻 JS、懒加载模块、图标、五主题原创美术和救急页全部内联，浏览器双击打开即用（`file://` 可用），和 APK 同一份 v4.7.5 源码打包
 
 ### 🎨 5 主题 + 壁纸解耦
 - 🌙 月夜星尘 / 🍵 抹茶奶盖（默认）/ 👑 像素王宫 / 🌊 雾蓝海盐 / 🍒 樱桃汽水，设置里一键切换
@@ -251,3 +254,15 @@ p-ent-phone/
 ### v4.6.9 API 异常与消息保留
 
 详见 [docs/chat-recovery-4.6.9.md](docs/chat-recovery-4.6.9.md)。
+
+> 4.7.3 深层界面复验：见 docs/4.7.3-国际化复验报告.md；新增 tests/i18n-populated-audit.py。
+
+> 4.7.3 MCP 开关与持久化专项报告：docs/4.7.3-国际化复验报告.md；复验脚本 tests/mcp-switch-audit.py。
+
+### v4.7.4 MCP 调用历史与配置导入导出
+
+详见 [docs/i18n/mcp-history-4.7.4.md](docs/i18n/mcp-history-4.7.4.md)。
+
+### v4.7.5 MCP 面板布局与历史展示
+
+详见 [docs/i18n/mcp-panel-4.7.5.md](docs/i18n/mcp-panel-4.7.5.md)。

@@ -23,7 +23,7 @@ ok(html.includes('__pentInlineModules') && html.includes('js/vue/pages-vue.js'),
 ok(html.indexOf('pentRescueOverlay') < html.indexOf('id="pentSplash"'), '救急overlay在主界面之前执行');
 
 const vc = new VirtualConsole(); vc.on('jsdomError', () => {});
-const dom = new JSDOM(html, { url: 'https://localhost/p-ent-phone.html#rescue', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc });
+const dom = new JSDOM(html, { url: 'https://localhost/p-ent-phone.html#rescue', runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse(w){w.localStorage.setItem('pent_ui_language_v1','zh-CN');} });
 const w = dom.window;
 await tick(300);
 const overlay = w.document.getElementById('pentRescueOverlay');

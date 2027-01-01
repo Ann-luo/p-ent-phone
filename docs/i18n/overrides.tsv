@@ -1,0 +1,866 @@
+聊天	Chat
+短信	Messages
+电话	Call
+相机	Camera
+相册	Photos
+文件	Files
+音乐	Music
+备忘录	Notes
+通知	Notifications
+日历	Calendar
+时钟	Clock
+计算器	Calculator
+天气	Weather
+地图	Map
+商店	Store
+设置	Settings
+记忆宫殿	Memory Palace
+小屋	Cottage
+宠物	Pet
+惊喜	Surprises
+群聊	Group Chat
+角色卡商店	Character Shop
+自定义工坊	Workshop
+世界书	World Book
+MCP 工具	MCP Tools
+新手小本本	Quick Guide
+2048	2048
+五子棋	Gomoku
+猜数字	Guess the Number
+猜拳	Rock Paper Scissors
+21点	Blackjack
+贪吃蛇	Snake
+扫雷	Minesweeper
+你画我猜	Draw & Guess
+飞行棋	Ludo
+查手机	Phone Check
+AI小手机	AI's Phone
+论坛	Forum
+错误	Error
+天	days
+次	times
+每	Every
+分钟	min
+点 至	to
+点	hour
+条	items
+张	photos
+个	items
+首	tracks
+楼	#
+楼主	Author
+楼 	#
+点至	to
+约	about
+发送	Send
+保存	Save
+添加	Add
+新增	Add
+取消	Cancel
+确定	Confirm
+关闭	Close
+返回	Back
+← 返回	← Back
+删除	Delete
+编辑	Edit
+完成	Done
+重试	Retry
+发布	Post
+标题	Title
+回复	Reply
+暂停	Pause
+播放	Play
+上一首	Previous
+下一首	Next
+上一条结果	Previous result
+下一条结果	Next result
+帮助与使用说明	Help & Guide
+桌面/锁屏寄语	Home & lock screen message
+恢复桌面默认	Reset home wallpaper
+恢复锁屏默认	Reset lock wallpaper
+真实天气开关	Live weather
+保存并刷新	Save & refresh
+AI 模型管理	AI Model Management
+导入导出说明	Import & export guide
+最多连发条数	Max messages per reply
+连发节奏	Reply pace
+默认	Default
+检查更新	Check for updates
+本版更新日志	What's new
+返回设置	Back to Settings
+AI助手	AI assistant
+小 手 机	VIRTUAL PHONE
+欢 迎 回 家	WELCOME HOME
+轻 触 进 入	TAP TO ENTER
+对方正在输入…	Typing…
+话题	Topics
+切换话题	Switch topic
+记忆	Memory
+聊天设置	Chat settings
+贴纸	Stickers
+待办	To-do
+钱包	Wallet
+日记	Diary
+朋友圈	Moments
+歌单	Playlist
+回忆	Memories
+我	Me
+应用	Apps
+全部	All
+未完成	Open
+已完成	Done
+导入	Import
+导出	Export
+导入备份	Import backup
+导出备份	Export backup
+重新加载	Reload
+已删除	Deleted
+已取消	Canceled
+已更新	Updated
+已收藏	Bookmarked
+已取消收藏	Bookmark removed
+已引用	Quoted
+重试回复	Retry reply
+回复失败	Reply failed
+打字中	Typing
+正在想签名…	Writing a status…
+聊天记录	Chat history
+月夜星尘	Midnight Stardust
+抹茶奶盖	Matcha Cream
+雾蓝海盐	Sea Salt Mist
+樱桃汽水	Cherry Soda
+像素王宫	Pixel Palace
+🌙 月夜星尘	🌙 Midnight Stardust
+🍵 抹茶奶盖	🍵 Matcha Cream
+🌊 雾蓝海盐	🌊 Sea Salt Mist
+🍒 樱桃汽水	🍒 Cherry Soda
+👑 像素王宫	👑 Pixel Palace
+星期一	Monday
+星期二	Tuesday
+星期三	Wednesday
+星期四	Thursday
+星期五	Friday
+星期六	Saturday
+星期日	Sunday
+周一	Mon
+周二	Tue
+周三	Wed
+周四	Thu
+周五	Fri
+周六	Sat
+周日	Sun
+星期天	Sunday
+年	 year
+月	 month
+日	 day
+今天	Today
+昨天	Yesterday
+明天	Tomorrow
+刚刚	Just now
+晴	Clear
+多云	Cloudy
+未知	Unknown
+全部清空	Clear all
+清空	Clear
+重新开始	Start over
+立即开始	Start now
+搜索	Search
+无	None
+无数据	No data
+加载中…	Loading…
+加载中...	Loading…
+更多	More
+通话中 \t	In call 
+正在呼叫…	Calling…
+接听	Answer
+挂断	Hang up
+新建	New
+联系人	Contacts
+角色	Characters
+角色管理	Character management
+当前话题：	Current topic: 
+暂无消息	No messages yet
+暂无定时消息	No scheduled messages
+写回复...	Write a reply…
+想说点什么...	What's on your mind?
+还没有帖子	No posts yet
+点➕发第一个帖	Tap + to create the first post
+发帖	New post
+取消置顶	Unpin
+置顶	Pin
+加载板块…	Loading boards…
+活跃	Active
+热帖	Trending
+新帖	New post
+已选	Selected
+读取失败 ❌	Read failed ❌
+输入不能为空	Input cannot be empty
+内容不能为空	Content cannot be empty
+撤销	Undo
+确认操作	Confirm action
+正在收集这个话题的数据...	Collecting data for this topic…
+正在检查...	Checking…
+开始检查	Start check
+免打扰	Do not disturb
+查手机次数	Phone checks
+短信条数	Text messages
+总消息数	Total messages
+今日消息	Today's messages
+积分 · 已签到	Points · Checked in
+还没有查阅记录	No access history yet
+定时自动检查	Scheduled checks
+间隔	Interval
+保存设置	Save settings
+测试连接	Test connection
+拉取模型列表	Fetch models
+拉取失败	Unable to fetch models
+模型	Models
+接口地址	API endpoint
+密钥	API key
+主题	Theme
+名称	Name
+提醒	Reminders
+锁屏	Lock screen
+皮肤	Skin
+肤色	Skin tone
+发色	Hair color
+衣服颜色	Clothing color
+时间到！	Time's up!
+自定义	Custom
+暂无数据	Nothing here yet
+暂无记录	No records yet
+未设置	Not configured
+连接失败	Connection failed
+网络错误	Network error
+登录	Log in
+退出	Exit
+返回桌面	Home
+安全模式	Safe mode
+恢复	Restore
+安全模式重启	Restart in safe mode
+救急页	Recovery
+备份救急	Emergency recovery
+时光胶囊	Time Capsule
+写给未来的信…	Write a letter to the future…
+打开日期	Open on
+封存于	Sealed on
+你的信：	Your letter:
+它的信：	Their letter:
+亲密度	Affection
+心情	Mood
+搜索联系人	Search contacts
+输入消息...	Type a message…
+说点什么...	Type a message…
+请输入	Enter text
+开始	Start
+停止	Stop
+导入音乐	Import music
+添加链接	Add link
+音乐收藏	Favorites
+播放模式	Playback mode
+曲库	Library
+曲库空着	Your library is empty
+首歌	tracks
+没找到这首	Track not found
+随机播放全部	Shuffle all
+自定义应用	Custom apps
+数据备份	Backup & restore
+用户数据	User data
+系统	General
+语言	Language
+界面语言	Interface language
+AI 回复语言	AI reply language
+帮助	Help
+已保存	Saved
+已恢复	Restored
+导入成功	Import complete
+导出成功	Export complete
+⏳ 正在收集这个话题的数据...	⏳ Collecting data for this topic…
+定时消息已添加 ⏰	Scheduled message added ⏰
+⏰ 定时消息：	⏰ Scheduled message:
+⬇️ 加载更早的歌（已显示 	⬇️ Load earlier songs (showing 
+← 返回输入密码	← Back to password entry
+拖动 ⠿ 换位 · −/＋ 调尺寸 · × 收起	Drag ⠿ to reorder · −/+ to resize · × to close
+条 · 点看	 items · Tap to view
+← 返回列表	← Back to list
+↗ 这个链接不能内嵌播放，已在新标签页打开	↗ Inline playback unavailable; opened in a new tab.
+内嵌播：YouTube · B站 · 网易云 · QQ音乐 · MP3/MP4直链；跳转听：酷狗 · 汽水音乐 · 抖音 · 酷我	Inline: YouTube, Bilibili, NetEase Cloud Music, QQ Music and direct MP3/MP4 links. External: Kugou, Soda Music, Douyin and Kuwo.
+⬇️ 加载更多（已显示 	⬇️ Load more (showing 
+⏳ 已标记未解决	⏳ Marked unresolved
+💡 支持：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎤酷狗	💡 Supports YouTube, Bilibili, NetEase Cloud Music, QQ Music and Kugou.
+备份救急（出问题先点这里）	Emergency recovery (start here if something goes wrong)
+主界面打不开、白屏、卡死时，一键导出不带 Key 的备份，还能安全模式重启、普通重启、看脱敏诊断。单文件 HTML 版在文件名后加 #rescue 也能直达。	If the app won't open, freezes or shows a blank screen, export a backup without API keys, restart in safe mode or view a redacted diagnostic report. In the standalone HTML, append #rescue to the file URL to open recovery directly.
+🛟 小手机救急页	🛟 Emergency recovery
+🧪 恢复演练自检（只读，不改数据）	🧪 Test backup recovery (read-only)
+🛟 备份救急（独立入口：导出备份/安全模式/重启）	🛟 Emergency recovery (backup, safe mode, restart)
+🧯 当前是安全模式：点这里退出并重启	🧯 Safe mode is on. Tap to exit and restart.
+🧠 记忆优化（合并/纠正/召回）	🧠 Memory management (merge, correct, recall)
+⬇️ 加载更早的歌（已显示	⬇️ Load earlier songs (showing
+⬇️ 加载更多（已显示	⬇️ Load more (showing
+1️⃣ 解锁进桌面	1. Unlock to the home screen
+⏳ 请求太频繁	⏳ Too many requests
+📌 备注：还有个「帮助」	📌 More help is available
+这个小本本是桌面 App，看熟了可以删掉（统一去「商店」卸载，长按图标不删 App），想看时去「商店」点「📥 下载」就能装回来，删它不影响任何数据。另外「设置 → ❓ 帮助与使用说明」里还有一份更完整的帮助（全部功能、数据上限、导入导出细节都在那），找不到功能先去那翻。	This Quick Guide is a home-screen app. You can uninstall it from the Store and download it again at any time; uninstalling it never deletes your data. Settings → Help & Guide includes a more detailed reference for features, data limits, and import/export.
+🚀 第一次用，照着做	🚀 Getting started
+1️⃣ 解锁进桌面	1. Unlock to the home screen
+点锁屏进桌面，左右滑翻页；长按图标进编辑模式可拖动排序、建文件夹；删 App 统一去「商店」卸载（聊天/设置/通知/相机/记忆宫殿/世界书是系统应用删不掉，其余删了都能在商店装回来）。	Tap the lock screen to open Home. Swipe left or right to browse pages. Long-press an icon to enter edit mode, reorder apps or create folders. Uninstall apps in the Store; core system apps cannot be uninstalled, and other apps can be downloaded again.
+2️⃣ 先配模型（最重要）	2. Configure an AI model
+设置 → AI 模型管理，填你自己的接口：只支持 OpenAI 格式、Claude Messages、Gemini 原生三种，填地址 / Key / 模型名保存。没配也能逛桌面玩本地功能，但 AI 回复等要烧 API 的功能用不了。Key 只存本机，别把含 Key 的备份发给别人。	Open Settings → AI Model Management. Add your own API endpoint, key and model name. OpenAI-compatible, Claude Messages and native Gemini formats are supported. You can browse and use local features without an API, but AI-generated replies require one. Keys stay on your device; never share backups containing keys.
+3️⃣ 开始聊天	3. Start chatting
+桌面点「聊天」，打开默认最新消息，上滑翻历史。想让它记住重要的事，直接说「记住……」；聊满 100 条它会自动提炼一次长期记忆，记忆宫殿里能看能删。	Open Chat from Home. The latest messages appear first; scroll up to read history. To ask a character to remember something important, say “Remember that…” After 100 messages the app can extract long-term memories, which you can view and delete in Memory Palace.
+🧭 几个容易搞混的	🧭 A few useful distinctions
+角色与话题	Characters and topics
+一个角色多个话题，每个话题是独立世界：聊天、记忆、朋友圈、日记、AI 小手机都按话题隔离，同位体不串话。	Each character can have several independent topics. Chats, memories, Moments, diaries and the AI phone are isolated by topic, so separate storylines never mix.
+世界书 / 角色卡	World books and character cards
+快速开始去「角色卡商店」一键导入预设；有酒馆卡去「世界书」导入 JSON / PNG。世界书导入后记得勾「角色」或「本话题」才加载，重复导入会弹窗提示已有。	Import a preset from Character Shop, or open World Book to import a SillyTavern JSON or PNG card. Enable Character or Current Topic to load an imported world book. Duplicate imports show a notification instead of creating another copy.
+五种锁别搞混	Five different lock modes
+整 App 锁 / 桌面锁屏：真切后台回来才锁；聊天锁：退出聊天就锁；AI 小手机锁：退出它就锁；AI 锁应用：它主动锁别的 App。打开文件选择 / 相机不算切后台，不会弹锁吞导入。	App and home-screen locks activate when you return from the background. Chat lock activates when you leave Chat. The AI phone locks when you leave it. AI App Lock lets a character lock other apps. Opening the file picker or camera does not count as leaving the app.
+数据与备份	Data and backups
+数据全本地，没有服务器，卸载或清数据就没了：设置 → 数据备份定期导出，换机导入恢复。备份可能含密钥和私人内容，当密码文件保管。	Data stays on your device. Uninstalling the app or clearing app data removes local content. Export regular backups in Settings → Backup & Restore and import them on your new device. Backups can contain private information, so keep them secure.
+烧钱提醒	API costs
+带「模型 / API」字样的按钮会烧你自己的额度，本地 / 免费的不烧；设置里能设 Token 硬预算和各处上下文上限，怕超支先设上限。	Buttons marked Model or API may use your provider quota; purely local features do not. Set a token budget and context limits in Settings to control costs.
+❓ 常见问题	❓ Frequently asked questions
+导入没反应？	Nothing happens after import?
+看有没有「已经有了」弹窗（重复导入不建副本），或文件是不是酒馆卡 / 世界书 JSON、PNG。	Check for an “Already exists” notification. Duplicate imports do not create copies. Make sure the file is a supported SillyTavern card or world book (JSON or PNG).
+世界书不生效？	World book not working?
+多半没勾选加载，或条目关键词没在最近 20 条聊天里出现；常驻条目才每次都带。	Check whether loading is enabled. Keyword entries need a match in the most recent 20 chat messages; persistent entries are included every time.
+页面空白 / 卡住？	Blank page or frozen screen?
+切后台再回来或划掉重开，多数会自愈；打开聊天停在最早消息的问题已修，默认最新。	Return from the background or close and reopen the app. Chat normally opens at the latest message. If the app still cannot open, use Emergency Recovery.
+怎么更新？	How do I update?
+设置 → 检查更新，正式版可下载覆盖安装、数据不丢；测试版不走正式更新源。维护看心情，不保证更新；反馈问题前先导出备份，并说清点了什么。	Go to Settings → Check for updates. A newer official APK with the same package and certificate can upgrade the app without removing data. Test builds do not use the official update channel. This is a personal hobby project; updates and support are not guaranteed. Export a backup before reporting an issue, and describe the steps that led to it.
+全部类别	All categories
+⭐必须记	⭐ Essential
+🍃看情况	🍃 Optional
+📌钉选核心	📌 Pinned
+⏳未解决	⏳ Unresolved
+🗄️已归档	🗄️ Archived
+身份	Identity
+偏好禁忌	Preferences & boundaries
+重要事件	Key events
+承诺约定	Promises & plans
+关系变化	Relationship changes
+用户交代	User requests
+日常琐事	Everyday life
+情绪	Emotions
+梗	Inside jokes
+全部来源	All sources
+最近记录	Recently added
+重要度	Importance
+当前强度	Current strength
+想起次数	Recall count
+最近想起	Last recalled
+情感强度	Emotional strength
+📋 列表	📋 List
+🕰️ 时间线	🕰️ Timeline
+📅 日历	📅 Calendar
+✨ 星图	✨ Star map
+工坊首页	Workshop
+小组件	Widgets
+自定义 App	Custom apps
+模板库	Templates
+🔐 AI 锁设置	🔐 AI app lock
+导入导出	Import & export
+📥 一键导入角色	📥 Import character
+📥 一键导入世界书	📥 Import world book
+✅ 已导入 · 去聊天	✅ Imported · Open chat
+✅ 已导入 · 去世界书勾选	✅ Imported · Enable in World Book
+导出当前角色卡	Export current character
+导出 PNG 卡	Export PNG card
+新建世界书	New world book
+TTS 朗读回复	Read replies aloud (TTS)
+AI 回复自动朗读。系统模式免费；API 模式按你的渠道计费。	Read AI replies aloud automatically. System voices are free; API usage is billed by your provider.
+系统自带（免费，设备不支持会提示）	System voice (free, if supported)
+自填 API（OpenAI 兼容格式）	Custom API (OpenAI-compatible)
+语音输入	Voice input
+聊天框旁出现 🎙️。系统模式免费；API 模式录音上传识别，按渠道计费。点麦克风时才申请录音权限。	Show a microphone beside the chat box. System recognition is free; API mode uploads recordings for transcription and may incur provider charges. Microphone permission is requested only when you tap the mic.
+云端 AI 对战（总开关）	Cloud AI opponents
+开：五子棋/猜拳/猜数字由 AI 模型陪玩对战，⚠️ 会消耗一点 API；关：本地算法，没网也能玩。对战结果会记进长期记忆。	On: use your model as a game opponent (uses API quota). Off: play against local algorithms, even offline. Game results can be recorded in long-term memory.
+🔐 导出时可设密码加密备份（留空=普通备份，旧版也能导；密码忘了打不开、找不回来）。备份不含任何 API Key，换手机导入后重新填 Key。安卓版 Key 存在系统密钥库里、不明文落盘；HTML/浏览器版没有密钥库，Key 存浏览器本地，别在公用电脑填。	🔐 Optionally encrypt your backup with a password. Leave blank for a standard backup. Lost passwords cannot be recovered. Backups exclude API keys; enter them again after importing on another device. Android stores keys in the system keystore. The HTML version stores keys locally in your browser; do not enter keys on shared computers.
+真实天气获取中…	Getting live weather…
+正在按 IP 定位获取…	Locating by IP…
+当地（IP 定位可能不准）	Local area (IP location may be approximate)
+点刷新重试	Tap refresh to retry
+顺序	In order
+记忆 · 暂无	Memory · None yet
+当前话题还没有真实记忆。在下面记一条，或去记忆宫殿看看。	No memories for this topic yet. Add one below or visit Memory Palace.
+按房间 → 话题隔离，不串话	Memories stay separate by character and topic.
+小猫	Cat
+小狗	Dog
+兔子	Rabbit
+狐狸	Fox
+熊猫	Panda
+猫头鹰	Owl
+秒表	Stopwatch
+倒计时	Timer
+闹钟	Alarm
+时钟	Clock
+全部	All
+消息	Messages
+互动	Interactions
+系统	System
+其他	Other
+暂无通知	No notifications
+主题已切换	Theme changed
+滑动合并数字，凑出2048	Swipe to merge tiles and reach 2048.
+15路棋盘，对战AI	Play on a 15×15 board against AI.
+1-100之间猜	Guess a number from 1 to 100.
+石头剪刀布	Rock Paper Scissors
+三局两胜vs AI	Best of three against AI.
+经典扑克	Classic card game.
+控制蛇吃食物，越长越快	Collect food and grow without crashing.
+避开地雷，翻开所有格子	Avoid mines and reveal safe squares.
+它画你猜 / 你画它猜，本地词库	Take turns drawing and guessing using a local word list.
+简版赛道，撞机送回起点	Race around the board and send opponents back to start.
+和它语音通话	Voice call with character
+📹 和它视频通话	📹 Video call with character
+🃏 预设角色卡	🃏 Preset characters
+🛟 备份救急入口就在设置最上方的大横幅，这里也能进。它是独立一页，不依赖主界面：主界面打不开、卡死、白屏时也能进，一键导出不带 Key 的备份、安全模式重启、普通重启。锁屏上也有入口；主界面没启动起来时会自动弹出救急入口。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进救急页，不用同目录带别的文件。	🛟 Emergency recovery is available from the banner at the top of Settings and the lock screen. It works independently of the main app. Export a key-free backup, restart normally or use safe mode if the app freezes or fails to open. Append #rescue to the standalone HTML file URL to open recovery directly.
+「角色」= 这个角色全部话题都加载；「本话题」= 只在当前话题加载，并覆盖角色设置（取消勾选本话题的全部 = 本话题不加载）。	Character applies to all topics for that character. Current Topic applies only to the current topic and overrides character-level settings. Deselect all entries under Current Topic to load none.
+还没有世界书。导入角色卡自带的世界书、单独的世界书 JSON，或点下面新建一本自己写。	No world books yet. Import a character card with an embedded world book, import a separate JSON file, or create your own below.
+换图	Art
+聊天设置	Options
+条 · 点看	 items
+点看记忆	View
+切换话题	Switch
+微信	Chat
+朋友圈	Feed
+回忆	History
+便签	Note
+🔔 联网查新版	🔔 Automatic update checks
+🎮 游戏对战	🎮 AI games
+天提醒	days
+🎚️ 各处上下文上限（自己决定花多少 token）	Context limits
+🗑️ AI 卸载应用（好玩）	🗑️ Allow AI to remove apps
+记忆宫殿不可卸载	Memory Palace cannot be removed
+；小屋可以。桌面是全局的，卸载对所有话题生效。界限与锁共用：冷却、防重复、单回复上限。	; Cottage can be removed. Home screen changes apply to every topic. The same cooldown, duplicate prevention and per-reply limits apply as for app locking.
+给 AI 卸载应用的权限（本话题）	Allow AI to remove apps in this topic
+当前已卸载（可重装）	Removed apps (reinstall anytime)
+勾选 AI 可以卸载的应用	Choose apps the AI may remove
+🔒 不可卸载	🔒 Cannot be removed
+🗑️ 已卸载	🗑️ Removed
+AI 可卸	AI may remove
+🔓 系统应用不可锁	🔓 System app cannot be locked
+系统应用不可锁	System app cannot be locked
+🔐 已被它锁住	🔐 Locked by AI
+AI 可锁	AI may lock
+🔐 整 App 锁	🔐 App lock
+启用整 App 锁	Enable app lock
+进 App 要输密码，切到后台再回来也要输。	Unlock the app with your password, including when returning from the background.
+密码类型可选数字 PIN / 图案 / 文字密码；忘了可用安全问题找回重置。密码和答案只存哈希。	Choose a numeric PIN, a pattern or a text password. Use your security question to reset a forgotten password. Only password and answer hashes are stored.
+保存后密码和答案输入框会清空（只存哈希，不回显），安全问题会保留显示；上面勾选自动打上就是已开启。	After saving, the password and answer fields are cleared; only their hashes are stored. The security question remains visible. The checkbox above shows whether app lock is enabled.
+🔐 保存并开启整 App 锁	🔐 Save and enable app lock
+数字 PIN（4-6 位）	Numeric PIN (4–6 digits)
+图案（3x3 至少 4 点）	Pattern (3×3, at least 4 dots)
+文字密码（至少 4 位）	Text password (at least 4 characters)
+设置/修改	Set or change 
+ PIN（4-6 位数字）	PIN (4–6 digits)
+安全问题，如：我最喜欢的歌是？	Security question (e.g. What is my favorite song?)
+安全问题答案（找回时要答对）	Security answer for password recovery
+先在下面设密码和安全问题，再开启	Set a password and security question before enabling.
+已设	Configured: 
+ + 安全问题	 + security question
+关闭时它卸不了任何应用（已卸载的不自动装回）	When disabled, AI cannot remove apps. Already removed apps are not automatically restored.
+它可以卸载下面勾选的应用	AI can remove the selected apps.
+关闭时它锁不了任何应用，已锁的会全部释放	When disabled, AI cannot lock apps, and existing locks are lifted.
+它可以在对话里锁下面勾选的应用	AI can lock the selected apps during conversations.
+系统应用、商店、	System apps, Store and 
+它可以在对话里把勾选的应用卸载掉（只删图标、不删数据，商店和这里都能重装）。	AI may remove selected app icons during conversations. Data is retained; reinstall apps from the Store or this page.
+已卸载 · 装回原位	Removed · Reinstall
+备份自动提醒	Automatic backup reminders
+超过设定天数没导出备份就提醒一次（一天最多一次）。上次备份：	Remind me if I have not exported a backup after the chosen number of days (at most once per day). Last backup: 
+从未	Never
+💾 保存必须记清单	💾 Save essential memory rules
+不知道该导哪个？看帮助	Not sure which backup to use? See Help.
+🔍 检查更新	🔍 Check for updates
+检查 GitHub Release，可下载安装	Check GitHub Releases for available updates
+默认关，手动点「检查更新」才查。开启后每天最多自动查一次 GitHub Release；有新版可直接下载安装（校验包名/版本，跳系统安装覆盖，数据不丢；首次需允许安装未知应用）。测试版不走正式更新源	Off by default. Check for updates manually, or turn on automatic checks (at most once per day). Available updates are checked for package and version before opening Android's installer. The first installation may require permission to install unknown apps. Test builds use a separate update channel.
+每日调用上限（次）	Daily request limit
+每月调用上限（次）	Monthly request limit
+每日 Token 上限	Daily token limit
+每月 Token 上限	Monthly token limit
+上下文压缩阈值（字）	Context compression threshold (characters)
+💬 聊天带最近消息（条）	💬 Recent chat messages
+🧠 核心档案注入（条）	🧠 Core memory entries
+🌸 聊天带朋友圈（条）	🌸 Feed posts in chat
+📔 聊天带日记（篇）	📔 Diary entries in chat
+🗣️ 聊天带论坛帖（条）	🗣️ Forum posts in chat
+🗣️ 论坛回帖带已有回复（条）	🗣️ Existing forum replies
+✉️ 短信上下文（条）	✉️ SMS context messages
+👥 群聊带历史（条）	👥 Group chat history
+👥 聊天带群聊动态（条）	👥 Group updates in chat
+📞 通话带历史（条）	📞 Call history messages
+📞 聊天带通话摘要（通）	📞 Call summaries in chat
+🌸 生成朋友圈参考聊天（条）	🌸 Chat messages for feed posts
+📔 写日记参考聊天（条）	📔 Chat messages for diary generation
+🔍 查手机拼装上限（字）	🔍 Phone check context limit (characters)
+🧠 记忆提炼拼装上限（字）	🧠 Memory extraction limit (characters)
+每处带多少上下文你说了算：调大它记得多但更烧 token，调小省钱。条数填 0 = 不带该处上下文。括号里是默认值，改完即时生效。	Choose how much context each feature includes. Higher limits use more tokens. Set a count to 0 to omit that context. Defaults are shown below; changes apply immediately.
+0 = 不限。设了就是硬上限：超限直接停掉烧 API 的调用并提示，不会偷偷继续花钱。Token 为本地粗估（约字数÷2）。今日已用 	0 means unlimited. When a limit is set, requests exceeding it are blocked and a warning is shown. Token counts are local estimates. Today: 
+token。长对话会自动压缩上下文（保留最近+中间摘要）。	tokens. Long conversations are compressed automatically, retaining recent messages and a summary of older context.
+系统自带（免费，设备不支持会提示）	System mode (free; availability depends on your device)
+自填 API（OpenAI 兼容格式）	Custom API (OpenAI-compatible)
+TTS API Base URL，如 https://api.openai.com/v1	TTS API base URL, e.g. https://api.openai.com/v1
+TTS 模型，如 tts-1	TTS model, e.g. tts-1
+音色，如 alloy	Voice, e.g. alloy
+识别 API Base URL，如 https://api.openai.com/v1	STT API base URL, e.g. https://api.openai.com/v1
+识别 API Key	STT API key
+识别模型，如 whisper-1	STT model, e.g. whisper-1
+🔊 保存并试听	🔊 Save and preview
+💾 保存语音设置	💾 Save voice settings
+🩺 数据体检与备份提醒	🩺 Data health and backup reminders
+🩺 开始数据体检	🩺 Check data health
+导入角色卡（JSON/PNG）、世界书按角色/话题加载；系统应用不可卸载、AI锁不了	Import character cards (JSON/PNG) and world books per character or topic. This system app cannot be removed or locked by AI.
+一次回复拆成几条短消息连着发，含「……」「？」单独一条；一次生成分条上屏，不额外烧 API	Split one AI response into several consecutive messages, including separate ellipses or question marks. Uses a single API request.
+▶ 回放	▶ Replay
+收起	Collapse
+展开	Expand
+条消息	messages
+条记忆	memories
+换图	Art
+打开日历	Open calendar
+打开完整记忆宫殿	Open Memory Palace
+文件夹名称：	Folder name:
+真实天气获取中…	Getting live weather…
+正在获取真实天气…	Getting live weather…
+暂无闹钟	No alarms
+正在按 IP 定位获取…	Locating by IP…
+当地（IP 定位可能不准）	Local area (approximate IP location)
+点刷新重试	Retry
+真实	Live
+虚拟	Simulated
+虚拟天气（不是当地天气）	Simulated weather (not local conditions)
+开关关闭中	Live mode off
+当地	Local area
+更新	Updated
+刷新中	Refreshing
+体感	Feels like
+导入 MP3 后可直接播放	Import MP3 to play
+内嵌/外链曲 · 点播放打开音乐 App	Web track · Open Music to play
+正在播放	Playing
+已暂停	Paused
+点播放开始	Tap Play
+顺序	In order
+循环	Repeat
+随机	Shuffle
+曲库	Library
+曲库读取中	Loading library…
+未完成 	Open 
+ / 共 	 / Total 
+全部	All
+其他	Other
+系统	System
+互动	Interactions
+消息	Messages
+今日备注	Today's note
+自动保存	Autosave
+今日无闹钟	No alarms today
+日历	 Calendar
+⭐ 已收藏	⭐ Saved
+⬇️ 已下载到系统相册	⬇️ Saved to device photos
+⬆️ 无法应用内更新	⬆️ In-app update unavailable
+⬆️ 正在更新到 v	⬆️ Updating to v
+⏳ 正在导出，请稍候	⏳ Exporting, please wait
+💡 内嵌播：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎵MP3/MP4直链；跳转听：🎤酷狗 · 🥤汽水 · 🎬抖音 · 🎶酷我（无官方内嵌播放器）	💡 Inline playback: YouTube, Bilibili, NetEase Cloud Music, QQ Music and direct MP3/MP4 links. Opens externally: Kugou, Soda Music, Douyin and Kuwo (no official embedded player).
+桌面 App · 可删 · 商店可下载回来	Home-screen app · uninstall or reinstall from the Store
+随便写一句，显示在桌面小组件和锁屏上；清空恢复每日一句	Write a message for the home and lock screens. Clear it to restore the daily message.
+五主题已按概念方向重置桌面、聊天与全页布局骨架；主题管图标、界面配色与装饰，壁纸单独换，互不影响。自定义壁纸/聊天背景仍在，装饰层不会挡点击	Each of the five themes has its own icons, colors and decoration for Home, chat and app screens. Wallpapers are independent, so changing a wallpaper does not change the theme. Decorations never intercept taps.
+开：桌面天气小组件显示当地真实天气（联网获取，填城市最准，留空按 IP 定位可能偏）；关：显示虚拟天气，并明确标注不是当地天气。开关只管桌面小组件，不改变聊天里 AI 的真实天气感知，也不禁止天气 App 手动获取。桌面天气模块上也有同一个开关。	On: show real local weather using the network. Enter a city for best accuracy; IP location can be approximate. Off: show clearly labeled simulated weather. This setting applies only to the home-screen widget, not AI weather awareness or manual weather requests.
+默认开。设置/备忘/纪念日/记忆宫殿/世界书等数据在原地保存的同时，往 IndexedDB 存一份影子并自动对账；原数据丢了能从影子恢复。聊天/日记本来就在 IndexedDB。含 Key 的配置和锁不双写。关掉只停双写，数据照常存。	On by default. Settings, notes, anniversaries, memories and world books are also written to an IndexedDB recovery copy. The app reconciles these copies and can recover missing original data. Chats and diaries already use IndexedDB. Keys and lock credentials are excluded. Turning this off stops duplicate writes only; normal saving continues.
+内置原创预设角色与世界书，一键导入；商店可锁可删，删了不影响已导入内容	Import original preset characters and world books with one tap. You can lock or remove the Store without affecting imported content.
+默认关。开启后聊天底栏会演它打字/改稿/发送的公开草稿：点按展开收起、长按临时偷看。只是本地演出，不额外调用 API、不联网、草稿轨迹不保存，也不展示内部推理或工具调用	Off by default. Shows a simulated public typing, editing and sending draft at the bottom of chat. Tap to expand or collapse; long-press to preview. This is a local animation, not actual model reasoning or tool calls. It makes no additional API request and saves no draft history.
+默认关，不套模板。开启后按角色人设+当前话题调用一次模型 API 生成签名并缓存，切角色/话题才重新生成，会产生少量 token 费用；关掉不显示签名、也不调用。签名完整换行显示，不截断	Off by default. When enabled, the model generates and caches a signature from the character's persona and current topic. It regenerates when switching characters or topics and uses a small number of tokens. Disabled: no signature is displayed and no API request is made.
+默认关。开启后气泡下显示它没说出口的一句心理活动；不额外调用 API，同一次回复多输出一句，只多少量输出 token。关掉不显示	Off by default. When enabled, a short private thought appears below the reply bubble. It is part of the same model response and requires no additional request, but uses a few extra output tokens.
+默认开：近重复自动合并、纠正旧事实留痕、召回多样性重排防一类挤满；合并前原文归档不删。关掉后原始记忆独立保留、不自动合并整理，召回只按相关性取	On by default. Merge near-duplicate memories, retain a trace of corrected facts and diversify recall results. Original memories are archived, not deleted. Off: preserve separate memories and recall by relevance only.
+默认开，主动性拉高。必须记清单一出现它就自己记：🎂生日纪念日 ❤️喜好 🚫忌讳 🤝约定 ⭐重要事件 💗情绪转折 🪪身份，不用等聊满100条提炼；下面还能加自定义关键词/规则。记了会小提示，宫殿里能看能删。防刷：一次最多5条、每话题每天最多20条、重复不记	On by default. The character can save important facts as they appear: birthdays, preferences, boundaries, promises, key events, emotional changes and identity. It need not wait for 100 messages. Add your own keywords or rules below. New memories show a small notification and can be reviewed or deleted in Memory Palace. Limits: 5 per reply, 20 per topic per day, no duplicates.
+默认关。开启后它会从你的相册偷偷存几张到它的小手机相册，聊天时也可能偷偷截图收藏。全本地不上传，按话题隔离最多 30 张，翻它相册能抓包	Off by default. When enabled, the character may copy a few photos from your album into its fictional phone or save a simulated chat screenshot. Everything stays local, with a maximum of 30 images per topic.
+查 GitHub Release，可下载安装	Check GitHub Releases for new versions
+桌面色调随它心情变：低落小雨、开心晴天彩虹。纯视觉，不烧 API，可关	The home-screen colors can reflect your character's mood: rain when sad, sunshine and rainbows when happy. Local visual effects only; no API requests.
+关于/开源备注：本项目 CC BY-NC 4.0。记忆系统借鉴 Ombre Brain（上游 MIT，融合版商用另授权）、心潮·念（PolyForm Noncommercial 非商业）、Obsidian（闭源，通用格式）、SullyOS·糯米机（源码可见非开源）、Mem0/Letta（Apache-2.0）、LangMem（MIT）的公开设计思想，全部原创实现、未复制第三方代码，署名与核查见帮助「记忆功能借鉴来源与协议」和源码 docs/memory-research.md。心理活动为原创实现，[INNER] 为本项目自定义标记协议；镜像输入框灵感来源 mirror-typing（CC BY-NC 4.0）见帮助。	About and acknowledgments: this project uses CC BY-NC 4.0. The memory system draws on publicly documented design ideas from Ombre Brain, XinChao, Obsidian, SullyOS, Mem0, Letta and LangMem. See the project documentation for license details and attribution. Implementation is original.
+入口在设置最上方的大横幅，点这里也能直接进。主界面白屏/卡死时先导出不带 Key 的备份；单文件 HTML 版在文件名后加 #rescue 也能直达。	Find Emergency Recovery at the top of Settings or tap here. If the main app freezes or goes blank, export a backup without API keys first. In the standalone HTML, append #rescue to the file URL for direct access.
+📱 p-ent-phone 小手机 · 欢迎回家	📱 p-ent-phone · Welcome home
+的：你决定给不给它权限、勾选哪些应用它可以锁；	: You choose whether to grant permission and which apps the character may lock; 
+个、单次最长 2 小时自动释放、锁/解锁有冷却，你随时能强制解锁或关权限（一关全清）。	 apps, automatically released after at most two hours. Lock and unlock actions have a cooldown. You can force-unlock apps or revoke permission at any time; revoking it clears all locks.
+所在城市，如 广州（留空按 IP 定位）	City, e.g. Guangzhou (blank uses IP location)
+仅切换界面文案，不翻译或改动已有聊天、记忆、角色卡及自定义数据。	Only the interface changes. Existing conversations, memories, character cards and custom content are not translated or modified.
+🔊 TTS 还没填 API 地址/Key，先去设置里填	🔊 Add a TTS API URL and key in Settings first.
+🔊 这个设备不支持系统朗读，可在设置里改填 TTS API	🔊 System speech synthesis is not supported on this device. Configure a TTS API in Settings.
+🔊 系统朗读失败，可改填 TTS API	🔊 System speech synthesis failed. Try a TTS API.
+🎙️ 语音输入还没开，去设置 → 语音里打开	🎙️ Voice input is disabled. Enable it in Settings → Voice.
+🎙️ 语音识别还没填 API 地址/Key，先去设置里填	🎙️ Add an STT API URL and key in Settings first.
+🎙️ 这个设备不支持录音，语音输入不可用	🎙️ This device does not support recording. Voice input is unavailable.
+🎙️ 没拿到麦克风权限，语音输入不可用	🎙️ Microphone permission was denied. Voice input is unavailable.
+🎙️ 这个设备不支持系统语音识别，可在设置里改填识别 API	🎙️ System speech recognition is unavailable on this device. Configure an STT API in Settings.
+🎙️ 系统语音识别失败，可改填识别 API	🎙️ System speech recognition failed. Try an STT API.
+🎙️ 系统语音识别不可用，可改填识别 API	🎙️ System speech recognition is unavailable. Try an STT API.
+ 天没导出备份了，去设置 → 数据备份导出一份吧	 days since your last backup. Export a new backup in Settings → Backup & Restore.
+还没导出过备份，去设置 → 数据备份导出一份，换机/重装不丢数据	You have not exported a backup yet. Back up your data in Settings before reinstalling or moving to another device.
+🎮 云端对战已开，会消耗一点 API	🎮 Cloud AI opponents enabled. This uses your model API.
+🔔 已申请通知权限，在系统弹窗里允许即可	🔔 Notification permission requested. Allow notifications in the Android dialog.
+🔔 当前环境不是安卓 App，系统通知不可用（应用内通知照常）	🔔 Android system notifications are unavailable in this environment. In-app notifications still work.
+主动消息/闹钟/后台活动弹安卓系统通知，锁屏可见，点通知进 App 对应位置。安卓 13+ 需要先授权。	Proactive messages, alarms and background activity can show Android notifications. Tap a notification to open the relevant screen. Android 13 and later require permission first.
+🔐 保存失败：本地存储写不进去（可能空间满了），先导出备份清理一下	🔐 Unable to save locally. Storage may be full; export a backup before freeing space.
+聊天/设置/通知/相机等系统应用默认不可锁。每个话题独立，换话题分别开。	Core apps such as Chat, Settings, Notifications and Camera cannot be locked by AI. Permission is separate for each topic.
+🔐 已给它锁应用权限（本话题），记得勾选可锁的应用	🔐 AI app-lock permission granted for this topic. Choose which apps it may lock.
+🔓 已收回锁应用权限，被锁的应用全部释放	🔓 AI app-lock permission revoked. All locked apps have been released.
+🔓 先在自定义工坊「AI 锁设置」允许它被锁	🔓 First allow this app to be locked in Workshop → AI lock settings.
+🗑️ 已给它卸载应用权限（本话题），记得勾选可卸的应用	🗑️ AI app-removal permission granted for this topic. Choose which apps it may remove.
+🔐 先在下面填密码和安全问题，点「保存并开启」	🔐 Enter a password and security question, then tap Save and enable.
+🔐 整 App 锁已开启，切后台回来要输密码	🔐 App lock enabled. Unlock when returning from the background.
+🔐 保存失败：本地存储写不进去（可能空间满了）	🔐 Unable to save locally. Storage may be full.
+🔐 已切换密码类型，请重新设置密码后点保存	🔐 Password type changed. Enter a new password and save.
+🔐 安全问题不能为空（忘了密码靠它找回）	🔐 Enter a security question for password recovery.
+🔐 保存失败：本地存储写不进去（可能空间满了），填的内容还在，先导出备份清理一下	🔐 Unable to save locally. Your entries are retained. Export a backup before freeing space.
+🔐 已保存并开启整 App 锁，切后台回来要输密码	🔐 App lock saved and enabled. Unlock when returning from the background.
+它可以在对话里把勾选的应用卸载掉（只删图标、不删数据，商店和这里都能重装）。	AI can remove selected app icons in conversations. This does not delete data; apps can be reinstalled from the Store or this screen.
+💰 Token 硬预算	Token budget
+微信	Chat
+便签	Note
+打开日历	Open calendar
+查 GitHub Release，可下载安装	Check GitHub Releases
+默认关=本地点评不烧 API；开=按人设生成，每次点评少量 token，失败自动降级本地	Off: local comments only. On: character-generated comments use a few tokens per event; failures fall back to local comments.
+陪听 · 本地点评不烧 API	Listen together · local comments, no API
+陪你听中…	Listening together…
+从	From
+到	To
+点	:00
+日历积木	Calendar widget
+待办积木	To-do widget
+搜索积木	Search widget
+自定义积木	Custom widget
+多云	Cloudy
+后天	In 2 days
+大后天	In 3 days
+闲聊	General
+灌水聊天，随便聊	Open discussion and casual conversation
+AI吐槽	AI talk
+吐槽AI、分享prompt	Discuss AI experiences and share prompts
+数码	Tech
+手机电脑，电子讨论	Phones, computers and gadgets
+游戏	Games
+游戏攻略、心得	Game guides and experiences
+美食	Food
+吃吃喝喝，美食分享	Food, drinks and recommendations
+心情记录，个人树洞	Personal notes and reflections
+渠道	Provider
+渠道名称	Provider name
+接口格式	API format
+OpenAI 格式	OpenAI-compatible
+Claude 格式	Claude Messages
+Gemini 格式	Gemini native
+https://api.openai.com/v1 或任意兼容中转	https://api.openai.com/v1 or any compatible endpoint
+Embedding API Base URL（https），如 https://api.openai.com/v1	Embedding API base URL (HTTPS), e.g. https://api.openai.com/v1
+Embedding 模型，如 text-embedding-3-small	Embedding model, e.g. text-embedding-3-small
+设置/修改 PIN（4-6 位数字）	Set or change PIN (4–6 digits)
+快 · 噼里啪啦	Fast
+自然	Natural
+慢 · 像慢慢打字	Slow typing
+⚡体力	⚡ Energy
+😊心情	😊 Mood
+🍚饱腹	🍚 Fullness
+客厅	Living room
+卧室	Bedroom
+厨房	Kitchen
+浴室	Bathroom
+厕所	Restroom
+小花园	Garden
+夜晚	Night
+清晨	Early morning
+白天	Daytime
+下午	Afternoon
+傍晚	Evening
+亲密度	Affection
+👕 捏人换装	👕 Customize outfits
+🎲 双人游戏	🎲 Two-player games
+📜 活动日志	📜 Activity log
+⚙️ AI 操控开关	⚙️ AI control
+写歌	Songwriting
+头像	Avatar
+节日	Holidays
+通话	Calls
+📔 偷看	📔 Peek
+🌸 朋友圈	🌸 Feed
+📒 日记	📒 Diary
+节日限定	Seasonal special
+触发一次节日或生日惊喜	Trigger a holiday or birthday surprise
+🔗 双链联想	🔗 Linked recall
+✨ 随机浮现	✨ Serendipitous recall
+💗 心境共鸣	💗 Mood-aware recall
+列表	List
+还没有待办事项	No to-dos yet
+添加待办后，可按完成状态筛选。	Add a task and filter by completion status.
+暂无收支记录	No transactions yet
+彩虹糖	Rainbow candy
+彩虹糖雨从天而降	A shower of rainbow candy
+直接送	Send now
+虚拟咖啡	Virtual coffee
+热气袅袅升起	Steam rises
+云拥抱	Cloud hug
+大爱心扑面抱抱	A big heart hugs you
+小蛋糕	Cupcake
+蛋糕礼花四散	Cupcake confetti
+点歌券	Song voucher
+音符横着飘过	Musical notes drift across the screen
+玫瑰花	Rose
+花瓣摇曳飘落	Rose petals float down
+神秘礼盒	Mystery gift
+礼盒摇晃后炸开	The gift box shakes and bursts open
+手写信	Handwritten letter
+信封飞过屏幕	An envelope flies across the screen
+星星	Stars
+流星雨斜落	A shower of falling stars
+无数据	No data
+返回桌面	Back to home
+语音通话	Voice call
+搜索消息	Search messages
+聊天设置	Chat settings
+更多功能	More features
+表情	Emoji
+语音转文字	Speech to text
+发送消息	Send message
+拿起了它的小手机（锁屏）	Opened the character's phone (locked)
+关	Off
+开	On
+收藏	Save
+天气	Weather
+AI 小手机	AI phone
+日常	Daily life
+林晚晴	Lin Wanqing
+陆小满	Lu Xiaoman
+顾清寒	Gu Qinghan
+沈听澜	Shen Tinglan
+周既明	Zhou Jiming
+温柔姐姐	Caring older sister
+毒舌损友	Witty best friend
+清冷学长	Reserved senior
+深夜电台	Late-night radio host
+靠谱邻居	Reliable neighbor
+现代都市	Modern city
+校园时光	Campus life
+奇幻王国	Fantasy kingdom
+海边小镇	Seaside town
+🎁 直接送	🎁 Send now
+这是什么？	What is p-ent-phone?
+这是一台装在手机里的小手机：有锁屏、桌面和一堆小 App，核心是和 AI 聊天。数据都存在你自己手机里，不上传到我们的服务器（本来就没有服务器）。AI 回复靠你自己填的模型接口，所以第一次要先配好渠道。	A virtual phone inside your phone, with a lock screen, Home and mini apps centered on AI conversations. All your data stays on your device; there is no author-operated server. AI replies use the model endpoint you configure, so set up a provider before chatting.
+点锁屏（或上滑）进桌面。桌面可以左右滑翻页，长按图标进编辑模式拖动排序、建文件夹；双击空白处锁屏。	Tap or swipe up on the lock screen to open Home. Swipe between pages, long-press an icon to reorder it or create folders, and double-tap empty space to lock the screen.
+2️⃣ 配 AI 渠道（最重要）	2. Set up an AI provider
+设置 → 🤖 AI 模型管理 → 新增渠道：选格式（OpenAI / Claude / Gemini 三种，任意兼容服务都能接）→ 填 Base URL 和 Key → 点「拉取模型列表」选一个模型。没配好之前，聊天、论坛、查手机这些 AI 功能都用不了，数据体检也会提醒你。	Open Settings → AI Model Management → Add provider. Choose OpenAI-compatible, Claude Messages or native Gemini format. Enter the API base URL and key, then fetch the model list and select a model. AI features require a configured provider, while local features remain available offline.
+回桌面点「聊天」，打开默认显示最新消息并滚到底，不会停在最早的聊天；想看旧的往上滑加载更早消息。想让它记住某件事，直接说「记住……」就行；平时聊满 100 条，它会自动提炼一次长期记忆。	Open Chat from Home. The latest messages are shown first; scroll up to load older messages. Ask your character to remember a fact by saying “Remember that…”. Every 100 messages, the app extracts long-term memories automatically.
+✨ 功能总览（大概有哪些）	✨ Feature overview
+💬 聊天与社交	💬 Chat and social features
+聊天（多房间多话题）、短信、论坛、朋友圈、日记、钱包、歌单。每个「房间 → 话题」是独立世界：换个话题就像平行世界，记忆不串，同位体也互不干扰。	Chat supports multiple characters and topics, plus SMS, Forum, Feed, Diary, Wallet and Playlist. Each character/topic pair is a separate world. Switching topics keeps their memories and parallel characters isolated.
+🏛️ 记忆宫殿（唯一长期记忆库）	🏛️ Memory Palace (long-term memory)
+AI 的长期记忆都在这里，按「房间 → 话题」隔离不串话。怎么记：聊天说「记住……」立即记；平时聊满 100 条自动提炼；必须记的事（生日/喜好/忌讳/约定等）它会主动记。宫殿里能看、搜、改、删、手动记一条、导出导入。聊天里「核心档案」与宫殿已打通同步，不会记两份冲突的。每话题软上限 8000 条。v4.6 新功能逐个用法见下面「记忆宫殿新功能怎么用」，不晕。	All long-term memories are stored here, separated by character and topic. Say “Remember that…” for immediate storage, or let the app extract memories after 100 messages. Essential facts such as birthdays, preferences, boundaries and promises may be saved proactively. View, search, edit, delete, add, import or export memories in Memory Palace.
+🏛️ 记忆宫殿新功能怎么用（v4.6）	🏛️ Memory Palace guide (v4.6)
+先懂三件事	Three things to know
+①入口：桌面「记忆宫殿」App，先选房间和话题，只看当前话题的记忆。②开关位置：宫殿页中部三个勾选框（🔗双链联想/✨随机浮现/💗心境共鸣，默认都开）；记忆优化、AI主动记、向量检索在设置里（见下）。③每条记忆右侧小图标：📌钉选、⏳/✅未解决/已解决、🗄️归档、✕删除，点一下切换。	1. Open Memory Palace from Home and select the character and topic. 2. Linked recall, serendipitous recall and mood-aware recall are enabled by default in the Palace. Memory optimization, proactive memory and vector retrieval are in Settings. 3. Each memory has controls for pinning, resolving, archiving and deleting; use its filters to review the state.
+🗂️ 分层：经历/事实/感受/计划	🗂️ Memory layers: events, facts, feelings and plans
+提炼时自动归层，列表里每条都标着属于哪层，不用你操作：经历=发生过的事，事实=稳定的信息（喜好/身份），感受=情绪，计划=承诺和打算。分层让不同记忆衰减速度不同：事实淡得慢，感受淡得快。旁边⭐必须记/🍃看情况是重要程度，另有类别、重要度、置信度、来源、情感、标签、想起次数、当前强度条，都在每条下面写着。	Extraction automatically classifies memories: events are things that happened; facts are stable information such as identity and preferences; feelings are emotions; plans are promises and intentions. Each layer has its own decay rate, with facts fading more slowly and feelings more quickly. Essential and optional indicate importance, a separate attribute.
+📌 钉选核心（一直记着）	📌 Pin essential memories
+用法：点某条记忆右侧的📌（亮起=已钉选，再点取消）。钉选的永不衰减、聊天时始终在场（最多带 4 条，按重要度排，不占普通召回名额），适合核心准则、雷区、最重要的人和事。筛选框选「📌钉选核心」只看钉选的。别钉太多，钉满了聊天会一直背着它们。	Tap the pin beside a memory to pin or unpin it. Pinned memories do not decay and up to four are included in chat context, ranked by importance, without using normal recall slots. Use them for core rules, boundaries and important people or events. Filter by Pinned to see them. Avoid pinning too much, since context uses tokens.
+⏳未解决 / ✅已解决 + ⏰到期浮现	⏳ Unresolved / ✅ Resolved and due-date reminders
+承诺/计划类记忆默认⏳未解决，聊天时会标注「还没解决/没兑现」提醒它别忘；做完了点右侧⏳变✅已解决，再点切回。提炼时识别到约定日期会标⏰某日浮现：到日子（或过了）聊天时排在最前「今日浮现」；标了✅就不再浮现。筛选框选「⏳未解决」看还悬着的事。	Promises and plans default to Unresolved and are marked in chat context so the character remembers unfinished commitments. Tap the status to mark them Resolved or switch back. When extraction identifies an agreed date, the memory is surfaced when due or overdue. Resolved items stop resurfacing. Use the Unresolved filter to review open commitments.
+🔗 双链联想（开关默认开）	🔗 Linked recall (on by default)
+新记忆入库自动连上最相关的旧记忆（双向，每条下面写「连着N条」）；聊天想起一条时会顺带联想带出连着的（最多补 2 条）。星图里点一颗星能看原文、关联和反向链接，点关联能跳过去看。关掉：宫殿页取消勾选「🔗双链联想」，之后不再自动连、召回不联想（已连的不删）。	New memories link to the most relevant older memories in both directions. The list shows how many links each has. Recalling a memory can include up to two linked entries. In the star map, tap a star to view its content and backlinks, then tap a link to navigate. Disable Linked recall in Memory Palace to turn this off.
+⚠️ 矛盾标记（只提醒不乱改）	⚠️ Contradictions (flags only)
+新旧说法对不上（比如生日数字不同、否定翻转）时，两条都标⚠️「与另一条记忆有出入，以较新的为准」，聊天时它知道以新为准。系统不会自动删或覆盖，你核对后手动删旧的那条（右侧✕）即可。	When old and new facts conflict, such as different birthdays or opposing statements, both receive a warning to prefer the newer fact. Nothing is automatically deleted or overwritten. Review the conflict and manually delete the outdated entry if appropriate.
+💗心境共鸣 / ✨随机浮现（开关默认开）	💗 Mood-aware and ✨ serendipitous recall (on by default)
+心境共鸣：你当前话的情绪和某条记忆的情感越接近，它越容易想起那条。随机浮现：约三天一次它会忽然想起一件七天前的旧事，聊到相关时自然带一句，不硬提。两个都在宫殿页勾选框开关，关掉立刻生效，不删记忆、不烧 API。	Mood-aware recall favors memories with emotions similar to the current conversation. Serendipitous recall can surface an older event roughly every three days, at least seven days old, when it fits the conversation. Toggle either in Memory Palace. Disabling takes effect immediately, does not delete memories and does not make API requests.
+🌙 做梦整理 / 📅 每日小账	🌙 Dream review and 📅 Daily memory ledger
+宫殿页点「🌙 做梦整理」：本地小结最近新记、还悬着的事、有出入待核对、正在变淡的条数，列出悬着和出入的条目，标记已消化。不调用 API、不删记忆，随时可点。小账在按钮下方一行：近 7 天每天记了几条（⭐是必须记条数），纯数字不影响聊天。	Dream review generates a local summary of new, unresolved, conflicting and fading memories, lists items to review and marks reviewed entries as processed. It never calls an API or deletes memories. The ledger below shows how many memories were saved each day for the last seven days; stars indicate essential memories.
+🔎 试召回（看它会想起什么）	🔎 Preview recall
+宫殿页输入框写一句话点「试召回」：本地算出它最可能想起的几条和每项得分（相关性/重要度/鲜活度/情感等），不烧 API、不真的记一次想起。觉得想起得不对，先看这里：多半是关键词没对上，或那条已归档/强度太低。	Enter a sentence in Memory Palace and tap Preview recall to see which memories would be recalled and their relevance, importance, strength and emotional scores. This local preview does not use an API or increase recall counts. If a result is missing, check keywords, archive state and strength.
+🗄️ 归档式遗忘（淡去不删除）	🗄️ Archive instead of deleting
+点右侧🗄️归档：这条不再参与召回、列表默认隐藏，但不删除；筛选框选「🗄️已归档」能找到，再点🗄️恢复。适合过时又舍不得删的。真删除是右侧✕，删了靠备份恢复，慎点。	Tap Archive to remove a memory from recall and hide it from the normal list without deleting it. Select Archived to find and restore it. Use the delete control only if you intend permanent removal; backups are needed to recover deleted memories.
+✨ 星图 / 列表 / 时间线 / 日历	✨ Star map / List / Timeline / Calendar
+宫殿页四个视图按钮切换：列表看全部细节；时间线按天分组；日历看每天记了几条、点日期只看那天；星图每条记忆一颗星，点星看原文/重要度/强度/时间/标签和关联。搜索框搜内容/标签/情感，筛选框按类别/来源过滤，排序可按时间/重要度/强度/想起次数。	Choose one of four views in Memory Palace. List shows details; Timeline groups by day; Calendar shows daily counts and opens a specific date; Star map represents each memory as a star, showing content, importance, strength, time, tags and links when tapped. Search content, tags or emotions; filter by category or source and sort by time, importance or recall.
+📤📥 记忆导入导出（一键恢复）	📤 Import and export memories
+宫殿页三个按钮：导出本话题 / 导入到本话题 / 导出全部（全部房间话题一个文件）。导出文件含全部新字段（分层/钉选/状态/触发日期/归档/双链/矛盾/为什么记/消化标记）和三个开关状态、做梦小结，带校验和：文件损坏或被改过导入时整份拒绝、不会写一半。导入是合并去重：同 id/同原文不重复灌、更新版合并（钉选保留、状态跟较新的、双链取并集），导入后提示新增/合并/跳过各几条，重复导入同一文件不会灌水。旧版导出（无校验和、裸数组）也能导。换手机：旧机导出全部 → 新机装好 → 宫殿导入，一键恢复；全量备份也包含记忆。🪨导出 Obsidian 是给 Obsidian 用的 Markdown（frontmatter+双链），只导出不能导回，恢复请用上面的 JSON。	Export this topic, import into this topic or export all topics in one file. The export includes memory layers, pins, statuses, trigger dates, archive state, links, conflict details, reasons, review markers, feature switches and dream summaries. The checksum detects damaged or modified files; imports merge without overwriting existing memories.
+🧠 设置里的记忆开关	🧠 Memory settings
+设置 → 💬 聊天回复：🧠记忆优化（默认开：近重复合并、纠正留痕、召回多样性；关掉原始记忆独立保留不自动整理）、🧠AI主动记（默认开；关掉只靠提炼和你说「记住」）。设置 → 🧭 记忆向量检索（默认关，要自填 embedding 接口、按渠道计费，没填自动用本地打分）。宫殿页「🧩整理巩固」手动把相似记忆合并成一条（原文归档保留）。	In Settings → Chat replies, Memory optimization is on by default (merge near duplicates, preserve correction history and diversify recall); turning it off keeps independent originals. Proactive memory is on by default; turning it off leaves scheduled extraction and explicit remember requests. Vector retrieval is off by default and requires your own embedding endpoint and key.
+📚 记忆功能借鉴来源与协议（署名）	📚 Memory design references and licenses
+📊 查手机 / 📱 AI 的小手机（套娃）	📊 Phone Check / 📱 AI's phone
+查手机：AI 逐个 App 翻你的小手机，翻到一半可能触发剧情事件让你二选一。AI 的小手机：一话题一台，密码是它创建时自己设的——想知道只能去聊天里问它，告不告诉看它心情，它还可能悄悄改密码（旧密码立刻失效）；也可以猜、或强制重置（会留痕，它会知道）；输错 3 次它会发消息嘲笑你。退出小手机或切后台回来都要重新输密码；开了整 App 锁时先过整 App 锁，再过它的小手机锁。解锁后翻它的相册、草稿箱、备忘录、搜索记录、日记、歌单、购物清单、聊天、朋友圈。内容随话题进展更新，更新消耗一点 API。它的 UI 是五套主题（月夜星尘/抹茶奶盖/像素王宫/雾蓝海盐/樱桃汽水）微缩放版，主题由它自己选：解锁后桌面点「让它自己换主题」，或在聊天里让它换；你进去就跟着它的主题看，不影响你的主桌面主题。壁纸你可以手动给它换（桌面「你手动给它换壁纸」，锁屏和桌面一起换，可恢复主题壁纸）；它自己不从相册挑壁纸。主题、壁纸和内容都按房间→话题隔离，同位体各一台互不串话。	Phone Check lets the AI browse the fictional phone's apps and may trigger a two-choice story event. Each topic has its own AI phone and password, chosen by that character. Ask the character in chat or guess its password; it may change the password, immediately invalidating the previous one.
+🫣 允许它偷图（开关默认关）	🫣 Allow simulated photo copying (off by default)
+设置 → 📱 AI 小手机与更新里开。开启后它会从你的小手机相册偷偷存几张照片到它的小手机相册，聊天时也可能偷偷截图收藏你说的话。全本地、不上传，按话题隔离，每话题最多存 30 张。关着它相册里只有模拟图。翻它相册翻到偷图就是抓包现场，它会心虚认错；相册页能一键清除全部偷图。	Enable this in Settings → AI phone and updates to allow the character to copy photos into its fictional phone or save simulated chat screenshots. Data stays local and separate by topic, with a limit of 30 images per topic. When off, the character's album contains simulated images only. You can find copied photos in its album.
+🛒 它的购物清单 / 🤫 偷偷吐槽	🛒 Shopping list / 🤫 Private notes
+它的小手机里购物清单像淘宝购物车：商品卡、价格、数量，标着「想送你的」是它攒着想送你的礼物。还有个「偷偷吐槽」小角落，它私下吐槽你和同位体的话都写那儿——翻到了别生气，它写的时候以为你看不见。	The character's fictional phone has a shopping cart with items, prices and quantities. Items marked as gifts are things the character is saving up to give you. The private notes contain the character's simulated thoughts about you and parallel characters.
+🔔 版本更新提示 / ⬆️ 应用内更新	🔔 Release notes and in-app updates
+更新后首次打开会弹本版更新日志（本地的，不联网）。设置点「检查更新」手动查 GitHub Release（联网查版开关默认关，开启才每天自动查一次）；有新版点「下载并安装」：下载有进度，校验包名和版本后跳系统安装，同签名覆盖、数据不丢。首次更新系统会要求允许本应用「安装未知应用」，按引导打开即可。测试版（包名带 .test）和正式版共存，不走正式更新源，继续手动覆盖安装。Release 没挂安装包时去 GitHub 自取。	Release notes appear locally after an update. In Settings, Check for updates queries GitHub Releases manually; automatic checks are off by default and occur at most daily if enabled. The installer verifies the package and version. A matching release certificate allows an update without deleting app data. Test builds do not install official releases.
+🎂 纪念日 / 🖼️ 配图朋友圈 / 🌧️ 小屋窗外 / 🏅 成就	🎂 Anniversaries / Feed illustrations / Cottage weather / Achievements
+日历里加纪念日，桌面倒计时最近的一个。AI 主动发朋友圈会本地画一张氛围配图（不烧 API）。小屋窗外和花园会按真实天气下雨/下雪/多云（没天气数据就不编）。新成就徽章：套娃高手、它心软了、平行世界交汇等，个人页看徽章墙。	Add anniversaries in Calendar; the nearest appears as a countdown on Home. The AI's proactive Feed posts may include a locally generated illustration at no API cost. Cottage weather uses real weather data when available and does not invent it when absent. See achievements on your profile.
+🌙 AI 梦境	🌙 AI dreams
+它夜里做梦，梦里串着这个话题的记忆（按房间→话题隔离，同位体各做各的梦）。早上 6–12 点打开 App，它会在聊天里讲给你听，只讲一次。也可以进 AI 小手机 → 🌙 梦境翻旧梦、点「让它现在做个梦」本地免费生成；「让它用模型重写梦境」会调你的模型，烧一点 API。	Each topic has its own dreams based on its memories. Open the app between 6 AM and noon to hear the dream once in Chat. In AI's phone → Dreams, review past dreams or generate a new one locally for free. Model rewrite uses your model API.
+桌面色调随它心情变：心情低是情绪小雨☔、一般是多云、开心是晴天、特别开心是彩虹。纯视觉效果，不烧 API。不喜欢去设置 → 🌈 情绪与梦境关掉。	Home colors can reflect the character's mood: rain, clouds, sunshine or a rainbow. The effect is local and costs no API tokens. Turn it off in Settings → Mood and dreams.
+🎲 双人小游戏（小屋里）	🎲 Two-player games in Cottage
+进小屋点「🎲 双人游戏」：猜拳和五子棋（9×9，你先手），都是本地算法，不烧 API、不联网。战绩按话题记，输了会被贴纸条🩹，纸条墙留最近几张。	Open Cottage → Two-player games to play Rock Paper Scissors or 9×9 Gomoku (you move first). These games use local algorithms and work offline. Scores are saved per topic; the loser receives a playful paper sticker. Only recent stickers are kept.
+💌 时光胶囊	💌 Time capsule
+在 AI 小手机 → 💌 时光胶囊：你写一封信、选未来打开日期，它也会写一封，一起封存。没到日子谁都打不开（点了也打不开），到日子点「打开胶囊」两封一起看。胶囊进全量备份，换手机导入备份不会丢；每个话题的胶囊互相隔离。	In AI's phone → Time Capsule, write a letter and choose a future opening date. The character writes a letter too. Neither can be opened early. On the chosen date, open the capsule to read both. Capsules are included in full backups and isolated by topic.
+🐷 它的小金库	🐷 Character savings
+在 AI 小手机 → 🐷 小金库：它攒钱的地方，你可以投喂存钱（存 ¥5/10/20），账本记每一笔。攒够购物清单里某件的价格，点「买下送你」，它就用小金库买下来送你，还会在聊天里告诉你。余额不够会提示还差多少。	In AI's phone → Savings, deposit virtual ¥5, ¥10 or ¥20 and view the ledger. When the character has enough to buy an item from its shopping list, choose Buy as a gift. The character buys it and tells you in chat. If there is not enough, the remaining amount is shown.
+🎭 反查剧情续集	🎭 Reverse Phone Check story
+在 AI 小手机桌面底部点「🎭 它反查你」：这次换它翻你的手机，翻到一半触发剧情，你二选一决定怎么收场。纯本地台词，不烧 API；和查手机剧情一样，选完有结局。	At the bottom of AI's phone, choose Reverse Phone Check. The character searches your fictional phone and triggers a two-choice story. Local dialogue uses no API and each choice leads to an ending.
+🏠 小屋	🏠 Cottage
+像素小屋：你和 AI 两个小人，6 个房间加小花园，能种菜、换装、点家具互动、边聊边操控（气泡同步主聊天）。AI 操控开关默认关，打开才烧 API，后台操控尤其费一点，慎开。	Your two pixel characters share six rooms and a garden. Grow plants, change outfits, interact with furniture and chat with bubbles synced to the main conversation. AI control is off by default; enabling it uses your model API, especially background activity.
+🕐 时间与天气感知	🕐 Time and weather context
+🎨 主题与壁纸	🎨 Themes and wallpapers
+🧱 桌面编辑：积木盒 / 调尺寸 / 搜索	🧱 Home editing: widgets, resize and search
+🔓 锁屏解锁回原页面	🔓 Unlock back to the previous page
+在聊天子页（一起听/我的/歌单等）、帮助页或任何 App 里熄屏/切后台，回来解锁会停留在离开时的原页面（帮助页连滚动位置和展开的常见问题都保留），不会跳回聊天或设置首页。帮助页点返回/安卓返回键先回设置，再返回才回桌面。	After the screen locks or the app returns from the background, unlocking restores the last app or chat subpage, including Help's scroll position and expanded questions. Back from Help returns to Settings first, then Home.
+🗺️ 地图：搜索 / 收藏地点	🗺️ Map search and favorites
+地图 App 顶部输入地名点搜索（数据来自 OpenStreetMap，需要联网；搜不到会提示，换个写法再试），地图可拖动、＋/− 缩放。点「收藏当前地点」把地点存进下方列表，点收藏条目跳回该处，点 × 删除；「在地图网站打开」跳浏览器看大图。收藏只存本机。	Search for a place at the top of Map (powered by OpenStreetMap; network required). Pan or zoom with +/−. Save the current place to your local favorites, tap a favorite to return, or delete it using ×. Open on map website to view a larger map in the browser.
+💬 聊天顶部：话题 / 记忆 / 设置三条	💬 Chat shortcuts: Topics, Memory and Settings
+聊天页顶部三块：左边「话题」点开切换/新建话题（每个话题记忆隔离）；中间「记忆 N 条·点看」点开轻量记忆面板，能搜当前话题记忆、看条目，不用跳去记忆宫殿；右边进聊天设置。顶部搜索按钮搜历史消息并跳转。搜索带防抖、边打字边出结果，长列表也不会卡死。	Tap Topics to switch or create an isolated topic, Memory to search and view the current topic's memories without opening the full Palace, or Settings for chat preferences. Search at the top finds and jumps to historical messages with responsive results.
+🧰 日常小 App 与游戏	🧰 Mini apps and games
+相机、相册、文件、音乐、备忘录、日历、时钟（闹钟）、计算器、天气、地图、电话、通知、商店，外加 7 个小游戏（2048/五子棋/猜数字/猜拳/21 点/贪吃蛇/扫雷）。游戏可在设置里切本地/云端：云端是 AI 陪玩（烧一点 API），本地没网也能玩。	Camera, Photos, Files, Music, Notes, Calendar, Clock and alarms, Calculator, Weather, Map, Phone, Notifications and Store, plus 2048, Gomoku, Guess the Number, Rock Paper Scissors, Blackjack, Snake and Minesweeper. Local games work offline. Cloud AI opponents use your API.
+🔌 MCP 工具（独立系统 App）	🔌 MCP tools
+🛟 救急页（出 bug 时）	🛟 Emergency recovery
+🔐 锁与权限（五种锁别搞混）	🔐 Locks and permissions
+💬 AI 连发多条（像真人）	💬 Multi-message AI replies
+它可以像真人聊微信一样一次连发几条：先蹦「？？？」再接正文、无语时单独发「……」、惊讶单独发「？」。设置 → 💬 聊天回复里可关、可调最多连发几条（2–6 条）和节奏（快/自然/慢）。放心：还是一次生成、只是分条上屏，不会多烧 API；连发途中你发新消息，剩下的条会立刻补齐不交错。认真讲正事时它会保持一条完整。	One model response can be split into consecutive short messages, including standalone punctuation. In Settings → Chat replies, choose 2–6 messages and fast, natural or slow pacing. Splitting never makes extra API requests. A new message from you interrupts remaining segments.
+🪞 镜像输入框（本地模拟，默认关）	🪞 Simulated typing preview (off by default)
+设置 → 💬 聊天回复里开启。开启后它回复时，聊天底栏上方会出现一块公开草稿，本地演成打字、改稿、已发送；点按展开/收起，长按临时偷看，松手收回。放心：模型还是正常回复一次，本地只做演出，不额外调用 API、不联网，草稿轨迹不保存、删消息也不会留下轨迹，更不会把内部推理、工具调用或私密标记放进草稿。交互灵感参考开源项目 mirror-typing（作者 2046945334-oss，CC BY-NC 4.0，https://github.com/2046945334-oss/mirror-typing），本版为适配小手机的独立实现并已修改。	Enable in Settings → Chat replies. A public draft preview appears above the composer while a character replies. Tap to expand or collapse and long-press to peek. It is a local animation from the same response, no additional network request, no stored draft history, and does not reveal internal reasoning or tool calls.
+✍️ AI 自定义签名 / 💭 心理活动（都默认关）	✍️ AI signature and private thoughts (off by default)
+📸 朋友圈 / 📔 日记 / 📅 回忆	📸 Feed / 📔 Diary / 📅 History
+🧧 红包与钱包	🧧 Red packets and Wallet
+加号里发红包：金额自动保留到分，余额不够发不出去；它领红包后会道谢。它心情好时也可能给你发红包，点开拆，钱进钱包余额，账单在钱包页可查。罚款/转账一天各最多一次，它乱来不了。	Send a virtual red packet from the + menu. Amounts round to two decimal places and require sufficient virtual balance. The character may send you one too; tap to receive it. Transactions are visible in Wallet. Fines and transfers are each limited to once a day.
+🎧 一起听（AI 陪听）	🎧 Listen together
+✅ 待办与 🎵 音乐	✅ To-do and 🎵 Music
+待办：可加到期日（过期红标、今天橙标）、点 ⭐ 星标优先、点文字编辑、全部/未完成/已完成筛选；未完成自动排前面、已完成沉底；删除和清已完成都能撤销。音乐：导入 MP3/WAV 等音频和 MP4/WebM/MOV 视频文件都在 App 内播放（视频带画面、进度条拖动、顺序/随机/单曲循环）；添加链接时网易云/QQ音乐/B站/YouTube 可内嵌播放，MP3/MP4 直链在 App 内播放。⚠️酷狗/酷我/抖音/汽水音乐没有官方内嵌播放器、歌曲页也不是音频直链，所以 App 内播不了（不是链接填错）：列表会标「跳转播放」，点歌会说明原因并给「↗去原平台听（跳转）」按钮。想在 App 内听就导入 MP3/MP4 文件，或换网易云/QQ/B站/YouTube 链接。共享歌单同理：直链和可内嵌平台在歌单内播，酷狗/汽水/抖音/酷我标跳转播放、点歌跳转打开。	To-do: choose due dates, mark priorities with a star, edit by tapping text, and filter by completion. Overdue dates are red and today's date is orange. Open tasks appear first; delete and clear-completed can be undone. Music: import MP3/WAV audio or MP4/WebM/MOV videos for built-in playback, seek through the track and choose playback order.
+🎁 礼物特效	🎁 Gift animations
+每种礼物都有专属特效：彩虹糖雨、咖啡热气、云拥抱大爱心、蛋糕礼花、点歌券音符飘过、玫瑰花瓣飘落、神秘礼盒摇晃炸开、手写信飞过屏幕、星星流星雨；商店里写了每种的特效。第一次送某种礼物好感额外 +1；暴击时特效更盛大。AI 送你的礼物收下/享用时也有同样特效和台词。	Every gift has its own animation, such as rainbow candy, steam, hearts, confetti, music notes, petals, mystery gifts, letters or shooting stars. The shop describes each effect. The first gift of each type adds one affection point; bonus moments show larger animations. Gifts from the character have the same effects when received or enjoyed.
+⭐ 聊天小技巧	⭐ Chat tips
+长按消息：引用回复、⭐收藏、删除（可撤销）；双击消息贴表情反应。收藏存的是快照，原消息删了收藏还在。顶部搜索能跳到任意一条历史消息。快捷回复在聊天设置里改。点表情按钮只弹表情面板，不会弹键盘、输入框也不会冒光标；想打字再点输入框。键盘弹出时聊天、短信、群聊、论坛、设置表单和弹窗都会像微信一样整体上移，输入框贴在键盘上方不被盖住。通话界面显示双方头像，和微信聊天同一来源；惊喜里生成或导入的头像会自动设为全局头像，聊天、通话、朋友圈一起同步。	Long-press a message to quote, bookmark or delete it with undo; double-tap to react. Bookmarks are snapshots and remain after the original is deleted. Search jumps to past messages. Edit quick replies in chat settings. Emoji opens only the emoji panel; tap the composer to type. Keyboard layouts preserve chat position across supported screens.
+📏 数据上限（能存多少）	📏 Storage limits
+软上限一览	Soft limits
+接近上限会提醒	Warnings near limits
+🧪 备份恢复演练 / 版本迁移	🧪 Backup recovery test and version migration
+💰 Token 硬预算 / 上下文压缩	💰 Token budget and context compression
+👥 真群聊	👥 Group Chat
+🎨 你画我猜 / 🛩️ 飞行棋	🎨 Draw & Guess / 🛩️ Ludo
+🐾 AI 宠物养成	🐾 Pet care
+🎁 惊喜 App（写歌/头像/节日/通话/偷看）	🎁 Surprises app
+🐾 宠物共养与寄语	🐾 Co-parenting a pet and home message
+🎙️ 语音转文字	🎙️ Speech to text
+设置→语音里开「语音输入」：系统模式免费（设备不支持会提示），API 模式自填识别地址/Key/模型（Whisper 兼容），录音上传识别按你的渠道计费。开后聊天框旁出现麦克风，点一下说、再点停止，文字填进输入框。	Enable Voice input in Settings → Voice. System recognition is free if supported; API recognition uses your own compatible Whisper endpoint, key and model. Tap the microphone to record and tap again to stop. The transcription fills the composer.
+🧠 AI 主动记 / 通话摘要进上下文	🧠 Proactive memory and call summaries
+🧭 记忆检索 / 向量语义找记忆（可选）	🧭 Memory retrieval and optional vector search
+🎚️ 各处上下文上限（可调）	🎚️ Context limits
+🧹 v3.4.9 工程兜底	🧹 v3.4.9 Reliability improvements
+🧹 v3.4.7 三轮自检	🧹 v3.4.7 Regression review
+📚 世界书 / 🃏 酒馆角色卡（新）	📚 World Book and SillyTavern cards
+🔗 世界书加载到谁	🔗 Choose where world books load
+🃏 角色卡商店（一键导入）	🃏 Character Shop (one-tap import)
+✨ 头像/通知/记忆星图（v4.5.1）	✨ Avatars, notifications and memory star map (v4.5.1)
+🧩 自定义工坊（入口/模板/锁/导入导出）	🧩 Workshop: entry points, templates, locks and transfer
+📒 新手小本本（基础+常见问题）	📒 Quick Guide and FAQ
+🎵 写的歌：导出/删除/上限/分页	🎵 Created songs: export, delete, limits and pagination
+🔐 备份加密与 Key 密钥库（重构第5+6步）	🔐 Encrypted backups and key storage
+🧪 Vue 新页（重构第10.9切流+10.10删旧）	🧪 Vue app screens
+⚠️ 注意事项	⚠️ Important notes
+数据全在本地	All data stays local
+清除 App 数据或卸载 App，数据就没了（除非你导过备份）。建议开着备份自动提醒，隔几天导一份全量备份存好。	Clearing app data or uninstalling removes local data unless you have exported a backup. Enable backup reminders and export a full backup regularly.
+密钥自己保管	Keep keys private
+权限只有四项	Four permissions
+联网（调模型/天气/地图/查更新）、录音（点麦克风语音输入时才申请）、通知（设置里申请）、安装未知应用（只在应用内更新时由系统询问）。不需要定位、通讯录、存储等权限；选照片文件走系统选择器。	Internet for model APIs, weather, maps and update checks; microphone only when voice input is used; notifications requested from Settings; install unknown apps only for in-app updates. No location, contacts or storage permissions are required for the app. Photo and file selection uses the system picker.
+3️⃣ 聊天 / 记忆+配置（聊天页的设置里）	3. Chat and memory settings (Chat settings)
+4️⃣ 相册 / 文件（各自 App 里）	4. Photos and files (in their respective apps)

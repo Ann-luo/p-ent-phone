@@ -38,3 +38,100 @@ body[data-ptheme] #pageChat .chat-input-area #sendBtn{
 /* Local API recovery affordance: separate from model text, compact in all themes. */
 #messages .pchat-reply-status{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;color:var(--ink-soft);font-size:11px;max-width:100%;margin:1px 2px}
 #messages .pchat-retry-btn{border:1px solid var(--line);background:var(--af-soft,var(--cream-tile));color:var(--accent);font-size:11px;padding:5px 9px;border-radius:var(--af-small,8px);cursor:pointer;flex:none;min-height:28px}
+
+/* English can be longer than Chinese. Preserve theme styling and safe tap areas. */
+html[lang="en"] .papp-label {white-space:normal;overflow-wrap:anywhere;line-height:1.12;max-height:2.4em}
+html[lang="en"] .pa-title,html[lang="en"] .pui-list-main,html[lang="en"] .pui-list-title,
+html[lang="en"] .pui-list-sub,html[lang="en"] .pds-field-label {min-width:0;overflow-wrap:anywhere}
+html[lang="en"] .pent-btn,html[lang="en"] .pui-btn {white-space:normal;overflow-wrap:anywhere;min-width:0}
+.pent-language-card{margin:8px 12px 14px;padding:14px;box-sizing:border-box}
+.pent-language-card select{width:100%;max-width:100%;background:var(--cream-card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;font:inherit}
+.pent-language-card .pds-field{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+html[lang="en"] .chat-stage-strip button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html[lang="en"] .chat-stage-strip button>b{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(10px,2.7vw,12px)}
+html[lang="en"] .pcherry-slot .papp-label{white-space:normal!important;overflow-wrap:anywhere;line-height:1.1}
+html[lang="en"] .pcherry-memory-image-btn{font-size:11px;white-space:nowrap}
+html[lang="en"] #paSettingsB .list-item{gap:8px;flex-wrap:wrap;align-items:center}
+html[lang="en"] #paSettingsB .list-item > span{min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal}
+html[lang="en"] #paSettingsB .list-item > span:nth-child(2){flex:1 1 38%;min-width:90px}
+html[lang="en"] #paSettingsB .list-item > span:nth-child(3){flex:0 1 48%;max-width:48%;text-align:right}
+html[lang="en"] #paSettingsB .list-item > input,html[lang="en"] #paSettingsB .list-item > select{max-width:45%;flex-shrink:0}
+html[lang="en"] #tabBar{gap:0}
+html[lang="en"] #tabBar .tab-item{min-width:0;flex:1 1 0;padding-left:1px;padding-right:1px}
+html[lang="en"] #tabBar .tab-item > span:not(.tab-icon):not(.tab-badge){font-size:clamp(8px,2.25vw,11px);letter-spacing:0;white-space:nowrap;overflow:visible;text-overflow:clip}
+html[lang="en"] .pcherry-slot .papp-label,html[lang="en"] .papp .papp-label{font-size:clamp(9px,2.55vw,12px);word-break:normal;overflow-wrap:normal;white-space:normal;letter-spacing:0}
+
+/* 4.7.3: checked states must remain distinct from keyboard focus, across every theme.
+   Override general input/card theme rules that made checked controls dark-on-dark. */
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(input[type="checkbox"],input[type="radio"]):not(.pmcp-switch-input) {
+  appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;place-items:center!important;
+  width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;max-width:22px!important;
+  padding:0!important;flex:0 0 22px!important;background:var(--af-card,#fff)!important;border:2px solid var(--af-main,#486438)!important;
+  border-radius:5px!important;box-shadow:none!important;overflow:visible!important;
+}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) input[type="radio"]:not(.pmcp-switch-input){border-radius:50%!important}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(input[type="checkbox"],input[type="radio"]):not(.pmcp-switch-input):checked{background:var(--af-main,#486438)!important;border-color:var(--af-main,#486438)!important}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) input[type="checkbox"]:not(.pmcp-switch-input):checked::after{content:'✓'!important;color:var(--af-main-ink,#fff)!important;font-size:17px!important;font-weight:900!important;line-height:1!important;background:none!important}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) input[type="radio"]:checked::after{content:''!important;background:var(--af-main-ink,#fff)!important;width:9px!important;height:9px!important;border-radius:50%!important}
+body[data-ptheme] :is(.pent-app,#app,.settings-sheet,.modal,.popup) :is(input[type="checkbox"],input[type="radio"]):not(.pmcp-switch-input):focus-visible{outline:2px dashed var(--af-main,#486438)!important;outline-offset:4px!important}
+.pmcp-row>span{min-width:0;overflow-wrap:anywhere}
+.pmcp-switch{position:relative;display:inline-flex!important;align-items:center;flex:0 0 auto!important;cursor:pointer;max-width:100%;white-space:nowrap}
+body[data-ptheme] .pmcp-switch-input,.pmcp-switch-input{position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;max-width:1px!important;max-height:1px!important;margin:0!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.pmcp-switch-pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 10px;min-height:38px;min-width:94px;box-sizing:border-box;border:2px solid var(--af-main,#486438);border-radius:999px;background:var(--af-card,#fff);color:var(--ink,#333);font-weight:750;font-size:12px;line-height:1.3}
+.pmcp-switch-dot{display:none}
+.pmcp-switch-yes{display:none}
+.pmcp-switch-no{display:inline}
+.pmcp-switch-input:checked+.pmcp-switch-pill{background:var(--af-main,#486438);color:var(--af-main-ink,#fff);border-color:var(--af-main,#486438)}
+.pmcp-switch-input:checked+.pmcp-switch-pill .pmcp-switch-yes{display:inline}
+.pmcp-switch-input:checked+.pmcp-switch-pill .pmcp-switch-no{display:none}
+.pmcp-switch-input:focus-visible+.pmcp-switch-pill{outline:2px dashed var(--af-main,#486438);outline-offset:3px}
+.pmcp-tool-card{border:1px solid var(--af-edge,var(--line,#aaa));border-radius:var(--af-radius,12px);background:var(--af-card,var(--cream-card,#fff));padding:12px;margin:10px 0;min-width:0}
+.pmcp-tool-title{font-size:14px;font-weight:700;overflow-wrap:anywhere;line-height:1.35;margin-bottom:9px}
+.pmcp-tool-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pmcp-permission{flex:1 1 100px;display:flex;align-items:center;gap:5px;min-width:0;font-size:12px}
+.pmcp-permission select{flex:1;min-width:0!important;max-width:150px;font-size:12px;min-height:38px!important;padding:6px 22px 6px 8px!important}
+.pmcp-tool-description{margin-top:9px;font-size:12px;line-height:1.6;color:var(--ink-soft,#555);overflow-wrap:anywhere;word-break:normal}
+.pmcp-tool-description summary{cursor:pointer;font-weight:650;padding:4px 0;min-height:24px}
+.pmcp-tool-description>div{white-space:pre-wrap;max-height:220px;overflow:auto}
+/* Full permission name fits at phone widths without squeezing the enable button. */
+.pmcp-permission{display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:1 1 120px}
+.pmcp-permission select{width:100%;max-width:none!important}
+.pmcp-tool-controls>.pmcp-switch{align-self:flex-end}
+/* MCP histories do not count as chat messages or feed the model context. */
+.pmcp-detail summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:44px;cursor:pointer;font-weight:650;color:var(--ink);background:var(--cream-card);box-sizing:border-box}
+.pmcp-detail summary::-webkit-details-marker{display:none}
+.pmcp-detail summary::after{content:'▾';flex:none;font-size:16px}
+.pmcp-detail[open]>summary::after{content:'▴'}
+.pmcp-detail:not([open])>.pmcp-result{display:none}
+.pmcp-detail:not([open]) .pmcp-collapse,.pmcp-detail[open] .pmcp-expand{display:none}
+.pmcp-history{width:min(100%,340px);min-width:0;align-self:flex-end;margin-top:5px;display:grid;gap:6px}
+.pmcp-history .pmcp-tool-event{box-sizing:border-box;border:1px dashed var(--line);border-radius:10px;background:var(--cream-card);color:var(--ink);padding:8px;font-size:12px;line-height:1.5;overflow-wrap:anywhere;text-align:left}
+.pmcp-history-title{font-weight:650;margin-bottom:5px;overflow-wrap:anywhere}
+.pmcp-history .pmcp-detail{margin-top:6px}
+.pmcp-result{white-space:pre-wrap;max-height:280px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;word-break:normal;font-size:12px;margin-top:6px;user-select:text}
+.pmcp-history-note{font-size:12px;color:var(--ink-soft);line-height:1.6;margin:6px 0;overflow-wrap:anywhere}
+.pmcp-config-panel{border:1px solid var(--line);border-radius:12px;background:var(--cream-card);padding:12px;margin:10px 0}
+.pmcp-config-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pmcp-config-buttons button{min-width:0;white-space:normal;word-break:normal;overflow-wrap:normal;min-height:44px}
+/* MCP server settings: collapsed sections, compact cards, independently scrollable tools. */
+.pmcp-server-card{min-width:0}
+.pmcp-server-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.pmcp-server-actions .pent-btn{min-width:0;min-height:42px;padding:8px 6px!important;font-size:12px!important;white-space:normal;overflow-wrap:normal;word-break:normal}
+.pmcp-server-actions .pmcp-delete{background:transparent!important;color:var(--ink)!important;box-shadow:none!important;border:1px solid var(--line)!important}
+.pmcp-server-panels{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pmcp-panel-toggle{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:5px;min-width:0;min-height:42px;padding:8px 10px!important;border:1px solid var(--line)!important;border-radius:9px;background:var(--cream-card)!important;color:var(--ink)!important;font-size:12px!important;font-weight:650;line-height:1.3;white-space:normal;overflow-wrap:normal;word-break:normal}
+.pmcp-panel-toggle[aria-expanded]::after{content:'▾';flex:none}
+.pmcp-panel-toggle[aria-expanded="true"]::after{content:'▴'}
+.pmcp-bottom-close{width:100%;justify-content:center;margin-top:8px}
+.pmcp-group-tools{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px;min-width:0}
+.pmcp-tools-scroll{max-height:min(48vh,480px);overflow:auto;overscroll-behavior:contain;min-width:0;padding:0 2px}
+.pmcp-group-tools .pmcp-tool-card{padding:8px;margin:5px 0}
+.pmcp-group-tools .pmcp-tool-title{margin-bottom:5px;font-size:13px}
+.pmcp-group-tools .pmcp-tool-controls{gap:6px}
+.pmcp-group-tools .pmcp-tool-description{margin-top:5px}
+.pmcp-group-tools .pmcp-tool-description summary{min-height:40px;padding:7px 9px;font-size:12px}
+/* The tool event belongs to the system, not the sender. Keep user bubble on right,
+   but let its attached history use the full chat width and center the event. */
+#pageChat #messages .msg-row.out.pmcp-has-history{align-self:stretch!important;width:100%!important;max-width:100%!important;margin-left:0!important;align-items:flex-end!important;box-sizing:border-box}
+#pageChat #messages .msg-row.out.pmcp-has-history>.bubble{max-width:84%!important;box-sizing:border-box}
+#pageChat #messages .msg-row.out.pmcp-has-history>.pmcp-history{align-self:center!important;margin:7px auto 0!important;width:min(88%,340px);max-width:88%;box-sizing:border-box}

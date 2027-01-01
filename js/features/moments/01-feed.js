@@ -30,13 +30,13 @@ function renderMoments() {
   const container = document.getElementById('momentsList');
   var feedAnchor=window.__pentKeyboard&&window.__pentKeyboard.capture(container);
   var _mq = (window._momentsQuery || '').trim().toLowerCase();
-  var _searchHtml = '<div style="padding:8px 12px 0;display:flex;gap:6px"><button class="pent-btn" style="flex:1" onclick="pgroupOpen()">👥 群聊</button></div><div style="padding:8px 12px"><input id="momentsSearch" placeholder="🔍 搜朋友圈…" value="' + pEscAll(window._momentsQuery || '') + '" oninput="window._momentsQuery=this.value;window._momentsShown=30;renderMoments()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
+  var _searchHtml = "<div style=\"padding:8px 12px 0;display:flex;gap:6px\"><button class=\"pent-btn\" style=\"flex:1\" onclick=\"pgroupOpen()\"><!--pi:e0fb6af52a6694-->👥 群聊<!--/pi--></button></div><div style=\"padding:8px 12px\"><input id=\"momentsSearch\" placeholder=\"🔍 搜朋友圈…\" data-pi-placeholder=\"1b8537358a62a6\" value=\"" + pEscAll(window._momentsQuery || '') + '" oninput="window._momentsQuery=this.value;window._momentsShown=30;renderMoments()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
   if (!moments.length && !_mq) {
     container.innerHTML = `
       <div class="moments-empty">
         <div class="big-icon">📝</div>
-        <div>${pEscAll(getAgentName())}还没有发朋友圈</div>
-        <div style="font-size:12px;margin-top:6px;">点右上角 📷 发布你的第一条朋友圈</div>
+        <div>${pEscAll(getAgentName())}<!--pi:dc470d1df45cfb-->还没有发朋友圈<!--/pi--></div>
+        <div style="font-size:12px;margin-top:6px;"><!--pi:6738e75aafc023-->点右上角 📷 发布你的第一条朋友圈<!--/pi--></div>
       </div>`;
     container.innerHTML = _searchHtml + container.innerHTML;
     return;
@@ -108,8 +108,8 @@ function renderMoments() {
 
     html += `</div></div></div>`;
   }
-  if (_mq && !_allM.length) html += '<div style="text-align:center;padding:28px;color:#999;font-size:14px">没搜到「' + pEscAll(window._momentsQuery) + '」相关的朋友圈 📭</div>';
-  if (_allM.length > _shownM) html += '<button class="pent-btn" style="width:100%;margin:12px 0" onclick="window._momentsShown=(window._momentsShown||30)+30;renderMoments()">加载更早的朋友圈（还有 ' + (_allM.length - _shownM) + ' 条）</button>';
+  if (_mq && !_allM.length) html += "<div style=\"text-align:center;padding:28px;color:#999;font-size:14px\"><!--pi:ed99622762eb2e-->没搜到「<!--/pi-->" + pEscAll(window._momentsQuery) + "<!--pi:502de0b0e094d5-->」相关的朋友圈 📭<!--/pi--></div>";
+  if (_allM.length > _shownM) html += "<button class=\"pent-btn\" style=\"width:100%;margin:12px 0\" onclick=\"window._momentsShown=(window._momentsShown||30)+30;renderMoments()\"><!--pi:588a86b97bfb8a-->加载更早的朋友圈（还有<!--/pi--> " + (_allM.length - _shownM) + " <!--pi:34265e57698b1a-->条）<!--/pi--></button>";
   var staging=document.createElement('div');staging.innerHTML=_searchHtml+html;
   var prevSearch=document.getElementById('momentsSearch');
   // Keep focused search/comment inputs physically mounted. Move only other
@@ -156,7 +156,7 @@ function formatTime(ts) {
   if (diff < 3600000) return Math.floor(diff / 60000) + '分钟前';
   if (diff < 86400000) return Math.floor(diff / 3600000) + '小时前';
   if (diff < 604800000) return Math.floor(diff / 86400000) + '天前';
-  return new Date(ts).toLocaleDateString('zh-CN');
+  return new Date(ts).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
 }
 
 function toggleLike(mid) {
@@ -221,14 +221,14 @@ function deleteMoment(mid) {
   moments.splice(idx, 1);
   saveData();
   renderMoments();
-  if (typeof pUndoToast === 'function') pUndoToast('已删除这条朋友圈', function () {
+  if (typeof pUndoToast === 'function') pUndoToast(PI18n.t("7015e027e77373"), function () {
     moments.splice(Math.min(idx, moments.length), 0, removed);
-    saveData(); renderMoments(); showToast('已恢复 ✅');
-  }); else showToast('已删除');
+    saveData(); renderMoments(); showToast(PI18n.t("e43d9ea9b4e967"));
+  }); else showToast(PI18n.t("077a6d37719a0e"));
 }
 
 function exportMoments() {
-  if (!moments.length) { showToast('没有朋友圈可导出 📭'); return; }
+  if (!moments.length) { showToast(PI18n.t("6b66f111beb83f")); return; }
   var agentName = getAgentName();
   var data = {
     exportTime: new Date().toISOString(),
@@ -256,7 +256,7 @@ function exportMoments() {
 }
 function importMoments(input) {
   var file = input.files && input.files[0]; if (!file) return;
-  if (file.size > 48 * 1024 * 1024) { showToast('文件过大（上限 48MB）❌'); input.value = ''; return; }
+  if (file.size > 48 * 1024 * 1024) { showToast(PI18n.t("6b53037abc164f")); input.value = ''; return; }
   var reader = new FileReader();
   reader.onload = function(e) {
     try {
@@ -290,8 +290,8 @@ function importMoments(input) {
       moments = moments.concat(newItems);
       if (moments.length > 20000) moments = moments.slice(-20000); // 软上限 20000 条
       saveData(); renderMoments(); updateMomentsBadge();
-      showToast('已导入 ' + newItems.length + ' 条朋友圈（共 ' + data.moments.length + ' 条）📥');
-    } catch(err) { showToast('导入失败：格式不正确 ❌'); }
+      showToast(PI18n.t("2a9010137d7ba1") + newItems.length + PI18n.t("221b29f0a6b68f") + data.moments.length + PI18n.t("d4e3bc401b6d91"));
+    } catch(err) { showToast(PI18n.t("4f9bfc339858b6")); }
   };
   reader.readAsText(file); input.value = '';
 }
@@ -312,7 +312,7 @@ var _publishingMoment = false;
 function publishUserMoment() {
   if (_publishingMoment) return;
   const text = document.getElementById('momentsTextInput').value.trim().slice(0, 5000);
-  if (!text && !pendingMomentImage) { showToast('写点什么或添加图片再发布吧'); return; }
+  if (!text && !pendingMomentImage) { showToast(PI18n.t("f7376d20bff487")); return; }
   _publishingMoment = true;
   setTimeout(function () { _publishingMoment = false; }, 800);
   moments.push({
@@ -332,7 +332,7 @@ function publishUserMoment() {
   hideMomentsEditor();
   renderMoments();
   updateMomentsBadge();
-  showToast('已发布 ✅');
+  showToast(PI18n.t("3f088f703fc1e6"));
 }
 
 // AI auto-post moments

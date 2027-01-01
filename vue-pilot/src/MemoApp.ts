@@ -41,20 +41,20 @@ export const MemoApp = defineComponent({
             h(PInput, {
               id: 'pmemoInp',
               style: 'flex:1',
-              placeholder: '写备忘录…',
+              placeholder: PI18n.t("51f646fffed1b9"),
               modelValue: draft.value,
               onUpdate: (v: string) => {
                 draft.value = v;
               },
               onEnter: add,
             }),
-            h(PButton, { onClick: add }, { default: () => '保存' }),
+            h(PButton, { onClick: add }, { default: () => PI18n.t("a3030bf8f16dc6") }),
           ],
         ),
         h(PInput, {
           id: 'pmemoSearch',
           style: 'width:100%;margin-bottom:12px;box-sizing:border-box',
-          placeholder: '🔍 搜索备忘录…',
+          placeholder: PI18n.t("4f7cd1e9dd3927"),
           modelValue: memoState.query,
           onUpdate: (v: string) => {
             memoState.query = v;
@@ -63,7 +63,7 @@ export const MemoApp = defineComponent({
         rows.value.length === 0
           ? h(PEmpty, {
               icon: '📝',
-              text: memoState.query ? '没有匹配的备忘录' : '还没有备忘录，写一条吧',
+              text: memoState.query ? PI18n.t("8486f545b41378") : PI18n.t("cdadbe5774df92"),
             })
           : null,
         ...rows.value.map((x) =>
@@ -72,7 +72,7 @@ export const MemoApp = defineComponent({
               'span',
               {
                 style: 'cursor:pointer;padding:2px',
-                title: '置顶',
+                title: PI18n.t("173f88d28ebfb1"),
                 onClick: () => memoTogglePin(x.i),
               },
               x.m.pin ? '📌' : '📍',

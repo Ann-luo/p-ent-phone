@@ -22,9 +22,9 @@ ok(index.includes('#rescue') && index.includes('__pentBooted'), '#rescue独立�
 ok(index.includes('pent_safe_mode') && index.includes('pentExitSafeMode'), '主程序安全模式+退出入口');
 for (const [f, n] of [['js/desktop/shell.js','桌面/聊天锁屏'],['js/apps/settings.js','设置'],['vue-pilot/src/PagesApp.ts','Vue锁屏']])
   ok(read(f).includes('pentOpenRescue'), n + '救急入口保留');
-const settingsSrc = read('js/apps/settings.js');
+const settingsSrc = read('js/apps/settings.js').replace(/\\"/g, '"');
 ok(settingsSrc.includes('id="pRescueBanner"') && settingsSrc.indexOf('pRescueBanner') < settingsSrc.indexOf('帮助与使用说明'), '设置最上方备份救急大横幅保留');
-ok(settingsSrc.includes('id="pHelpRescueBanner"') && settingsSrc.indexOf('pHelpRescueBanner') < settingsSrc.indexOf('第一次用，照着做'), '帮助开头备份救急醒目入口保留');
+ok(settingsSrc.includes('id="pHelpRescueBanner"') && settingsSrc.indexOf('pHelpRescueBanner') < settingsSrc.indexOf('dbeeb251c44345'), '帮助开头备份救急醒目入口保留');
 ok(read('js/core/loader.js').includes('__pentInlineModules'), '单HTML懒加载内嵌注册表支持');
 ok(read('tools/build-single-html.mjs').includes('pentRescueOverlay'), '单HTML构建内嵌救急overlay');
 

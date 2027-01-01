@@ -19,7 +19,7 @@ function pUndoToast(msg, undoFn) {
   t.textContent = '';
   t.appendChild(document.createTextNode(msg + ' '));
   var btn = document.createElement('button');
-  btn.textContent = '撤销';
+  btn.textContent = PI18n.t("926a50b98ece26");
   btn.style.cssText = 'border:none;background:none;color:#ffd76a;font-weight:700;cursor:pointer;font-size:14px;padding:2px 4px;';
   btn.onclick = function () {
     clearTimeout(toastTimer);
@@ -200,7 +200,7 @@ try {
   try { _loadOk = await loadData({ restoreRoom: true }); } catch (e) { _loadOk = false; }
   _dataReady = true;
   window.__pentBooted = true; // 救急看门狗:主界面已启动,不弹救急入口
-  if (!_loadOk) showToast('数据读取失败，已暂停保存防覆盖，请重启再试 ⚠️');
+  if (!_loadOk) showToast(PI18n.t("1ec8d1a5448906"));
   if (typeof phealChatPage === 'function') phealChatPage();
   updateChatHeader();
   initEmojiPanel();
@@ -235,7 +235,7 @@ try {
   // Show API key reminder
   if (!apiKey) {
     setTimeout(function() {
-      showToast('先点 ⋯ 设置 API Key 才能聊天哦 🔑');
+      showToast(PI18n.t("be4d7039e3a339"));
     }, 800);
   }
 })();

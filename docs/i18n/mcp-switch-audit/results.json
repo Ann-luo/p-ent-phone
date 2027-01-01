@@ -1,0 +1,582 @@
+{
+  "cases": [
+    {
+      "case": "pixel zh-CN independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "pixel zh-CN live count",
+      "ok": true,
+      "details": "🧰 2/3 个工具已启用"
+    },
+    {
+      "case": "pixel zh-CN label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel zh-CN collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel zh-CN expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel zh-CN reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel zh-CN checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(232, 204, 143)",
+        "off": "rgb(65, 41, 77)",
+        "check": "rgb(51, 34, 63)",
+        "mark": "\"✓\"",
+        "contrast": 9.34
+      }
+    },
+    {
+      "case": "pixel en independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "pixel en live count",
+      "ok": true,
+      "details": "🧰 2/3 Tools enabled"
+    },
+    {
+      "case": "pixel en label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel en collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel en expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel en reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "pixel en checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(232, 204, 143)",
+        "off": "rgb(65, 41, 77)",
+        "check": "rgb(51, 34, 63)",
+        "mark": "\"✓\"",
+        "contrast": 9.34
+      }
+    },
+    {
+      "case": "moonlight zh-CN independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "moonlight zh-CN live count",
+      "ok": true,
+      "details": "🧰 2/3 个工具已启用"
+    },
+    {
+      "case": "moonlight zh-CN label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight zh-CN collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight zh-CN expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight zh-CN reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight zh-CN checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(229, 197, 131)",
+        "off": "rgb(25, 34, 52)",
+        "check": "rgb(43, 33, 25)",
+        "mark": "\"✓\"",
+        "contrast": 9.48
+      }
+    },
+    {
+      "case": "moonlight en independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "moonlight en live count",
+      "ok": true,
+      "details": "🧰 2/3 Tools enabled"
+    },
+    {
+      "case": "moonlight en label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight en collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight en expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight en reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "moonlight en checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(229, 197, 131)",
+        "off": "rgb(25, 34, 52)",
+        "check": "rgb(43, 33, 25)",
+        "mark": "\"✓\"",
+        "contrast": 9.48
+      }
+    },
+    {
+      "case": "matcha zh-CN independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "matcha zh-CN live count",
+      "ok": true,
+      "details": "🧰 2/3 个工具已启用"
+    },
+    {
+      "case": "matcha zh-CN label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha zh-CN collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha zh-CN expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha zh-CN reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha zh-CN checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(74, 96, 51)",
+        "off": "rgb(255, 250, 240)",
+        "check": "rgb(255, 253, 242)",
+        "mark": "\"✓\"",
+        "contrast": 6.83
+      }
+    },
+    {
+      "case": "matcha en independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "matcha en live count",
+      "ok": true,
+      "details": "🧰 2/3 Tools enabled"
+    },
+    {
+      "case": "matcha en label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha en collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha en expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha en reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "matcha en checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(74, 96, 51)",
+        "off": "rgb(255, 250, 240)",
+        "check": "rgb(255, 253, 242)",
+        "mark": "\"✓\"",
+        "contrast": 6.83
+      }
+    },
+    {
+      "case": "mist zh-CN independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "mist zh-CN live count",
+      "ok": true,
+      "details": "🧰 2/3 个工具已启用"
+    },
+    {
+      "case": "mist zh-CN label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist zh-CN collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist zh-CN expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist zh-CN reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist zh-CN checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(52, 95, 128)",
+        "off": "rgb(252, 254, 255)",
+        "check": "rgb(255, 255, 255)",
+        "mark": "\"✓\"",
+        "contrast": 6.79
+      }
+    },
+    {
+      "case": "mist en independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "mist en live count",
+      "ok": true,
+      "details": "🧰 2/3 Tools enabled"
+    },
+    {
+      "case": "mist en label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist en collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist en expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist en reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "mist en checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(52, 95, 128)",
+        "off": "rgb(252, 254, 255)",
+        "check": "rgb(255, 255, 255)",
+        "mark": "\"✓\"",
+        "contrast": 6.79
+      }
+    },
+    {
+      "case": "cherry zh-CN independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "cherry zh-CN live count",
+      "ok": true,
+      "details": "🧰 2/3 个工具已启用"
+    },
+    {
+      "case": "cherry zh-CN label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry zh-CN collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry zh-CN expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry zh-CN reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry zh-CN checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(173, 51, 68)",
+        "off": "rgb(255, 250, 242)",
+        "check": "rgb(255, 249, 243)",
+        "mark": "\"✓\"",
+        "contrast": 6.03
+      }
+    },
+    {
+      "case": "cherry en independent toggle",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          false
+        ],
+        "stored": [
+          true,
+          true,
+          false
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "cherry en live count",
+      "ok": true,
+      "details": "🧰 2/3 Tools enabled"
+    },
+    {
+      "case": "cherry en label",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry en collapsed",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry en expanded",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry en reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "cherry en checkbox contrast",
+      "ok": true,
+      "details": {
+        "on": "rgb(173, 51, 68)",
+        "off": "rgb(255, 250, 242)",
+        "check": "rgb(255, 249, 243)",
+        "mark": "\"✓\"",
+        "contrast": 6.03
+      }
+    },
+    {
+      "case": "late Android token persists independent toggles",
+      "ok": true,
+      "details": {
+        "tools": [
+          true,
+          true,
+          true
+        ],
+        "stored": [
+          true,
+          true,
+          true
+        ],
+        "other": true
+      }
+    },
+    {
+      "case": "late Android token reopen",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "late token preserves previously stored legacy secret, no new secret copy",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "reload retains 3 enabled tools",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "Chinese running",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "English called, raw preserved",
+      "ok": true,
+      "details": null
+    },
+    {
+      "case": "Chinese failed",
+      "ok": true,
+      "details": null
+    }
+  ],
+  "errors": []
+}

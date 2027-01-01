@@ -88,7 +88,7 @@ function updateLockTime() {
   var m = String(now.getMinutes()).padStart(2, '0');
   tEl.textContent = h + ':' + m;
   var weekdays = ['周日','周一','周二','周三','周四','周五','周六'];
-  dEl.textContent = (now.getMonth()+1) + '月' + now.getDate() + '日 ' + weekdays[now.getDay()];
+  dEl.textContent = (now.getMonth()+1) + PI18n.t("1625179badc027") + now.getDate() + PI18n.t("453e841e7da3d1") + weekdays[now.getDay()];
 }
 
 var _pinBuffer = '';
@@ -127,7 +127,7 @@ function showLockInput() {
   if (lockConfig.mode === 'qa') {
     document.getElementById('lsPinSection').style.display = 'none';
     document.getElementById('lsQASection').style.display = 'flex';
-    document.getElementById('lsQuestion').textContent = lockConfig.question || '请输入密码';
+    document.getElementById('lsQuestion').textContent = lockConfig.question || PI18n.t("728a7b601c56bd");
     setTimeout(function() {
       var inp = document.getElementById('lsAnswerInput');
       if (inp) { inp.value = ''; inp.focus(); }
@@ -146,7 +146,7 @@ function verifyPin() {
   var cd = _lsCooldownLeft();
   if (cd > 0) {
     _pinBuffer = ''; refreshPinDots();
-    document.getElementById('lsError').textContent = '试错太多次，' + cd + ' 秒后再试';
+    document.getElementById('lsError').textContent = PI18n.t("26e3b7807c8bdf") + cd + PI18n.t("fefdd07ad49cc5");
     return;
   }
   if (lockConfig.pinHash && hashPassword(_pinBuffer) === lockConfig.pinHash) {
@@ -157,14 +157,14 @@ function verifyPin() {
     _pinBuffer = '';
     refreshPinDots();
     lockFailedAttempts++;
-    document.getElementById('lsError').textContent = wait > 0 ? '试错太多次，锁定 ' + wait + ' 秒' : '密码错误，请重试';
-    document.getElementById('lsPinLabel').textContent = '密码错误';
+    document.getElementById('lsError').textContent = wait > 0 ? PI18n.t("6d57bd29921081") + wait + PI18n.t("00fe8dda1fd70f") : PI18n.t("1329bf287d7467");
+    document.getElementById('lsPinLabel').textContent = PI18n.t("4585c8223a69a7");
     // Flash dots red
     var dots = document.querySelectorAll('#lsPinDots .ls-pin-dot');
     dots.forEach(function(d) { d.classList.add('error'); });
     setTimeout(function() {
       dots.forEach(function(d) { d.classList.remove('error'); });
-      document.getElementById('lsPinLabel').textContent = '输入密码';
+      document.getElementById('lsPinLabel').textContent = PI18n.t("7673702e6ff621");
     }, 600);
     if (lockFailedAttempts >= 5) {
       document.getElementById('lsResetHint').style.display = 'block';
@@ -177,7 +177,7 @@ function verifyLockAnswer() {
   _lsMigrate();
   var cd = _lsCooldownLeft();
   if (cd > 0) {
-    document.getElementById('lsError').textContent = '试错太多次，' + cd + ' 秒后再试';
+    document.getElementById('lsError').textContent = PI18n.t("26e3b7807c8bdf") + cd + PI18n.t("fefdd07ad49cc5");
     return;
   }
   var input = (document.getElementById('lsAnswerInput').value || '').trim().toLowerCase();
@@ -188,7 +188,7 @@ function verifyLockAnswer() {
     document.getElementById('lsAnswerInput').value = '';
     lockFailedAttempts++;
     var wait = _lsFailHit();
-    document.getElementById('lsError').textContent = wait > 0 ? '试错太多次，锁定 ' + wait + ' 秒' : '答案不对，再想想？';
+    document.getElementById('lsError').textContent = wait > 0 ? PI18n.t("6d57bd29921081") + wait + PI18n.t("00fe8dda1fd70f") : PI18n.t("b4fdf4536042d9");
     if (lockFailedAttempts >= 5) {
       document.getElementById('lsResetHint').style.display = 'block';
     }
@@ -235,11 +235,11 @@ function lockNow() {
   if (lockActive) return false;
   // Validate: must have a password set
   if (lockConfig.mode === 'pin' && !_lsConfigured()) {
-    showToast('请先在设置中配置锁屏密码 🔐');
+    showToast(PI18n.t("4447e6365f1110"));
     return false;
   }
   if (lockConfig.mode === 'qa' && !_lsConfigured()) {
-    showToast('请先在设置中配置问题和答案 🔐');
+    showToast(PI18n.t("3d2e02f416e6e6"));
     return false;
   }
   var ls = _lsEl('lockScreen');
@@ -357,7 +357,7 @@ function switchLockMode() {
 function setLockWallpaper(input) {
   var file = input.files && input.files[0];
   if (!file) return;
-  if (file.size > 10 * 1024 * 1024) { showToast('图片不能超过 10MB'); return; }
+  if (file.size > 10 * 1024 * 1024) { showToast(PI18n.t("85789f717583f4")); return; }
   var reader = new FileReader();
   reader.onload = function(e) {
     var img = new Image();
@@ -373,12 +373,12 @@ function setLockWallpaper(input) {
       var clr2 = document.getElementById('clearLockBg'); if (clr2) clr2.style.display = 'inline';
       _lsSave();
       if (lockActive) renderLockScreen();
-      showToast('锁屏壁纸已更新 🖼️');
+      showToast(PI18n.t("7d2b9f81f178e5"));
     };
-    img.onerror = function() { showToast('图片加载失败 ❌'); };
+    img.onerror = function() { showToast(PI18n.t("4cb589acffe00d")); };
     img.src = e.target.result;
   };
-  reader.onerror = function() { showToast('读取失败 ❌'); };
+  reader.onerror = function() { showToast(PI18n.t("7923aaa25e2b24")); };
   reader.readAsDataURL(file);
   input.value = '';
 }
@@ -388,27 +388,27 @@ function clearLockWallpaper() {
   var clr = document.getElementById('clearLockBg'); if (clr) clr.style.display = 'none';
   _lsSave();
   if (lockActive) renderLockScreen();
-  showToast('锁屏壁纸已恢复默认');
+  showToast(PI18n.t("ca105e8cacd4f2"));
 }
 
 function forgotLockPassword() {
   if (_lsUpperLocked()) return;
   _lsMigrate();
   var cd = _lsCooldownLeft();
-  if (cd > 0) { showToast('🔐 试错太多次，' + cd + ' 秒后再试'); return; }
+  if (cd > 0) { showToast(PI18n.t("bea006aebe6a7f") + cd + PI18n.t("fefdd07ad49cc5")); return; }
   if (!lockConfig.answerHash) {
-    alert('还没有设置找回问题，无法验证身份，不能直接重置。\n\n解锁后请到设置里给锁屏补一个找回问题-答案，之后忘记密码就能答题重置。');
+    alert(PI18n.t("49294a516ac562"));
     return;
   }
-  var ans = prompt('回答找回问题，答对才能重置锁屏密码：\n\n' + (lockConfig.question || ''));
+  var ans = prompt(PI18n.t("a78fb0e57a0cc9") + (lockConfig.question || ''));
   if (ans === null) return;
   if (hashPassword(String(ans).trim().toLowerCase()) !== lockConfig.answerHash) {
     var wait = _lsFailHit();
-    showToast(wait > 0 ? '🔐 答案不对，锁定 ' + wait + ' 秒' : '🔐 答案不对，不能重置');
+    showToast(wait > 0 ? PI18n.t("340899dd68edf5") + wait + PI18n.t("00fe8dda1fd70f") : PI18n.t("85c385eed06e31"));
     return;
   }
   _lsFailReset();
-  if (!confirm('验证通过。确定要重置锁屏密码吗？\n\n⚠️ 这将关闭锁屏功能\n✅ 聊天数据、日记、记忆 全部保留\n\n之后可以在设置中重新开启并设置新密码。')) return;
+  if (!confirm(PI18n.t("602260ce162ae6"))) return;
   lockConfig.enabled = false;
   lockConfig.pin = ''; lockConfig.pinHash = ''; lockConfig.pinLen = 0;
   lockConfig.question = '';
@@ -420,7 +420,7 @@ function forgotLockPassword() {
   var ls = _lsEl('lockScreen');
   if (ls) { ls.classList.remove('active', 'unlocking'); ls.style.display = 'none'; }
   _lsSave();
-  showToast('锁屏密码已重置，请重新设置 🔓');
+  showToast(PI18n.t("0dff94eb584332"));
 }
 
 // ╔══════════════════════════════════════════════════════════════╗

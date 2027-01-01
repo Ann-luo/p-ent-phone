@@ -50,7 +50,7 @@ function pcp(k) {
       hist.unshift({ e: _pce, r: r, t: Date.now() });
       try { PStore.ls.setRaw('pent_calc_hist', JSON.stringify(hist.slice(0, 30))); } catch (e) {}
       _pce = String(r); d.textContent = _pce;
-    } catch (e) { d.textContent = '错误'; _pce = ''; }
+    } catch (e) { d.textContent = PI18n.t("0bc1fb72ae1be5"); _pce = ''; }
   }
   else { if (_pce.length >= 40) return; _pce += k; d.textContent = _pce; }
 }

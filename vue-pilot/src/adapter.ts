@@ -77,7 +77,7 @@ export function memoTogglePin(index: number): void {
 export function memoEdit(index: number): void {
   const m = memoState.items[index];
   if (!m) return;
-  const v = window.prompt('编辑备忘录：', m.t);
+  const v = window.prompt(PI18n.t("7f3661b0253a5f"), m.t);
   if (v === null) return;
   if (v.trim()) {
     m.t = v.trim();
@@ -130,7 +130,7 @@ export function callsClear(): void {
 export function wxCity(): string { try { return store().ls.getRaw('pent_wx_city') || ''; } catch { return ''; } }
 export function wxCache(): { html: string; t: number; city?: string } | null {
   try { const c = store().ls.getJSON<any>('pent_wx_cache', null);
-    return c && c.v === 2 && typeof c.html === 'string' && isFinite(c.t) ? c : null; } catch { return null; }
+    return (window as any).pwxCacheView ? (window as any).pwxCacheView(c) : null; } catch { return null; }
 }
 export function placesLoad(): string[] {
   try { const a = store().ls.getJSON<unknown>(PLACES_KEY, []);

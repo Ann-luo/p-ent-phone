@@ -20,9 +20,9 @@
       var m = document.createElement('div'); m.id = 'ptvDupModal';
       m.style.cssText = 'position:fixed;inset:0;z-index:100003;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:24px;box-sizing:border-box';
       m.innerHTML = '<div style="background:var(--cream-card,#fff);color:var(--ink,#333);border-radius:20px;padding:22px;max-width:340px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)">' +
-        '<div style="font-size:17px;font-weight:700;margin-bottom:10px">📚 已经有了</div>' +
-        '<div style="font-size:14px;line-height:1.7">' + esc(msg) + '<br>没有重复导入，数据没变化。</div>' +
-        '<button id="ptvDupOk" class="pent-btn" style="width:100%;margin-top:16px;padding:12px">知道啦</button></div>';
+        "<div style=\"font-size:17px;font-weight:700;margin-bottom:10px\"><!--pi:1a20fd4f2db090-->📚 已经有了<!--/pi--></div>" +
+        '<div style="font-size:14px;line-height:1.7">' + esc(msg) + "<br><!--pi:3733dab90d9c42-->没有重复导入，数据没变化。<!--/pi--></div>" +
+        "<button id=\"ptvDupOk\" class=\"pent-btn\" style=\"width:100%;margin-top:16px;padding:12px\"><!--pi:6f38a78a4ee693-->知道啦<!--/pi--></button></div>";
       document.body.appendChild(m);
       var close = function () { m.remove(); };
       m.addEventListener('click', function (e) { if (e.target === m) close(); });
@@ -415,7 +415,7 @@
     });
     return chain.then(function () {
       _cleanupRunning = false;
-      toast('🧹 已清理 ' + fakes.length + ' 个误导入世界书留下的空角色');
+      toast(PI18n.t("280f0d08369d27") + fakes.length + PI18n.t("befaa6fac6b3fd"));
       if (typeof updateAgentSelector === 'function') updateAgentSelector();
       render();
       return fakes.length;
@@ -426,7 +426,7 @@
     if (typeof agents !== 'undefined' && Array.isArray(agents) && agents.length) { clearInterval(_cleanupIv); cleanupFakeAgents(); }
   }, 1500);
   function importCard(t, avatarDataUrl) {
-    if (typeof createAgent !== 'function') { toast('⚠️ 角色系统还没就绪'); return null; }
+    if (typeof createAgent !== 'function') { toast(PI18n.t("4a64c768779289")); return null; }
     cleanupFakeAgents();
     var dupAgent = (typeof agents !== 'undefined' && Array.isArray(agents)) ? agents.find(function (a) { return a.tavern && cardSig(Object.assign({}, a.tavern, { name: a.name })) === cardSig(t); }) : null;
     if (dupAgent) {
@@ -459,7 +459,7 @@
           if (typeof renderMessages === 'function') renderMessages(true, { latest: true });
         }
       } catch (e) {}
-      toast('🃏 已导入角色「' + t.name + '」' + (t.character_book ? '，世界书已绑到它全部话题' : ''));
+      toast(PI18n.t("55157bec6e8006") + t.name + '」' + (t.character_book ? PI18n.t("dfd5fc7f116fca") : ''));
       if (typeof updateAgentSelector === 'function') updateAgentSelector();
       render();
     };
@@ -470,21 +470,21 @@
   function importBook(obj, fallbackName) {
     var book = normBook(Object.assign({}, obj, { id: uid('book_'), source: 'import' }));
     if ((!book.name || book.name === '未命名世界书') && fallbackName) book.name = String(fallbackName).replace(/\.(json|png)$/i, '').slice(0, 80);
-    if (!book.entries.length) { toast('⚠️ 这份文件里没有世界书条目'); return null; }
+    if (!book.entries.length) { toast(PI18n.t("6e96c1eed19004")); return null; }
     cleanupFakeAgents();
     var dup = findDupBook(book);
     if (dup) { dupNotice('📚 世界书「' + dup.name + '」已经有了，不重复导入。'); render(); return dup; }
     var books = loadBooks();
-    if (books.length >= MAX_BOOKS) { toast('⚠️ 世界书已满（' + MAX_BOOKS + ' 本），先删几本'); return null; }
+    if (books.length >= MAX_BOOKS) { toast(PI18n.t("abd9c72cfbefa6") + MAX_BOOKS + PI18n.t("376a9cd01be84d")); return null; }
     books.push(book); saveBooks(books);
-    toast('📚 已导入世界书「' + book.name + '」（' + book.entries.length + ' 条），记得在世界书 App 勾选加载');
+    toast(PI18n.t("64cb8e1156e96c") + book.name + '」（' + book.entries.length + PI18n.t("3d77496bc12e44"));
     render();
     return book;
   }
   window.ptavernImportFile = function (input) {
     var f = input && input.files && input.files[0];
     if (!f) return;
-    if (f.size > 32 * 1024 * 1024) { toast('⚠️ 文件太大（上限 32MB）'); input.value = ''; return; }
+    if (f.size > 32 * 1024 * 1024) { toast(PI18n.t("b7490ff6986bb0")); input.value = ''; return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -498,7 +498,7 @@
           if (!t) {
             var bk = classifyImport(obj, f.name);
             if (bk && bk.kind === 'book') { importBook(bk.book, f.name); return; }
-            toast('⚠️ 这张 PNG 里没有角色卡数据'); return;
+            toast(PI18n.t("c60d1ab2a1d68d")); return;
           }
           var r2 = new FileReader();
           r2.onload = function () {
@@ -520,14 +520,14 @@
           var text = new TextDecoder('utf-8').decode(u8).replace(/^\uFEFF/, '').trim();
           var obj2 = JSON.parse(text);
           var cls = classifyImport(obj2, f.name);
-          if (!cls) toast('⚠️ 没认出来：不是酒馆角色卡也不是世界书 JSON（世界书要有 entries 条目）');
+          if (!cls) toast(PI18n.t("caeb1a97e625d3"));
           else if (cls.kind === 'book') importBook(cls.book, f.name);
           else importCard(cls.card, '');
         }
-      } catch (e) { toast('⚠️ 导入失败：' + (e.message || '文件损坏')); }
+      } catch (e) { toast(PI18n.t("1c2f2f34767084") + (e.message || PI18n.t("9fd0e26026e2a0"))); }
       input.value = '';
     };
-    reader.onerror = function () { toast('⚠️ 读文件失败'); input.value = ''; };
+    reader.onerror = function () { toast(PI18n.t("0e059fb955c4b1")); input.value = ''; };
     reader.readAsArrayBuffer(f);
   };
 
@@ -573,33 +573,44 @@
       { keys:['老街','小店','邮局'], comment:'镇上老街', content:'老街从邮局延伸到码头，两边是开了几十年的小店：修表铺、杂货店、卖海盐冰淇淋的小摊。镇上人办事不急，排队时能把一周的八卦聊完。外来的人在这里待久了，脚步也会不自觉慢下来，开始习惯把日子过成海风的节奏，烦恼也被潮汐一点点带走。镇上的孩子从小会游泳，老人坐在门口晒太阳，日子慢得像一首老歌。', constant:false, order:60 }
     ] } }
   ];
+  // Only built-in preset definitions can be localized; imported/edited data is never passed here.
+  function localizedPreset(p, lang) {
+    if (lang !== 'en') return p;
+    function clone(v) {
+      if (typeof v === 'string') return PI18n.sourceIn(v, 'en');
+      if (Array.isArray(v)) return v.map(clone);
+      if (v && typeof v === 'object') { var out={}; Object.keys(v).forEach(function(k){out[k]=clone(v[k])}); return out; }
+      return v;
+    }
+    return clone(p);
+  }
   function presetCardText(p) { var d = p.data || {}; return [d.description, d.personality, d.scenario, d.first_mes, d.mes_example, d.system_prompt, d.post_history_instructions].join(''); }
   function presetBookText(p) { return (p.book.entries || []).map(function (e) { return e.content; }).join(''); }
   function presetCardInstalled(p) {
-    var t = parseCard({ spec:'chara_card_v2', spec_version:'2.0', data:p.data });
-    return (typeof agents !== 'undefined' && Array.isArray(agents)) ? agents.find(function (a) { return a.tavern && cardSig(Object.assign({}, a.tavern, { name:a.name })) === cardSig(t); }) : null;
+    var t = parseCard({ spec:'chara_card_v2', spec_version:'2.0', data:p.data }); var en = parseCard({spec:'chara_card_v2',spec_version:'2.0',data:localizedPreset(p,'en').data});
+    return (typeof agents !== 'undefined' && Array.isArray(agents)) ? agents.find(function (a) { return a.tavern && (cardSig(Object.assign({}, a.tavern, { name:a.name })) === cardSig(t) || cardSig(Object.assign({}, a.tavern, {name:a.name}))===cardSig(en)); }) : null;
   }
-  function presetBookInstalled(p) { return findDupBook(normBook(p.book)); }
+  function presetBookInstalled(p) { return findDupBook(normBook(p.book)) || findDupBook(normBook(localizedPreset(p,'en').book)); }
   function renderCardShop() {
     var el = (document.getElementById('pvueCardShopHost')); if (!el) return;
     var h = '<div style="padding:14px 16px 32px;color:var(--ink)">';
-    h += '<div style="' + cardStyle() + ';margin-top:0"><b style="font-size:16px">🃏 角色卡商店</b>' +
-      '<div style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:6px">内置原创预设，看心情上架。点「一键导入」就进你的角色列表/世界书，不用找文件；重复导入不会建副本。商店 App 本身可锁可删（吃醋剧情自便），删掉不影响已导入的角色和世界书，应用商店里能装回来。</div></div>';
-    h += '<b>🃏 预设角色卡</b>';
+    h += '<div style="' + cardStyle() + ";margin-top:0\"><b style=\"font-size:16px\"><!--pi:3d128da74328ae-->🃏 角色卡商店<!--/pi--></b>" +
+      "<div style=\"font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:6px\"><!--pi:9d3d266769943d-->内置原创预设，看心情上架。点「一键导入」就进你的角色列表/世界书，不用找文件；重复导入不会建副本。商店 App 本身可锁可删（吃醋剧情自便），删掉不影响已导入的角色和世界书，应用商店里能装回来。<!--/pi--></div></div>";
+    h += "<b><!--pi:7edf74be4038a9-->🃏 预设角色卡<!--/pi--></b>";
     PRESET_CARDS.forEach(function (p) {
-      var done = presetCardInstalled(p);
-      h += '<div style="' + cardStyle() + '"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">' + p.avatar + '</span><div style="flex:1"><b>' + esc(p.data.name) + '</b> <span style="font-size:12px;color:var(--ink-soft)">' + esc(p.tag) + ' · ' + presetCardText(p).length + ' 字</span><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:2px">' + esc(p.intro) + '</div></div></div>' +
-        '<details style="margin-top:8px;font-size:12.5px;color:var(--ink-soft);line-height:1.7"><summary style="cursor:pointer">看看人设</summary><div style="white-space:pre-wrap;margin-top:6px">' + esc(p.data.description) + '\n开场白：' + esc(p.data.first_mes) + '</div></details>' +
-        btn(done ? '✅ 已导入 · 去聊天' : '📥 一键导入角色', 'ptavernPresetCard(\'' + p.id + '\')', 'width:100%;margin-top:10px;padding:11px') + '</div>';
+      var done = presetCardInstalled(p); p=localizedPreset(p,PI18n.lang());
+      h += '<div style="' + cardStyle() + '"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">' + p.avatar + '</span><div style="flex:1"><b>' + esc(p.data.name) + '</b> <span style="font-size:12px;color:var(--ink-soft)">' + esc(p.tag) + ' · ' + presetCardText(p).length + " <!--pi:c55038b272b109-->字<!--/pi--></span><div style=\"font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:2px\">" + esc(p.intro) + '</div></div></div>' +
+        "<details style=\"margin-top:8px;font-size:12.5px;color:var(--ink-soft);line-height:1.7\"><summary style=\"cursor:pointer\"><!--pi:3132ea4b317196-->看看人设<!--/pi--></summary><div style=\"white-space:pre-wrap;margin-top:6px\">" + esc(p.data.description) + PI18n.t("92c57a8b9458d4") + esc(p.data.first_mes) + '</div></details>' +
+        btn(done ? PI18n.t("5a21739031d1b9") : PI18n.t("22b97be0f5b267"), 'ptavernPresetCard(\'' + p.id + '\')', 'width:100%;margin-top:10px;padding:11px') + '</div>';
     });
-    h += '<b>📚 预设世界书</b><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:4px 0 2px">导入后去「世界书」App 勾选「角色」或「本话题」才会加载。</div>';
+    h += "<b><!--pi:0bea64dc3a36fb-->📚 预设世界书<!--/pi--></b><div style=\"font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:4px 0 2px\"><!--pi:d79b432665db13-->导入后去「世界书」App 勾选「角色」或「本话题」才会加载。<!--/pi--></div>";
     PRESET_BOOKS.forEach(function (p) {
-      var done = presetBookInstalled(p);
-      h += '<div style="' + cardStyle() + '"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">' + p.icon + '</span><div style="flex:1"><b>' + esc(p.book.name) + '</b> <span style="font-size:12px;color:var(--ink-soft)">' + p.book.entries.length + ' 条 · ' + presetBookText(p).length + ' 字</span><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:2px">' + esc(p.intro) + '</div></div></div>' +
-        '<details style="margin-top:8px;font-size:12.5px;color:var(--ink-soft);line-height:1.7"><summary style="cursor:pointer">看看条目</summary><div style="margin-top:6px">' + p.book.entries.map(function (e) { return '· ' + esc(e.comment) + '（' + esc(e.keys.join('/')) + '）'; }).join('<br>') + '</div></details>' +
-        btn(done ? '✅ 已导入 · 去世界书勾选' : '📥 一键导入世界书', 'ptavernPresetBook(\'' + p.id + '\')', 'width:100%;margin-top:10px;padding:11px') + '</div>';
+      var done = presetBookInstalled(p); p=localizedPreset(p,PI18n.lang());
+      h += '<div style="' + cardStyle() + '"><div style="display:flex;gap:12px;align-items:center"><span style="font-size:34px">' + p.icon + '</span><div style="flex:1"><b>' + esc(p.book.name) + '</b> <span style="font-size:12px;color:var(--ink-soft)">' + p.book.entries.length + PI18n.t("a7f4dfd234a43b") + presetBookText(p).length + " <!--pi:c55038b272b109-->字<!--/pi--></span><div style=\"font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:2px\">" + esc(p.intro) + '</div></div></div>' +
+        "<details style=\"margin-top:8px;font-size:12.5px;color:var(--ink-soft);line-height:1.7\"><summary style=\"cursor:pointer\"><!--pi:f2f49475cb0024-->看看条目<!--/pi--></summary><div style=\"margin-top:6px\">" + p.book.entries.map(function (e) { return '· ' + esc(e.comment) + '（' + esc(e.keys.join('/')) + '）'; }).join('<br>') + '</div></details>' +
+        btn(done ? PI18n.t("392f92db195e5e") : PI18n.t("309eb354868778"), 'ptavernPresetBook(\'' + p.id + '\')', 'width:100%;margin-top:10px;padding:11px') + '</div>';
     });
-    h += '<div style="font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px">预设都是原创成年角色。导入后和自己导的卡一样：能聊天、能导出酒馆卡、删角色不影响商店；世界书能在世界书 App 里改条目。</div></div>';
+    h += "<div style=\"font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px\"><!--pi:510689d2348cfb-->预设都是原创成年角色。导入后和自己导的卡一样：能聊天、能导出酒馆卡、删角色不影响商店；世界书能在世界书 App 里改条目。<!--/pi--></div></div>";
     if (typeof PUI !== 'undefined' && PUI.setHTML) PUI.setHTML(el, h, 'cardshop'); else el.innerHTML = h;
   }
   window.prCardShopContent = renderCardShop;
@@ -608,20 +619,20 @@
     var p = PRESET_CARDS.find(function (x) { return x.id === id; }); if (!p) return;
     var done = presetCardInstalled(p);
     if (done) { if (typeof switchAgent === 'function') switchAgent(done.id); if (typeof popenApp === 'function') popenApp('phone'); return; }
-    var t = parseCard({ spec:'chara_card_v2', spec_version:'2.0', data:JSON.parse(JSON.stringify(p.data)) });
+    var t = parseCard({ spec:'chara_card_v2', spec_version:'2.0', data:JSON.parse(JSON.stringify(localizedPreset(p,PI18n.lang()).data)) });
     importCard(t, p.avatar);
     if (typeof setTimeout === 'function') setTimeout(renderCardShop, 800); else renderCardShop();
   };
   window.ptavernPresetBook = function (id) {
     var p = PRESET_BOOKS.find(function (x) { return x.id === id; }); if (!p) return;
     if (presetBookInstalled(p)) { if (typeof popenApp === 'function') popenApp('paWorldbook'); return; }
-    importBook(JSON.parse(JSON.stringify(p.book)), p.book.name);
+    var lp=localizedPreset(p,PI18n.lang()); importBook(JSON.parse(JSON.stringify(lp.book)), lp.book.name);
     renderCardShop();
   };
 
   // ── UI（世界书 App，5 主题变量）─────────────────────────────────
   var _openBook = '', _editEntry = '';
-  function btn(label, onclick, extra) {
+  function btn(label, onclick, extra) { label=PI18n.s(label);
     return '<button class="pent-btn" style="padding:10px 12px;' + (extra || '') + '" onclick="' + onclick + '">' + label + '</button>';
   }
   function cardStyle() { return 'background:var(--cream-card);border:1px solid var(--border-color);border-radius:16px;padding:14px;margin:10px 0;color:var(--ink)'; }
@@ -634,63 +645,63 @@
     var topicKey = c.aid + '__' + c.rid;
     var topicBound = Array.isArray(bind[topicKey]) ? bind[topicKey] : null;
     var h = '<div style="padding:14px 16px 32px;color:var(--ink)">';
-    h += '<div style="' + cardStyle() + ';margin-top:0"><b style="font-size:16px">📚 世界书</b>' +
-      '<div style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:6px">酒馆（SillyTavern）兼容：导入角色卡（JSON / PNG 图片卡）和世界书，条目按关键词在聊天时自动加载。系统应用，不可卸载、AI 也锁不了它。数据全本地，进全量备份。</div>' +
+    h += '<div style="' + cardStyle() + ";margin-top:0\"><b style=\"font-size:16px\"><!--pi:4479bcef924a75-->📚 世界书<!--/pi--></b>" +
+      "<div style=\"font-size:13px;color:var(--ink-soft);line-height:1.7;margin-top:6px\"><!--pi:33f02ca4497025-->酒馆（SillyTavern）兼容：导入角色卡（JSON / PNG 图片卡）和世界书，条目按关键词在聊天时自动加载。系统应用，不可卸载、AI 也锁不了它。数据全本地，进全量备份。<!--/pi--></div>" +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
-      '<label class="pent-btn" style="flex:1;text-align:center;padding:12px;cursor:pointer;min-width:140px">🃏 导入角色卡 / 世界书<input type="file" accept="*/*" style="display:none" onchange="ptavernImportFile(this)"></label>' +
-      btn('📤 导出当前角色卡', 'ptavernExportCard(false)', 'flex:1;min-width:130px') +
-      btn('🖼️ 导出 PNG 卡', 'ptavernExportCard(true)', 'flex:1;min-width:120px') +
-      '</div><div style="font-size:12px;color:var(--ink-soft);margin-top:8px">当前角色：' + esc(agentName()) + ' · 导出会带上它已加载的世界书。导入角色会自动新建角色并切换过去，开场白进新话题。</div></div>';
+      "<label class=\"pent-btn\" style=\"flex:1;text-align:center;padding:12px;cursor:pointer;min-width:140px\"><!--pi:adf1afffec7f9d-->🃏 导入角色卡 / 世界书<!--/pi--><input type=\"file\" accept=\"*/*\" style=\"display:none\" onchange=\"ptavernImportFile(this)\"></label>" +
+      btn(PI18n.t("cae8af868315b6"), 'ptavernExportCard(false)', 'flex:1;min-width:130px') +
+      btn(PI18n.t("ca88c82202ef57"), 'ptavernExportCard(true)', 'flex:1;min-width:120px') +
+      "</div><div style=\"font-size:12px;color:var(--ink-soft);margin-top:8px\"><!--pi:8e8ffdeea81699-->当前角色：<!--/pi-->" + esc(agentName()) + " <!--pi:63616f433579d7-->· 导出会带上它已加载的世界书。导入角色会自动新建角色并切换过去，开场白进新话题。<!--/pi--></div></div>";
 
-    h += '<b>🔗 加载到谁身上</b><div style="font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:4px 0 2px">「角色」= 这个角色全部话题都加载；「本话题」= 只在当前话题加载，并覆盖角色设置（取消勾选本话题的全部 = 本话题不加载）。</div>';
-    if (!books.length) h += '<div style="' + cardStyle() + '">还没有世界书。导入角色卡自带的世界书、单独的世界书 JSON，或点下面新建一本自己写。</div>';
+    h += "<b><!--pi:0db40e0b2b04ff-->🔗 加载到谁身上<!--/pi--></b><div style=\"font-size:12.5px;color:var(--ink-soft);line-height:1.7;margin:4px 0 2px\"><!--pi:e0c47a65c7d99f-->「角色」= 这个角色全部话题都加载；「本话题」= 只在当前话题加载，并覆盖角色设置（取消勾选本话题的全部 = 本话题不加载）。<!--/pi--></div>";
+    if (!books.length) h += '<div style="' + cardStyle() + '"><!--pi:26d66d0f700bc7-->还没有世界书。导入角色卡自带的世界书、单独的世界书 JSON，或点下面新建一本自己写。<!--/pi--></div>';
     books.forEach(function (b) {
       var inAgent = agentBound.indexOf(b.id) >= 0;
       var inTopic = topicBound ? topicBound.indexOf(b.id) >= 0 : null;
       h += '<div style="' + cardStyle() + '">' +
-        '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1">' + esc(b.name) + '</b><span style="font-size:12px;color:var(--ink-soft)">' + b.entries.length + ' 条</span></div>' +
+        '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1">' + esc(b.name) + '</b><span style="font-size:12px;color:var(--ink-soft)">' + b.entries.length + " <!--pi:f004f1d84cf962-->条<!--/pi--></span></div>" +
         (b.description ? '<div style="font-size:12.5px;color:var(--ink-soft);margin-top:4px">' + esc(b.description) + '</div>' : '') +
         '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13.5px">' +
         '<label style="cursor:pointer"><input type="checkbox" ' + (inAgent ? 'checked' : '') + ' onchange="ptavernBind(\'agent\',\'' + b.id + '\',this.checked)"> 角色（全部话题）</label>' +
-        '<label style="cursor:pointer"><input type="checkbox" ' + (inTopic ? 'checked' : '') + ' onchange="ptavernBind(\'topic\',\'' + b.id + '\',this.checked)"> 本话题' + (inTopic === null ? '（跟随角色）' : '') + '</label>' +
+        '<label style="cursor:pointer"><input type="checkbox" ' + (inTopic ? 'checked' : '') + ' onchange="ptavernBind(\'topic\',\'' + b.id + '\',this.checked)"> 本话题' + (inTopic === null ? PI18n.t("494c95c5045674") : '') + '</label>' +
         '</div>' +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">' +
-        btn(_openBook === b.id ? '收起条目' : '📖 条目', 'ptavernToggleBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
-        btn('➕ 加条目', 'ptavernAddEntry(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
-        btn('📤 导出', 'ptavernExportBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
-        btn('✏️ 改名', 'ptavernRenameBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
-        btn('🗑️ 删书', 'ptavernDeleteBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px;color:#ff3b30') +
+        btn(_openBook === b.id ? PI18n.t("e94ab05dfcd909") : PI18n.t("f75602b189bcbe"), 'ptavernToggleBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
+        btn(PI18n.t("c7e73abb87cef5"), 'ptavernAddEntry(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
+        btn(PI18n.t("97f0f0b2ba9af0"), 'ptavernExportBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
+        btn(PI18n.t("e850325d7f50c3"), 'ptavernRenameBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px') +
+        btn(PI18n.t("a06fba47d884f8"), 'ptavernDeleteBook(\'' + b.id + '\')', 'flex:1;padding:8px 4px;font-size:12.5px;color:#ff3b30') +
         '</div>';
       if (_openBook === b.id) {
-        if (!b.entries.length) h += '<div style="font-size:13px;color:var(--ink-soft);margin-top:10px">空书，点「加条目」写第一条。</div>';
+        if (!b.entries.length) h += "<div style=\"font-size:13px;color:var(--ink-soft);margin-top:10px\"><!--pi:94c2ec947a225a-->空书，点「加条目」写第一条。<!--/pi--></div>";
         b.entries.forEach(function (e) {
           h += '<div style="border-top:1px dashed var(--border-color);padding:10px 0 2px;margin-top:8px">' +
             '<div style="display:flex;gap:8px;align-items:center"><label style="cursor:pointer"><input type="checkbox" ' + (e.enabled ? 'checked' : '') + ' onchange="ptavernEntryToggle(\'' + b.id + '\',\'' + e.id + '\',this.checked)"></label>' +
             '<b style="flex:1;font-size:13.5px">' + esc(e.comment || e.keys.join(' / ') || (e.constant ? '常驻条目' : '无关键词')) + '</b>' +
-            '<span style="font-size:11.5px;color:var(--ink-soft)">' + (e.constant ? '常驻' : '关键词') + ' · 序' + e.order + (e.probability < 100 ? ' · ' + e.probability + '%' : '') + '</span></div>' +
+            '<span style="font-size:11.5px;color:var(--ink-soft)">' + (e.constant ? PI18n.t("300b6634fef3cf") : PI18n.t("1f7f0db90f932d")) + PI18n.t("edddf5c3d0bb51") + e.order + (e.probability < 100 ? ' · ' + e.probability + '%' : '') + '</span></div>' +
             '<div style="font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0;white-space:pre-wrap">' + esc(e.content.slice(0, 220)) + (e.content.length > 220 ? '…' : '') + '</div>' +
-            '<div style="display:flex;gap:6px">' + btn('✏️ 编辑', 'ptavernEditEntry(\'' + b.id + '\',\'' + e.id + '\')', 'flex:1;padding:7px 4px;font-size:12.5px') +
-            btn('🗑️ 删条目', 'ptavernDeleteEntry(\'' + b.id + '\',\'' + e.id + '\')', 'flex:1;padding:7px 4px;font-size:12.5px;color:#ff3b30') + '</div>';
+            '<div style="display:flex;gap:6px">' + btn(PI18n.t("0ed9861c7c8e3e"), 'ptavernEditEntry(\'' + b.id + '\',\'' + e.id + '\')', 'flex:1;padding:7px 4px;font-size:12.5px') +
+            btn(PI18n.t("60ed6eae129e4f"), 'ptavernDeleteEntry(\'' + b.id + '\',\'' + e.id + '\')', 'flex:1;padding:7px 4px;font-size:12.5px;color:#ff3b30') + '</div>';
           if (_editEntry === b.id + '|' + e.id) {
             h += '<div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">' +
-              '<input id="ptvKeys" placeholder="关键词，逗号分隔（支持 /正则/）" value="' + esc(e.keys.join(', ')) + '" style="' + inputStyle() + '">' +
-              '<input id="ptvSecondary" placeholder="次要关键词（可选， selective 时也要命中）" value="' + esc(e.secondary.join(', ')) + '" style="' + inputStyle() + '">' +
-              '<input id="ptvComment" placeholder="条目名/备注" value="' + esc(e.comment) + '" style="' + inputStyle() + '">' +
+              "<input id=\"ptvKeys\" placeholder=\"关键词，逗号分隔（支持 /正则/）\" data-pi-placeholder=\"7434e7d19022a6\" value=\"" + esc(e.keys.join(', ')) + '" style="' + inputStyle() + '">' +
+              "<input id=\"ptvSecondary\" placeholder=\"次要关键词（可选， selective 时也要命中）\" data-pi-placeholder=\"9f6381b245776f\" value=\"" + esc(e.secondary.join(', ')) + '" style="' + inputStyle() + '">' +
+              "<input id=\"ptvComment\" placeholder=\"条目名/备注\" data-pi-placeholder=\"0f828472674861\" value=\"" + esc(e.comment) + '" style="' + inputStyle() + '">' +
               '<textarea id="ptvContent" rows="5" placeholder="条目内容，{{char}}/{{user}} 会替换成名字" style="' + inputStyle() + ';resize:vertical">' + esc(e.content) + '</textarea>' +
               '<div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;align-items:center">' +
-              '<label><input type="checkbox" id="ptvConstant" ' + (e.constant ? 'checked' : '') + '> 常驻（不用关键词）</label>' +
+              '<label><input type="checkbox" id="ptvConstant" ' + (e.constant ? 'checked' : '') + "> <!--pi:311db4d5f14a1f-->常驻（不用关键词）<!--/pi--></label>" +
               '<label>顺序 <input type="number" id="ptvOrder" value="' + e.order + '" style="width:70px;padding:6px;border-radius:8px;border:1px solid var(--border-color);background:var(--cream-card);color:var(--ink)"></label>' +
               '<label>概率% <input type="number" id="ptvProb" min="0" max="100" value="' + e.probability + '" style="width:70px;padding:6px;border-radius:8px;border:1px solid var(--border-color);background:var(--cream-card);color:var(--ink)"></label></div>' +
-              btn('💾 保存条目', 'ptavernSaveEntry(\'' + b.id + '\',\'' + e.id + '\')', 'padding:11px') + '</div>';
+              btn(PI18n.t("6763e2dbf20eb4"), 'ptavernSaveEntry(\'' + b.id + '\',\'' + e.id + '\')', 'padding:11px') + '</div>';
           }
           h += '</div>';
         });
       }
       h += '</div>';
     });
-    h += '<div style="display:flex;gap:8px;margin-top:6px">' + btn('➕ 新建世界书', 'ptavernNewBook()', 'flex:1;padding:12px') +
-      (topicBound ? btn('↩️ 本话题恢复跟随角色', 'ptavernClearTopicBind()', 'flex:1;padding:12px') : '') + '</div>';
-    h += '<div style="font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px">触发规则：常驻条目每次都带；关键词条目在最近 ' + SCAN_MSGS + ' 条聊天里命中才带（次要关键词填了也要命中）；同轮注入上限约 ' + PROMPT_BUDGET + ' 字，顺序小的先带。世界书只进主聊天，不串话题。</div>';
+    h += '<div style="display:flex;gap:8px;margin-top:6px">' + btn(PI18n.t("fc52e3dd9f57a2"), 'ptavernNewBook()', 'flex:1;padding:12px') +
+      (topicBound ? btn(PI18n.t("20dd9e1d57d9bb"), 'ptavernClearTopicBind()', 'flex:1;padding:12px') : '') + '</div>';
+    h += "<div style=\"font-size:12px;color:var(--ink-soft);line-height:1.7;margin-top:12px\"><!--pi:a1acf5689e66e8-->触发规则：常驻条目每次都带；关键词条目在最近<!--/pi--> " + SCAN_MSGS + PI18n.t("0ccd9c638f6512") + PROMPT_BUDGET + " <!--pi:0eb3104596cf63-->字，顺序小的先带。世界书只进主聊天，不串话题。<!--/pi--></div>";
     h += '</div>';
     if (typeof PUI !== 'undefined' && PUI.setHTML) PUI.setHTML(el, h, 'worldbook'); else el.innerHTML = h;
   }
@@ -706,35 +717,35 @@
     if (!on) list = list.filter(function (x) { return x !== bookId; });
     bind[key] = list; saveBind(bind);
     if (typeof invalidatePromptCache === 'function') invalidatePromptCache();
-    toast(on ? '📚 已加载这本世界书' : '📚 已取消加载');
+    toast(on ? PI18n.t("575d2ad6a30feb") : PI18n.t("b189deddea9e10"));
     render();
   };
   window.ptavernClearTopicBind = function () {
     var c = cur(), bind = loadBind(); delete bind[c.aid + '__' + c.rid]; saveBind(bind);
     if (typeof invalidatePromptCache === 'function') invalidatePromptCache();
-    toast('↩️ 本话题恢复跟随角色'); render();
+    toast(PI18n.t("20dd9e1d57d9bb")); render();
   };
   window.ptavernNewBook = function () {
-    var name = (typeof prompt === 'function') ? prompt('新世界书名字：', '我的世界书') : '';
+    var name = (typeof prompt === 'function') ? prompt(PI18n.t("a6fcd1ac89a206"), '我的世界书') : '';
     if (!name) return;
     var books = loadBooks();
-    if (books.length >= MAX_BOOKS) { toast('⚠️ 世界书已满'); return; }
+    if (books.length >= MAX_BOOKS) { toast(PI18n.t("868778fa0f3f51")); return; }
     var b = normBook({ id: uid('book_'), name: name, entries: [], source: 'manual' });
     books.push(b); saveBooks(books); _openBook = b.id; render();
   };
   window.ptavernRenameBook = function (id) {
     var books = loadBooks(), b = books.find(function (x) { return x.id === id; }); if (!b) return;
-    var name = prompt('改名：', b.name); if (!name) return;
+    var name = prompt(PI18n.t("f02f94fab4529b"), b.name); if (!name) return;
     b.name = String(name).slice(0, 80); saveBooks(books); render();
   };
   window.ptavernDeleteBook = function (id) {
     var books = loadBooks(), b = books.find(function (x) { return x.id === id; }); if (!b) return;
-    if (!confirm('删掉世界书「' + b.name + '」？条目和绑定一起删，不能恢复。')) return;
+    if (!confirm(PI18n.t("5d277eaf66ae51") + b.name + PI18n.t("a1a8142fc6f360"))) return;
     saveBooks(books.filter(function (x) { return x.id !== id; }));
     var bind = loadBind();
     Object.keys(bind).forEach(function (k) { if (Array.isArray(bind[k])) bind[k] = bind[k].filter(function (x) { return x !== id; }); });
     saveBind(bind); if (_openBook === id) _openBook = '';
-    toast('🗑️ 世界书已删除'); render();
+    toast(PI18n.t("21a842c8317e39")); render();
   };
   window.ptavernExportBook = function (id) {
     var b = loadBooks().find(function (x) { return x.id === id; }); if (!b) return;
@@ -742,9 +753,9 @@
   };
   window.ptavernAddEntry = function (bookId) {
     var books = loadBooks(), b = books.find(function (x) { return x.id === bookId; }); if (!b) return;
-    if (b.entries.length >= MAX_ENTRIES) { toast('⚠️ 条目已满'); return; }
+    if (b.entries.length >= MAX_ENTRIES) { toast(PI18n.t("cd13bafcaa48bb")); return; }
     var e = normEntry({ id: uid('e'), keys: [], content: '', comment: '新条目', constant: false });
-    b.entries.push(e); saveBooks(books); _openBook = bookId; _editEntry = bookId + '|' + e.id; render(); focusEntryEditor(); toast('➕ 已加新条目，填好点保存');
+    b.entries.push(e); saveBooks(books); _openBook = bookId; _editEntry = bookId + '|' + e.id; render(); focusEntryEditor(); toast(PI18n.t("709005a87ccff3"));
   };
   function focusEntryEditor() {
     if (typeof setTimeout !== 'function') return;
@@ -759,7 +770,7 @@
   };
   window.ptavernDeleteEntry = function (bookId, entryId) {
     var books = loadBooks(), b = books.find(function (x) { return x.id === bookId; }); if (!b) return;
-    if (!confirm('删掉这条世界书条目？')) return;
+    if (!confirm(PI18n.t("d064389327fab6"))) return;
     b.entries = b.entries.filter(function (x) { return x.id !== entryId; });
     saveBooks(books); _editEntry = ''; render();
   };
@@ -775,11 +786,11 @@
     }));
     saveBooks(books); _editEntry = '';
     if (typeof invalidatePromptCache === 'function') invalidatePromptCache();
-    toast('💾 条目已保存'); render();
+    toast(PI18n.t("686aef69479463")); render();
   };
   window.ptavernExportCard = function (asPng) {
     var ag = (typeof getCurrentAgent === 'function') ? getCurrentAgent() : null;
-    if (!ag) { toast('⚠️ 没有当前角色'); return; }
+    if (!ag) { toast(PI18n.t("8eb75791887524")); return; }
     var c = cur(), ids = boundBookIds(c.aid, c.rid);
     var books = loadBooks().filter(function (b) { return ids.indexOf(b.id) >= 0; });
     var card = buildCard(ag, books);
@@ -799,19 +810,19 @@
       ctx.font = '24px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)';
       ctx.fillText('p-ent-phone 角色卡', 256, 520);
       cv.toBlob(function (blob) {
-        if (!blob) { toast('⚠️ PNG 生成失败，改导出 JSON'); download((ag.name || '角色') + '.json', JSON.stringify(card, null, 2)); return; }
+        if (!blob) { toast(PI18n.t("0275e1038ac35b")); download((ag.name || '角色') + '.json', JSON.stringify(card, null, 2)); return; }
         blob.arrayBuffer().then(function (buf) {
           var out = pngWithCard(buf, card);
           var b64 = ''; var bytes = out;
           for (var i = 0; i < bytes.length; i += 0x8000) b64 += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
           b64 = btoa(b64);
           if (typeof PentNative !== 'undefined' && PentNative.saveImageToGallery) {
-            if (PentNative.saveImageToGallery(window.__pentBridgeToken || '', (ag.name || '角色') + '.png', b64)) { toast('🖼️ PNG 角色卡已存系统相册'); return; }
+            if (PentNative.saveImageToGallery(window.__pentBridgeToken || '', (ag.name || '角色') + '.png', b64)) { toast(PI18n.t("7c918ccc209230")); return; }
           }
           download((ag.name || '角色') + '.png', 'data:image/png;base64,' + b64, 'image/png');
-        }).catch(function () { toast('⚠️ PNG 导出失败'); });
+        }).catch(function () { toast(PI18n.t("b005b822a9184c")); });
       }, 'image/png');
-    } catch (e) { toast('⚠️ PNG 导出失败：' + e.message); }
+    } catch (e) { toast(PI18n.t("43c324f2e1bd91") + e.message); }
   };
 
   // 自愈：世界书是系统应用，历史残留的卸载记录里若有它，清掉

@@ -47,7 +47,7 @@ export const CalcApp = defineComponent({
     };
     return () =>
       h('div', [
-        h('div', { class: 'pent-calc-d', id: 'pcd' }, err.value ? '错误' : expr.value || '0'),
+        h('div', { class: 'pent-calc-d', id: 'pcd' }, err.value ? PI18n.t("0bc1fb72ae1be5") : expr.value || '0'),
         h(
           'div',
           { class: 'pent-calc-g' },
@@ -63,7 +63,7 @@ export const CalcApp = defineComponent({
           ),
         ),
         hist.value.length
-          ? h('div', { style: 'margin-top:16px;font-size:13px;color:var(--ink-soft)' }, '🕘 历史')
+          ? h('div', { style: 'margin-top:16px;font-size:13px;color:var(--ink-soft)' }, PI18n.t("4f4c39444aa770"))
           : null,
         ...hist.value.slice(0, 10).map((x) => {
           const r = Number(x.r);
@@ -94,7 +94,7 @@ export const CalcApp = defineComponent({
                   hist.value = [];
                 },
               },
-              { default: () => '清空历史' },
+              { default: () => PI18n.t("17ac4a33178bcc") },
             )
           : null,
       ]);
@@ -111,13 +111,13 @@ export const DialerApp = defineComponent({
     };
     const call = (): void => {
       if (!num.value) {
-        window.pnotify?.({ title: '📞 先输入号码', icon: '⚠️' });
+        window.pnotify?.({ title: PI18n.t("34d2ffea619139"), icon: '⚠️' });
         return;
       }
       // 模拟通话 overlay 与记录落盘继续走现行 pdcall（同一 pent_calls）
       window._pdnum = num.value;
       if (typeof window.pdcall !== 'function') {
-        window.pnotify?.({ title: '📞 通话模块还没就绪', icon: '⚠️' });
+        window.pnotify?.({ title: PI18n.t("fa42195f7cd471"), icon: '⚠️' });
         return;
       }
       window.pdcall();
@@ -126,7 +126,7 @@ export const DialerApp = defineComponent({
     };
     return () =>
       h('div', [
-        h('div', { class: 'pent-dial-d', id: 'pdd' }, num.value || '输入号码'),
+        h('div', { class: 'pent-dial-d', id: 'pdd' }, num.value || PI18n.t("053fbfbe98a669")),
         h(
           'div',
           { class: 'pent-dial-g' },
@@ -164,26 +164,26 @@ export const DialerApp = defineComponent({
           h(
             PButton,
             { style: 'flex:1;padding:12px', onClick: () => window.pcallStart?.('voice') },
-            { default: () => '📞 和它语音通话' },
+            { default: () => PI18n.t("a646c2bad049cc") },
           ),
           h(
             PButton,
             { style: 'flex:1;padding:12px', onClick: () => window.pcallStart?.('video') },
-            { default: () => '📹 和它视频通话' },
+            { default: () => PI18n.t("76e64f052ab0e0") },
           ),
         ]),
         h(
           'div',
           { style: 'font-size:12px;color:var(--ink-soft);margin-top:6px;text-align:center' },
-          '模拟通话，不真拨号',
+          PI18n.t("4ab95c7ca9cb54"),
         ),
         hist.value.length
-          ? h('div', { style: 'margin-top:20px;font-size:14px;font-weight:600' }, '🕘 通话记录')
+          ? h('div', { style: 'margin-top:20px;font-size:14px;font-weight:600' }, PI18n.t("7f928d3b9d07f3"))
           : null,
         ...hist.value.slice(0, 20).map((c, i) => {
           const clean = String(c.num).replace(/[^0-9*#]/g, '').slice(0, 20);
           const when = Number.isFinite(c.t)
-            ? new Date(c.t as number).toLocaleString('zh-CN', {
+            ? new Date(c.t as number).toLocaleString(PI18n.lang(), {
                 month: 'numeric',
                 day: 'numeric',
                 hour: '2-digit',
@@ -204,7 +204,7 @@ export const DialerApp = defineComponent({
                 h(
                   'span',
                   { style: 'font-size:11px;color:var(--ink-soft)' },
-                  when + (Number.isFinite(c.dur) && c.dur ? ' · ' + Math.floor(c.dur) + '秒' : ''),
+                  when + (Number.isFinite(c.dur) && c.dur ? ' · ' + Math.floor(c.dur) + PI18n.t("9dcdc2b289b9d2") : ''),
                 ),
                 h(
                   'span',
@@ -232,7 +232,7 @@ export const DialerApp = defineComponent({
                   hist.value = [];
                 },
               },
-              { default: () => '清空通话记录' },
+              { default: () => PI18n.t("e188e8a06c8ec7") },
             )
           : null,
       ]);
@@ -265,20 +265,20 @@ export const GuideApp = defineComponent({
       h('div', [
         h('div', { style: 'text-align:center;padding:16px 12px 4px;color:var(--ink)' }, [
           h('div', { style: 'font-size:34px' }, '📒'),
-          h('div', { style: 'font-size:18px;font-weight:700;margin-top:4px' }, '新手小本本'),
+          h('div', { style: 'font-size:18px;font-weight:700;margin-top:4px' }, PI18n.t("d8493bb75045be")),
           h(
             'div',
             { style: 'font-size:12px;color:var(--ink-soft);margin-top:4px' },
-            '基础操作 + 常见问题，慢慢翻，不用一次看完',
+            PI18n.t("92bbdb9241a2c3"),
           ),
         ]),
         ...GUIDE.map((g) =>
           g.sec
-            ? h(PSectionTitle, { text: g.sec })
+            ? h(PSectionTitle, { text: PI18n.s(g.sec) })
             : h(PCard, null, {
                 default: () => [
-                  h('div', { style: 'font-weight:700;margin-bottom:4px' }, g.title || ''),
-                  h('div', { style: 'color:var(--ink-soft)' }, g.body || ''),
+                  h('div', { style: 'font-weight:700;margin-bottom:4px' }, PI18n.s(g.title || '')),
+                  h('div', { style: 'color:var(--ink-soft)' }, PI18n.s(g.body || '')),
                 ],
               }),
         ),
@@ -286,12 +286,12 @@ export const GuideApp = defineComponent({
           h(
             PButton,
             { style: 'flex:1', onClick: () => window.popenApp?.('paSettings') },
-            { default: () => '⚙️ 去设置 / 帮助' },
+            { default: () => PI18n.t("fc291914167f30") },
           ),
           h(
             PButton,
             { style: 'flex:1', onClick: () => window.popenApp?.('paCardShop') },
-            { default: () => '🃏 角色卡商店' },
+            { default: () => PI18n.t("3d128da74328ae") },
           ),
         ]),
         h('div', { style: 'height:48px' }),
@@ -310,24 +310,24 @@ export const WeatherApp = defineComponent({
     const w = !useCache && typeof window.pgetWeather === 'function' ? window.pgetWeather() : null;
     return () => h('div', [
       h('div', { style: 'display:flex;gap:8px;margin-bottom:6px' }, [
-        h('input', { id: 'pwxCity', class: 'pent-inp', style: 'flex:1', placeholder: '所在城市，如 广州（填一次长久保存）', value: city.value,
+        h('input', { id: 'pwxCity', class: 'pent-inp', style: 'flex:1', placeholder: PI18n.t("bf01e671fd414b"), value: city.value,
           onInput: (e: Event) => { city.value = (e.target as HTMLInputElement).value; window.pwxCityInput?.(); },
           onChange: () => window.pwxCitySaveNow?.(), onBlur: () => window.pwxCitySaveNow?.() }),
-        h(PButton, { onClick: () => window.pwxReal?.() }, { default: () => '🌐 真实天气' }),
+        h(PButton, { onClick: () => window.pwxReal?.() }, { default: () => PI18n.t("68a7a77222b159") }),
       ]),
       h('div', { id: 'pwxCityTip', style: 'font-size:11px;color:#888;margin:0 2px 8px' },
-        city.value ? '✅ 已保存「' + city.value + '」，重启/更新不丢，AI 按这个城市报天气' : '填一次自动保存，重启/更新不丢；留空按 IP 自动定位（可能不准），填城市最稳'),
+        city.value ? PI18n.t("14345331e1df9b") + city.value + PI18n.t("ab040fc98f6ea1") : PI18n.t("f339df1066f3b5")),
       useCache && cache ? h('div', { innerHTML: cache.html }) : null,
       useCache && cache ? h('div', { style: 'text-align:center;font-size:11px;color:#888' },
-        '缓存于 ' + new Date(cache.t).toLocaleString('zh-CN') + (Date.now() - cache.t > 30 * 60 * 1000 ? ' · 已过期，点真实天气刷新' : '')) : null,
+        PI18n.t("5e438e46018f42") + new Date(cache.t).toLocaleString(PI18n.lang()) + (Date.now() - cache.t > 30 * 60 * 1000 ? PI18n.t("bfded57e0de0bf") : '')) : null,
       w ? h('div', { style: 'text-align:center;padding:20px' }, [
         h('div', { style: 'font-size:72px' }, String(w.icon || '')),
         h('div', { style: 'font-size:56px;font-weight:200' }, String(w.high) + '°'),
-        h('div', { style: 'color:#aaa;font-size:16px' }, String(w.type || '') + ' · 最低 ' + String(w.low) + '°'),
+        h('div', { style: 'color:#aaa;font-size:16px' }, PI18n.s(String(w.type || '')) + PI18n.t("561af83fc9dd05") + String(w.low) + '°'),
       ]) : null,
       w ? h('div', { style: 'display:flex;justify-content:space-around;padding:16px', innerHTML: String(w.fh || '') }) : null,
-      w ? h('div', { style: 'text-align:center;font-size:11px;color:#555;margin-top:4px' }, '📍 基于当日随机生成') : null,
-      h(PButton, { style: 'width:calc(100% - 24px);margin:8px 12px 0', onClick: () => window.pwxReal?.() }, { default: () => '🌐 联网获取真实天气' }),
+      w ? h('div', { style: 'text-align:center;font-size:11px;color:#555;margin-top:4px' }, PI18n.t("13312c618ac33d")) : null,
+      h(PButton, { style: 'width:calc(100% - 24px);margin:8px 12px 0', onClick: () => window.pwxReal?.() }, { default: () => PI18n.t("5414c37944e8e4") }),
     ]);
   },
 });
@@ -338,22 +338,22 @@ export const MapsApp = defineComponent({
     const saved = ref<string[]>(placesLoad());
     return () => h('div', [
       h('div', { style: 'display:flex;gap:8px;margin-bottom:10px' }, [
-        h('input', { id: 'pmapQ', class: 'pent-inp', style: 'flex:1', placeholder: '搜索地点…', value: q.value,
+        h('input', { id: 'pmapQ', class: 'pent-inp', style: 'flex:1', placeholder: PI18n.t("c89554a2193eed"), value: q.value,
           onInput: (e: Event) => { q.value = (e.target as HTMLInputElement).value; },
           onKeydown: (e: KeyboardEvent) => { if (e.key === 'Enter') window.pmapSearch?.(); } }),
-        h(PButton, { onClick: () => window.pmapSearch?.() }, { default: () => '搜索' }),
+        h(PButton, { onClick: () => window.pmapSearch?.() }, { default: () => PI18n.t("44ce7ae909bbb2") }),
       ]),
       h('div', { style: 'border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-card)' }, [
-        h('iframe', { id: 'pmapFrame', title: '地图', style: 'width:100%;height:46dvh;border:0;display:block', loading: 'lazy',
+        h('iframe', { id: 'pmapFrame', title: PI18n.t("41ab2e0ecbec66"), style: 'width:100%;height:46dvh;border:0;display:block', loading: 'lazy',
           referrerpolicy: 'strict-origin-when-cross-origin', sandbox: 'allow-scripts allow-same-origin allow-popups',
           src: 'https://www.openstreetmap.org/export/embed.html?bbox=113.1%2C22.9%2C113.6%2C23.4&layer=mapnik' }),
       ]),
       h('div', { style: 'display:flex;gap:8px;margin:10px 0' }, [
-        h(PButton, { style: 'flex:1', onClick: () => window.pmapOpenExternal?.() }, { default: () => '🌐 在地图网站打开' }),
-        h(PButton, { style: 'flex:1', onClick: () => window.pmapSavePlace?.() }, { default: () => '⭐ 收藏当前地点' }),
+        h(PButton, { style: 'flex:1', onClick: () => window.pmapOpenExternal?.() }, { default: () => PI18n.t("29ec61c656637e") }),
+        h(PButton, { style: 'flex:1', onClick: () => window.pmapSavePlace?.() }, { default: () => PI18n.t("6995ce292d8ff8") }),
       ]),
-      h('div', { style: 'font-size:14px;font-weight:600;margin:8px 0' }, '⭐ 收藏的地点'),
-      saved.value.length ? null : h(PEmpty, { icon: '📍', text: '还没有收藏，搜个地点收藏起来吧' }),
+      h('div', { style: 'font-size:14px;font-weight:600;margin:8px 0' }, PI18n.t("6947d0710ac04b")),
+      saved.value.length ? null : h(PEmpty, { icon: '📍', text: PI18n.t("752e6df1e6712c") }),
       ...saved.value.map((p, i) => h(PListItem, { key: p + i, onClick: () => window.pmapGo?.(p) }, { default: () => [
         h('span', '📍'), h('span', { style: 'flex:1' }, p),
         h('span', { style: 'color:#c0392b;padding:4px', onClick: (e: MouseEvent) => { e.stopPropagation(); window.pmapDelPlace?.(i); } }, '✕'),
@@ -435,7 +435,7 @@ export const ClockApp = defineComponent({
     const startTimer = (): void => {
       let sec = Math.floor(Number(timerInput.value));
       if (!Number.isFinite(sec) || sec <= 0) {
-        window.pnotify?.({ title: '⏰ 先填秒数', icon: '⚠️' });
+        window.pnotify?.({ title: PI18n.t("1ec66265945bc7"), icon: '⚠️' });
         return;
       }
       sec = Math.min(sec, 86400);
@@ -447,7 +447,7 @@ export const ClockApp = defineComponent({
         if (left <= 0) {
           if (timerIv != null) clearInterval(timerIv);
           timerIv = null;
-          window.pnotify?.({ title: '⏰ 倒计时', text: '时间到！', icon: '⏰' });
+          window.pnotify?.({ title: PI18n.t("677daed96b013b"), text: PI18n.t("d00b0631b5aca3"), icon: '⏰' });
         }
       };
       tick();
@@ -464,17 +464,17 @@ export const ClockApp = defineComponent({
       else if (!/^\d{2}:\d{2}$/.test(t)) t = '';
       if (!t) return;
       if (alarms.value.some((a) => a.t === t)) {
-        window.pnotify?.({ title: '⏰ 已有这个闹钟', text: t, icon: '⚠️' });
+        window.pnotify?.({ title: PI18n.t("6d13199c02ec25"), text: t, icon: '⚠️' });
         return;
       }
       if (alarms.value.length >= 10) {
-        window.pnotify?.({ title: '已达上限', text: '最多设置10个闹钟', icon: '⚠️' });
+        window.pnotify?.({ title: PI18n.t("8fd37bb3b8eacd"), text: PI18n.t("d272cf878a98b5"), icon: '⚠️' });
         return;
       }
       alarms.value = [...alarms.value, { t }];
       syncAlarms();
       if (typeof window._palSync !== 'function') window._palArm?.(t);
-      window.pnotify?.({ title: '⏰ 闹钟已设置', text: t, icon: '⏰' });
+      window.pnotify?.({ title: PI18n.t("6603ba62ff9166"), text: t, icon: '⏰' });
     };
     const deleteAlarm = (index: number): void => {
       const removed = alarms.value[index];
@@ -507,20 +507,20 @@ export const ClockApp = defineComponent({
         body = h('div', [
           h('div', { style: 'font-size:36px;padding:10px', id: 'pswd' }, fmtStopwatch(swElapsed.value)),
           swRun.value
-            ? h(PButton, { id: 'pswpause', onClick: pauseSw }, { default: () => '暂停' })
-            : h(PButton, { id: 'pswbtn', onClick: startSw }, { default: () => (swElapsed.value ? '继续' : '开始') }),
+            ? h(PButton, { id: 'pswpause', onClick: pauseSw }, { default: () => PI18n.t("8d12fc0d4eb260") })
+            : h(PButton, { id: 'pswbtn', onClick: startSw }, { default: () => (swElapsed.value ? PI18n.t("7c9691192f1b73") : PI18n.t("d2bb025a2e51c4")) }),
           ' ',
-          h(PButton, { id: 'pswreset', onClick: resetSw }, { default: () => '重置' }),
+          h(PButton, { id: 'pswreset', onClick: resetSw }, { default: () => PI18n.t("cb5d682bac3d1a") }),
         ]);
       } else if (tab.value === 'tm') {
         body = h('div', [
           h('input', {
-            type: 'number', id: 'ptmi', class: 'pent-inp', placeholder: '秒数', min: '1', max: '86400',
+            type: 'number', id: 'ptmi', class: 'pent-inp', placeholder: PI18n.t("7e561b2f097288"), min: '1', max: '86400',
             style: 'width:120px;text-align:center;margin-bottom:8px', value: timerInput.value,
             onInput: (e: Event) => { timerInput.value = (e.target as HTMLInputElement).value; },
           }),
           h('br'),
-          h(PButton, { id: 'ptmbtn', onClick: startTimer }, { default: () => '开始' }),
+          h(PButton, { id: 'ptmbtn', onClick: startTimer }, { default: () => PI18n.t("d2bb025a2e51c4") }),
           h('div', { style: 'font-size:36px;margin-top:12px', id: 'ptmd' }, timerLeft.value),
         ]);
       } else {
@@ -532,7 +532,7 @@ export const ClockApp = defineComponent({
               onInput: (e: Event) => { alarmInput.value = (e.target as HTMLInputElement).value; },
             }),
             h('br'),
-            h(PButton, { id: 'palbtn', onClick: addAlarm }, { default: () => '设置闹钟' }),
+            h(PButton, { id: 'palbtn', onClick: addAlarm }, { default: () => PI18n.t("81166adea7661b") }),
           ]),
           h('div', { style: 'font-size:13px;color:#888;margin-top:8px', id: 'pallist' },
             alarms.value.length
@@ -540,7 +540,7 @@ export const ClockApp = defineComponent({
                   '⏰ ' + a.t + ' ',
                   h('span', { style: 'cursor:pointer;color:#ff3b30', onClick: () => deleteAlarm(i) }, '✕'),
                 ]))
-              : '暂无闹钟'),
+              : PI18n.t("121e2f0f962939")),
         ]);
       }
       return h('div', [
@@ -549,7 +549,7 @@ export const ClockApp = defineComponent({
           tabs.map(([key, label]) => h('span', {
             class: 'pctab' + (tab.value === key ? ' active' : ''),
             onClick: () => setTab(key),
-          }, label))),
+          }, PI18n.s(label)))),
         h('div', { id: 'pcc', style: 'text-align:center' }, [body as never]),
       ]);
     };
@@ -630,25 +630,25 @@ export const CalendarApp = defineComponent({
       calNotesSave(next);
       editing.value = false;
       syncState();
-      window.pnotify?.({ title: '📅 日历备注', text: text || '已删除', icon: '📅' });
+      window.pnotify?.({ title: PI18n.t("4cb39bcfdfab99"), text: text || PI18n.t("077a6d37719a0e"), icon: '📅' });
     };
     const deleteNote = (key = selected.value): void => {
       const valid = calValidKey(key);
       if (!valid || !notes.value[valid]) return;
-      if (!window.confirm('删除 ' + valid + ' 的备注「' + notes.value[valid] + '」？')) return;
+      if (!window.confirm(PI18n.t("b5e1bb61b32e8e") + valid + PI18n.t("2be8ad6365d664") + notes.value[valid] + '」？')) return;
       const next = { ...notes.value };
       delete next[valid];
       notes.value = next;
       calNotesSave(next);
       if (valid === selected.value) editing.value = false;
       syncState();
-      window.pnotify?.({ title: '📅 日历备注', text: '已删除', icon: '📅' });
+      window.pnotify?.({ title: PI18n.t("4cb39bcfdfab99"), text: PI18n.t("077a6d37719a0e"), icon: '📅' });
     };
     const addAnniversary = (): void => {
       const name = annName.value.trim().slice(0, 20);
       const date = annDate.value;
       if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        window.showToast?.('🎂 填名称和日期再添加');
+        window.showToast?.(PI18n.t("bd6d93f69e3504"));
         return;
       }
       const list = window.pannList ? window.pannList() : [...anniversaries.value];
@@ -658,7 +658,7 @@ export const CalendarApp = defineComponent({
       annName.value = '';
       annDate.value = '';
       window.punlockAchievement?.('anniversary_set');
-      window.showToast?.('🎂 纪念日已添加：' + (window.pannText ? window.pannText() : ''));
+      window.showToast?.(PI18n.t("4b378130e927ec") + (window.pannText ? window.pannText() : ''));
     };
     const deleteAnniversary = (id: string): void => {
       const list = (window.pannList ? window.pannList() : anniversaries.value).filter((x) => x.id !== id);
@@ -707,66 +707,66 @@ export const CalendarApp = defineComponent({
       if (editing.value) {
         panelBody = h('div', [
           h('textarea', {
-            id: 'pcalNoteInp', rows: '3', placeholder: '写点备注…（比如生日、纪念日、要做的事）',
+            id: 'pcalNoteInp', rows: '3', placeholder: PI18n.t("b211a672fed91f"),
             style: 'width:100%;box-sizing:border-box;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--cream,#fff);color:var(--ink);font-size:14px;resize:vertical',
             value: draft.value,
             onInput: (e: Event) => { draft.value = (e.target as HTMLTextAreaElement).value; },
           }),
           h('div', { style: 'display:flex;gap:8px;margin-top:10px' }, [
-            h(PButton, { style: 'flex:1;padding:12px;font-weight:600', onClick: saveNote }, { default: () => '💾 保存备注' }),
+            h(PButton, { style: 'flex:1;padding:12px;font-weight:600', onClick: saveNote }, { default: () => PI18n.t("3281270ea4283e") }),
             h(PButton, {
               style: 'flex:1;padding:12px;background:transparent;box-shadow:none;border:1px solid var(--line);color:var(--ink-soft)',
               onClick: () => { editing.value = false; syncState(); },
-            }, { default: () => '取消' }),
+            }, { default: () => PI18n.t("2cd0f3be8738a8") }),
           ]),
-          h('div', { style: 'font-size:11px;color:var(--ink-soft);margin-top:8px' }, '清空内容保存 = 删除这条备注'),
+          h('div', { style: 'font-size:11px;color:var(--ink-soft);margin-top:8px' }, PI18n.t("576777673d70ac")),
         ]);
       } else if (selNote) {
         panelBody = h('div', [
           h('div', { style: 'font-size:15px;line-height:1.6;word-break:break-word;white-space:pre-wrap' }, '📌 ' + selNote),
           h('div', { style: 'display:flex;gap:8px;margin-top:12px' }, [
-            h(PButton, { style: 'flex:1;padding:11px', onClick: startEdit }, { default: () => '✏️ 编辑' }),
+            h(PButton, { style: 'flex:1;padding:11px', onClick: startEdit }, { default: () => PI18n.t("0ed9861c7c8e3e") }),
             h(PButton, {
               style: 'flex:1;padding:11px;background:transparent;color:#c0392b;box-shadow:none;border:1px solid rgba(192,57,43,.4)',
               onClick: () => deleteNote(),
-            }, { default: () => '🗑️ 删除' }),
+            }, { default: () => PI18n.t("a6c5bde81d0ffe") }),
           ]),
         ]);
       } else {
         panelBody = h('div', [
-          h('div', { style: 'color:var(--ink-soft);font-size:13px;margin-bottom:10px' }, '这一天还没有备注'),
-          h(PButton, { style: 'width:100%;padding:12px;font-weight:600', onClick: startEdit }, { default: () => '➕ 添加备注' }),
+          h('div', { style: 'color:var(--ink-soft);font-size:13px;margin-bottom:10px' }, PI18n.t("dd80d1b06cdcbc")),
+          h(PButton, { style: 'width:100%;padding:12px;font-weight:600', onClick: startEdit }, { default: () => PI18n.t("79c8ec5ca04ae1") }),
         ]);
       }
       return h('div', [
         h('div', { style: 'display:flex;align-items:center;justify-content:space-between;padding:2px 4px 12px' }, [
           h(PButton, { style: 'min-width:44px', onClick: () => moveMonth(-1) }, { default: () => '◀' }),
-          h('span', { style: 'font-size:18px;font-weight:700' }, year.value + '年' + (month.value + 1) + '月'),
+          h('span', { style: 'font-size:18px;font-weight:700' }, PI18n.date(new Date(year.value,month.value,1),{year:"numeric",month:"long"})),
           h(PButton, { style: 'min-width:44px', onClick: () => moveMonth(1) }, { default: () => '▶' }),
         ]),
         h('div', { style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;color:var(--ink-soft);padding-bottom:6px' },
-          ['日', '一', '二', '三', '四', '五', '六'].map((d) => h('span', d))),
+          (PI18n.lang()==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六']).map((d) => h('span', d))),
         h('div', { style: 'display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center' }, cells as never[]),
         h('div', { style: 'margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--cream-card)' }, [
           h('div', { style: 'display:flex;align-items:center;gap:8px;margin-bottom:8px' }, [
-            h('span', { style: 'font-weight:700;flex:1' }, '📅 ' + partY + '年' + partM + '月' + partD + '日 ' + week),
-            h(PButton, { onClick: goToday }, { default: () => '📍 回到今天' }),
+            h('span', { style: 'font-weight:700;flex:1' }, '📅 ' + PI18n.date(new Date(partY,partM-1,partD),{year:'numeric',month:'short',day:'numeric',weekday:'short'})),
+            h(PButton, { onClick: goToday }, { default: () => PI18n.t("8a35684121e4df") }),
           ]),
           partY !== year.value || partM - 1 !== month.value
             ? h('div', { style: 'font-size:12px;color:var(--ink-soft);margin-bottom:8px' }, [
-                '选中日在 ' + partY + '年' + partM + '月，不在当前显示的月份。',
+                PI18n.t("cfa842f16c5aa4") + PI18n.date(new Date(partY,partM-1,1),{year:"numeric",month:"long"}),
                 h(PButton, {
                   style: 'padding:4px 10px;margin-left:6px',
                   onClick: () => { year.value = partY; month.value = partM - 1; syncState(); },
-                }, { default: () => '跳到该月' }),
+                }, { default: () => PI18n.t("6148f099d5e2dc") }),
               ])
             : null,
           panelBody as never,
         ]),
         h('div', { style: 'margin-top:18px;font-size:13px;font-weight:600;color:var(--ink-soft)' },
-          '📌 本月备注' + (monthNotes.value.length ? '（' + monthNotes.value.length + '）' : '')),
+          PI18n.t("7ca88b649c0967") + (monthNotes.value.length ? '（' + monthNotes.value.length + '）' : '')),
         monthNotes.value.length ? null
-          : h('div', { style: 'color:var(--ink-soft);font-size:13px;padding:10px 4px' }, '本月还没有备注，点上面任意一天添加。'),
+          : h('div', { style: 'color:var(--ink-soft);font-size:13px;padding:10px 4px' }, PI18n.t("303cb1f2f6fe5b")),
         ...monthNotes.value.map((k) => h(PListItem, {
           key: k,
           style: 'align-items:flex-start' + (k === selected.value ? ';outline:2px solid var(--accent)' : ''),
@@ -776,30 +776,30 @@ export const CalendarApp = defineComponent({
             style: 'cursor:pointer;flex:none;min-width:40px;text-align:center;font-weight:700;color:var(--accent)',
           }, (month.value + 1) + '/' + (+(k.split('-')[2] || 0))),
           h('span', { onClick: () => selectDay(k), style: 'flex:1;cursor:pointer;word-break:break-word' }, notes.value[k]),
-          h('span', { onClick: () => selectDay(k, true), style: 'cursor:pointer;padding:2px', title: '编辑' }, '✏️'),
-          h('span', { onClick: () => deleteNote(k), style: 'cursor:pointer;color:#c0392b;padding:2px', title: '删除' }, '🗑️'),
+          h('span', { onClick: () => selectDay(k, true), style: 'cursor:pointer;padding:2px', title: PI18n.t("051836569928a9") }, '✏️'),
+          h('span', { onClick: () => deleteNote(k), style: 'cursor:pointer;color:#c0392b;padding:2px', title: PI18n.t("2f9daa828907b9") }, '🗑️'),
         ] })),
         h('div', { style: 'margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--cream-card)' }, [
-          h('div', { style: 'font-weight:700;margin-bottom:8px' }, '🎂 纪念日倒计时'),
+          h('div', { style: 'font-weight:700;margin-bottom:8px' }, PI18n.t("55536cf26d989e")),
           anniversaries.value.length ? null
             : h('div', { style: 'color:var(--ink-soft);font-size:13px;margin-bottom:10px' },
-                '还没有纪念日。加一个生日/相识日/重要日子，桌面会倒计时提醒。'),
+                PI18n.t("c3b624f2910d4d")),
           ...sortedAnniversaries.value.map(({ x, n }) => h(PListItem, { key: x.id, style: 'align-items:center' }, { default: () => [
             h('span', { style: 'flex:1' }, [
               h('b', x.name),
               h('span', { style: 'color:var(--ink-soft);font-size:12px' },
-                ' · ' + x.date + (n.sinceDays > 0 ? ' · 已 ' + n.sinceDays + ' 天' : '')),
+                ' · ' + x.date + (n.sinceDays > 0 ? PI18n.t("8eac35df1d9f9f") + n.sinceDays + PI18n.t("4ce3054e7c4d02") : '')),
             ]),
             h('span', { style: 'font-weight:700;color:var(--accent)' },
-              n.days === 0 ? '就是今天！' : n.days > 0 ? '还有 ' + n.days + ' 天' : '已过 ' + (-n.days) + ' 天'),
+              n.days === 0 ? PI18n.t("cabf613bcbb283") : n.days > 0 ? PI18n.t("1a1f6f3d0815af") + n.days + PI18n.t("4ce3054e7c4d02") : PI18n.t("f9751fcf42d949") + (-n.days) + PI18n.t("4ce3054e7c4d02")),
             h('span', {
               onClick: () => deleteAnniversary(x.id),
-              style: 'cursor:pointer;color:#c0392b;padding:2px 6px', title: '删除',
+              style: 'cursor:pointer;color:#c0392b;padding:2px 6px', title: PI18n.t("2f9daa828907b9"),
             }, '🗑️'),
           ] })),
           h('div', { style: 'display:flex;gap:8px;margin-top:10px;flex-wrap:wrap' }, [
             h('input', {
-              id: 'pannName', class: 'pent-inp', placeholder: '名称，如 相识日', maxlength: '20',
+              id: 'pannName', class: 'pent-inp', placeholder: PI18n.t("3519c566117ea9"), maxlength: '20',
               style: 'flex:1;min-width:110px', value: annName.value,
               onInput: (e: Event) => { annName.value = (e.target as HTMLInputElement).value; },
             }),
@@ -807,10 +807,10 @@ export const CalendarApp = defineComponent({
               id: 'pannDate', type: 'date', class: 'pent-inp', style: 'flex:1;min-width:140px', value: annDate.value,
               onInput: (e: Event) => { annDate.value = (e.target as HTMLInputElement).value; },
             }),
-            h(PButton, { onClick: addAnniversary }, { default: () => '➕ 添加' }),
+            h(PButton, { onClick: addAnniversary }, { default: () => PI18n.t("8741683dc30630") }),
           ]),
           h('div', { style: 'font-size:11px;color:var(--ink-soft);margin-top:6px' },
-            '默认每年循环倒计时；桌面小卡片会显示最近的一个。'),
+            PI18n.t("5bdfa1fbb55479")),
         ]),
       ]);
     };
@@ -848,22 +848,22 @@ export const StoreApp = defineComponent({
         // 图标为内置 SVG 字符串（PAPPS/PGAMES 既有数据），与旧页 innerHTML 同口径
         h('span', { class: 'papp-ico', innerHTML: icon }),
         desc
-          ? h('div', { style: 'flex:1' }, [h('div', { style: 'font-size:14px;color:var(--ink)' }, label), h('div', { style: 'font-size:11px;color:#888' }, desc)])
-          : h('span', { style: 'flex:1' }, label),
+          ? h('div', { style: 'flex:1' }, [h('div', { style: 'font-size:14px;color:var(--ink)' }, PI18n.appLabel(id,label)), h('div', { style: 'font-size:11px;color:#888' }, PI18n.s(desc))])
+          : h('span', { style: 'flex:1' }, PI18n.appLabel(id,label)),
         h('span', { style: 'color:' + (r ? '#007aff' : isProt ? '#888' : '#ff3b30') + ';font-size:13px' },
-          r ? '📥 下载' : isProt ? '🔒 系统' : '🗑️ 卸载'),
+          r ? PI18n.t("7b0abcfe1c79d6") : isProt ? PI18n.t("6c9a895446574f") : PI18n.t("778dfd318b96ca")),
       ]);
     };
     return () => h('div', [
       h('div', { style: 'color:#888;text-align:center;padding:20px' }, [
-        '🏪', h('br'), '应用商店', h('br'),
-        h('span', { style: 'font-size:12px' }, '在此管理应用的安装与卸载'),
+        '🏪', h('br'), PI18n.t("6d2b71311d6003"), h('br'),
+        h('span', { style: 'font-size:12px' }, PI18n.t("99ab88c2de0bb2")),
       ]),
       ...(window.PAPPS || []).filter((a) => !a.id.startsWith('pgame_') && a.id !== 'paCustom' && !a.id.startsWith('pcustom_')).map((a) => row(a.id, a.icon, a.label)),
       (window.PGAMES && window.PGAMES.length)
         ? h('div', { style: 'margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)' }, [
-            h('div', { style: 'font-size:15px;color:#fff;padding:0 12px;margin-bottom:8px' }, '🎮 小游戏'),
-            ...window.PGAMES.map((g) => row(g.id, g.icon, g.name, g.desc)),
+            h('div', { style: 'font-size:15px;color:#fff;padding:0 12px;margin-bottom:8px' }, PI18n.t("bc01d2ea2915d7")),
+            ...window.PGAMES.map((g) => row(g.id, g.icon, g.name, PI18n.s(g.desc))),
           ])
         : null,
       h('div', { style: 'height:60px' }),
@@ -908,10 +908,10 @@ export const DesktopApp = defineComponent({
       h('div', { style: 'text-align:center;color:#fff;font-size:10px', id: 'pdtdots' }),
       h('div', { class: 'pdock', id: 'pdock' }),
       h('div', { class: 'pdt-editbar', id: 'pdteditbar', 'aria-hidden': 'true' }, [
-        h('span', { id: 'pdteditbtn', onClick: () => window.pdtToggleEdit?.() }, '✓ 完成'),
-        h('span', { onClick: () => window.pdtCycleTheme?.() }, '🎨 主题'),
-        h('span', { onClick: () => window.ppickWP?.() }, '🖼️ 壁纸'),
-        h('span', { onClick: () => (window as any).pblockTray?.() }, '🧱 积木盒'),
+        h('span', { id: 'pdteditbtn', onClick: () => window.pdtToggleEdit?.() }, PI18n.t("f3c8ae637954b4")),
+        h('span', { onClick: () => window.pdtCycleTheme?.() }, PI18n.t("40aad21f8c8ee4")),
+        h('span', { onClick: () => window.ppickWP?.() }, PI18n.t("3be9c02f167aa1")),
+        h('span', { onClick: () => (window as any).pblockTray?.() }, PI18n.t("eb7f7f10dc6540")),
       ]),
     ];
   },
@@ -927,7 +927,7 @@ export const LockscreenApp = defineComponent({
     return () => {
       const n = now.value;
       const time = String(n.getHours()).padStart(2, '0') + ':' + String(n.getMinutes()).padStart(2, '0');
-      const date = (n.getMonth() + 1) + '月' + n.getDate() + '日 星期' + '日一二三四五六'[n.getDay()];
+      const date = PI18n.lang()==='en' ? PI18n.date(n,{month:'long',day:'numeric',weekday:'long'}) : (n.getMonth() + 1) + '月' + n.getDate() + '日 星期' + '日一二三四五六'[n.getDay()];
       return [
         h('div', { class: 'pls-orbit', 'aria-hidden': 'true' }),
         h('div', { class: 'pls-card' }, [
@@ -935,13 +935,13 @@ export const LockscreenApp = defineComponent({
           h('div', { class: 'pls-date', id: 'plsdate' }, date),
           h('div', { class: 'pls-time', id: 'plstime' }, time),
           h('div', { class: 'pls-rule' }),
-          h('div', { class: 'pls-hint' }, '轻触解锁 · 回到你的小手机'),
+          h('div', { class: 'pls-hint' }, PI18n.t("be1dc90aac8051")),
         ]),
         h('button', {
           type: 'button', class: 'pls-rescue',
           style: 'margin-top:22px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer',
           onClick: (e: MouseEvent) => { e.stopPropagation(); (window as any).pentOpenRescue ? (window as any).pentOpenRescue() : (location.href = 'assets/rescue.html'); },
-        }, '🛟 出问题了？救急页'),
+        }, PI18n.t("9befd807c9d9cb")),
       ];
     };
   },

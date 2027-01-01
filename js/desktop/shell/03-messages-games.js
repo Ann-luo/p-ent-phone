@@ -1,10 +1,10 @@
 
 function ppickWP(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(){psetWP(i)};i.click()}
 function ppickLS(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=function(){psetLS(i)};i.click()}
-function psetWP(inp){var f=inp.files&&inp.files[0];if(!f)return;if(f.size>10*1024*1024){pnotify({title:'图片过大',text:'不能超过10MB',icon:'⚠️'});inp.value='';return}var r=new FileReader();r.onerror=function(){pnotify({title:'读取失败',text:'文件无法读取，请重试',icon:'⚠️'});inp.value=''};r.onload=function(e){var img=new Image();img.onerror=function(){pnotify({title:'图片无效',text:'不支持此图片格式',icon:'⚠️'});inp.value=''};img.onload=function(){try{var c=document.createElement('canvas');var s=Math.min(1,1920/img.width);c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.7)}catch(ex){pnotify({title:'压缩失败',text:'图片可能受保护，请尝试其他图片',icon:'⚠️'});inp.value='';return}try{PStore.ls.setRaw('pent_wp',d)}catch(ex){pnotify({title:'存储空间不足',text:'壁纸压缩后'+(d.length/1024).toFixed(0)+'KB，超出localStorage限额(约5MB)。已尝试切换到IndexedDB',icon:'⚠️'});try{idbPut('pent_wp',{d:d,t:Date.now()}).then(function(){_pdt.style.background='url('+d+') center/cover';document.body.classList.add('p-has-wp');pnotify({title:'🖼️ 壁纸已更新',text:'已存入IndexedDB',icon:'🖼️'})})}catch(e2){pnotify({title:'存储失败',text:'壁纸太大无法保存',icon:'⚠️'})}inp.value='';return}_pdt.style.background='url('+d+') center/cover';document.body.classList.add('p-has-wp');pnotify({title:'🖼️ 壁纸已更新',text:'已压缩至'+(d.length/1024).toFixed(0)+'KB',icon:'🖼️'});inp.value=''};img.src=e.target.result};r.readAsDataURL(f)}
-function psetLS(inp){var f=inp.files&&inp.files[0];if(!f)return;if(f.size>10*1024*1024){pnotify({title:'图片过大',text:'不能超过10MB',icon:'⚠️'});inp.value='';return}var r=new FileReader();r.onerror=function(){pnotify({title:'读取失败',text:'文件无法读取，请重试',icon:'⚠️'});inp.value=''};r.onload=function(e){var img=new Image();img.onerror=function(){pnotify({title:'图片无效',text:'不支持此图片格式',icon:'⚠️'});inp.value=''};img.onload=function(){try{var c=document.createElement('canvas');var s=Math.min(1,1920/img.width);c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.7)}catch(ex){pnotify({title:'压缩失败',text:'图片可能受保护，请尝试其他图片',icon:'⚠️'});inp.value='';return}try{PStore.ls.setRaw('pent_ls_wp',d)}catch(ex){pnotify({title:'存储空间不足',text:'尝试IndexedDB存储',icon:'⚠️'});try{idbPut('pent_ls_wp',{d:d,t:Date.now()}).then(function(){_pls.style.background='url('+d+') center/cover';pnotify({title:'🔒 锁屏壁纸已更新',text:'已存入IndexedDB',icon:'🖼️'})})}catch(e2){pnotify({title:'存储失败',text:'壁纸太大无法保存',icon:'⚠️'})}inp.value='';return}_pls.style.background='url('+d+') center/cover';pnotify({title:'🔒 锁屏壁纸已更新',text:'已压缩至'+(d.length/1024).toFixed(0)+'KB',icon:'🖼️'});inp.value=''};img.src=e.target.result};r.readAsDataURL(f)}
-function presetWP(){PStore.ls.remove('pent_wp');document.body.classList.remove('p-has-wp');try{idbDelete('pent_wp')}catch(e){}var _t=(typeof pCurrentTheme==='function')?pCurrentTheme():'matcha';_pdt.style.background=(typeof pTHEME_BG!=='undefined'&&pTHEME_BG[_t])?pTHEME_BG[_t]:'linear-gradient(165deg,#f7f4e3,#eef0d8,#dde5c3)';pnotify({title:'🖼️ 壁纸已恢复',text:'已回到当前主题背景，图标主题不变',icon:'🔄'})}
-function presetLS(){PStore.ls.remove('pent_ls_wp');try{idbDelete('pent_ls_wp')}catch(e){}_pls.style.background='linear-gradient(180deg,#f8f5ee,#f4f0e6,#efe9db)';pnotify({title:'🔒 锁屏壁纸已恢复',icon:'🔄'})}
+function psetWP(inp){var f=inp.files&&inp.files[0];if(!f)return;if(f.size>10*1024*1024){pnotify({title:PI18n.t("b8ee19dde0204b"),text:PI18n.t("4b1b5facdc1a65"),icon:'⚠️'});inp.value='';return}var r=new FileReader();r.onerror=function(){pnotify({title:PI18n.t("6aa27f14bff16f"),text:PI18n.t("e73a8d40b806d2"),icon:'⚠️'});inp.value=''};r.onload=function(e){var img=new Image();img.onerror=function(){pnotify({title:PI18n.t("e28e4fa4dca74d"),text:PI18n.t("b21d7b2bc7aff0"),icon:'⚠️'});inp.value=''};img.onload=function(){try{var c=document.createElement('canvas');var s=Math.min(1,1920/img.width);c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.7)}catch(ex){pnotify({title:PI18n.t("1d8961c7743abd"),text:PI18n.t("fb022a5af46aff"),icon:'⚠️'});inp.value='';return}try{PStore.ls.setRaw('pent_wp',d)}catch(ex){pnotify({title:PI18n.t("8c0551e3a9c033"),text:PI18n.t("0bf784251412e1")+(d.length/1024).toFixed(0)+PI18n.t("ad7c2a7a09bc78"),icon:'⚠️'});try{idbPut('pent_wp',{d:d,t:Date.now()}).then(function(){_pdt.style.background='url('+d+') center/cover';document.body.classList.add('p-has-wp');pnotify({title:PI18n.t("ba0b4c94ba818a"),text:PI18n.t("a0f9fb2150bc38"),icon:'🖼️'})})}catch(e2){pnotify({title:PI18n.t("c0f97d5bfbfa95"),text:PI18n.t("559ea561be1f7e"),icon:'⚠️'})}inp.value='';return}_pdt.style.background='url('+d+') center/cover';document.body.classList.add('p-has-wp');pnotify({title:PI18n.t("ba0b4c94ba818a"),text:PI18n.t("9fb9596e7a28d1")+(d.length/1024).toFixed(0)+'KB',icon:'🖼️'});inp.value=''};img.src=e.target.result};r.readAsDataURL(f)}
+function psetLS(inp){var f=inp.files&&inp.files[0];if(!f)return;if(f.size>10*1024*1024){pnotify({title:PI18n.t("b8ee19dde0204b"),text:PI18n.t("4b1b5facdc1a65"),icon:'⚠️'});inp.value='';return}var r=new FileReader();r.onerror=function(){pnotify({title:PI18n.t("6aa27f14bff16f"),text:PI18n.t("e73a8d40b806d2"),icon:'⚠️'});inp.value=''};r.onload=function(e){var img=new Image();img.onerror=function(){pnotify({title:PI18n.t("e28e4fa4dca74d"),text:PI18n.t("b21d7b2bc7aff0"),icon:'⚠️'});inp.value=''};img.onload=function(){try{var c=document.createElement('canvas');var s=Math.min(1,1920/img.width);c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);var d=c.toDataURL('image/jpeg',0.7)}catch(ex){pnotify({title:PI18n.t("1d8961c7743abd"),text:PI18n.t("fb022a5af46aff"),icon:'⚠️'});inp.value='';return}try{PStore.ls.setRaw('pent_ls_wp',d)}catch(ex){pnotify({title:PI18n.t("8c0551e3a9c033"),text:PI18n.t("c00a2a6284a87f"),icon:'⚠️'});try{idbPut('pent_ls_wp',{d:d,t:Date.now()}).then(function(){_pls.style.background='url('+d+') center/cover';pnotify({title:PI18n.t("fc6288dad3c2fb"),text:PI18n.t("a0f9fb2150bc38"),icon:'🖼️'})})}catch(e2){pnotify({title:PI18n.t("c0f97d5bfbfa95"),text:PI18n.t("559ea561be1f7e"),icon:'⚠️'})}inp.value='';return}_pls.style.background='url('+d+') center/cover';pnotify({title:PI18n.t("fc6288dad3c2fb"),text:PI18n.t("9fb9596e7a28d1")+(d.length/1024).toFixed(0)+'KB',icon:'🖼️'});inp.value=''};img.src=e.target.result};r.readAsDataURL(f)}
+function presetWP(){PStore.ls.remove('pent_wp');document.body.classList.remove('p-has-wp');try{idbDelete('pent_wp')}catch(e){}var _t=(typeof pCurrentTheme==='function')?pCurrentTheme():'matcha';_pdt.style.background=(typeof pTHEME_BG!=='undefined'&&pTHEME_BG[_t])?pTHEME_BG[_t]:'linear-gradient(165deg,#f7f4e3,#eef0d8,#dde5c3)';pnotify({title:PI18n.t("04bbf2f22fcdb1"),text:PI18n.t("4c6ca662519e59"),icon:'🔄'})}
+function presetLS(){PStore.ls.remove('pent_ls_wp');try{idbDelete('pent_ls_wp')}catch(e){}_pls.style.background='linear-gradient(180deg,#f8f5ee,#f4f0e6,#efe9db)';pnotify({title:PI18n.t("510f4b9ecbaca6"),icon:'🔄'})}
 
 
 
@@ -131,7 +131,7 @@ async function prMessagesContent() {
   el.style.overflow = '';
   _psmsView = 'list'; _psmsAgentId = null; _psmsRoomId = null;
   var h = '<div style="padding:8px 12px;display:flex;align-items:center;gap:8px">' +
-    '<span style="font-size:20px;font-weight:600;color:var(--ink);flex:1">💬 短信</span>' +
+    "<span style=\"font-size:20px;font-weight:600;color:var(--ink);flex:1\"><!--pi:56aba48ed501ba-->💬 短信<!--/pi--></span>" +
     '<span onclick="psmsNewChat()" style="font-size:22px;cursor:pointer">➕</span>' +
     '<span onclick="psmsOpenSettings()" style="font-size:18px;cursor:pointer;opacity:.6;margin-left:4px">⚙</span></div>';
   var list = (agents || []), hasAny = false;
@@ -152,17 +152,17 @@ async function prMessagesContent() {
         '" style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 14px;box-sizing:border-box">' +
         '<div style="flex:1;min-width:0"><div style="font-size:15px;color:var(--ink)">' +
         psmsEsc(ag.name) + '</div>' +
-        '<div style="font-size:11px;color:var(--ink-soft);margin:2px 0">短信 · 谁：' + psmsEsc(ag.name) + ' · 话题：' + psmsEsc(rm.name || '日常') + '</div>' +
+        "<div style=\"font-size:11px;color:var(--ink-soft);margin:2px 0\"><!--pi:b3c8f5b093c742-->短信 · 谁：<!--/pi-->" + psmsEsc(ag.name) + PI18n.t("af8114ab2ebe77") + psmsEsc(rm.name || '日常') + '</div>' +
         '<div style="font-size:12px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
         psmsEsc(prev) + '</div></div>' +
         '<div style="text-align:right"><div style="font-size:10px;color:var(--ink-soft)">' +
-        new Date(last.time).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
+        new Date(last.time).toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
         (un ? '<span class="psms-unread">' + un + '</span>' : '') + '</div></div>';
     }
   }
   if (!hasAny) {
-    h += '<div style="color:var(--ink-soft);text-align:center;padding:40px">💬<br>点击 ➕ 新建对话<br>' +
-      '<span style="font-size:12px">选择智能体和房间开始短信聊天</span></div>';
+    h += "<div style=\"color:var(--ink-soft);text-align:center;padding:40px\">💬<br><!--pi:8cdda8ebb2aaa0-->点击 ➕ 新建对话<!--/pi--><br>" +
+      "<span style=\"font-size:12px\"><!--pi:5220089e6e39f3-->选择智能体和房间开始短信聊天<!--/pi--></span></div>";
   }
   if (seq !== _psmsViewSeq) return;
   PUI.setHTML(el, h, 'sms-list');
@@ -180,7 +180,7 @@ async function psmsNewChat() {
   _psmsView = 'new';
   var el = (document.getElementById('pvueMessagesHost'));
   var list = (agents || []);
-  var h = '<div style="padding:12px"><div style="font-size:16px;font-weight:600;color:var(--ink);margin-bottom:12px">新建短信对话</div>';
+  var h = "<div style=\"padding:12px\"><div style=\"font-size:16px;font-weight:600;color:var(--ink);margin-bottom:12px\"><!--pi:195b4b9501aeaf-->新建短信对话<!--/pi--></div>";
   for (var i = 0; i < list.length; i++) {
     var ag = list[i];
     var rms = rooms && rooms[ag.id] ? rooms[ag.id] : [{ id: 'default', name: '日常' }];
@@ -192,7 +192,7 @@ async function psmsNewChat() {
     }
     h += '</div>';
   }
-  h += '<button class="pent-btn" style="width:calc(100% - 24px);margin:0 12px" onclick="prMessagesContent()">← 返回列表</button></div>';
+  h += "<button class=\"pent-btn\" style=\"width:calc(100% - 24px);margin:0 12px\" onclick=\"prMessagesContent()\"><!--pi:3534cbca34dc1a-->← 返回列表<!--/pi--></button></div>";
   el.innerHTML = h;
   el.querySelectorAll('[data-psms-open]').forEach(function (node) {
     node.onclick = function () {
@@ -226,20 +226,20 @@ async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
   var show = msgs.slice(Math.max(0, msgs.length - _psmsOffset));
   var h = '<div style="display:flex;flex-direction:column;height:100%">';
   h += '<div style="display:flex;align-items:center;padding:8px 12px;gap:8px;border-bottom:1px solid var(--line);flex-shrink:0">' +
-    '<span class="pa-back" onclick="prMessagesContent()" role="button" aria-label="返回短信列表">‹</span>' +
+    "<span class=\"pa-back\" onclick=\"prMessagesContent()\" role=\"button\" aria-label=\"返回短信列表\" data-pi-aria-label=\"e80cc68f008aab\">‹</span>" +
     '<span class="psms-avatar" aria-hidden="true">' + pavatarHTML(pagentAvatar(ag.id), '🤖', 44) + '</span>' +
     '<div style="flex:1"><div style="font-size:15px;color:var(--ink)">' + psmsEsc(ag.name) + '</div>' +
     '<div style="font-size:11px;color:var(--ink-soft)">' + psmsEsc(rn) + '</div></div></div>';
   if (_psmsHasMore) {
     h += '<div data-psms-earlier style="text-align:center;padding:6px;flex-shrink:0">' +
-      '<span onclick="psmsLoadMore()" style="color:var(--accent);cursor:pointer;font-size:12px">▲ 加载更早的消息</span></div>';
+      "<span onclick=\"psmsLoadMore()\" style=\"color:var(--accent);cursor:pointer;font-size:12px\"><!--pi:47fae8a8af347e-->▲ 加载更早的消息<!--/pi--></span></div>";
   }
   h += '<div id="psmsList" style="flex:1;overflow-y:auto;padding:8px;-webkit-overflow-scrolling:touch">';
   var lastDay = '';
   for (var i = 0; i < show.length; i++) {
     var m = show[i], isAI = m.role === 'ai';
     var realIdx = msgs.length - show.length + i;
-    var day = new Date(m.time).toLocaleDateString('zh-CN');
+    var day = new Date(m.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
     if (day !== lastDay) { lastDay = day; h += '<div class="psms-date">' + psmsEsc(day) + '</div>'; }
     h += '<div style="display:flex;flex-direction:column;align-items:' + (isAI ? 'flex-start' : 'flex-end') +
       ';margin:4px 0" data-psms-del="' + psmsEsc(m.id || '') + '">';
@@ -249,15 +249,15 @@ async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
       (isAI ? 'var(--bubble-other)' : 'var(--bubble-self)') + ';color:var(--ink);border:1px solid var(--line)' +
       ';font-size:14px;word-break:break-word">' + psmsEsc(m.text).replace(/\n/g, '<br>') + '</div>';
     h += '<span style="font-size:9px;color:var(--ink-soft);margin-top:1px">' +
-      new Date(m.time).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) +
+      new Date(m.time).toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' }) +
       (!isAI ? ' <span class="psms-read">' +
-        (msgs.slice(realIdx + 1).some(function (x) { return x.role === 'ai'; }) ? '已读' : '未读') +
+        (msgs.slice(realIdx + 1).some(function (x) { return x.role === 'ai'; }) ? PI18n.t("efdd1a47e4beb2") : PI18n.t("4d0680f9efaef1")) +
         '</span>' : '') + '</span></div>';
   }
   h += '</div>';
   h += '<div class="af-chat-composer" style="display:flex;gap:8px;padding:8px;padding-bottom:50px;border-top:1px solid var(--line);flex-shrink:0">' +
-    '<input id="psmsInp" class="pent-inp" style="flex:1" placeholder="输入短信…" onkeydown="if(event.key===\'Enter\')psmsSendMsg()">' +
-    '<button class="pent-btn" onclick="psmsSendMsg()">发送</button></div></div>';
+    "<input id=\"psmsInp\" class=\"pent-inp\" style=\"flex:1\" placeholder=\"输入短信…\" onkeydown=\"if(event.key==='Enter')psmsSendMsg()\" data-pi-placeholder=\"218e16b1680b06\">" +
+    "<button class=\"pent-btn\" onclick=\"psmsSendMsg()\"><!--pi:edecf0ae6e5144-->发送<!--/pi--></button></div></div>";
   if(oldList&&oldInp&&oldList.isConnected){
     var temp=document.createElement('div');temp.innerHTML=h;
     var incoming=temp.querySelector('#psmsList'), oldEarlier=el.querySelector('[data-psms-earlier]'), newEarlier=temp.querySelector('[data-psms-earlier]');
@@ -268,7 +268,7 @@ async function psmsOpenChat(aid, rid, keepOffset, forceTail) {
   el.querySelectorAll('[data-psms-del]').forEach(function (node) {
     node.onclick = function () {
       var mid = node.getAttribute('data-psms-del');
-      if (mid && confirm('删除这条消息？')) psmsDelMsg(mid);
+      if (mid && confirm(PI18n.t("7d4bf0c7c1ff1a"))) psmsDelMsg(mid);
     };
   });
   var lst = document.getElementById('psmsList'), newInp=document.getElementById('psmsInp');
@@ -299,7 +299,7 @@ async function psmsSendMsg() {
     msgs = await psmsMutateMsgs(aid, rid, function (list) { list.push(userMsg); });
   } catch (e) {
     inp._savingSMS=false;
-    pnotify({ title: '📱 短信保存失败', text: '草稿已保留；'+((e && e.message) || '存储出错'), icon: '⚠️' });
+    pnotify({ title: PI18n.t("46f1175ba9dc1a"), text: PI18n.t("57c16e984cb87f")+((e && e.message) || PI18n.t("6a17efacc8a144")), icon: '⚠️' });
     return;
   }
   inp._savingSMS=false;if(inp.value===draft)inp.value='';
@@ -320,7 +320,7 @@ async function psmsSendMsg() {
       var typing = document.createElement('div');
       typing.className = 'psms-typing';
       typing.id = 'psmsTyping';
-      typing.textContent = ag.name + ' 正在输入…';
+      typing.textContent = ag.name + PI18n.t("50c7a5cad82e35");
       var a=window.__pentKeyboard&&window.__pentKeyboard.capture(lst);
       lst.appendChild(typing);
       if(a)window.__pentKeyboard.restore(lst,a);else lst.scrollTop=lst.scrollHeight;
@@ -329,7 +329,7 @@ async function psmsSendMsg() {
   try {
     var sysPrompt = (ag.personaTemplate ? String(ag.personaTemplate).substring(0, 400) + '\n' : '') +
       '你是' + ag.name + '。这是短信对话，保持简短自然（1-3句话），像真人发短信一样。当前时间：' +
-      new Date().toLocaleString('zh-CN') + '。';
+      new Date().toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') + '。';
     var wxCtx = await psmsBuildWxContext(aid, rid);
     if (wxCtx) sysPrompt += wxCtx;
     var ctx = msgs.slice(-50)
@@ -364,7 +364,7 @@ async function psmsSendMsg() {
       psmsOpenChat(aid, rid, true);
     }
   } catch (e) {
-    pnotify({ title: '📱 短信发送失败', text: ((e && e.message) || '网络错误') + '（检查设置里渠道）', icon: '⚠️' });
+    pnotify({ title: PI18n.t("220f172136f2d2"), text: ((e && e.message) || PI18n.t("88c035ff99b670")) + PI18n.t("979be4ac589a11"), icon: '⚠️' });
     if (_psmsViewing(aid, rid)) psmsOpenChat(aid, rid, true);
   }
 }
@@ -375,18 +375,18 @@ function papiErrorToast(status) {
   if (status === 401 || status === 403) {
     if (!_apiKeyErrorShown) {
       _apiKeyErrorShown = true;
-      pnotify({ title: '🔑 API Key 无效', text: '请在设置中检查 Key', icon: '⚠️' });
+      pnotify({ title: PI18n.t("91c0a0596193ec"), text: PI18n.t("825e0f39c83214"), icon: '⚠️' });
       setTimeout(function () { _apiKeyErrorShown = false; }, 10000);
     }
     return 'key';
   }
-  if (status === 429) { pnotify({ title: '⏳ 请求太频繁', text: '请稍后再试', icon: '⚠️' }); return 'busy'; }
+  if (status === 429) { pnotify({ title: PI18n.t("1b5c0f9e3f7275"), text: PI18n.t("4ef92793eb313f"), icon: '⚠️' }); return 'busy'; }
   return 'default';
 }
 async function papiFetch(messages, opts) {
   opts = opts || {};
   try {
-    var text = await pchatCompletion(messages, {
+    var text = await pchatCompletion(messages, { replyLanguage: true,
       stream: false, model: opts.model, temperature: opts.temperature,
       topP: opts.topP, maxTokens: opts.maxTokens,
       signal: opts.signal && opts.signal.signal || opts.signal,
@@ -402,7 +402,7 @@ async function papiFetch(messages, opts) {
 function papiStream(messages, onChunk, opts) {
   return new Promise(function (resolve) {
     opts = opts || {};
-    pchatCompletion(messages, {
+    pchatCompletion(messages, { replyLanguage: true,
       stream: true, model: opts.model, temperature: opts.temperature,
       topP: opts.topP, maxTokens: opts.maxTokens,
       signal: opts.signal && opts.signal.signal || opts.signal,
@@ -442,7 +442,7 @@ async function callDeepSeekForSMS(messages, onChunk, ac) {
     var timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 60000);
     try {
       var full = '';
-      await pchatCompletion(messages, {
+      await pchatCompletion(messages, { replyLanguage: true,
         stream: attempt === 0, temperature: 0.9,
         maxTokens: attempt === 0 ? 400 : 1200, signal: ctrl.signal,
       }, { onChunk: function (c) { full += c; } });
@@ -488,8 +488,8 @@ async function psmsOpenSettings() {
   _psmsView = 'settings';
   var cfg = await psmsGetCfg();
   if (seq !== _psmsViewSeq) return;
-  var h = '<div style="padding:12px"><div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:16px">⚙️ 短信设置</div>';
-  h += '<div style="margin-bottom:12px;font-size:13px;color:#aaa">哪些智能体可以主动发短信：</div>';
+  var h = "<div style=\"padding:12px\"><div style=\"font-size:16px;font-weight:600;color:#fff;margin-bottom:16px\"><!--pi:7f5fa9d411e373-->⚙️ 短信设置<!--/pi--></div>";
+  h += "<div style=\"margin-bottom:12px;font-size:13px;color:#aaa\"><!--pi:a8f8fc85a7166b-->哪些智能体可以主动发短信：<!--/pi--></div>";
   var list = (agents || []);
   for (var i = 0; i < list.length; i++) {
     var ag = list[i];
@@ -500,18 +500,18 @@ async function psmsOpenSettings() {
       '<span id="psmsTog_' + psmsEsc(ag.id) + '" style="font-size:18px">' + (enabled ? '✅' : '❌') + '</span></div>';
   }
   h += '<div style="padding:12px 0;display:flex;align-items:center;gap:12px">' +
-    '<span style="font-size:13px;color:#aaa">检查间隔</span>' +
+    "<span style=\"font-size:13px;color:#aaa\"><!--pi:d5138f083ff010-->检查间隔<!--/pi--></span>" +
     '<select id="psmsIntv" onchange="psmsCfgSet(\'intervalMin\',parseInt(this.value))" class="pent-inp" style="flex:1">' +
     [15, 30, 60, 120].map(function (v) {
-      return '<option value="' + v + '"' + (cfg.intervalMin === v ? ' selected' : '') + '>每' + v + '分钟</option>';
+      return '<option value="' + v + '"' + (cfg.intervalMin === v ? ' selected' : '') + "><!--pi:d8b82d5765fa2f-->每<!--/pi-->" + v + "<!--pi:bd957bc497aa1a-->分钟<!--/pi--></option>";
     }).join('') + '</select></div>';
   h += '<div style="padding:12px 0;display:flex;align-items:center;gap:8px">' +
-    '<span style="font-size:13px;color:#aaa">免打扰</span>' +
+    "<span style=\"font-size:13px;color:#aaa\"><!--pi:9cabb21770877b-->免打扰<!--/pi--></span>" +
     '<input type="number" id="psmsQStart" value="' + psmsEsc(cfg.quietStart) + '" min="0" max="23" class="pent-inp" style="width:50px;text-align:center" onchange="psmsCfgSet(\'quietStart\',parseInt(this.value))">' +
-    '<span style="color:#aaa">点 至</span>' +
+    "<span style=\"color:#aaa\"><!--pi:6361e2dea9436f-->点 至<!--/pi--></span>" +
     '<input type="number" id="psmsQEnd" value="' + psmsEsc(cfg.quietEnd) + '" min="0" max="23" class="pent-inp" style="width:50px;text-align:center" onchange="psmsCfgSet(\'quietEnd\',parseInt(this.value))">' +
-    '<span style="color:#aaa">点</span></div>';
-  h += '<button class="pent-btn" style="width:100%;margin-top:12px" onclick="prMessagesContent()">← 返回列表</button></div>';
+    "<span style=\"color:#aaa\"><!--pi:08dddeac1319d6-->点<!--/pi--></span></div>";
+  h += "<button class=\"pent-btn\" style=\"width:100%;margin-top:12px\" onclick=\"prMessagesContent()\"><!--pi:3534cbca34dc1a-->← 返回列表<!--/pi--></button></div>";
   el.innerHTML = h;
   el.querySelectorAll('[data-psms-toggle]').forEach(function (node) {
     node.onclick = function () { psmsToggleAgent(node.getAttribute('data-psms-toggle')); };
@@ -569,7 +569,7 @@ async function checkSMSProactive() {
         if (lastAI && Date.now() - lastAI < intervalMs) continue;
         var ag = psmsGetAgent(aid);
         var sysPrompt = (ag.personaTemplate ? String(ag.personaTemplate).substring(0, 400) + '\n' : '') +
-          '你是' + ag.name + '。这是短信对话。现在时间：' + now.toLocaleString('zh-CN') +
+          '你是' + ag.name + '。这是短信对话。现在时间：' + now.toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') +
           '。如果现在有值得主动说的话（问候、分享、关心），请发一条简短自然的短信（1-2句）。没什么想说就只回复[SILENT]。';
         var fullText = '', failed = false;
         try {
@@ -608,7 +608,7 @@ async function checkSMSProactive() {
           psmsOpenChat(aid, rid, true);
         } else {
           pnotify({
-            title: '📱 ' + ag.name + ' 发来短信',
+            title: '📱 ' + ag.name + PI18n.t("2acf73a07d6965"),
             text: aiMsg.text.substring(0, 80), icon: '💬', sys: true, target: 'paMessages',
           });
           if (typeof pupdateBadges === 'function') pupdateBadges();
@@ -690,8 +690,8 @@ if(typeof papplyTheme==='function'){try{papplyTheme()}catch(e){}}; /* theme vars
 
 // ===== STANDALONE GAMES =====
 var PGAMES=[{id:"pgame_2048",icon:"🔢",name:"2048",desc:"滑动合并数字，凑出2048"},{id:"pgame_gomoku",icon:"⚫",name:"五子棋",desc:"15路棋盘，对战AI"},{id:"pgame_guess",icon:"🎯",name:"猜数字",desc:"1-100之间猜"},{id:"pgame_rps",icon:"✊",name:"石头剪刀布",desc:"三局两胜vs AI"},{id:"pgame_bj",icon:"🃏",name:"21点",desc:"经典扑克"},{id:"pgame_snake",icon:"🐍",name:"贪吃蛇",desc:"控制蛇吃食物，越长越快"},{id:"pgame_minesweeper",icon:"💣",name:"扫雷",desc:"避开地雷，翻开所有格子"},{id:"pgame_drawguess",icon:"🎨",name:"你画我猜",desc:"它画你猜 / 你画它猜，本地词库"},{id:"pgame_flight",icon:"🛩️",name:"飞行棋",desc:"简版赛道，撞机送回起点"}];
-function popenGame(gid){try{if(gid==="pgame_2048")pgame2048();else if(gid==="pgame_gomoku")pgamegomoku();else if(gid==="pgame_guess")pgameguess();else if(gid==="pgame_rps")pgamerps();else if(gid==="pgame_bj")pgamebj();else if(gid==="pgame_snake")pgamesnake();else if(gid==="pgame_minesweeper")pgameminesweeper();else if(gid==="pgame_drawguess")pgameDrawGuess();else if(gid==="pgame_flight")pgameFlight()}catch(e){pnotify({title:'游戏打开失败',text:e.message,icon:'⚠️'})}}
-function prGamesContent(){var el=document.getElementById("pvueGamesHost");var rem=[];try{rem=JSON.parse(PStore.ls.getRaw("pent_removed")||"[]")}catch(e){}var h="<div style=padding:12px;color:#fff;font-size:15px;text-align:center;margin-bottom:8px>已安装的小游戏</div>";var inst=PGAMES.filter(function(g){return rem.indexOf(g.id)<0});if(inst.length===0){h+="<div style=color:#888;text-align:center;padding:40px>🎮<br>还没有安装游戏<br><span style=font-size:12px>去商店下载吧</span></div>"}else{for(var i=0;i<inst.length;i++){var g=inst[i];h+="<div class=list-item style=display:flex;align-items:center;gap:12px;cursor:pointer><span style=font-size:28px>"+g.icon+"</span><div style=flex:1><div style=font-size:15px;color:#fff>"+g.name+"</div><div style=font-size:12px;color:#888>"+g.desc+"</div></div><span style=color:var(--accent)>▶ 开始</span></div>"}}PUI.setHTML(el,h,'games');var items=el.querySelectorAll(".list-item");for(var j=0;j<items.length;j++){(function(gid){items[j].onclick=function(){popenGame(gid)}})(inst[j].id)}}
+function popenGame(gid){try{if(gid==="pgame_2048")pgame2048();else if(gid==="pgame_gomoku")pgamegomoku();else if(gid==="pgame_guess")pgameguess();else if(gid==="pgame_rps")pgamerps();else if(gid==="pgame_bj")pgamebj();else if(gid==="pgame_snake")pgamesnake();else if(gid==="pgame_minesweeper")pgameminesweeper();else if(gid==="pgame_drawguess")pgameDrawGuess();else if(gid==="pgame_flight")pgameFlight()}catch(e){pnotify({title:PI18n.t("d472818b03a161"),text:e.message,icon:'⚠️'})}}
+function prGamesContent(){var el=document.getElementById("pvueGamesHost");var rem=[];try{rem=JSON.parse(PStore.ls.getRaw("pent_removed")||"[]")}catch(e){}var h="<div style=padding:12px;color:#fff;font-size:15px;text-align:center;margin-bottom:8px><!--pi:bd18b03c255ac1-->已安装的小游戏<!--/pi--></div>";var inst=PGAMES.filter(function(g){return rem.indexOf(g.id)<0});if(inst.length===0){h+="<div style=color:#888;text-align:center;padding:40px>🎮<br><!--pi:09ffdc6ebcbf02-->还没有安装游戏<!--/pi--><br><span style=font-size:12px><!--pi:33eaf53a981d41-->去商店下载吧<!--/pi--></span></div>"}else{for(var i=0;i<inst.length;i++){var g=inst[i];h+="<div class=list-item style=display:flex;align-items:center;gap:12px;cursor:pointer><span style=font-size:28px>"+g.icon+"</span><div style=flex:1><div style=font-size:15px;color:#fff>"+PI18n.appLabel(g.id,g.name)+"</div><div style=font-size:12px;color:#888>"+PI18n.s(g.desc)+"</div></div><span style=color:var(--accent)><!--pi:f97e9a5c3d011e-->▶ 开始<!--/pi--></span></div>"}}PUI.setHTML(el,h,'games');var items=el.querySelectorAll(".list-item");for(var j=0;j<items.length;j++){(function(gid){items[j].onclick=function(){popenGame(gid)}})(inst[j].id)}}
 
 
 

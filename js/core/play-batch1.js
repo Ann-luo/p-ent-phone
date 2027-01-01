@@ -65,17 +65,17 @@
   var _banterBusy = {}, _banterLast = {};
   async function banter(mid, useModel) {
     if (_banterBusy[mid]) return;
-    if (Date.now() - (_banterLast[mid] || 0) < 10000) { toast('🔥 刚互怼完，让评论区喘口气'); return; }
+    if (Date.now() - (_banterLast[mid] || 0) < 10000) { toast(PI18n.t("798b7e97ebecfa")); return; }
     var m = (typeof moments !== 'undefined' ? moments : []).find(function (x) { return x.id === mid; });
     if (!m) return;
     if (!Array.isArray(m.comments)) m.comments = [];
-    if (m.comments.length >= 500) { toast('💬 这条评论满 500 条啦，换一条互怼'); return; }
+    if (m.comments.length >= 500) { toast(PI18n.t("311a4da2188da0")); return; }
     _banterBusy[mid] = true; _banterLast[mid] = Date.now();
     var capB = cur(); // 模型等待中切话题则放弃，防串话
     var lines = null;
     if (useModel) {
-      if (!hasModel()) { _banterBusy[mid] = false; toast('⚠️ 先配模型渠道，或用本地互怼（免费）'); return; }
-      toast('🔥 评论区开战中…（烧一点 API）');
+      if (!hasModel()) { _banterBusy[mid] = false; toast(PI18n.t("3ea27de67e6a51")); return; }
+      toast(PI18n.t("8dc7636ddc939c"));
       try {
         var names = members().map(function (x) { return x.name; });
         var raw = await modelLines(
@@ -84,7 +84,7 @@
         lines = parseLines(raw, names, 4);
         if (lines.length < 2) lines = null;
       } catch (e) { lines = null; }
-      if (!lines) toast('⚠️ 模型没接上，改本地互怼');
+      if (!lines) toast(PI18n.t("b75ed8e0f09f1f"));
     }
     if (capB.aid !== cur().aid || capB.rid !== cur().rid) { _banterBusy[mid] = false; return; }
     if (!lines) lines = banterLines(m.content);
@@ -99,7 +99,7 @@
     unlock('moment_banter');
     if (typeof saveData === 'function') saveData();
     if (typeof renderMoments === 'function') renderMoments();
-    toast('🔥 评论区互怼完毕，' + lines.length + ' 条');
+    toast(PI18n.t("d980fc59b08513") + lines.length + PI18n.t("6fb2840d568a34"));
   }
   window.pmomentBanter = function (mid) { banter(mid, false); };
   window.pmomentBanterAI = function (mid) { banter(mid, true); };
@@ -137,7 +137,7 @@
         '<div style="max-width:82%;padding:8px 12px;border-radius:16px;line-height:1.5;font-size:14px;' +
         (x.mine ? 'background:var(--accent,#7ab);color:#fff;border-bottom-right-radius:4px' : 'background:var(--cream-card,#fff);color:var(--ink,#333);border:1px solid var(--border-color,#e8e8e8);border-bottom-left-radius:4px') +
         '">' + esc(x.text) + '</div></div>';
-    }).join('') : '<div style="text-align:center;opacity:.7;padding:30px 10px">🔥 群聊修罗场<br><span style="font-size:12.5px">点「开吵」或发句话，群友立刻接梗。本地免费，模型版烧一点 API。</span></div>';
+    }).join('') : "<div style=\"text-align:center;opacity:.7;padding:30px 10px\"><!--pi:786b99256754a1-->🔥 群聊修罗场<!--/pi--><br><span style=\"font-size:12.5px\"><!--pi:e87e6b670bae9c-->点「开吵」或发句话，群友立刻接梗。本地免费，模型版烧一点 API。<!--/pi--></span></div>";
     body.scrollTop = body.scrollHeight;
   }
   window.pgroupOpen = function () {
@@ -147,16 +147,16 @@
     ov.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center';
     ov.innerHTML = '<div style="width:100%;max-width:520px;height:86%;background:var(--cream,#f7f4e3);color:var(--ink,#333);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden">' +
       '<div style="display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--border-color,#e8e8e8)">' +
-      '<b style="flex:1">🔥 群聊修罗场</b><span style="font-size:12px;opacity:.7">' + esc(members().map(function (x) { return x.name; }).join('、')) + '</span>' +
+      "<b style=\"flex:1\"><!--pi:786b99256754a1-->🔥 群聊修罗场<!--/pi--></b><span style=\"font-size:12px;opacity:.7\">" + esc(members().map(function (x) { return x.name; }).join('、')) + '</span>' +
       '<span onclick="document.getElementById(\'pgroupOv\').remove()" style="cursor:pointer;font-size:22px;padding:0 4px">✕</span></div>' +
       '<div id="pgroupBody" style="flex:1;overflow-y:auto;padding:12px 14px"></div>' +
       '<div style="padding:10px 12px;border-top:1px solid var(--border-color,#e8e8e8)">' +
       '<div style="display:flex;gap:6px;margin-bottom:8px">' +
-      '<button class="pent-btn" style="flex:1" onclick="pgroupRound(false)">🔥 开吵（本地免费）</button>' +
-      '<button class="pent-btn" style="flex:1" onclick="pgroupRound(true)">✨ 模型开吵（烧一点 API）</button></div>' +
-      '<div style="display:flex;gap:6px"><input id="pgroupInp" maxlength="500" placeholder="在群里说句话…" ' +
+      "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"pgroupRound(false)\"><!--pi:a2468e9e0719e1-->🔥 开吵（本地免费）<!--/pi--></button>" +
+      "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"pgroupRound(true)\"><!--pi:6480bbfd0aa45c-->✨ 模型开吵（烧一点 API）<!--/pi--></button></div>" +
+      "<div style=\"display:flex;gap:6px\"><input id=\"pgroupInp\" maxlength=\"500\" placeholder=\"在群里说句话…\" data-pi-placeholder=\"b4217f2b0ed266\" " +
       'onkeydown="if(event.key===\'Enter\'){event.preventDefault();pgroupSend()}" style="flex:1;padding:10px 12px;border-radius:18px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box">' +
-      '<button class="pent-btn" onclick="pgroupSend()">发送</button></div></div></div>';
+      "<button class=\"pent-btn\" onclick=\"pgroupSend()\"><!--pi:edecf0ae6e5144-->发送<!--/pi--></button></div></div></div>";
     ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
     document.body.appendChild(ov);
     groupRender();
@@ -166,8 +166,8 @@
     _groupBusy = true;
     var c = cur(), lines = null;
     if (useModel) {
-      if (!hasModel()) { _groupBusy = false; toast('⚠️ 先配模型渠道，或用本地开吵（免费）'); return; }
-      toast('🔥 群友打字中…（烧一点 API）');
+      if (!hasModel()) { _groupBusy = false; toast(PI18n.t("4fb9743bfa6152")); return; }
+      toast(PI18n.t("2cef2c3e59b9c9"));
       try {
         var names = members().map(function (x) { return x.name; });
         var hist = ptail(groupLoad(c.aid, c.rid), pctx('groupHist')).map(function (x) { return x.author + '：' + x.text; }).join('\n');
@@ -177,7 +177,7 @@
         lines = parseLines(raw, names, 6);
         if (lines.length < 2) lines = null;
       } catch (e) { lines = null; }
-      if (!lines) toast('⚠️ 模型没接上，改本地开吵');
+      if (!lines) toast(PI18n.t("af1af7c7ea4ecd"));
     }
     if (!lines) lines = groupLocalLines(userText);
     var msgs = groupLoad(c.aid, c.rid);
@@ -192,7 +192,7 @@
     var inp = document.getElementById('pgroupInp');
     var text = inp ? inp.value.trim().slice(0, 500) : '';
     if (!text) return;
-    if (_groupBusy) { toast('🔥 群友还在打字，等一下再发'); return; }
+    if (_groupBusy) { toast(PI18n.t("79d7d1d15b935b")); return; }
     var c = cur(), msgs = groupLoad(c.aid, c.rid);
     msgs.push({ author: userName(), text: text, time: Date.now(), mine: true });
     groupSave(c.aid, c.rid, msgs);
@@ -291,30 +291,30 @@
     var h = '';
     if (!d.bornAt) {
       h = '<div style="padding:16px"><div style="font-size:44px;text-align:center">🥚</div>' +
-        '<div style="text-align:center;font-weight:700;margin:8px 0">领养一只宠物</div>' +
-        '<div style="font-size:13px;opacity:.8;text-align:center;margin-bottom:14px">你和' + esc(agentName()) + '一起养，按话题隔离：换话题是另一只。喂食遛弯会长大，饿着累着会生病。</div>' +
+        "<div style=\"text-align:center;font-weight:700;margin:8px 0\"><!--pi:3cb5d880d8568a-->领养一只宠物<!--/pi--></div>" +
+        "<div style=\"font-size:13px;opacity:.8;text-align:center;margin-bottom:14px\"><!--pi:d7c337b2450d61-->你和<!--/pi-->" + esc(agentName()) + "<!--pi:127ee7c825e2c1-->一起养，按话题隔离：换话题是另一只。喂食遛弯会长大，饿着累着会生病。<!--/pi--></div>" +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">' +
         SPECIES.map(function (s, i) {
-          return '<button class="pent-btn" style="padding:14px 4px" onclick="ppetPick(' + i + ')"><span style="font-size:30px">' + s[0] + '</span><br>' + s[1] + '</button>';
+          return '<button class="pent-btn" style="padding:14px 4px" onclick="ppetPick(' + i + ')"><span style="font-size:30px">' + s[0] + '</span><br>' + PI18n.s(s[1]) + '</button>';
         }).join('') + '</div>' +
-        '<input id="ppetName" maxlength="20" placeholder="给它起个名字，如：哈基米" style="width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box">' +
-        '<div id="ppetPickHint" style="font-size:12.5px;opacity:.75;margin-top:8px">先点上面选物种，再起名字领养。</div></div>';
+        "<input id=\"ppetName\" maxlength=\"20\" placeholder=\"给它起个名字，如：哈基米\" style=\"width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border-color,#ddd);background:var(--cream-card,#fff);color:var(--ink,#333);box-sizing:border-box\" data-pi-placeholder=\"68b0392e86e5a4\">" +
+        "<div id=\"ppetPickHint\" style=\"font-size:12.5px;opacity:.75;margin-top:8px\"><!--pi:f71314107d6afa-->先点上面选物种，再起名字领养。<!--/pi--></div></div>";
     } else {
       var sp = SPECIES[d.species], days = Math.max(1, Math.floor((Date.now() - d.bornAt) / 86400000) + 1);
       h = '<div style="padding:16px"><div style="text-align:center">' +
         '<div style="font-size:76px;line-height:1.15">' + sp[0] + (d.sick ? '<span style="font-size:34px">🤒</span>' : '') + '</div>' +
         '<div style="font-size:20px;font-weight:800">' + esc(d.name || sp[1]) + '</div>' +
-        '<div style="font-size:12.5px;opacity:.75">' + petStage(d) + ' · Lv.' + petLevel(d) + ' · 陪伴第 ' + days + ' 天 · ' + esc(agentName()) + ' 和你一起养</div>' +
-        (d.sick ? '<div style="margin-top:8px;color:#d63a3a;font-weight:700">🤒 它生病了，快点「看医生」</div>' : '') + '</div>' +
+        '<div style="font-size:12.5px;opacity:.75">' + petStage(d) + ' · Lv.' + petLevel(d) + PI18n.t("b8ae3e6d2d5d0a") + days + PI18n.t("da309fd55f0104") + esc(agentName()) + " <!--pi:40a1eda0a2e171-->和你一起养<!--/pi--></div>" +
+        (d.sick ? "<div style=\"margin-top:8px;color:#d63a3a;font-weight:700\"><!--pi:1f3fb162874f9b-->🤒 它生病了，快点「看医生」<!--/pi--></div>" : '') + '</div>' +
         '<div style="margin:14px 0">' + bar('🍚 饱腹', d.hunger, '#e8a33d') + bar('💗 开心', d.happy, '#e86a9a') +
         bar('❤️ 健康', d.health, '#5aa86a') + bar('⚡ 精力', d.energy, '#5a8ac6') + '</div>' +
         '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">' +
         Object.keys(PET_ACTIONS).map(function (k) {
           return '<button class="pent-btn" style="padding:12px 4px" onclick="ppetAct(\'' + k + '\')">' + PET_ACTIONS[k].label + '</button>';
         }).join('') +
-        '<button class="pent-btn" style="padding:12px 4px" onclick="ppetAct(\'heal\')">💊 看医生</button></div>' +
-        '<button class="pent-btn" style="width:100%;margin-top:8px;padding:12px" onclick="ppetAiCare()">🤲 让' + esc(agentName()) + '照顾它</button>' +
-        (d.log.length ? '<div style="margin-top:16px"><b>📒 养成日志</b>' +
+        "<button class=\"pent-btn\" style=\"padding:12px 4px\" onclick=\"ppetAct('heal')\"><!--pi:efac97705de01f-->💊 看医生<!--/pi--></button></div>" +
+        "<button class=\"pent-btn\" style=\"width:100%;margin-top:8px;padding:12px\" onclick=\"ppetAiCare()\"><!--pi:d4013cba12fa13-->🤲 让<!--/pi-->" + esc(agentName()) + "<!--pi:162a6fcfb75ae7-->照顾它<!--/pi--></button>" +
+        (d.log.length ? "<div style=\"margin-top:16px\"><b><!--pi:68633b9909173c-->📒 养成日志<!--/pi--></b>" +
           d.log.slice().reverse().slice(0, 12).map(function (x) {
             return '<div style="font-size:13px;padding:6px 0;border-bottom:1px dashed var(--border-color,#ddd)">' + esc(x.text) + '</div>';
           }).join('') + '</div>' : '') + '</div>';
@@ -326,10 +326,10 @@
     _petSpecies = i;
     var hint = document.getElementById('ppetPickHint');
     if (hint) hint.innerHTML = '选了 ' + SPECIES[i][0] + ' ' + SPECIES[i][1] + '，起好名字点领养：' +
-      '<button class="pent-btn" style="width:100%;margin-top:8px" onclick="ppetAdopt()">🥚 领养它</button>';
+      "<button class=\"pent-btn\" style=\"width:100%;margin-top:8px\" onclick=\"ppetAdopt()\"><!--pi:69dfd1c0572330-->🥚 领养它<!--/pi--></button>";
   };
   window.ppetAdopt = function () {
-    if (_petSpecies < 0) { toast('🐾 先选个物种'); return; }
+    if (_petSpecies < 0) { toast(PI18n.t("af9c2fd03f0c5e")); return; }
     var c = cur(), d = petBlank();
     d.species = _petSpecies;
     d.name = ((document.getElementById('ppetName') || {}).value || '').trim().slice(0, 20) || SPECIES[_petSpecies][1];
@@ -338,7 +338,7 @@
     memAdd(c.aid, c.rid, '领养了宠物' + d.name + '（' + SPECIES[d.species][1] + '），和' + agentName() + '一起养。', ['宠物']);
     petSave(c.aid, c.rid, d);
     unlock('pet_first');
-    toast('🐾 领养成功：' + d.name);
+    toast(PI18n.t("8f6a182b4b039b") + d.name);
     window.prPetContent();
   };
   window.ppetAct = function (act) {
@@ -349,10 +349,10 @@
 
   window.ppetAiCare = function () {
     var c = cur(), d = petTick(petLoad(c.aid, c.rid), Date.now());
-    if (!d.bornAt) { toast('🐾 先领养一只宠物'); return; }
+    if (!d.bornAt) { toast(PI18n.t("fa14c217459066")); return; }
     var act = d.sick ? 'heal' : d.hunger < 45 ? 'feed' : d.energy < 35 ? 'sleep' : d.happy < 55 ? 'play' : 'walk';
     var r = petAction(c.aid, c.rid, act, Date.now());
-    toast(r.ok ? '🤲 ' + agentName() + '动手啦：' + r.line : '⚠️ ' + r.err);
+    toast(r.ok ? '🤲 ' + agentName() + PI18n.t("2bc5422020ce08") + r.line : '⚠️ ' + r.err);
     window.prPetContent();
   };
   window.pplay = { members: members, banterLines: banterLines, parseLines: parseLines,

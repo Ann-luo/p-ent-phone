@@ -30,11 +30,11 @@ function sendRedPacket() {
   const amountStr = document.getElementById('rpAmount').value.trim();
   const amount = Math.round(parseFloat(amountStr) * 100) / 100; // 保留到分，防浮点余额漂移
   if (!isFinite(amount) || amount < 0.01 || amount > 99999) {
-    showToast('请输入有效金额（0.01-99999）');
+    showToast(PI18n.t("1d4e32cdc13a7b"));
     return;
   }
   if (amount > balance) {
-    showToast('余额不足 💔');
+    showToast(PI18n.t("b2d415bd44457f"));
     return;
   }
   _sendingRedPacket = true;
@@ -66,7 +66,7 @@ function sendRedPacket() {
   saveData();
   renderMessages(true);
   hideRedPacketEditor();
-  showToast('红包已发出 🧧');
+  showToast(PI18n.t("82cf6d1e6df33b"));
 }
 
 function renderRedPacketBubble(msg, row) {
@@ -170,7 +170,7 @@ function closeRedPacketAnim() {
 function setChatBackground(input) {
   var file = input.files && input.files[0];
   if (!file) return;
-  if (file.size > 10 * 1024 * 1024) { showToast('图片不能超过 10MB'); return; }
+  if (file.size > 10 * 1024 * 1024) { showToast(PI18n.t("85789f717583f4")); return; }
   var reader = new FileReader();
   reader.onload = function(e) {
     var img = new Image();
@@ -185,12 +185,12 @@ function setChatBackground(input) {
       chatBg = canvas.toDataURL('image/jpeg', 0.5);
       applyChatBg();
       saveData();
-      showToast('聊天背景已更新 🖼️');
+      showToast(PI18n.t("8c848c6dc58a12"));
     };
-    img.onerror = function() { showToast('图片加载失败 ❌'); };
+    img.onerror = function() { showToast(PI18n.t("4cb589acffe00d")); };
     img.src = e.target.result;
   };
-  reader.onerror = function() { showToast('读取失败 ❌'); };
+  reader.onerror = function() { showToast(PI18n.t("7923aaa25e2b24")); };
   reader.readAsDataURL(file);
   input.value = '';
   toggleSettings();
@@ -214,7 +214,7 @@ function clearChatBackground() {
   chatBg = '';
   applyChatBg();
   saveData();
-  showToast('已恢复默认背景');
+  showToast(PI18n.t("01a194897447ac"));
 }
 
 
@@ -227,7 +227,9 @@ function renderQuickReplies() {
   if (!container) return;
   container.innerHTML = '';
   // 快捷回复可由用户/导入数据任意填写：DOM 建按钮，文本不进 HTML/onclick 字符串
-  (quickReplies || []).forEach(function (r) {
+  var _qr = quickReplies || [];
+  if(PI18n.lang()==='en' && JSON.stringify(_qr)===JSON.stringify(['嗯嗯','哈哈','想你了','在干嘛','晚安'])) _qr=['Mm-hmm','Haha','Miss you','What are you up to?','Good night'];
+  _qr.forEach(function (r) {
     var btn = document.createElement('button');
     btn.className = 'qr-btn';
     btn.textContent = String(r == null ? '' : r);
@@ -356,9 +358,9 @@ function _searchShow() {
   var el = (typeof pjumpToMessage === 'function') ? pjumpToMessage(idx)
     : document.querySelector('[data-msg-id="' + messages[idx].id + '"]');
   if (el) el.classList.add('search-highlight');
-  _searchSetNav('<button type="button" class="search-step" onclick="searchJump(-1)" aria-label="上一条结果">‹</button> ' +
+  _searchSetNav("<button type=\"button\" class=\"search-step\" onclick=\"searchJump(-1)\" aria-label=\"上一条结果\" data-pi-aria-label=\"cb641f867b33c1\">‹</button> " +
     (searchIndex + 1) + '/' + searchResults.length +
-    ' <button type="button" class="search-step" onclick="searchJump(1)" aria-label="下一条结果">›</button>');
+    " <button type=\"button\" class=\"search-step\" onclick=\"searchJump(1)\" aria-label=\"下一条结果\" data-pi-aria-label=\"6d7b459e854ccb\">›</button>");
 }
 function searchJump(dir) {
   if (!searchResults.length) return;
@@ -415,7 +417,7 @@ function _voiceHoldUI() {
   var hint = document.getElementById('voiceRecHint');
   var time = document.getElementById('voiceRecTime');
   if (!_vh) {
-    if (hold) { hold.classList.remove('recording', 'canceling'); hold.textContent = '🎤 按住 说话'; }
+    if (hold) { hold.classList.remove('recording', 'canceling'); hold.textContent = PI18n.t("509612caf5fe09"); }
     if (ov) { ov.hidden = true; ov.classList.remove('canceling'); }
     return;
   }
@@ -423,11 +425,11 @@ function _voiceHoldUI() {
   if (hold) {
     hold.classList.add('recording');
     hold.classList.toggle('canceling', !!_vh.cancel);
-    hold.textContent = _vh.cancel ? '松开手指，取消发送' : '松开 发送';
+    hold.textContent = _vh.cancel ? PI18n.t("e1d025b6e66a64") : PI18n.t("7325c95db24f38");
   }
   if (ov) { ov.hidden = false; ov.classList.toggle('canceling', !!_vh.cancel); }
   if (time) time.textContent = sec + '″';
-  if (hint) hint.textContent = _vh.cancel ? '松开手指，取消发送' : '松开 发送 · 上滑取消';
+  if (hint) hint.textContent = _vh.cancel ? PI18n.t("e1d025b6e66a64") : PI18n.t("efad59f80a8f6d");
 }
 function _voiceHoldCleanupStream() {
   if (!_vh) return;

@@ -104,8 +104,8 @@
   function slotHTML(id, idx, removed) {
     var size = idx < 6 ? 'small' : 'large';
     if (!id) {
-      return '<button type="button" class="papp pcherry-slot is-empty" data-cherry-slot="' + idx + '" data-slot-size="' + size + '" aria-label="空槽位，点选 App 放进来">' +
-        '<span class="pcherry-slot-ico">' + icon('plus') + '</span><span class="papp-label">添加</span></button>';
+      return '<button type="button" class="papp pcherry-slot is-empty" data-cherry-slot="' + idx + '" data-slot-size="' + size + "\" aria-label=\"空槽位，点选 App 放进来\" data-pi-aria-label=\"76899adf7569c0\">" +
+        '<span class="pcherry-slot-ico">' + icon('plus') + "</span><span class=\"papp-label\"><!--pi:7a8a11ead50742-->添加<!--/pi--></span></button>";
     }
     var fld = folderById(id);
     if (fld) {
@@ -118,24 +118,24 @@
     var app = appById(id);
     if (!app) return slotHTML(null, idx, removed);
     var gone = removed.indexOf(id) >= 0;
-    return '<button type="button" class="papp pcherry-slot' + (gone ? ' is-removed' : '') + '" data-id="' + esc(id) + '" data-cherry-slot="' + idx + '" data-slot-size="' + size + '" title="' + esc(app.label) + (gone ? '（已卸载，点去商店装回原位）' : '') + '" aria-label="' + esc(app.label) + (gone ? '，已卸载，点去商店装回' : '') + '">' +
+    return '<button type="button" class="papp pcherry-slot' + (gone ? ' is-removed' : '') + '" data-id="' + esc(id) + '" data-cherry-slot="' + idx + '" data-slot-size="' + size + '" title="' + esc(PI18n.appLabel(app.id,app.label)) + (gone ? '（已卸载，点去商店装回原位）' : '') + '" aria-label="' + esc(PI18n.appLabel(app.id,app.label)) + (gone ? '，已卸载，点去商店装回' : '') + '">' +
       '<span class="pcherry-slot-ico">' + app.icon + (gone ? '<i class="pcherry-gone">' + icon('download') + '</i>' : '') + '</span>' +
-      '<span class="papp-label">' + esc(app.label) + '</span>' +
-      (gone ? '<span class="pcherry-slot-sub">已卸载 · 装回原位</span>' : '') +
+      '<span class="papp-label">' + esc(PI18n.lang()==='en'&&({paMemory:'Memory',paMessages:'SMS',paNotify:'Alerts',paCardShop:'Cards',paWorldbook:'Worldbook',paCalculator:'Calc',paSettings:'Settings',paForum:'Forum'})[app.id]||PI18n.appLabel(app.id,app.label)) + '</span>' +
+      (gone ? "<span class=\"pcherry-slot-sub\"><!--pi:bedb70ed8facf3-->已卸载 · 装回原位<!--/pi--></span>" : '') +
       '<span class="papp-badge" data-badge-for="' + esc(id) + '" hidden></span></button>';
   }
 
   function weatherHTML() {
-    return '<section class="pcherry-card pcherry-weather" aria-label="天气小组件">' +
+    return "<section class=\"pcherry-card pcherry-weather\" aria-label=\"天气小组件\" data-pi-aria-label=\"c2829a618191fd\">" +
       '<img class="pcherry-weather-art" src="' + themeMeta().art + '" alt="" draggable="false">' +
-      '<div class="pcherry-weather-top"><span>天气</span>' +
-      '<label class="pcherry-switch" title="开：当地真实天气；关：虚拟天气"><input type="checkbox" data-cherry-weather-switch aria-label="真实天气开关"><i></i><em data-cherry-weather-mode>真实</em></label></div>' +
-      '<button type="button" class="pcherry-weather-main" data-cherry-open="paWeather" aria-label="打开天气 App">' +
+      "<div class=\"pcherry-weather-top\"><span><!--pi:4d947325473f5b-->天气<!--/pi--></span>" +
+      "<label class=\"pcherry-switch\" title=\"开：当地真实天气；关：虚拟天气\" data-pi-title=\"ff20b7081f22d9\"><input type=\"checkbox\" data-cherry-weather-switch aria-label=\"真实天气开关\" data-pi-aria-label=\"df370e6b344f94\"><i></i><em data-cherry-weather-mode><!--pi:377702d9a88af7-->真实<!--/pi--></em></label></div>" +
+      "<button type=\"button\" class=\"pcherry-weather-main\" data-cherry-open=\"paWeather\" aria-label=\"打开天气 App\" data-pi-aria-label=\"46f5a014812724\">" +
       '<span class="pcherry-weather-temp" data-cherry-wx-temp>—°</span>' +
-      '<span class="pcherry-weather-desc" data-cherry-wx-desc>获取中…</span>' +
+      "<span class=\"pcherry-weather-desc\" data-cherry-wx-desc><!--pi:146da2e2a99149-->获取中…<!--/pi--></span>" +
       '<span class="pcherry-weather-area" data-cherry-wx-area></span></button>' +
       '<div class="pcherry-weather-foot"><span data-cherry-wx-time></span>' +
-      '<button type="button" data-cherry-weather-refresh aria-label="刷新天气">' + icon('refresh') + '</button></div></section>';
+      "<button type=\"button\" data-cherry-weather-refresh aria-label=\"刷新天气\" data-pi-aria-label=\"7a7e951a63ab5f\">" + icon('refresh') + '</button></div></section>';
   }
 
   function homeHTML(ctx) {
@@ -146,61 +146,61 @@
     var large = slots.slice(6).map(function (id, i) { return slotHTML(id, i + 6, removed); }).join('');
     return '<div class="pcherry-home">' +
       '<div class="pcherry-row pcherry-row-top">' +
-        '<section class="pcherry-card pcherry-clock" aria-label="时钟小组件">' +
-          '<div class="pcherry-clock-head"><span class="pcherry-eyebrow">'+themeMeta().eyebrow+'</span><span data-cherry-date></span></div>' +
-          '<button type="button" class="pcherry-clock-main" data-cherry-open="paClock" aria-label="打开时钟 App">' +
+        "<section class=\"pcherry-card pcherry-clock\" aria-label=\"时钟小组件\" data-pi-aria-label=\"4c89d92c326b86\">" +
+          '<div class="pcherry-clock-head"><span class="pcherry-eyebrow">'+(PI18n.lang()==="en"?themeMeta().eyebrow:themeMeta().name)+'</span><span data-cherry-date></span></div>' +
+          "<button type=\"button\" class=\"pcherry-clock-main\" data-cherry-open=\"paClock\" aria-label=\"打开时钟 App\" data-pi-aria-label=\"ea66925a0fde56\">" +
             '<span class="pcherry-clock-time" data-cherry-time>--:--</span>' +
             '<span class="pcherry-clock-sub" data-cherry-week></span></button>' +
           '<div class="pcherry-clock-capsule" data-cherry-clock-wx></div>' +
           '<form class="pcherry-alarm" data-cherry-alarm-form>' +
-            '<span class="pcherry-alarm-next">' + icon('bell') + '<b data-cherry-alarm-next>暂无闹钟</b></span>' +
-            '<input type="time" data-cherry-alarm-input aria-label="闹钟时间" required>' +
-            '<button type="submit" aria-label="添加闹钟">' + icon('plus') + '</button></form>' +
+            '<span class="pcherry-alarm-next">' + icon('bell') + "<b data-cherry-alarm-next><!--pi:121e2f0f962939-->暂无闹钟<!--/pi--></b></span>" +
+            "<input type=\"time\" data-cherry-alarm-input aria-label=\"闹钟时间\" required data-pi-aria-label=\"a050aa106f1ff9\">" +
+            "<button type=\"submit\" aria-label=\"添加闹钟\" data-pi-aria-label=\"bdb509db1ce0c0\">" + icon('plus') + '</button></form>' +
         '</section>' + weatherHTML() +
       '</div>' +
       '<div class="pcherry-row pcherry-row-mid">' +
-        '<section class="pcherry-card pcherry-music" aria-label="音乐小组件">' +
+        "<section class=\"pcherry-card pcherry-music\" aria-label=\"音乐小组件\" data-pi-aria-label=\"3c9fb096aaf111\">" +
           '<div class="pcherry-music-top"><img class="pcherry-music-cover" src="' + themeMeta().art + '" alt="" draggable="false">' +
-            '<div class="pcherry-music-copy"><small>音乐 · <span data-cherry-music-count>曲库读取中</span></small>' +
-            '<b data-cherry-music-title>还没有歌曲</b><i data-cherry-music-state>导入 MP3 后可直接播放</i></div>' +
-            '<button type="button" class="pcherry-music-import" data-cherry-music-import>导入 MP3</button></div>' +
+            "<div class=\"pcherry-music-copy\"><small><!--pi:0bc9f82fb6afad-->音乐 ·<!--/pi--> <span data-cherry-music-count><!--pi:9db8e30f4dd52f-->曲库读取中<!--/pi--></span></small>" +
+            "<b data-cherry-music-title><!--pi:103aa878972baa-->还没有歌曲<!--/pi--></b><i data-cherry-music-state><!--pi:d3920fbbb7a461-->导入 MP3 后可直接播放<!--/pi--></i></div>" +
+            "<button type=\"button\" class=\"pcherry-music-import\" data-cherry-music-import><!--pi:158850d9558a5a-->导入 MP3<!--/pi--></button></div>" +
           '<div class="pcherry-music-seek"><span data-cherry-music-cur>0:00</span>' +
-            '<input type="range" min="0" max="100" step="0.1" value="0" data-cherry-music-seek aria-label="播放进度">' +
+            "<input type=\"range\" min=\"0\" max=\"100\" step=\"0.1\" value=\"0\" data-cherry-music-seek aria-label=\"播放进度\" data-pi-aria-label=\"fc16e2a0fca668\">" +
             '<span data-cherry-music-dur>0:00</span></div>' +
           '<div class="pcherry-music-controls">' +
-            '<button type="button" data-cherry-music-prev aria-label="上一首">' + icon('prev') + '</button>' +
-            '<button type="button" class="is-play" data-cherry-music-toggle aria-label="播放或暂停">' + icon('play') + '</button>' +
-            '<button type="button" data-cherry-music-next aria-label="下一首">' + icon('next') + '</button>' +
-            '<button type="button" class="pcherry-music-mode" data-cherry-music-mode>顺序</button>' +
+            "<button type=\"button\" data-cherry-music-prev aria-label=\"上一首\" data-pi-aria-label=\"8c747908bf69fc\">" + icon('prev') + '</button>' +
+            "<button type=\"button\" class=\"is-play\" data-cherry-music-toggle aria-label=\"播放或暂停\" data-pi-aria-label=\"51d7421e0de2ba\">" + icon('play') + '</button>' +
+            "<button type=\"button\" data-cherry-music-next aria-label=\"下一首\" data-pi-aria-label=\"486e42475adb45\">" + icon('next') + '</button>' +
+            "<button type=\"button\" class=\"pcherry-music-mode\" data-cherry-music-mode><!--pi:9249ca6c2aab55-->顺序<!--/pi--></button>" +
             '<span class="pcherry-wave" data-cherry-music-wave aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' +
           '</div></section>' +
-        '<section class="pcherry-card pcherry-note" aria-label="便签小组件">' +
-          '<div class="pcherry-note-head"><span>便签</span><em data-cherry-note-state>自动保存</em></div>' +
-          '<textarea data-cherry-note maxlength="2000" placeholder="写点什么，马上存好…" aria-label="桌面便签"></textarea>' +
-          '<button type="button" data-cherry-note-clear>清空</button></section>' +
+        "<section class=\"pcherry-card pcherry-note\" aria-label=\"便签小组件\" data-pi-aria-label=\"f71f61cbf49a88\">" +
+          "<div class=\"pcherry-note-head\"><span><!--pi:e3c5f4c93febd3-->便签<!--/pi--></span><em data-cherry-note-state><!--pi:f2db3712a68591-->自动保存<!--/pi--></em></div>" +
+          "<textarea data-cherry-note maxlength=\"2000\" placeholder=\"写点什么，马上存好…\" aria-label=\"桌面便签\" data-pi-placeholder=\"cb7aa0f8e0d47e\" data-pi-aria-label=\"db111acb0cdb00\"></textarea>" +
+          "<button type=\"button\" data-cherry-note-clear><!--pi:1ef3de06b32e52-->清空<!--/pi--></button></section>" +
       '</div>' +
       '<div class="pcherry-row pcherry-row-memory">' +
-        '<section class="pcherry-card pcherry-memory" aria-label="记忆小组件">' +
+        "<section class=\"pcherry-card pcherry-memory\" aria-label=\"记忆小组件\" data-pi-aria-label=\"8e32414f84f496\">" +
           '<div class="pcherry-memory-photo"><img data-cherry-memory-img src="' + themeMeta().memory + '" alt="" draggable="false">' +
-            '<span data-cherry-memory-count>记忆</span>' +
-            '<button type="button" class="pcherry-memory-image-btn" data-cherry-memory-image aria-label="设置记忆图片">换图</button></div>' +
-          '<div class="pcherry-memory-body"><p data-cherry-memory-text>正在读取当前话题的真实记忆…</p>' +
+            "<span data-cherry-memory-count><!--pi:7a6335b379b9a1-->记忆<!--/pi--></span>" +
+            "<button type=\"button\" class=\"pcherry-memory-image-btn\" data-cherry-memory-image aria-label=\"设置记忆图片\" data-pi-aria-label=\"e96e5ce70e524c\"><!--pi:0170fcbf953965-->换图<!--/pi--></button></div>" +
+          "<div class=\"pcherry-memory-body\"><p data-cherry-memory-text><!--pi:8f106845000405-->正在读取当前话题的真实记忆…<!--/pi--></p>" +
             '<div class="pcherry-memory-meta" data-cherry-memory-meta></div>' +
             '<div class="pcherry-memory-actions">' +
-              '<button type="button" data-cherry-memory-prev aria-label="上一条记忆">' + icon('back') + '</button>' +
-              '<button type="button" data-cherry-memory-next aria-label="下一条记忆">' + icon('next') + '</button>' +
-              '<button type="button" data-cherry-memory-open>记忆宫殿</button></div>' +
-            '<form class="pcherry-memory-add" data-cherry-memory-form><input maxlength="500" placeholder="记一条新的…" aria-label="新增记忆"><button type="submit" aria-label="保存记忆">' + icon('plus') + '</button></form>' +
+              "<button type=\"button\" data-cherry-memory-prev aria-label=\"上一条记忆\" data-pi-aria-label=\"00b00b3fe2f3c5\">" + icon('back') + '</button>' +
+              "<button type=\"button\" data-cherry-memory-next aria-label=\"下一条记忆\" data-pi-aria-label=\"e5bd2f20b827f4\">" + icon('next') + '</button>' +
+              "<button type=\"button\" data-cherry-memory-open><!--pi:4e7fb344d10027-->记忆宫殿<!--/pi--></button></div>" +
+            "<form class=\"pcherry-memory-add\" data-cherry-memory-form><input maxlength=\"500\" placeholder=\"记一条新的…\" aria-label=\"新增记忆\" data-pi-placeholder=\"4af67830df1d8f\" data-pi-aria-label=\"ec5500c1364239\"><button type=\"submit\" aria-label=\"保存记忆\" data-pi-aria-label=\"f4fdd80a74f413\">" + icon('plus') + '</button></form>' +
           '</div></section>' +
-        '<div class="pcherry-cluster" aria-label="应用簇（小槽位）">' + small + '</div>' +
+        "<div class=\"pcherry-cluster\" aria-label=\"应用簇（小槽位）\" data-pi-aria-label=\"dadd5b684ebc07\">" + small + '</div>' +
       '</div>' +
-      '<div class="pcherry-five" aria-label="五应用行（大槽位）">' + large + '</div>' +
-      '<section class="pcherry-card pcherry-today" aria-label="今日日历与待办">' +
-        '<div class="pcherry-today-cal"><button type="button" data-cherry-open="paCalendar" aria-label="打开日历"><b data-cherry-today-day></b><span data-cherry-today-week></span></button>' +
-          '<input data-cherry-today-note maxlength="120" placeholder="今日备注…" aria-label="今日日历备注"></div>' +
-        '<div class="pcherry-today-todo"><div class="pcherry-today-todo-head"><span>待办</span><em data-cherry-todo-count></em></div>' +
+      "<div class=\"pcherry-five\" aria-label=\"五应用行（大槽位）\" data-pi-aria-label=\"056ec22e9fe999\">" + large + '</div>' +
+      "<section class=\"pcherry-card pcherry-today\" aria-label=\"今日日历与待办\" data-pi-aria-label=\"8546f99099443b\">" +
+        "<div class=\"pcherry-today-cal\"><button type=\"button\" data-cherry-open=\"paCalendar\" aria-label=\"打开日历\" data-pi-aria-label=\"76cb0757cfc3b6\"><b data-cherry-today-day></b><span data-cherry-today-week></span></button>" +
+          "<input data-cherry-today-note maxlength=\"120\" placeholder=\"今日备注…\" aria-label=\"今日日历备注\" data-pi-placeholder=\"edb538ea7fb5ed\" data-pi-aria-label=\"b2f995d4ea2737\"></div>" +
+        "<div class=\"pcherry-today-todo\"><div class=\"pcherry-today-todo-head\"><span><!--pi:52fdbbaeda4c94-->待办<!--/pi--></span><em data-cherry-todo-count></em></div>" +
           '<div class="pcherry-todo-next" data-cherry-todo-next></div>' +
-          '<form data-cherry-todo-form><input maxlength="200" placeholder="加一条待办…" aria-label="新增待办"><button type="submit" aria-label="添加待办">' + icon('plus') + '</button></form></div>' +
+          "<form data-cherry-todo-form><input maxlength=\"200\" placeholder=\"加一条待办…\" aria-label=\"新增待办\" data-pi-placeholder=\"4a222a7e779362\" data-pi-aria-label=\"f8ef14428ca701\"><button type=\"submit\" aria-label=\"添加待办\" data-pi-aria-label=\"4ba5695319ee34\">" + icon('plus') + '</button></form></div>' +
       '</section></div>';
   }
   window.pcherryHomeHTML = homeHTML;
@@ -220,7 +220,7 @@
       var app = appById(id);
       if (!app) return '';
       var gone = removed.indexOf(id) >= 0;
-      return '<button type="button" class="papp pcherry-dock-item' + (gone ? ' is-removed' : '') + '" data-id="' + esc(id) + '" title="' + esc(app.label) + (gone ? '（已卸载，长按换 App，点去商店装回原位）' : '') + '" aria-label="' + esc(app.label) + '">' +
+      return '<button type="button" class="papp pcherry-dock-item' + (gone ? ' is-removed' : '') + '" data-id="' + esc(id) + '" title="' + esc(PI18n.appLabel(app.id,app.label)) + (gone ? '（已卸载，长按换 App，点去商店装回原位）' : '') + '" aria-label="' + esc(PI18n.appLabel(app.id,app.label)) + '">' +
         '<span class="pcherry-dock-ico">' + app.icon + (gone ? '<i class="pcherry-gone">' + icon('download') + '</i>' : '') + '</span>' +
         '<span class="papp-badge" data-badge-for="' + esc(id) + '" hidden></span></button>';
     }).join('') + '</div>';
@@ -249,35 +249,35 @@
     var snap = (typeof pwxSnapshot === 'function') ? pwxSnapshot() : { real: true, ctx: null, virtual: null, city: '' };
     if (!snap.real) {
       var v = snap.virtual || { type: '晴', high: 26, low: 17 };
-      return { real: false, temp: v.high + '°', desc: v.type + ' · ' + v.low + '°~' + v.high + '°',
-        area: '虚拟天气（不是当地天气）', time: '开关关闭中', capsule: '虚拟天气 ' + v.type + ' ' + v.high + '°' };
+      return { real: false, temp: v.high + '°', desc: PI18n.s(v.type) + ' · ' + v.low + '°~' + v.high + '°',
+        area: PI18n.s('虚拟天气（不是当地天气）'), time: PI18n.s('开关关闭中'), capsule: PI18n.s('虚拟天气 ') + PI18n.s(v.type) + ' ' + v.high + '°' };
     }
     var c = snap.ctx;
     if (c && !snap.expired) {
       var d = new Date(c.t);
-      return { real: true, temp: c.temp + '°', desc: (c.desc || '天气') + (c.feels != null && String(c.feels) !== String(c.temp) ? ' · 体感 ' + c.feels + '°' : ''),
-        area: c.area || snap.city || '当地', time: p2(d.getHours()) + ':' + p2(d.getMinutes()) + '更新' + (snap.stale ? ' · 刷新中' : ''),
-        capsule: (c.area || '当地') + ' ' + (c.desc || '') + ' ' + c.temp + '°' };
+      return { real: true, temp: c.temp + '°', desc: pwxDisplayDesc(c) + (c.feels != null && String(c.feels) !== String(c.temp) ? PI18n.s(' · 体感 ') + c.feels + '°' : ''),
+        area: c.area || snap.city || PI18n.s('当地'), time: p2(d.getHours()) + ':' + p2(d.getMinutes()) + PI18n.s('更新') + (snap.stale ? PI18n.s(' · 刷新中') : ''),
+        capsule: (c.area || PI18n.s('当地')) + ' ' + pwxDisplayDesc(c) + ' ' + c.temp + '°' };
     }
-    return { real: true, temp: '—°', desc: snap.city ? '正在获取真实天气…' : '正在按 IP 定位获取…',
-      area: snap.city || '当地（IP 定位可能不准）', time: '点刷新重试', capsule: '真实天气获取中…' };
+    return { real: true, temp: '—°', desc: snap.city ? PI18n.s('正在获取真实天气…') : PI18n.s('正在按 IP 定位获取…'),
+      area: snap.city || PI18n.s('当地（IP 定位可能不准）'), time: PI18n.s('点刷新重试'), capsule: PI18n.s('真实天气获取中…') };
   }
   function refreshClockWeather() {
     if (!q('[data-cherry-time]')) return;
     var n = new Date(), wk = ['日', '一', '二', '三', '四', '五', '六'][n.getDay()];
     setText('[data-cherry-time]', p2(n.getHours()) + ':' + p2(n.getMinutes()));
-    setText('[data-cherry-date]', (n.getMonth() + 1) + '月' + n.getDate() + '日');
-    setText('[data-cherry-week]', '星期' + wk + ' · ' + n.getFullYear() + '年');
+    setText('[data-cherry-date]', PI18n.lang()==='en'?PI18n.date(n,{month:'short',day:'numeric'}):(n.getMonth() + 1) + PI18n.t("1625179badc027") + n.getDate() + PI18n.t("85217f7aff7784"));
+    setText('[data-cherry-week]', PI18n.lang()==='en'?PI18n.date(n,{weekday:'long',year:'numeric'}):PI18n.t("c398134d7d1f58") + wk + ' · ' + n.getFullYear() + PI18n.t("62ef900a8f5d5b"));
     setText('[data-cherry-alarm-next]', nextAlarmText());
     setText('[data-cherry-today-day]', n.getDate());
-    setText('[data-cherry-today-week]', (n.getMonth() + 1) + '月 · 周' + wk);
+    setText('[data-cherry-today-week]', PI18n.lang()==='en'?PI18n.date(n,{month:'short',weekday:'short'}):(n.getMonth() + 1) + PI18n.t("960ce79dc140b5") + wk);
     var w = weatherView();
     setText('[data-cherry-wx-temp]', w.temp);
     setText('[data-cherry-wx-desc]', w.desc);
     setText('[data-cherry-wx-area]', w.area);
     setText('[data-cherry-wx-time]', w.time);
     setText('[data-cherry-clock-wx]', w.capsule);
-    setText('[data-cherry-weather-mode]', w.real ? '真实' : '虚拟');
+    setText('[data-cherry-weather-mode]', w.real ? PI18n.t("377702d9a88af7") : PI18n.t("9d82dd6c9d3dad"));
     var sw = q('[data-cherry-weather-switch]');
     if (sw && document.activeElement !== sw) sw.checked = w.real;
     if (w.real && typeof pwxRefreshSilent === 'function') pwxRefreshSilent();
@@ -316,10 +316,10 @@
   function refreshMemory() {
     if (!q('[data-cherry-memory-text]')) return;
     var list = loadMemories(false);
-    setText('[data-cherry-memory-count]', list.length ? '记忆 · ' + list.length + ' 条' : '记忆 · 暂无');
+    setText('[data-cherry-memory-count]', list.length ? (PI18n.lang()==='en'?'Memories · '+list.length:PI18n.t("b9c7cd87d8872b")+list.length+PI18n.t("6fb2840d568a34")) : PI18n.s('记忆 · 暂无'));
     if (!list.length) {
-      setText('[data-cherry-memory-text]', '当前话题还没有真实记忆。在下面记一条，或去记忆宫殿看看。');
-      setText('[data-cherry-memory-meta]', '按房间 → 话题隔离，不串话');
+      setText('[data-cherry-memory-text]', PI18n.s('当前话题还没有真实记忆。在下面记一条，或去记忆宫殿看看。'));
+      setText('[data-cherry-memory-meta]', PI18n.s('按房间 → 话题隔离，不串话'));
       return;
     }
     memCache.idx = ((memCache.idx % list.length) + list.length) % list.length;
@@ -327,7 +327,7 @@
     setText('[data-cherry-memory-text]', m.text);
     var cat = (typeof PMEM_CATS !== 'undefined' && PMEM_CATS[m.category]) || m.category || '日常';
     var d = new Date(m.time || Date.now());
-    setText('[data-cherry-memory-meta]', cat + ' · 重要度 ' + (m.importance || 5) + ' · ' +
+    setText('[data-cherry-memory-meta]', cat + PI18n.t("59acc1d019480b") + (m.importance || 5) + ' · ' +
       d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + ' · ' + (memCache.idx + 1) + '/' + list.length);
   }
   function memoryImageSetting() {
@@ -356,15 +356,15 @@
   }
   function setMemoryImage(src) {
     compressMemoryImage(src, function (d) {
-      if (!d) { toast('这张图片读不出来，换一张试试'); return; }
+      if (!d) { toast(PI18n.t("9b729e03f54f03")); return; }
       try { PStore.ls.setJSON('pent_cherry_memory_image', { mode: 'custom', at: Date.now(), d: d }); }
-      catch (e) { toast('图片太大存不下，换一张小一点的'); return; }
-      applyMemoryImage(); closeMemoryImagePicker(); toast('桌面记忆图片已换好');
+      catch (e) { toast(PI18n.t("c51fafe63dfb8f")); return; }
+      applyMemoryImage(); closeMemoryImagePicker(); toast(PI18n.t("287219abe26056"));
     });
   }
   function restoreMemoryImage() {
     try { PStore.ls.setJSON('pent_cherry_memory_image', { mode: 'default', at: Date.now() }); } catch (e) {}
-    applyMemoryImage(); closeMemoryImagePicker(); toast('已恢复默认' + themeMeta().name + '插画');
+    applyMemoryImage(); closeMemoryImagePicker(); toast(PI18n.t("b047bf296adacd") + themeMeta().name + PI18n.t("2338d34747434e"));
   }
   function closeMemoryImagePicker() {
     var el = document.getElementById('pcherryMemoryImagePicker'); if (el) el.remove();
@@ -373,12 +373,12 @@
     closeMemoryImagePicker();
     var box = document.createElement('div');
     box.id = 'pcherryMemoryImagePicker'; box.className = 'pcherry-image-picker';
-    box.innerHTML = '<div class="pcherry-image-sheet" role="dialog" aria-label="设置桌面记忆图片">' +
-      '<div class="pcherry-image-head"><b>桌面记忆图片</b><button type="button" data-memory-image-close aria-label="关闭">✕</button></div>' +
-      '<p>从小手机相册选一张，或从系统相册导入；也可以恢复默认的樱桃汽水插画。</p>' +
-      '<div class="pcherry-image-grid" data-memory-image-grid><span>正在读取相册…</span></div>' +
-      '<label class="pcherry-image-file">从系统相册选择<input type="file" accept="image/*" data-memory-image-file></label>' +
-      '<button type="button" class="pcherry-image-default" data-memory-image-default>恢复默认图像</button></div>';
+    box.innerHTML = "<div class=\"pcherry-image-sheet\" role=\"dialog\" aria-label=\"设置桌面记忆图片\" data-pi-aria-label=\"df09d148282f32\">" +
+      "<div class=\"pcherry-image-head\"><b><!--pi:3d2250658b3798-->桌面记忆图片<!--/pi--></b><button type=\"button\" data-memory-image-close aria-label=\"关闭\" data-pi-aria-label=\"3fd47edce45b36\">✕</button></div>" +
+      "<p><!--pi:e5e9425152e407-->从小手机相册选一张，或从系统相册导入；也可以恢复默认的樱桃汽水插画。<!--/pi--></p>" +
+      "<div class=\"pcherry-image-grid\" data-memory-image-grid><span><!--pi:cbe7e4cf6ca828-->正在读取相册…<!--/pi--></span></div>" +
+      "<label class=\"pcherry-image-file\"><!--pi:5153f4b344d134-->从系统相册选择<!--/pi--><input type=\"file\" accept=\"image/*\" data-memory-image-file></label>" +
+      "<button type=\"button\" class=\"pcherry-image-default\" data-memory-image-default><!--pi:4a6a45136b8513-->恢复默认图像<!--/pi--></button></div>";
     document.body.appendChild(box);
     box.addEventListener('click', function (e) {
       if (e.target === box || e.target.closest('[data-memory-image-close]')) closeMemoryImagePicker();
@@ -390,18 +390,18 @@
       var f = e.target.files && e.target.files[0]; if (!f) return;
       var r = new FileReader();
       r.onload = function () { setMemoryImage(String(r.result || '')); };
-      r.onerror = function () { toast('图片读取失败'); };
+      r.onerror = function () { toast(PI18n.t("ddc0de2f423d05")); };
       r.readAsDataURL(f);
     });
     var grid = box.querySelector('[data-memory-image-grid]');
-    if (typeof idbGet !== 'function') { grid.innerHTML = '<span>小手机相册暂不可用，可从系统相册选择。</span>'; return; }
+    if (typeof idbGet !== 'function') { grid.innerHTML = "<span><!--pi:e6610193eaf209-->小手机相册暂不可用，可从系统相册选择。<!--/pi--></span>"; return; }
     idbGet('pent_photos').then(function (a) {
       var list = (Array.isArray(a) ? a : []).filter(function (x) { return x && x.d; })
         .sort(function (x, y) { return (y.t || 0) - (x.t || 0); }).slice(0, 24);
       grid.innerHTML = list.length ? list.map(function (x) {
-        return '<button type="button" data-memory-image-pick="' + esc(x.d) + '" aria-label="选这张相册图片"><img src="' + esc(x.d) + '" alt=""></button>';
-      }).join('') : '<span>小手机相册里还没有图片，可从系统相册选择。</span>';
-    }).catch(function () { grid.innerHTML = '<span>相册读取失败，可从系统相册选择。</span>'; });
+        return '<button type="button" data-memory-image-pick="' + esc(x.d) + "\" aria-label=\"选这张相册图片\" data-pi-aria-label=\"1910c3022df178\"><img src=\"" + esc(x.d) + '" alt=""></button>';
+      }).join('') : "<span><!--pi:97200b51012de2-->小手机相册里还没有图片，可从系统相册选择。<!--/pi--></span>";
+    }).catch(function () { grid.innerHTML = "<span><!--pi:93435d7c4f0a28-->相册读取失败，可从系统相册选择。<!--/pi--></span>"; });
   }
   function refreshTodo() {
     var box = q('[data-cherry-todo-next]');
@@ -422,9 +422,9 @@
     }
     var all = todoCache.list || [];
     var open = all.filter(function (t) { return !t.done; });
-    setText('[data-cherry-todo-count]', todoCache.ready ? ('未完成 ' + open.length + ' / 共 ' + all.length) : '读取中');
-    if (!todoCache.ready) { box.innerHTML = '<span class="pcherry-todo-empty">正在读取当前话题待办…</span>'; return; }
-    if (!open.length) { box.innerHTML = '<span class="pcherry-todo-empty">都做完了，歇一会儿。</span>'; return; }
+    setText('[data-cherry-todo-count]', todoCache.ready ? (PI18n.t("c84f164695da98") + open.length + PI18n.t("0e9b335e520c68") + all.length) : PI18n.t("465c03b272eafb"));
+    if (!todoCache.ready) { box.innerHTML = "<span class=\"pcherry-todo-empty\"><!--pi:b0252f2cf5c097-->正在读取当前话题待办…<!--/pi--></span>"; return; }
+    if (!open.length) { box.innerHTML = "<span class=\"pcherry-todo-empty\"><!--pi:4da96c7b1ab38f-->都做完了，歇一会儿。<!--/pi--></span>"; return; }
     var t = open.slice().sort(function (a, b) {
       return ((b.priority ? 1 : 0) - (a.priority ? 1 : 0)) ||
         String(a.due || '9999').localeCompare(String(b.due || '9999')) ||
@@ -446,16 +446,16 @@
     var st = state || (typeof pmusicState === 'function' ? pmusicState() : null);
     var meta = musicMeta();
     var count = meta ? meta.length : null;
-    setText('[data-cherry-music-count]', count == null ? '曲库读取中' : ('曲库 ' + count + ' 首'));
+    setText('[data-cherry-music-count]', count == null ? PI18n.t("9db8e30f4dd52f") : (PI18n.t("8469e9355d94a1") + count + PI18n.t("d332f9dc169345")));
     var cur = (st && st.meta) || (meta && meta[0]) || null;
-    setText('[data-cherry-music-title]', cur ? cur.name : '还没有歌曲');
+    setText('[data-cherry-music-title]', cur ? cur.name : PI18n.t("103aa878972baa"));
     var label = '导入 MP3 后可直接播放';
     if (st && st.error) label = st.error;
     else if (st && (st.kind === 'embed' || st.kind === 'external')) label = '内嵌/外链曲 · 点播放打开音乐 App';
     else if (st && st.playing) label = '正在播放';
     else if (st && st.currentId) label = '已暂停';
     else if (cur) label = '点播放开始';
-    setText('[data-cherry-music-state]', label);
+    setText('[data-cherry-music-state]', PI18n.s(label));
     var curT = st ? st.currentTime : 0, dur = st ? st.duration : 0;
     setText('[data-cherry-music-cur]', fmtTime(curT));
     setText('[data-cherry-music-dur]', fmtTime(dur));
@@ -464,11 +464,11 @@
     var toggle = q('[data-cherry-music-toggle]');
     if (toggle) toggle.innerHTML = icon(st && st.playing ? 'pause' : 'play');
     var mode = q('[data-cherry-music-mode]');
-    if (mode) mode.textContent = st ? String(st.modeLabel || '顺序').replace(/^\S+\s*/, '') : '顺序';
+    if (mode) mode.textContent = st ? PI18n.s(String(st.modeLabel || '顺序').replace(/^\S+\s*/, '')) : PI18n.t("9249ca6c2aab55");
     var wave = q('[data-cherry-music-wave]');
     if (wave) wave.classList.toggle('is-playing', !!(st && st.playing));
     var imp = q('[data-cherry-music-import]');
-    if (imp) imp.textContent = count ? '导入' : '导入 MP3';
+    if (imp) imp.textContent = count ? PI18n.t("576d81bb0631b1") : PI18n.t("158850d9558a5a");
   }
   function ensureMusic() {
     if (typeof pmusicState === 'function') { bindMusic(); return Promise.resolve(true); }
@@ -503,7 +503,7 @@
     var old = document.getElementById('pcherrySlotPicker'); if (old) old.remove();
     var ov = document.createElement('div');
     ov.id = 'pcherrySlotPicker'; ov.className = 'pcherry-picker';
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '选择放进槽位的 App');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', PI18n.t("6db6c63ba34706"));
     var items = [];
     folders().forEach(function (f) {
       if (!assigned[f.id] || slots[idx] === f.id) items.push({ id: f.id, label: f.name, sub: '文件夹', icon: icon('folder') });
@@ -512,20 +512,20 @@
       if (assigned[a.id] && slots[idx] !== a.id) return;
       items.push({ id: a.id, label: a.label, sub: removed.indexOf(a.id) >= 0 ? '已卸载 · 选它先装回' : 'App', icon: a.icon });
     });
-    ov.innerHTML = '<div class="pcherry-picker-sheet"><div class="pcherry-picker-head"><b>放进' + (idx < 6 ? '小' : '大') + '槽位</b>' +
-      '<button type="button" data-picker-close aria-label="关闭">✕</button></div>' +
-      '<input data-picker-search placeholder="搜索 App / 文件夹…" aria-label="搜索 App">' +
+    ov.innerHTML = "<div class=\"pcherry-picker-sheet\"><div class=\"pcherry-picker-head\"><b><!--pi:30842609977fcf-->放进<!--/pi-->" + (idx < 6 ? PI18n.t("6a7339bb759788") : PI18n.t("7d4ca7f48effd6")) + "<!--pi:6c464091f28471-->槽位<!--/pi--></b>" +
+      "<button type=\"button\" data-picker-close aria-label=\"关闭\" data-pi-aria-label=\"3fd47edce45b36\">✕</button></div>" +
+      "<input data-picker-search placeholder=\"搜索 App / 文件夹…\" aria-label=\"搜索 App\" data-pi-placeholder=\"0c9203c8a77f68\" data-pi-aria-label=\"a7db672549b9f2\">" +
       '<div class="pcherry-picker-list">' + items.map(function (it) {
         return '<button type="button" data-picker-id="' + esc(it.id) + '"><span>' + it.icon + '</span><b title="' + esc(it.label) + '">' + esc(it.label) + '</b><em>' + esc(it.sub) + '</em></button>';
       }).join('') + '</div>' +
-      (slots[idx] ? '<button type="button" class="pcherry-picker-clear" data-picker-clear>清空这个槽位（App 回到后续页）</button>' : '') +
+      (slots[idx] ? "<button type=\"button\" class=\"pcherry-picker-clear\" data-picker-clear><!--pi:8e7eb73590c983-->清空这个槽位（App 回到后续页）<!--/pi--></button>" : '') +
       '</div>';
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.closest('[data-picker-close]')) { ov.remove(); return; }
       if (e.target.closest('[data-picker-clear]')) {
         var s = getSlots(); s[idx] = null; saveSlots(s); ov.remove();
         if (typeof prenderDT === 'function') prenderDT();
-        toast('槽位已清空，App 回到后续页');
+        toast(PI18n.t("882a4c8b0ba308"));
         return;
       }
       var btn = e.target.closest('[data-picker-id]');
@@ -534,7 +534,7 @@
       if (removedIds().indexOf(id) >= 0 && typeof preinstallApp === 'function') preinstallApp(id);
       var s2 = getSlots(); s2[idx] = id; saveSlots(s2); ov.remove();
       if (typeof prenderDT === 'function') prenderDT();
-      toast('已放进' + (idx < 6 ? '小' : '大') + '槽位，造型标签已适配');
+      toast(PI18n.t("9e899949505326") + (idx < 6 ? PI18n.t("6a7339bb759788") : PI18n.t("7d4ca7f48effd6")) + PI18n.t("7552f8f8625d18"));
     });
     ov.addEventListener('input', function (e) {
       if (!e.target.matches('[data-picker-search]')) return;
@@ -566,7 +566,7 @@
     } else return false;
     saveSlots(slots);
     if (typeof prenderDT === 'function') prenderDT();
-    toast('已换位，大小槽位造型标签已适配');
+    toast(PI18n.t("cab226f8a4e1ab"));
     return true;
   }
   window.pcherryHandleDrop = handleDrop;
@@ -578,7 +578,7 @@
     if (!id || editing) { openSlotPicker(idx); return; }
     if (folderById(id)) { if (typeof pfolderOpen === 'function') pfolderOpen(id); return; }
     if (removedIds().indexOf(id) >= 0) {
-      toast('这个 App 已卸载，去商店装回来会回到原槽位');
+      toast(PI18n.t("1f3d2d90812495"));
       if (typeof popenApp === 'function') popenApp('paStore');
       return;
     }
@@ -597,8 +597,8 @@
     if (!el) return;
     if (el.dataset.cherryOrig == null) el.dataset.cherryOrig = el.innerHTML;
     el.innerHTML = html;
-    if (label) el.setAttribute('aria-label', label);
-    if (title) el.title = title;
+    if (label) { el.removeAttribute('data-pi-aria-label'); el.setAttribute('aria-label', PI18n.s(label)); }
+    if (title) { el.removeAttribute('data-pi-title'); el.title = PI18n.s(title); }
   }
   function restoreBtn(el) {
     if (el && el.dataset.cherryOrig != null) { el.innerHTML = el.dataset.cherryOrig; delete el.dataset.cherryOrig; }
@@ -612,15 +612,15 @@
       document.querySelectorAll('.chat-header .back,.chat-header .room-btn,.chat-header .search-btn,.chat-header .menu-btn,.chat-input-area .plus-btn,.chat-input-area .emoji-btn,.chat-input-area .send-btn,.tab-item .tab-icon')
         .forEach(restoreBtn);
       var roomBtn0 = document.querySelector('.chat-header .room-btn');
-      if (roomBtn0) { roomBtn0.onclick = function () { showRoomList(); }; roomBtn0.title = '切换房间'; }
+      if (roomBtn0) { roomBtn0.onclick = function () { showRoomList(); }; roomBtn0.title = PI18n.t("45df2f09e3805f"); roomBtn0.setAttribute('aria-label',PI18n.t("45df2f09e3805f")); }
       if (strip) {
         var b0 = strip.querySelectorAll('button');
-        if (b0[0]) b0[0].innerHTML = '<span>话题</span><b>切换话题</b>';
-        if (b0[1]) { b0[1].innerHTML = '<span>记忆</span><b>点看记忆</b>'; b0[1].onclick = function () { openMemoryPanel(); }; }
-        if (b0[2]) b0[2].innerHTML = '<span>设置</span><b>聊天设置</b>';
+        if (b0[0]) b0[0].innerHTML = "<span><!--pi:a2c81c5a9b9ded-->话题<!--/pi--></span><b><!--pi:4949df813855a0-->切换话题<!--/pi--></b>";
+        if (b0[1]) { b0[1].innerHTML = "<span><!--pi:7a6335b379b9a1-->记忆<!--/pi--></span><b><!--pi:f46365acc5937b-->点看记忆<!--/pi--></b>"; b0[1].onclick = function () { openMemoryPanel(); }; }
+        if (b0[2]) b0[2].innerHTML = "<span><!--pi:df3d58c7d84b85-->设置<!--/pi--></span><b><!--pi:1e06eb86f671e4-->聊天设置<!--/pi--></b>";
       }
       var inp0 = document.getElementById('msgInput');
-      if (inp0) inp0.placeholder = '说点什么…（回车换行，点右边发送）';
+      if (inp0) inp0.placeholder = PI18n.t("ea9e6169bc3f72");
       return;
     }
     chatEnhanced = true;
@@ -641,12 +641,12 @@
     if (strip) {
       var btns = strip.querySelectorAll('button');
       var memCount = loadMemories(false).length;
-      if (btns[0]) { btns[0].innerHTML = '<span>话题</span><b>' + esc(roomName()) + '</b>'; btns[0].onclick = function () { showRoomList(); }; }
-      if (btns[1]) { btns[1].innerHTML = '<span>记忆</span><b>' + memCount + ' 条 · 点看</b>'; btns[1].onclick = function () { openMemoryPanel(); }; }
-      if (btns[2]) { btns[2].innerHTML = '<span>设置</span><b>聊天设置</b>'; btns[2].onclick = function () { toggleSettings(); }; }
+      if (btns[0]) { btns[0].innerHTML = "<span><!--pi:a2c81c5a9b9ded-->话题<!--/pi--></span><b>" + esc(roomName()) + '</b>'; btns[0].onclick = function () { showRoomList(); }; }
+      if (btns[1]) { btns[1].innerHTML = "<span><!--pi:7a6335b379b9a1-->记忆<!--/pi--></span><b>" + memCount + " <!--pi:2d211399c8dc49-->条 · 点看<!--/pi--></b>"; btns[1].onclick = function () { openMemoryPanel(); }; }
+      if (btns[2]) { btns[2].innerHTML = "<span><!--pi:df3d58c7d84b85-->设置<!--/pi--></span><b><!--pi:1e06eb86f671e4-->聊天设置<!--/pi--></b>"; btns[2].onclick = function () { toggleSettings(); }; }
     }
     var inp = document.getElementById('msgInput');
-    if (inp) inp.placeholder = '说点什么…';
+    if (inp) inp.placeholder = PI18n.t("72a70e767e8cd1");
   }
   window.pcherryEnhanceChat = enhanceChat;
 
@@ -655,23 +655,23 @@
     var list = loadMemories(true);
     var ov = document.createElement('div');
     ov.id = 'pcherryMemoryPanel'; ov.className = 'pcherry-picker';
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', '当前话题记忆');
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', PI18n.t("a24c141f294edb"));
     function rows(kw) {
       var hit = list.filter(function (m) { return !kw || m.text.toLowerCase().indexOf(kw) >= 0; }).slice(0, 50);
-      if (!hit.length) return '<p class="pcherry-picker-empty">没有符合的记忆。</p>';
+      if (!hit.length) return "<p class=\"pcherry-picker-empty\"><!--pi:c9ba0ce37c6e81-->没有符合的记忆。<!--/pi--></p>";
       return hit.map(function (m) {
         var cat = (typeof PMEM_CATS !== 'undefined' && PMEM_CATS[m.category]) || m.category || '日常';
         var d = new Date(m.time || Date.now());
-        return '<article><p>' + esc(m.text) + '</p><em>' + esc(cat) + ' · 重要度 ' + (m.importance || 5) + ' · ' +
+        return '<article><p>' + esc(m.text) + '</p><em>' + esc(cat) + PI18n.t("59acc1d019480b") + (m.importance || 5) + ' · ' +
           d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()) + '</em></article>';
       }).join('');
     }
-    ov.innerHTML = '<div class="pcherry-picker-sheet"><div class="pcherry-picker-head"><b>当前话题记忆 · ' + list.length + ' 条</b>' +
-      '<button type="button" data-picker-close aria-label="关闭">✕</button></div>' +
-      '<input data-mem-search placeholder="搜记忆…" aria-label="搜索记忆">' +
-      '<form data-mem-add class="pcherry-mem-add"><input maxlength="500" placeholder="记一条新的…" aria-label="新增记忆"><button type="submit">记下</button></form>' +
+    ov.innerHTML = "<div class=\"pcherry-picker-sheet\"><div class=\"pcherry-picker-head\"><b><!--pi:db2c4308a45243-->当前话题记忆 ·<!--/pi--> " + list.length + " <!--pi:f004f1d84cf962-->条<!--/pi--></b>" +
+      "<button type=\"button\" data-picker-close aria-label=\"关闭\" data-pi-aria-label=\"3fd47edce45b36\">✕</button></div>" +
+      "<input data-mem-search placeholder=\"搜记忆…\" aria-label=\"搜索记忆\" data-pi-placeholder=\"0cda40e22d05b4\" data-pi-aria-label=\"946eddd502443a\">" +
+      "<form data-mem-add class=\"pcherry-mem-add\"><input maxlength=\"500\" placeholder=\"记一条新的…\" aria-label=\"新增记忆\" data-pi-placeholder=\"4af67830df1d8f\" data-pi-aria-label=\"ec5500c1364239\"><button type=\"submit\"><!--pi:393d172828bdb9-->记下<!--/pi--></button></form>" +
       '<div class="pcherry-mem-list" data-mem-list>' + rows('') + '</div>' +
-      '<button type="button" class="pcherry-picker-clear" data-mem-palace>打开完整记忆宫殿</button></div>';
+      "<button type=\"button\" class=\"pcherry-picker-clear\" data-mem-palace><!--pi:27c28725a05a3e-->打开完整记忆宫殿<!--/pi--></button></div>";
     var timer = null;
     ov.addEventListener('input', function (e) {
       if (!e.target.matches('[data-mem-search]')) return;
@@ -689,9 +689,9 @@
       inp.value = '';
       list = loadMemories(true);
       ov.querySelector('[data-mem-list]').innerHTML = rows('');
-      ov.querySelector('.pcherry-picker-head b').textContent = '当前话题记忆 · ' + list.length + ' 条';
+      ov.querySelector('.pcherry-picker-head b').textContent = PI18n.t("cbc65b64267066") + list.length + PI18n.t("6fb2840d568a34");
       refreshMemory(); enhanceChat();
-      toast('已记进当前话题记忆');
+      toast(PI18n.t("44464ca1fb7aec"));
     });
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.closest('[data-picker-close]')) ov.remove();
@@ -715,7 +715,7 @@
       var did = dockItem.getAttribute('data-id');
       if (folderById(did)) { if (typeof pfolderOpen === 'function') pfolderOpen(did); return; }
       if (removedIds().indexOf(did) >= 0) {
-        toast('这个 App 已卸载，去商店装回来会回到 Dock 原位');
+        toast(PI18n.t("97713d22276bbf"));
         if (typeof popenApp === 'function') popenApp('paStore');
         return;
       }
@@ -727,15 +727,15 @@
     if (e.target.closest('[data-cherry-weather-refresh]')) {
       if (typeof pwxRefreshSilent === 'function') {
         var p = pwxRefreshSilent({ force: true });
-        toast('正在刷新真实天气…');
-        if (p && p.then) p.then(function (ok) { refreshClockWeather(); toast(ok ? '真实天气已更新' : '没刷到，检查网络或城市设置'); });
+        toast(PI18n.t("a5341086881a77"));
+        if (p && p.then) p.then(function (ok) { refreshClockWeather(); toast(ok ? PI18n.t("26bc1091a5f856") : PI18n.t("391291e219ea62")); });
       }
       return;
     }
     if (e.target.closest('[data-cherry-note-clear]')) {
       try { PStore.ls.remove('pent_note'); PStore.ls.remove('pent_note_meta'); } catch (err) {}
       var ta = q('[data-cherry-note]'); if (ta) ta.value = '';
-      setText('[data-cherry-note-state]', '已清空');
+      setText('[data-cherry-note-state]', PI18n.t("9790c6e72a16f4"));
       if (typeof pnoteLoad === 'function') pnoteLoad();
       return;
     }
@@ -755,7 +755,7 @@
         }).then(function () { todoCache.ready = false; refreshTodo(); });
       }
       setTimeout(refreshTodo, 60);
-      toast('待办已完成');
+      toast(PI18n.t("f45f7689481c80"));
       return;
     }
     var musicBtn = e.target.closest('[data-cherry-music-import],[data-cherry-music-toggle],[data-cherry-music-prev],[data-cherry-music-next],[data-cherry-music-mode]');
@@ -770,7 +770,7 @@
         else if (musicBtn.hasAttribute('data-cherry-music-prev')) pprevTrack();
         else if (musicBtn.hasAttribute('data-cherry-music-next')) pnextTrack();
         else if (musicBtn.hasAttribute('data-cherry-music-mode')) { pmCycleMode(); refreshMusic(); }
-      }).catch(function () { toast('音乐模块没加载出来，点开音乐 App 试试'); });
+      }).catch(function () { toast(PI18n.t("85d484ab175b77")); });
     }
   });
   document.addEventListener('change', function (e) {
@@ -786,7 +786,7 @@
   document.addEventListener('input', function (e) {
     if (!isCherry()) return;
     if (e.target.matches('[data-cherry-note]')) {
-      setText('[data-cherry-note-state]', '保存中…');
+      setText('[data-cherry-note-state]', PI18n.t("ff509c9ba052a2"));
       clearTimeout(noteTimer);
       var v = e.target.value;
       noteTimer = setTimeout(function () {
@@ -794,7 +794,7 @@
           if (v.trim()) PStore.ls.setRaw('pent_note', v); else PStore.ls.remove('pent_note');
           PStore.ls.setJSON('pent_note_meta', { at: Date.now() });
         } catch (err) {}
-        setText('[data-cherry-note-state]', '已保存');
+        setText('[data-cherry-note-state]', PI18n.t("1bd91a7d0c53c9"));
         if (typeof pnoteLoad === 'function') pnoteLoad();
       }, 350);
     }
@@ -806,7 +806,7 @@
         try { notes = PStore.ls.getJSON('pent_cn', {}) || {}; } catch (err) {}
         if (nv.trim()) notes[todayKey()] = nv.trim(); else delete notes[todayKey()];
         try { PStore.ls.setJSON('pent_cn', notes); } catch (err) {}
-        toast(nv.trim() ? '今日备注已保存' : '今日备注已清空');
+        toast(nv.trim() ? PI18n.t("54cf131055ba3b") : PI18n.t("4960b04ffb15c5"));
       }, 450);
     }
     if (e.target.matches('[data-cherry-music-seek]')) {
@@ -820,14 +820,14 @@
       e.preventDefault();
       var inp = e.target.querySelector('[data-cherry-alarm-input]');
       var t = (typeof _palValid === 'function') ? _palValid(inp.value) : inp.value;
-      if (!t) { toast('先选一个闹钟时间'); return; }
+      if (!t) { toast(PI18n.t("9f414eab30da91")); return; }
       var list = (typeof _pAlarms !== 'undefined' && Array.isArray(_pAlarms)) ? _pAlarms : [];
-      if (list.some(function (a) { return a && a.t === t; })) { toast(t + ' 已经有闹钟了'); return; }
+      if (list.some(function (a) { return a && a.t === t; })) { toast(t + PI18n.t("b94efe85f4c0de")); return; }
       list.push({ t: t });
       if (typeof _palSave === 'function') _palSave();
       if (typeof _palArm === 'function') _palArm(t);
       refreshClockWeather();
-      toast('闹钟已加：每天 ' + t);
+      toast(PI18n.t("b83777f6e40fb2") + t);
     }
     if (e.target.matches('[data-cherry-memory-form]')) {
       e.preventDefault();
@@ -837,18 +837,19 @@
       mi.value = '';
       memCache.idx = 0;
       loadMemories(true); refreshMemory(); enhanceChat();
-      toast('已记进当前话题记忆');
+      toast(PI18n.t("44464ca1fb7aec"));
     }
     if (e.target.matches('[data-cherry-todo-form]')) {
       e.preventDefault();
       var ti = e.target.querySelector('input');
       var tt = ti.value.trim(); if (!tt) return;
       var added = (typeof addTodo === 'function') ? addTodo(tt, { source: 'user', silent: true }) : null;
-      if (added) { ti.value = ''; todoCache.ready = false; refreshTodo(); toast('待办已加'); }
-      else toast('没加成，可能已存在或太多了');
+      if (added) { ti.value = ''; todoCache.ready = false; refreshTodo(); toast(PI18n.t("3e6a9be8938b57")); }
+      else toast(PI18n.t("49f493dc161560"));
     }
   });
 
+  window.addEventListener('pent:languagechange',function(){enhanceChat();});
   document.addEventListener('pent-weather-mode', function () { refreshClockWeather(); });
   document.addEventListener('pent-weather-updated', function () { refreshClockWeather(); });
   document.addEventListener('pent-memory-changed', function (e) {

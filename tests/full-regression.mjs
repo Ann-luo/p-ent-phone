@@ -1,3 +1,4 @@
+import i18nHarness from "./i18n-harness.cjs";
 // 第10.10步全量回归专项（假数据，不用真 Key）
 // 覆盖：29 页逐页挂载、旧开关已删除、五主题运行时、五锁状态、
 // 聊天话题数据隔离、备份 v1/v2/v3/加密/救急恢复、救急安全模式。
@@ -38,7 +39,7 @@ const HOSTS = {
     ? '<div class="page active" id="pageChat"><div id="messages"><div>话题A旧消息</div></div><textarea id="msgInput">草稿不丢</textarea></div>'
     : `<div id="${id}"></div>`).join('');
   const dom = new JSDOM(`<!DOCTYPE html><body>${body}</body>`, { url: 'https://localhost/', runScripts: 'dangerously' });
-  const { window } = dom;
+  const { window } = dom; i18nHarness.bind(window);
   const now = new Date();
   const dayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
   const mem = {
@@ -46,7 +47,7 @@ const HOSTS = {
     pent_calc_hist: JSON.stringify([{ e: '2+3', r: 5, t: 1 }]),
     pent_calls: JSON.stringify([{ num: '10086', t: 1, dur: 3 }]),
     pent_wx_city: '广州',
-    pent_wx_cache: JSON.stringify({ v: 2, city: '广州', t: Date.now(), html: '<div>广州晴</div>' }),
+    pent_wx_cache: JSON.stringify({ v: 2, city: '广州', t: Date.now(), html: '<div><div>广州 · 实时天气</div><div>☀️</div><div>26°</div><div>晴 · 体感 27°</div></div><div><div>今天<br>☀️<br>18°/26°</div></div>' }),
     pent_places: JSON.stringify(['海傍站']),
     pent_map_q: '广州塔',
     pent_alarms: JSON.stringify([{ t: '07:30', on: true }]),
@@ -88,13 +89,15 @@ const HOSTS = {
       if (host) host.textContent = text;
     };
   }
+  window.pwxDisplayDesc = c => c.desc;
+  window.eval(read('js/apps/weather.js'));
   window.eval(read('js/vue/pages-vue.js'));
 
   ok(JSON.stringify(window.PVuePages.pages) === JSON.stringify(PAGES), '29 页注册表齐全且顺序稳定');
   ok(typeof window.pvuePilotCfg === 'undefined' && typeof window.pvuePilotSet === 'undefined', '旧版开关接口已删除');
 
   const markers = {
-    memo:'全量备忘', calc:'2+3', dialer:'10086', guide:'新手小本本', weather:'广州晴', maps:'海傍站',
+    memo:'全量备忘', calc:'2+3', dialer:'10086', guide:'新手小本本', weather:'广州 · 实时天气', maps:'海傍站',
     clock:'07:30', calendar:'全量日历备注', settings:'设置内容', store:'应用商店', memory:'记忆内容',
     worldbook:'世界书内容', desktop:'桌面图标', lockscreen:'轻触解锁', photos:'相册内容', files:'文件内容',
     music:'音乐内容', notify:'通知内容', games:'小游戏内容', messages:'短信内容', forum:'论坛内容',

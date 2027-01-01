@@ -36,24 +36,24 @@ function pgamebj() {
     return ['平局', '#ff0'];
   }
   function render() {
-    var h = '<div style="color:#fff;font-size:24px;margin-bottom:4px">21点</div>';
+    var h = "<div style=\"color:#fff;font-size:24px;margin-bottom:4px\"><!--pi:650d5fe884b7b0-->21点<!--/pi--></div>";
     // 暗牌是 dH[0]，明牌 dH[1]：旧版标签把暗牌点数漏了出来
-    h += '<div style="color:#aaa;font-size:14px;margin-bottom:4px">庄家: ' +
-      (gov ? calc(dH) + '点' : dH[1].s + dH[1].n + ' + ?') + '</div>';
+    h += "<div style=\"color:#aaa;font-size:14px;margin-bottom:4px\"><!--pi:88c2139ee8ea79-->庄家:<!--/pi--> " +
+      (gov ? calc(dH) + PI18n.t("08dddeac1319d6") : dH[1].s + dH[1].n + ' + ?') + '</div>';
     h += '<div style="display:flex;gap:4px;margin:4px 0;font-size:28px;color:#fff">' +
       dH.map(function (c2, i) { return (i === 0 && !gov) ? '🂠' : c2.s + c2.n; }).join(' ') + '</div>';
-    h += '<div style="color:#aaa;font-size:14px;margin-top:12px">你的手牌: ' + calc(pH) + '点</div>';
+    h += "<div style=\"color:#aaa;font-size:14px;margin-top:12px\"><!--pi:a7c6fa4891d241-->你的手牌:<!--/pi--> " + calc(pH) + "<!--pi:08dddeac1319d6-->点<!--/pi--></div>";
     h += '<div style="display:flex;gap:4px;margin:4px 0;font-size:28px;color:#fff">' +
       pH.map(function (c2) { return c2.s + c2.n; }).join(' ') + '</div>';
     if (gov) {
       var r = result();
-      h += '<div style="color:' + r[1] + ';font-size:20px;margin:8px 0">' + r[0] + '</div>';
-      h += '<button id="pgBJagain" style="padding:10px 28px;margin:4px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:16px;cursor:pointer">🔄 再来一局</button>';
+      h += '<div style="color:' + r[1] + ';font-size:20px;margin:8px 0">' + PI18n.s(r[0]) + '</div>';
+      h += "<button id=\"pgBJagain\" style=\"padding:10px 28px;margin:4px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:16px;cursor:pointer\"><!--pi:05a7ce041c507d-->🔄 再来一局<!--/pi--></button>";
     } else {
-      h += '<div style="margin-top:8px"><button id="pgBJh" style="padding:10px 24px;margin:4px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:16px;cursor:pointer">要牌</button>' +
-        '<button id="pgBJs" style="padding:10px 24px;margin:4px;border-radius:16px;border:none;background:#ff3b30;color:#fff;font-size:16px;cursor:pointer">停牌</button></div>';
+      h += "<div style=\"margin-top:8px\"><button id=\"pgBJh\" style=\"padding:10px 24px;margin:4px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:16px;cursor:pointer\"><!--pi:dce707bd184b7d-->要牌<!--/pi--></button>" +
+        "<button id=\"pgBJs\" style=\"padding:10px 24px;margin:4px;border-radius:16px;border:none;background:#ff3b30;color:#fff;font-size:16px;cursor:pointer\"><!--pi:61048c7f6c67f1-->停牌<!--/pi--></button></div>";
     }
-    h += '<button id="pgBJclose" style="margin-top:8px;padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer">关闭</button>';
+    h += "<button id=\"pgBJclose\" style=\"margin-top:8px;padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button>";
     ov.innerHTML = h;
     ov.querySelector('#pgBJclose').onclick = function () { ov.remove(); };
     if (gov) {

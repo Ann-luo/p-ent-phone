@@ -4,30 +4,30 @@
 //  Profile Page
 // ====================================================================
 function renderProfilePage() {
-  document.getElementById('pcName').textContent = userProfile.name || '我';
-  document.getElementById('pcSig').textContent = userProfile.signature || '点击编辑个性签名';
+  document.getElementById('pcName').textContent = userProfile.name || PI18n.t("b70bb4acc0484c");
+  document.getElementById('pcSig').textContent = userProfile.signature || PI18n.t("af7dad163f2001");
   document.getElementById('balanceDisplay').textContent = '¥' + balance;
   // Anniversary
   const firstMsgTime = messages.length > 0 ? messages[0].time : Date.now();
   const days = Math.floor((Date.now() - firstMsgTime) / 86400000);
-  document.getElementById('anniversaryDisplay').textContent = days < 1 ? '今天 💕' : `第 ${days} 天`;
-  document.getElementById('momentsCountDisplay').textContent = moments.length + ' 条';
+  document.getElementById('anniversaryDisplay').textContent = days < 1 ? PI18n.t("9aa547c4cfaee1") : (PI18n.t("9552fe3bd366b2")+(days)+PI18n.t("4ce3054e7c4d02"));
+  document.getElementById('momentsCountDisplay').textContent = (PI18n.lang()==='en'?moments.length+(moments.length===1?' post':' posts'):moments.length+' 条');
   const _nowD = new Date();
   const checked = checkinData.lastDate === _localDateKey(_nowD) || checkinData.lastDate === _nowD.toLocaleDateString('zh-CN');
-  document.getElementById('checkinStatus').textContent = checked ? '✅ 已签到' : '签到领奖励';
+  document.getElementById('checkinStatus').textContent = checked ? PI18n.t("00f946822ee40f") : PI18n.t("80b65706ac1412");
   document.getElementById('checkinRow').style.opacity = checked ? '0.6' : '1';
   // Todo stats
   var todoTotal = todos.length;
   var todoDone = todos.filter(function(t) { return t.done; }).length;
   document.getElementById('todoMenuStats').textContent = todoDone + '/' + todoTotal;
-  document.getElementById('playlistMenuStats').textContent = playlist.length + ' 首';
+  document.getElementById('playlistMenuStats').textContent = (PI18n.lang()==='en'?playlist.length+(playlist.length===1?' track':' tracks'):playlist.length+' 首');
   updateAvatars();
   renderMoodCalendar();
   renderAchievementSummary();
   renderTopicTags();
   var yr = getYearStats();
-  document.getElementById('yearReportSummary') && (document.getElementById('yearReportSummary').textContent = yr.totalMsgs + ' 条消息');
-  document.getElementById('starredCount') && (document.getElementById('starredCount').textContent = starredMessages.length + ' 条');
+  document.getElementById('yearReportSummary') && (document.getElementById('yearReportSummary').textContent = (PI18n.lang()==='en'?yr.totalMsgs+(yr.totalMsgs===1?' message':' messages'):yr.totalMsgs+' 条消息'));
+  document.getElementById('starredCount') && (document.getElementById('starredCount').textContent = (PI18n.lang()==='en'?starredMessages.length+(starredMessages.length===1?' item':' items'):starredMessages.length+' 条'));
 }
 
 function _localDateKey(d) {
@@ -37,7 +37,7 @@ function doCheckin() {
   const nowD = new Date();
   const today = _localDateKey(nowD);
   const todayLegacy = nowD.toLocaleDateString('zh-CN');
-  if (checkinData.lastDate === today || checkinData.lastDate === todayLegacy) { showToast('今天已经签到过了哦~'); return; }
+  if (checkinData.lastDate === today || checkinData.lastDate === todayLegacy) { showToast(PI18n.t("e686b8dfa1d4d6")); return; }
   const yD = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - 1);
   if (checkinData.lastDate === _localDateKey(yD) || checkinData.lastDate === yD.toLocaleDateString('zh-CN')) checkinData.streak++;
   else checkinData.streak = 1;
@@ -48,7 +48,7 @@ function doCheckin() {
   setMood(moodValue + 8);
   saveData();
   renderProfilePage();
-  showToast('签到成功！+¥' + reward + ' 💰 连续' + checkinData.streak + '天');
+  showToast(PI18n.t("88fc169794de9e") + reward + PI18n.t("e960c87112685b") + checkinData.streak + PI18n.t("49da61ceeea2f2"));
 }
 
 function showProfileEditor() {
@@ -77,7 +77,7 @@ function saveProfile() {
   saveData();
   renderProfilePage();
   hideProfileEditor();
-  showToast('已保存 ✅');
+  showToast(PI18n.t("2401bd8a4e2492"));
 }
 
 
@@ -268,7 +268,7 @@ function punlockAchievement(id) {
 function showBadgeToast(def) {
   const toast = document.createElement('div');
   toast.className = 'badge-toast';
-  toast.innerHTML = `<div style="font-size:36px;">${def.icon}</div><div>🏅 解锁成就！</div><div style="font-weight:600;">${def.name}</div><div style="font-size:12px;opacity:.7;">${def.desc}</div>`;
+  toast.innerHTML = `<div style="font-size:36px;">${def.icon}</div><div><!--pi:e93bc91c5ea6db-->🏅 解锁成就！<!--/pi--></div><div style="font-weight:600;">${PI18n.s(def.name)}</div><div style="font-size:12px;opacity:.7;">${PI18n.s(def.desc)}</div>`;
   document.getElementById('app').appendChild(toast);
   setTimeout(() => toast.remove(), 3000);
 }
@@ -276,18 +276,18 @@ function showBadgeToast(def) {
 function showAchievements() {
   const unlocked = Object.keys(achievements).length;
   var html = '<div style="padding:16px;text-align:center;font-size:14px;color:var(--text-secondary);">';
-  html += `已解锁 ${unlocked}/${ACHIEVEMENT_DEFS.length} 个成就</div>`;
+  html += `已解锁 ${unlocked}/${ACHIEVEMENT_DEFS.length} <!--pi:21bb2ce400f9af-->个成就<!--/pi--></div>`;
   html += '<div class="badge-wall">';
   for (const def of ACHIEVEMENT_DEFS) {
     const isUnlocked = !!achievements[def.id];
     html += `<div class="badge-item${isUnlocked ? ' unlocked' : ''}">
       <div class="b-icon">${isUnlocked ? def.icon : '🔒'}</div>
-      <div>${def.name}</div>
-      <div style="font-size:9px;opacity:.7;">${isUnlocked ? new Date(achievements[def.id]).toLocaleDateString('zh-CN') : def.desc}</div>
+      <div>${PI18n.s(def.name)}</div>
+      <div style="font-size:9px;opacity:.7;">${isUnlocked ? PI18n.date(new Date(achievements[def.id])) : PI18n.s(def.desc)}</div>
     </div>`;
   }
   html += '</div>';
-  html += '<div style="text-align:center;padding:8px;"><button onclick="this.parentElement.parentElement.remove()" style="background:var(--wechat-green);color:#fff;border:none;padding:8px 24px;border-radius:16px;font-size:14px;cursor:pointer;">关闭</button></div>';
+  html += "<div style=\"text-align:center;padding:8px;\"><button onclick=\"this.parentElement.parentElement.remove()\" style=\"background:var(--wechat-green);color:#fff;border:none;padding:8px 24px;border-radius:16px;font-size:14px;cursor:pointer;\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button></div>";
   const overlay = document.createElement('div');
   overlay.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:46;display:flex;align-items:center;justify-content:center;padding:20px;';
   const box = document.createElement('div');
@@ -316,10 +316,10 @@ function renderMoodCalendar() {
   const now = new Date();
   const year = now.getFullYear();
   const month = now.getMonth();
-  document.getElementById('mcMonthLabel').textContent = year + '年' + (month + 1) + '月';
+  document.getElementById('mcMonthLabel').textContent = PI18n.date(new Date(year,month,1),{month:'long',year:'numeric'});
 
   const grid = document.getElementById('mcGrid');
-  const dayLabels = ['日', '一', '二', '三', '四', '五', '六'];
+  const dayLabels = PI18n.lang()==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日', '一', '二', '三', '四', '五', '六'];
   var html = dayLabels.map(d => `<div class="mc-day-label">${d}</div>`).join('');
 
   const firstDay = new Date(year, month, 1).getDay();
@@ -336,7 +336,7 @@ function renderMoodCalendar() {
     const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
     const entry = moodLog[dateStr];
     var lvlClass = 'no-data';
-    var tooltip = `${dateStr}: 无数据`;
+    var tooltip = dateStr + ": " + PI18n.s("无数据");
     if (entry && entry.samples > 0) {
       const avgMood = Math.round(entry.totalMood / entry.samples);
       // Map mood 0-100 → level 0-4 (only for days with data)
@@ -379,7 +379,7 @@ function showAgentList() {
   if (!agents.length) {
     var empty = document.createElement('div');
     empty.style.cssText = 'text-align:center;color:#999;padding:20px;';
-    empty.textContent = '还没有智能体…';
+    empty.textContent = PI18n.t("65bc229ba02a6e");
     container.appendChild(empty);
   }
   agents.forEach(function(a) {
@@ -405,7 +405,7 @@ function showAgentList() {
       del.textContent = '🗑️';
       del.onclick = function(e) {
         e.stopPropagation();
-        if (confirm('确定删除 ' + (a.name || '') + '？\n该智能体的聊天数据将无法恢复。')) { deleteAgent(a.id); hideAgentList(); }
+        if (confirm(PI18n.t("6fa91af954cdf2") + (a.name || '') + PI18n.t("f3c9b64c9de7fc"))) { deleteAgent(a.id); hideAgentList(); }
       };
       row.appendChild(del);
     }
@@ -440,7 +440,7 @@ function showRoomList() {
       ed.textContent = '✏️';
       ed.onclick = function(e) {
         e.stopPropagation();
-        var n = prompt('重命名：', r.name || '');
+        var n = prompt(PI18n.t("b1fbb14ec2ef90"), r.name || '');
         if (n) renameRoom(r.id, n);
       };
       var del = document.createElement('span');
@@ -463,7 +463,7 @@ function showAgentEditor(editId) {
   var overlay = document.getElementById('agentEditorOverlay');
   var title = document.getElementById('agentEditorTitle');
   if (editId) {
-    title.textContent = '✏️ 编辑智能体';
+    title.textContent = PI18n.t("22c96a6c0752e5");
     var agent = agents.find(function(a) { return a.id === editId; });
     if (agent) {
       document.getElementById('agentNameInput').value = agent.name || '';
@@ -471,7 +471,7 @@ function showAgentEditor(editId) {
       document.getElementById('agentPersonaInput').value = agent.personaTemplate || '';
     }
   } else {
-    title.textContent = '✨ 新建智能体';
+    title.textContent = PI18n.t("d91948636dbc73");
     document.getElementById('agentNameInput').value = '';
     document.getElementById('agentAvatarInput').value = '';
     document.getElementById('agentPersonaInput').value = '';
@@ -492,8 +492,8 @@ function saveAgentFromEditor() {
   var name = document.getElementById('agentNameInput').value.trim();
   var avatar = document.getElementById('agentAvatarInput').value.trim();
   var persona = document.getElementById('agentPersonaInput').value.trim();
-  if (!name) { showToast('请输入智能体名字'); return; }
-  if (!persona) { showToast('请输入人设模板（不能为空）'); return; }
+  if (!name) { showToast(PI18n.t("fa4956d25ee22a")); return; }
+  if (!persona) { showToast(PI18n.t("e0c5adb0794732")); return; }
   if (agentEditorEditingId) {
     updateAgent(agentEditorEditingId, { name: name, avatar: avatar, personaTemplate: persona });
     if (agentEditorEditingId === activeAgentId) {
@@ -501,11 +501,11 @@ function saveAgentFromEditor() {
       updateAvatars();
       invalidatePromptCache();
     }
-    showToast('智能体已更新 ✅');
+    showToast(PI18n.t("6b103c7dacde3d"));
   } else {
     var newAgent = createAgent(name, avatar, persona);
     switchAgent(newAgent.id);
-    showToast('智能体已创建 ✅');
+    showToast(PI18n.t("188d0fb00f1ce7"));
   }
   hideAgentEditor();
   updateAgentSelector();
@@ -525,11 +525,11 @@ function updateAgentSelector() {
       avatarEl.appendChild(sim);
     } else avatarEl.textContent = String(agent.avatar || '🤖').slice(0, 8);
   }
-  if (nameEl) nameEl.textContent = agent.name || '智能体';
+  if (nameEl) nameEl.textContent = agent.name || PI18n.t("2df7697dbb6128");
   var avatarLabel = document.getElementById('agentAvatarLabel');
-  if (avatarLabel) avatarLabel.textContent = (agent.name || '智能体') + '头像';
+  if (avatarLabel) avatarLabel.textContent = (agent.name || PI18n.t("2df7697dbb6128")) + PI18n.t("3ea2d23c902cfa");
   var proactiveLabel = document.getElementById('agentProactiveLabel');
-  if (proactiveLabel) proactiveLabel.textContent = (agent.name || '智能体') + '主动发消息';
+  if (proactiveLabel) proactiveLabel.textContent = (agent.name || PI18n.t("2df7697dbb6128")) + PI18n.t("da5da204ae715a");
 }
 
 // ╔══════════════════════════════════════════════════════════════╗

@@ -80,14 +80,14 @@ function pgamegomoku() {
   function render() {
     if (closed) return;
     var cloud = typeof penhGameCloud === 'function' && penhGameCloud();
-    var h = '<div style="color:#fff;font-size:20px;margin-bottom:4px;text-align:center">五子棋' +
-      (cloud ? ' ☁️云端' : ' 🏠本地') + ' ' +
-      (gameOver ? '' : (player === 1 ? '轮到你了' : 'AI思考中...')) + '</div>';
-    if (result) h += '<div style="color:#0f0;font-size:24px;margin-bottom:4px;text-align:center">' + result + '</div>';
+    var h = "<div style=\"color:#fff;font-size:20px;margin-bottom:4px;text-align:center\"><!--pi:9502524e282507-->五子棋<!--/pi-->" +
+      (cloud ? PI18n.t("c030a850881510") : PI18n.t("f85ba249424eee")) + ' ' +
+      (gameOver ? '' : (player === 1 ? PI18n.t("792c11bc85d513") : PI18n.t("e2061a20d648ba"))) + '</div>';
+    if (result) h += '<div style="color:#0f0;font-size:24px;margin-bottom:4px;text-align:center">' + PI18n.s(result) + '</div>';
     h += '<canvas id="pgomokuC" width="' + (cellSize * size + 20) + '" height="' + (cellSize * size + 20) + '" style="border-radius:8px"></canvas>';
     h += '<div style="display:flex;gap:8px;margin-top:8px">' +
-      (gameOver ? '<button id="pgomokuAgain" style="padding:8px 24px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:14px;cursor:pointer">🔄 再来一局</button>' : '') +
-      '<button id="pgomokuClose" style="padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer">关闭</button></div>';
+      (gameOver ? "<button id=\"pgomokuAgain\" style=\"padding:8px 24px;border-radius:16px;border:none;background:#34c759;color:#fff;font-size:14px;cursor:pointer\"><!--pi:05a7ce041c507d-->🔄 再来一局<!--/pi--></button>" : '') +
+      "<button id=\"pgomokuClose\" style=\"padding:8px 32px;border-radius:16px;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button></div>";
     ov.innerHTML = h;
     ov.querySelector('#pgomokuClose').onclick = close;
     var again = ov.querySelector('#pgomokuAgain');

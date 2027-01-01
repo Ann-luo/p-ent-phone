@@ -1,0 +1,41 @@
+fresh en browser selects English True 
+desktop English labels True 
+settings language selector visible True 1
+switch en to zh without reload True 
+independent reply choice True 
+source request unchanged True 
+unmarked user data preserved True 
+locale persisted across reload True 
+app ids ['paPhotos', 'paFiles', 'paMusic', 'paNotify', 'paMemo', 'paCalendar', 'paClock', 'paCalc', 'paWeather', 'paCheck', 'paReverse', 'paForum', 'paSettings', 'paStore', 'paDialer', 'paGames', 'paMessages', 'paMaps', 'paCottage', 'paPet', 'paGroup', 'paSurprise', 'paCustom', 'paCardShop', 'paGuide', 'paWorldbook', 'paMcp', 'paMemory']
+390px paPhotos True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paFiles True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paMusic True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paNotify True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paMemo True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paCalendar True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paClock True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paCalc True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paWeather True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paCheck True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paReverse True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paForum True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paSettings True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paStore True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paDialer True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paGames True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paMessages True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paMaps True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paCottage True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paPet True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paGroup True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paSurprise True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paCustom True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paCardShop True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paGuide True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paWorldbook True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paMcp True {'width': 390, 'scrollWidth': 390, 'height': 844}
+390px paMemory True {'width': 390, 'scrollWidth': 390, 'height': 844}
+embedded rescue visible True 
+rescue no credentials True 
+existing install defaults Chinese True 
+RESULT 39 39 errors []

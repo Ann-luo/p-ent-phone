@@ -83,7 +83,7 @@ function _saveFailedToast(e) {
   if (Date.now() - _saveErrAt < 8000) return;
   _saveErrAt = Date.now();
   var msg = '⚠️ 保存失败，数据可能没存上：' + ((e && e.message) || e || '存储出错');
-  if (typeof pnotify === 'function') pnotify({ title: '⚠️ 保存失败', text: msg, icon: '⚠️' });
+  if (typeof pnotify === 'function') pnotify({ title: PI18n.t("83b13740f7fbb7"), text: msg, icon: '⚠️' });
   else if (typeof showToast === 'function') showToast(msg);
 }
 // 保存守卫：未加载完 / 本话题读失败时拒绝落盘（返回 rejected Promise，

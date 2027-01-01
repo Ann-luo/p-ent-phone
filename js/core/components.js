@@ -12,6 +12,7 @@ var PUI = (function () {
   /* 桌面/Dock 图标。opts: {id,label,icon,onclick,idx,badge,extra} icon/extra 为可信 HTML */
   function appIcon(o) {
     o = o || {};
+    if(o.id&&typeof PI18n!=='undefined')o=Object.assign({},o,{label:PI18n.appLabel(o.id,o.label)});
     return '<div class="papp pui-appicon"' +
       (o.id ? ' data-id="' + esc(o.id) + '"' : '') +
       (o.idx != null ? ' id="papp_' + esc(o.idx) + '"' : '') +
@@ -153,11 +154,11 @@ var PUI = (function () {
     var d = document.createElement('dialog');
     if (typeof d.showModal !== 'function') return Promise.resolve(window.confirm(message));
     d.id = 'afConfirmDialog'; d.className = 'af-confirm'; d.setAttribute('aria-labelledby','afConfirmTitle');
-    var h = document.createElement('h3'); h.id='afConfirmTitle'; h.textContent=options.title || '确认操作';
+    var h = document.createElement('h3'); h.id='afConfirmTitle'; h.textContent=options.title || PI18n.t("f8347f9a9dccb2");
     var p = document.createElement('p'); p.textContent=String(message || '');
     var row = document.createElement('div'); row.className='af-confirm-row';
-    var cancel = document.createElement('button'); cancel.type='button'; cancel.className='af-confirm-cancel';cancel.textContent='取消';
-    var confirmBtn = document.createElement('button');confirmBtn.type='button';confirmBtn.className='af-confirm-ok';confirmBtn.textContent=options.confirmLabel || '确定';
+    var cancel = document.createElement('button'); cancel.type='button'; cancel.className='af-confirm-cancel';cancel.textContent=PI18n.t("2cd0f3be8738a8");
+    var confirmBtn = document.createElement('button');confirmBtn.type='button';confirmBtn.className='af-confirm-ok';confirmBtn.textContent=options.confirmLabel || PI18n.t("fac2a67ad87807");
     row.appendChild(cancel);row.appendChild(confirmBtn);d.appendChild(h);d.appendChild(p);d.appendChild(row);document.body.appendChild(d);
     var beforeFocus=document.activeElement,done=false;
     return new Promise(function(resolve){

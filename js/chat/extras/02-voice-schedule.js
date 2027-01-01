@@ -11,8 +11,8 @@ function _voiceHoldReset(discard) {
 }
 function _voiceHoldStart(e) {
   if (_vh) return;
-  if (isSending) { showToast('等它回完再发语音 ⏳'); return; }
-  if (typeof isDataReady === 'function' && !isDataReady()) { showToast('数据还在加载，等一下再发 ⏳'); return; }
+  if (isSending) { showToast(PI18n.t("5014098934e637")); return; }
+  if (typeof isDataReady === 'function' && !isDataReady()) { showToast(PI18n.t("353edab7d4b5ef")); return; }
   e.preventDefault();
   var hold = document.getElementById('voiceHoldBtn');
   try { if (hold && e.pointerId != null) hold.setPointerCapture(e.pointerId); } catch (err) {}
@@ -56,8 +56,8 @@ function _voiceHoldFinish(cancelled) {
     _voiceHoldCleanupStream();
     _vh = null;
     _voiceHoldUI();
-    if (doCancel) { showToast('已取消'); return; }
-    if (durMs < 800) { showToast('说话时间太短'); return; }
+    if (doCancel) { showToast(PI18n.t("a37778f17c5f3e")); return; }
+    if (durMs < 800) { showToast(PI18n.t("8de44f06fafe72")); return; }
     sendVoiceMessage(dur, audioDataUrl || null);
   }
   if (vh.rec && vh.rec.state === 'recording') {
@@ -89,7 +89,7 @@ function _voiceHoldFinish(cancelled) {
 function sendVoiceMessage(durationSec, audioDataUrl) {
   hidePlusMenu();
   if (isSending) return;
-  if (typeof isDataReady === 'function' && !isDataReady()) { showToast('数据还在加载，等一下再发 ⏳'); return; }
+  if (typeof isDataReady === 'function' && !isDataReady()) { showToast(PI18n.t("353edab7d4b5ef")); return; }
   var _vTopic = (typeof currentTopic === 'function') ? currentTopic() : null;
   var _vSeq = ++_sendSeq;
   const duration = Math.min(60, Math.max(1, Math.round(durationSec || 3)));
@@ -158,10 +158,10 @@ function renderVoiceBubble(msg, bubble) {
   bubble.innerHTML = `
     <span class="voice-icon">${nowPlayingVoiceId === msg.id ? '⏸️' : '▶️'}</span>
     <span class="voice-wave">${bars.join('')}</span>
-    <span class="voice-dur">${dur}″</span>${msg.voicePlayed ? '' : '<span class="voice-unread" aria-label="未播放"></span>'}`;
+    <span class="voice-dur">${dur}″</span>${msg.voicePlayed ? '' : "<span class=\"voice-unread\" aria-label=\"未播放\" data-pi-aria-label=\"b68bde17c39c8b\"></span>"}`;
   if (msg.voicePlayed) bubble.classList.add('played');
   bubble.style.cursor = 'pointer';
-  bubble.title = '点按播放';
+  bubble.title = PI18n.t("33d7a5cc296827");
   bubble.onclick = function(e) {
     e.stopPropagation();
     playVoice(msg.id, bubble);
@@ -243,8 +243,8 @@ function hideScheduledMsgEditor() {
 function addScheduledMsg() {
   const timeVal = document.getElementById('scheduledTime').value.trim();
   const text = document.getElementById('scheduledText').value.trim();
-  if (!timeVal) { showToast('请选择时间 ⏰'); return; }
-  if (!text) { showToast('请输入消息内容 ✏️'); return; }
+  if (!timeVal) { showToast(PI18n.t("93c72fc98a5d02")); return; }
+  if (!text) { showToast(PI18n.t("f2b1424ab40cc9")); return; }
   scheduledMessages.push({
     id: 'sm_' + Date.now(),
     time: timeVal, // "HH:MM"
@@ -255,7 +255,7 @@ function addScheduledMsg() {
   document.getElementById('scheduledTime').value = '';
   document.getElementById('scheduledText').value = '';
   renderScheduledList();
-  showToast('定时消息已添加 ⏰');
+  showToast(PI18n.t("68d7b3f79e0ec3"));
 }
 
 function removeScheduledMsg(id) {
@@ -288,7 +288,7 @@ function checkScheduledMessages() {
       messages.push(aiMsg);
       saveData();
       renderMessages(false);
-      showToast('⏰ 定时消息：' + sm.text.slice(0, 20) + (sm.text.length > 20 ? '…' : ''));
+      showToast(PI18n.t("5bbdaa46cde97d") + sm.text.slice(0, 20) + (sm.text.length > 20 ? '…' : ''));
       break; // Only one per minute
     }
   }
@@ -302,7 +302,7 @@ function renderScheduledList() {
   if (!container) return;
   const active = scheduledMessages.filter(s => s.active);
   if (!active.length) {
-    container.innerHTML = '<div style="color:#999;font-size:13px;text-align:center;padding:8px;">暂无定时消息</div>';
+    container.innerHTML = "<div style=\"color:#999;font-size:13px;text-align:center;padding:8px;\"><!--pi:5deb16185eaee1-->暂无定时消息<!--/pi--></div>";
     return;
   }
   container.innerHTML = '';
@@ -333,25 +333,25 @@ function renderScheduledList() {
 //  Chat Export as Image
 // ====================================================================
 function exportAsImage() {
-  if (!messages.length) { showToast('没有聊天记录可导出'); return; }
+  if (!messages.length) { showToast(PI18n.t("8b86f315927c56")); return; }
   const preview = document.getElementById('exportPreview');
   const content = document.getElementById('exportContent');
 
   var html = `<div class="ep-header">
-    <div class="ep-title">💚 ${escHtml(getAgentName())} · 聊天记录</div>
-    <div class="ep-sub">${new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+    <div class="ep-title">💚 ${escHtml(getAgentName())} <!--pi:8b6ee2b1ffbfa2-->· 聊天记录<!--/pi--></div>
+    <div class="ep-sub">${new Date().toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
   </div>`;
 
   var lastDate = '';
   for (const msg of messages) {
     const d = new Date(msg.time);
-    const dateStr = d.toLocaleDateString('zh-CN');
+    const dateStr = d.toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
     if (dateStr !== lastDate) {
       lastDate = dateStr;
       html += `<div style="text-align:center;color:#999;font-size:12px;margin:12px 0 6px;">———— ${dateStr} ————</div>`;
     }
     const name = msg.role === "user" ? (userProfile.name || "我") : getAgentName();
-    const timeStr = d.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+    const timeStr = d.toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' });
     var msgText = '';
     if (msg.type === 'red_packet') {
       msgText = '🧧 [红包] ' + (msg.redPacketData?.blessing || '恭喜发财');
@@ -365,7 +365,7 @@ function exportAsImage() {
     html += `<div class="ep-msg"><span class="ep-name">${escHtml(name)}</span> <span style="font-size:10px;color:#bbb;">${timeStr}</span><br>${escHtml(msgText)}</div>`;
   }
 
-  html += `<div style="text-align:center;padding:20px;color:#999;font-size:12px;">💚 ${escHtml(getAgentName())} · 跨越次元的陪伴</div>`;
+  html += `<div style="text-align:center;padding:20px;color:#999;font-size:12px;">💚 ${escHtml(getAgentName())} <!--pi:543bd5286cd981-->· 跨越次元的陪伴<!--/pi--></div>`;
   content.innerHTML = html;
   preview.classList.add('show');
 
@@ -382,7 +382,7 @@ function exportAsImage() {
 
   // Close button
   var cb = document.createElement('button');
-  cb.textContent = '✕ 关闭';
+  cb.textContent = PI18n.t("484533ab89b8ed");
   cb.style.cssText = 'padding:10px 24px;border-radius:20px;border:none;background:#333;color:#fff;font-size:14px;cursor:pointer;';
   cb.onclick = function() { preview.classList.remove('show'); bar.style.display = 'none'; };
   bar.appendChild(cb);
@@ -390,7 +390,7 @@ function exportAsImage() {
   if (_isApp) {
     // APK: save as HTML (same flow as other exports)
     var sb = document.createElement('button');
-    sb.textContent = '💾 保存 HTML';
+    sb.textContent = PI18n.t("2488f3197c96e2");
     sb.style.cssText = 'padding:10px 24px;border-radius:20px;border:none;background:#07c160;color:#fff;font-size:14px;cursor:pointer;';
     sb.onclick = function() {
       var fullHtml = '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>聊天记录</title></head><body>' + document.getElementById('exportContent').innerHTML + '</body></html>';
@@ -400,7 +400,7 @@ function exportAsImage() {
   } else {
     // Browser: print
     var pb = document.createElement('button');
-    pb.textContent = '🖨️ 打印 / PDF';
+    pb.textContent = PI18n.t("4875bf9513cda2");
     pb.style.cssText = 'padding:10px 24px;border-radius:20px;border:none;background:#576b95;color:#fff;font-size:14px;cursor:pointer;';
     pb.onclick = function() { window.print(); };
     bar.appendChild(pb);

@@ -17,7 +17,7 @@ if (typeof _palArm !== 'function') {
     var d = new Date(n.getFullYear(), n.getMonth(), n.getDate(), +p[0] || 0, +p[1] || 0, 0);
     if (d <= n) d.setDate(d.getDate() + 1);
     _palTimers[t] = setTimeout(function () {
-      if (typeof pnotify === 'function') pnotify({ title: '⏰ 闹钟', text: t + ' 时间到', icon: '⏰' });
+      if (typeof pnotify === 'function') pnotify({ title: PI18n.t("e95a68b441ed92"), text: t + PI18n.t("4ad0cbb5dc7345"), icon: '⏰' });
     }, d - n);
   };
   _pAlarms.forEach(function (a) { if (a && a.t) _palArm(a.t); });
@@ -46,10 +46,10 @@ function palarmPopup(t) {
   var ov = document.createElement('div');
   ov.style.cssText = 'position:fixed;inset:0;z-index:9999999;background:rgba(0,0,0,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;animation:paFadeIn .3s ease';
   ov.innerHTML = '<div style="text-align:center"><div style="font-size:80px;margin-bottom:16px">⏰</div>' +
-    '<div style="font-size:20px;color:#aaa;margin-bottom:4px">闹钟</div>' +
+    "<div style=\"font-size:20px;color:#aaa;margin-bottom:4px\"><!--pi:617bcd49fd62f0-->闹钟<!--/pi--></div>" +
     '<div style="font-size:48px;font-weight:300;color:#fff;margin-bottom:32px">' + _pcEsc(t) + '</div>' +
-    '<div style="font-size:16px;color:#888;margin-bottom:24px">时间到！</div>' +
-    '<button style="padding:14px 48px;border-radius:28px;border:none;background:#007aff;color:#fff;font-size:18px;cursor:pointer">🔕 关闭</button></div>';
+    "<div style=\"font-size:16px;color:#888;margin-bottom:24px\"><!--pi:d00b0631b5aca3-->时间到！<!--/pi--></div>" +
+    "<button style=\"padding:14px 48px;border-radius:28px;border:none;background:#007aff;color:#fff;font-size:18px;cursor:pointer\"><!--pi:c9400fedab2011-->🔕 关闭<!--/pi--></button></div>";
   ov.querySelector('button').onclick = function () { ov.remove(); };
   document.body.appendChild(ov);
   try {

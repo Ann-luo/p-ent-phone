@@ -419,9 +419,9 @@ function _pmemCalendarHTML(all) {
   var h = '<div style="border:1px solid var(--line,rgba(128,128,128,.25));border-radius:14px;padding:10px;margin-bottom:12px">' +
     '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">' +
     '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'calMonth\',\'-1\')">‹</button>' +
-    '<span style="flex:1;text-align:center;font-weight:700">📅 ' + y + '年' + mo + '月</span>' +
+    '<span style="flex:1;text-align:center;font-weight:700">📅 ' + y + PI18n.t("62ef900a8f5d5b") + mo + "<!--pi:1625179badc027-->月<!--/pi--></span>" +
     '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'calMonth\',\'1\')">›</button>' +
-    (_pmemFilterDate ? '<button class="pent-btn" style="padding:4px 10px" onclick="pmemUISet(\'date\',\'\')">看全部日期</button>' : '') + '</div>' +
+    (_pmemFilterDate ? "<button class=\"pent-btn\" style=\"padding:4px 10px\" onclick=\"pmemUISet('date','')\"><!--pi:3e8606a87044c5-->看全部日期<!--/pi--></button>" : '') + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:var(--ink-soft)">' +
     ['日','一','二','三','四','五','六'].map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:4px">';
@@ -433,9 +433,9 @@ function _pmemCalendarHTML(all) {
       (sel ? 'var(--accent,#7a9e7e)' : 'transparent') + ';background:' +
       (sel ? 'var(--accent,#7a9e7e)' : (n ? 'rgba(122,158,126,.16)' : 'transparent')) +
       ';color:' + (sel ? '#fff' : 'inherit') + ';border-radius:9px;padding:5px 0 3px;cursor:pointer;font-size:12px;line-height:1.15">' +
-      d + (n ? '<br><span style="font-size:10px;opacity:.85">' + n + '条</span>' : '<br><span style="font-size:10px;opacity:0">·</span>') + '</button>';
+      d + (n ? '<br><span style="font-size:10px;opacity:.85">' + n + "<!--pi:f004f1d84cf962-->条<!--/pi--></span>" : '<br><span style="font-size:10px;opacity:0">·</span>') + '</button>';
   }
-  return h + '</div><div style="font-size:11px;color:var(--ink-soft);margin-top:7px">点日期只看那天记下的记忆；数字是当天条数。</div></div>';
+  return h + "</div><div style=\"font-size:11px;color:var(--ink-soft);margin-top:7px\"><!--pi:537b658f5c0919-->点日期只看那天记下的记忆；数字是当天条数。<!--/pi--></div></div>";
 }
 function pmemConversations() {
   var out = [], seen = {};

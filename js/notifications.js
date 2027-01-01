@@ -218,37 +218,37 @@ function _pnTimeLabel(time) {
 }
 function _pnCatLabel(cat) {
   var c = _PN_CATS.find(function (x) { return x.id === cat; });
-  return c ? c.label : '其他';
+  return PI18n.s(c ? c.label : '其他');
 }
 function _pnRowHTML(n) {
   return '<div class="pn-row' + (n.read ? '' : ' unread') + '" data-notif-id="' + _pnEsc(n.id) + '"'
     + (n.target ? ' data-notif-target="' + _pnEsc(n.target) + '"' : '') + '>'
     + '<span class="pn-icon">' + ((n.agentId&&typeof pavatarHTML==='function')?pavatarHTML((typeof pagentAvatar==='function'?pagentAvatar(n.agentId):'🤖'),'🤖',24):_pnEsc(n.icon || '🔔')) + '</span>'
-    + '<div class="pn-main"><b>' + _pnEsc(n.title) + '</b>'
+    + '<div class="pn-main"><b>' + _pnEsc(n.cat==='system'?PI18n.s(n.title):n.title) + '</b>'
     + '<div class="pn-text">' + _pnEsc(n.text) + '</div>'
     + '<div class="pn-meta"><span class="pn-cat">' + _pnEsc(_pnCatLabel(n.cat)) + '</span>'
-    + (n.target ? '<span>点开前往 ›</span>' : '') + '</div></div>'
+    + (n.target ? "<span><!--pi:b5a6cf611a0892-->点开前往 ›<!--/pi--></span>" : '') + '</div></div>'
     + '<span class="pn-time">' + _pnEsc(_pnTimeLabel(n.time)) + '</span>'
-    + (n.read ? '' : '<span class="pn-dot" aria-label="未读"></span>')
-    + '<span data-notif-del="' + _pnEsc(n.id) + '" class="pn-del" title="删除">✕</span></div>';
+    + (n.read ? '' : "<span class=\"pn-dot\" aria-label=\"未读\" data-pi-aria-label=\"4d0680f9efaef1\"></span>")
+    + '<span data-notif-del="' + _pnEsc(n.id) + "\" class=\"pn-del\" title=\"删除\" data-pi-title=\"2f9daa828907b9\">✕</span></div>";
 }
 function _pnTabsHTML() {
   return '<div class="pn-tabs">' + _PN_CATS.map(function (c) {
     var un = _pnotifUnread(c.id);
     return '<span class="pn-tab' + (_pnFilter === c.id ? ' on' : '') + '" data-notif-filter="' + c.id + '">'
-      + c.label + (un ? ' <b>' + (un > 99 ? '99+' : un) + '</b>' : '') + '</span>';
+      + PI18n.s(c.label) + (un ? ' <b>' + (un > 99 ? '99+' : un) + '</b>' : '') + '</span>';
   }).join('') + '</div>'
     + '<div class="pn-actions">'
-    + '<button class="pent-btn" data-notif-act="readAll">全部已读</button>'
-    + '<button class="pent-btn" data-notif-act="clearRead">清理已读</button>'
-    + '<button class="pent-btn" data-notif-act="clearAll">清除全部</button></div>'
-    + (function(){var c=pnotifCfg();return '<details style="margin:8px 0"><summary style="cursor:pointer">🌙 免打扰与重要通知</summary><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px"><label><input type="checkbox" data-notif-cfg="quietOn" '+(c.quietOn?'checked':'')+'> 免打扰</label><label>从 <input type="number" min="0" max="23" value="'+c.quietStart+'" data-notif-cfg="quietStart" style="width:52px"> 点</label><label>到 <input type="number" min="0" max="23" value="'+c.quietEnd+'" data-notif-cfg="quietEnd" style="width:52px"> 点</label><label><input type="checkbox" data-notif-cfg="importantOnly" '+(c.importantOnly?'checked':'')+'> 只弹重要</label></div><div style="font-size:12px;color:var(--ink-soft)">免打扰时系统/互动通知只进列表不弹横幅；消息类仍弹，勾只弹重要后非重要消息也不弹。</div></details>'})();
+    + "<button class=\"pent-btn\" data-notif-act=\"readAll\"><!--pi:231cbc4337c5a6-->全部已读<!--/pi--></button>"
+    + "<button class=\"pent-btn\" data-notif-act=\"clearRead\"><!--pi:0a9605b24fb48d-->清理已读<!--/pi--></button>"
+    + "<button class=\"pent-btn\" data-notif-act=\"clearAll\"><!--pi:55f1033fab6998-->清除全部<!--/pi--></button></div>"
+    + (function(){var c=pnotifCfg();return "<details style=\"margin:8px 0\"><summary style=\"cursor:pointer\"><!--pi:c73d1cca9ab8e7-->🌙 免打扰与重要通知<!--/pi--></summary><div style=\"display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:13px\"><label><input type=\"checkbox\" data-notif-cfg=\"quietOn\" "+(c.quietOn?'checked':'')+"> <!--pi:9cabb21770877b-->免打扰<!--/pi--></label><label><!--pi:2719a8ea304b8c-->从<!--/pi--> <input type=\"number\" min=\"0\" max=\"23\" value=\""+c.quietStart+'" data-notif-cfg="quietStart" style="width:52px"> <!--pi:08dddeac1319d6-->点<!--/pi--></label><label><!--pi:b56f36b529dbcd-->到<!--/pi--> <input type="number" min="0" max="23" value="'+c.quietEnd+'" data-notif-cfg="quietEnd" style="width:52px"> <!--pi:08dddeac1319d6-->点<!--/pi--></label><label><input type="checkbox" data-notif-cfg="importantOnly" '+(c.importantOnly?'checked':'')+"> <!--pi:3af082c28f98c3-->只弹重要<!--/pi--></label></div><div style=\"font-size:12px;color:var(--ink-soft)\"><!--pi:a1bb0951bec914-->免打扰时系统/互动通知只进列表不弹横幅；消息类仍弹，勾只弹重要后非重要消息也不弹。<!--/pi--></div></details>"})();
 }
 function _pnListHTML() {
   var list = _pnotifs.filter(function (n) { return _pnFilter === 'all' || n.cat === _pnFilter; });
   return _pnTabsHTML() + (list.map(_pnRowHTML).join('')
     || '<div style="color:#888;text-align:center;padding:32px 0">🔔<br>'
-      + (_pnFilter === 'all' ? '暂无通知' : '「' + _pnCatLabel(_pnFilter) + '」暂无通知') + '</div>');
+      + (_pnFilter === 'all' ? PI18n.t("051ea7bfba93e9") : '「' + _pnCatLabel(_pnFilter) + PI18n.t("9c458fa88245cd")) + '</div>');
 }
 function _pnBind(container) {
   if (!container) return;

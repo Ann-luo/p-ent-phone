@@ -90,7 +90,7 @@ function switchPage(name) {
   } catch (e) {
     try { console.error('switchPage render failed', name, e); } catch (e2) {}
     phealChatPage(name);
-    if (typeof showToast === 'function') showToast('页面已恢复，刚才那一下没加载好 ⚠️');
+    if (typeof showToast === 'function') showToast(PI18n.t("95b7a39b16dcba"));
   }
 
   ['hidePlusMenu', 'hideMomentsEditor', 'hideProfileEditor', 'hideRedPacketEditor'].forEach(function (fn) {
@@ -115,7 +115,7 @@ function renderPageChat() {
   try { renderMessages(true, { latest: true }); }
   catch (e) {
     var c = document.getElementById('messages');
-    if (c) c.innerHTML = '<div style="text-align:center;padding:24px 16px;color:#999;font-size:13px;">聊天记录加载失败，点底部「微信」再试一次<br><button onclick="renderPageChat()" style="margin-top:10px;padding:8px 18px;border:none;border-radius:16px;background:var(--wechat-green,#07c160);color:#fff;cursor:pointer;">重新加载</button></div>';
+    if (c) c.innerHTML = "<div style=\"text-align:center;padding:24px 16px;color:#999;font-size:13px;\"><!--pi:bba6771a941794-->聊天记录加载失败，点底部「微信」再试一次<!--/pi--><br><button onclick=\"renderPageChat()\" style=\"margin-top:10px;padding:8px 18px;border:none;border-radius:16px;background:var(--wechat-green,#07c160);color:#fff;cursor:pointer;\"><!--pi:7bdd5ce1e298a9-->重新加载<!--/pi--></button></div>";
     phealChatPage('chat');
   }
   try { if (typeof renderQuickReplies === 'function') renderQuickReplies(); } catch (e) {}
@@ -192,8 +192,8 @@ function _winBtn(kind, total) {
   b.dataset.load = kind;
   b.style.cssText = 'text-align:center;padding:12px;cursor:pointer;color:var(--wechat-green);font-size:13px;flex:none;';
   b.textContent = kind === 'earlier'
-    ? '📜 上滑或点这里看更早的消息（共 ' + total + ' 条，当前显示第 ' + (_winStart + 1) + '–' + _winEnd + ' 条）'
-    : '📜 下面还有 ' + (total - _winEnd) + ' 条新消息，下滑或点这里继续看';
+    ? PI18n.t("f98d7b9fef083d") + total + PI18n.t("670df4da9116b9") + (_winStart + 1) + '–' + _winEnd + PI18n.t("624bee9cbd8427")
+    : PI18n.t("1da09704bd09dc") + (total - _winEnd) + PI18n.t("e1cf7120560958");
   return b;
 }
 // A failure is local status, not a fabricated AI message. Retrying invokes
@@ -201,8 +201,8 @@ function _winBtn(kind, total) {
 function pchatAppendReplyStatus(row,msg){
   if(!msg||msg.role!=='user'||msg._replyState!=='failed')return;
   var status=document.createElement('div');status.className='pchat-reply-status';
-  var label=document.createElement('span');label.textContent=typeof pchatReplyErrorLabel==='function'?pchatReplyErrorLabel(msg._replyError):'回复失败';status.appendChild(label);
-  var retry=document.createElement('button');retry.type='button';retry.className='pchat-retry-btn';retry.textContent='重试回复';retry.dataset.retryId=msg.id;
+  var label=document.createElement('span');label.textContent=typeof pchatReplyErrorLabel==='function'?pchatReplyErrorLabel(msg._replyError):PI18n.t("3acd6932b6ef42");status.appendChild(label);
+  var retry=document.createElement('button');retry.type='button';retry.className='pchat-retry-btn';retry.textContent=PI18n.t("7fcfe2480c4df6");retry.dataset.retryId=msg.id;
   status.appendChild(retry);row.appendChild(status);
 }
 
@@ -358,16 +358,17 @@ function renderMessages(scrollToBottom = true, opts) {
   var frag = document.createDocumentFragment();
   if (_winStart > 0) frag.appendChild(_winBtn('earlier', total));
 
+  var mcpHistory=typeof pmcpHistory==='function'?pmcpHistory():[];
   var lastDate = '';
   for (const msg of slice) {
    try {
     const d = new Date(msg.time);
-    const dateStr = d.toLocaleDateString('zh-CN');
+    const dateStr = d.toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
     if (dateStr !== lastDate) {
       lastDate = dateStr;
       const label = document.createElement('div');
       label.className = 'date-label';
-      const isToday = new Date().toLocaleDateString('zh-CN') === dateStr;
+      const isToday = new Date().toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === dateStr;
       label.innerHTML = `<span>${isToday ? '今天' : dateStr}</span>`;
       frag.appendChild(label);
     }
@@ -382,28 +383,28 @@ function renderMessages(scrollToBottom = true, opts) {
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
       row.appendChild(bubble);
-      try { renderVoiceBubble(msg, bubble); } catch (e) { bubble.textContent = msg.text || '🎤 语音消息'; }
+      try { renderVoiceBubble(msg, bubble); } catch (e) { bubble.textContent = msg.text || PI18n.t("aeec68e7e134f3"); }
     } else if (msg.type === 'red_packet') {
       const bubble = document.createElement('div');
       bubble.className = 'bubble rp-bubble';
       row.appendChild(bubble);
-      try { renderRedPacketBubble(msg, row); } catch (e) { bubble.textContent = '🧧 红包'; row.appendChild(bubble); }
+      try { renderRedPacketBubble(msg, row); } catch (e) { bubble.textContent = PI18n.t("3074542f324c9e"); row.appendChild(bubble); }
     } else if (msg.type === 'gift_sent') {
       row.className = 'msg-row';
       row.style.justifyContent = 'center';
       const card = document.createElement('div');
       card.className = 'msg-gift-sent';
-      card.innerHTML = '<span class="gs-icon">' + chatEsc(msg.giftIcon || '🎁') + '</span>' + chatEsc(userProfile.name || '我') + ' 送给 ' + chatEsc(getAgentName()) + '：<b>' + chatEsc(msg.giftIcon || '🎁') + ' ' + chatEsc(msg.giftName || '礼物') + '</b>' + (msg.giftBonus ? '<div class="gs-bonus">🌟 心意暴击！</div>' : '');
+      card.innerHTML = '<span class="gs-icon">' + chatEsc(msg.giftIcon || '🎁') + '</span>' + chatEsc(userProfile.name || '我') + PI18n.t("943ede16cd8a35") + chatEsc(getAgentName()) + '：<b>' + chatEsc(msg.giftIcon || '🎁') + ' ' + chatEsc(msg.giftName || '礼物') + '</b>' + (msg.giftBonus ? "<div class=\"gs-bonus\"><!--pi:3a939b3a02625e-->🌟 心意暴击！<!--/pi--></div>" : '');
       row.appendChild(card);
     } else if (msg.type === 'gift_received') {
       row.className = 'msg-row';
       row.style.justifyContent = 'center';
       const rcard = document.createElement('div');
       rcard.className = 'msg-gift-received';
-      rcard.innerHTML = '<span class="gr-icon">' + chatEsc(msg.giftIcon || '🎁') + '</span>' + chatEsc(getAgentName()) + ' 送给你：<b>' + chatEsc(msg.giftIcon || '🎁') + ' ' + chatEsc(msg.giftName || '礼物') + '</b><div class="gr-action"></div>';
+      rcard.innerHTML = '<span class="gr-icon">' + chatEsc(msg.giftIcon || '🎁') + '</span>' + chatEsc(getAgentName()) + " <!--pi:d320330c31cda7-->送给你：<!--/pi--><b>" + chatEsc(msg.giftIcon || '🎁') + ' ' + chatEsc(msg.giftName || '礼物') + '</b><div class="gr-action"></div>';
       var _claimBtn = document.createElement('button');
       _claimBtn.className = 'gr-btn';
-      _claimBtn.textContent = '📥 收下';
+      _claimBtn.textContent = PI18n.t("08aed7ea7a82a0");
       (function (mid, gid) {
         _claimBtn.onclick = function () { claimReceivedGift(mid, gid); };
       })(msg.id, msg.giftId || '');
@@ -439,7 +440,7 @@ function renderMessages(scrollToBottom = true, opts) {
     // Time tag
     const timeTag = document.createElement('div');
     timeTag.className = 'time-tag';
-    timeTag.textContent = d.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+    timeTag.textContent = d.toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' });
     row.appendChild(timeTag);
 
     // Message reactions
@@ -450,6 +451,7 @@ function renderMessages(scrollToBottom = true, opts) {
       row.appendChild(reactionsEl);
     }
 
+    if(typeof pmcpRenderHistory==='function')pmcpRenderHistory(row,msg,mcpHistory);
     frag.appendChild(row);
    } catch (e) { /* 单条消息损坏跳过，其余照常渲染 */ }
   }
@@ -531,29 +533,29 @@ function appendMessageRow(msg) {
     if (msg.role === 'user') { presetMsgWindow(); renderMessages(true); }
     else {
       var laterBtn = container.querySelector('.msg-load-later');
-      if (laterBtn) laterBtn.textContent = '📜 下面还有 ' + (total - _winEnd) + ' 条新消息，下滑或点这里继续看';
+      if (laterBtn) laterBtn.textContent = PI18n.t("1da09704bd09dc") + (total - _winEnd) + PI18n.t("e1cf7120560958");
       else renderMessages(false, { anchor: true });
     }
     return;
   }
   var anchor = pchatCapture(true,msg.role==='user');
   var d = new Date(msg.time);
-  var timeStr = d.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+  var timeStr = d.toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' });
 
   // Check if we need a date separator
-  var dateStr = d.toLocaleDateString('zh-CN');
+  var dateStr = d.toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
   var dateLabels = container.querySelectorAll('.date-label span');
   var lastDateLabel = dateLabels[dateLabels.length - 1];
   var needDate = true;
   if (lastDateLabel) {
-    var isToday = new Date().toLocaleDateString('zh-CN') === dateStr;
+    var isToday = new Date().toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === dateStr;
     needDate = lastDateLabel.textContent !== (isToday ? '今天' : dateStr);
   }
   if (needDate) {
     var label = document.createElement('div');
     label.className = 'date-label';
-    var isToday = new Date().toLocaleDateString('zh-CN') === dateStr;
-    label.innerHTML = '<span>' + (isToday ? '今天' : dateStr) + '</span>';
+    var isToday = new Date().toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === dateStr;
+    label.innerHTML = '<span>' + (isToday ? PI18n.t("d5f5a7a010731f") : dateStr) + '</span>';
     pchatInsertTail(label);
   }
 
@@ -599,6 +601,7 @@ function appendMessageRow(msg) {
     row.appendChild(reactRow);
   }
 
+  if(typeof pmcpRenderHistory==='function')pmcpRenderHistory(row,msg);
   pchatInsertTail(row);
   if (_winEnd != null) {
     _winEnd = Math.max(_winEnd, total);
@@ -615,7 +618,7 @@ function appendMessageRow(msg) {
       }
       var earlierBtn = container.querySelector('.msg-load-earlier');
       if (!earlierBtn && _winStart > 0) container.insertBefore(_winBtn('earlier', total), container.firstChild);
-      else if (earlierBtn) earlierBtn.textContent = '📜 上滑或点这里看更早的消息（共 ' + total + ' 条，当前显示第 ' + (_winStart + 1) + '–' + _winEnd + ' 条）';
+      else if (earlierBtn) earlierBtn.textContent = PI18n.t("f98d7b9fef083d") + total + PI18n.t("670df4da9116b9") + (_winStart + 1) + '–' + _winEnd + PI18n.t("624bee9cbd8427");
     }
   }
   pchatRestore(anchor);
@@ -640,24 +643,24 @@ function deleteMsg(id) {
   delete msgReactions[id];
   saveData();
   renderMessages(false);
-  if (typeof pUndoToast === 'function') pUndoToast('已删除这条消息', function () {
+  if (typeof pUndoToast === 'function') pUndoToast(PI18n.t("1837a87ebc638e"), function () {
     messages.splice(Math.min(idx, messages.length), 0, removed);
     if (removedReactions) msgReactions[id] = removedReactions;
-    saveData(); renderMessages(false); showToast('已恢复 ✅');
-  }); else showToast('已删除');
+    saveData(); renderMessages(false); showToast(PI18n.t("e43d9ea9b4e967"));
+  }); else showToast(PI18n.t("077a6d37719a0e"));
 }
 function toggleStar(msgId) {
   var idx = starredMessages.findIndex(function(s) { return s.msgId === msgId; });
-  if (idx >= 0) { starredMessages.splice(idx, 1); showToast('已取消收藏'); }
+  if (idx >= 0) { starredMessages.splice(idx, 1); showToast(PI18n.t("7fa7b63b0ee17d")); }
   else {
     var _sm = messages.find(function (m) { return m.id === msgId; });
     starredMessages.push({ msgId: msgId, text: _sm ? (_sm.text || (_sm.type === 'red_packet' ? '[红包]' : (_sm.type === 'voice' ? '[语音]' : ''))) : '', role: _sm ? _sm.role : 'ai', time: _sm ? _sm.time : Date.now() });
-    showToast('已收藏 ⭐');
+    showToast(PI18n.t("7ea04d4a53e2dc"));
   }
   saveData();
 }
 function showStarredMessages() {
-  if (!starredMessages.length) { showToast('没有收藏的消息 ⭐'); return; }
+  if (!starredMessages.length) { showToast(PI18n.t("d2c450f41f3eca")); return; }
   var overlay = document.createElement('div');
   overlay.style.cssText = 'position:fixed;z-index:99999;inset:0;background:rgba(0,0,0,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;';
   overlay.onclick = function(e) { if (e.target === overlay) overlay.remove(); };
@@ -665,7 +668,7 @@ function showStarredMessages() {
   box.style.cssText = 'background:#fff;border-radius:16px;padding:16px;max-width:95vw;max-height:80vh;overflow-y:auto;width:360px;';
   var title = document.createElement('b');
   title.style.fontSize = '16px';
-  title.textContent = '⭐ 我的收藏（' + starredMessages.length + '条）';
+  title.textContent = PI18n.t("94c988deb62bbe") + starredMessages.length + PI18n.t("34265e57698b1a");
   box.appendChild(title);
   var listEl = document.createElement('div');
   listEl.style.cssText = 'margin-top:10px;display:flex;flex-direction:column;gap:8px;';
@@ -679,7 +682,7 @@ function showStarredMessages() {
     body.style.cssText = 'flex:1;font-size:13px;word-break:break-word;';
     var nameEl = document.createElement('span');
     nameEl.style.cssText = 'color:#576b95;font-weight:600;';
-    nameEl.textContent = msg.role === 'user' ? (userProfile.name || '我') : getAgentName();
+    nameEl.textContent = msg.role === 'user' ? (userProfile.name || PI18n.t("b70bb4acc0484c")) : getAgentName();
     body.appendChild(nameEl);
     body.appendChild(document.createElement('br'));
     body.appendChild(document.createTextNode((msg.text || '').substring(0, 80)));
@@ -698,7 +701,7 @@ function showStarredMessages() {
   box.appendChild(listEl);
   var closeBtn = document.createElement('button');
   closeBtn.style.cssText = 'margin-top:12px;width:100%;padding:10px;border-radius:10px;border:none;background:#07c160;color:#fff;font-size:14px;cursor:pointer;';
-  closeBtn.textContent = '关闭';
+  closeBtn.textContent = PI18n.t("3fd47edce45b36");
   closeBtn.onclick = function () { overlay.remove(); };
   box.appendChild(closeBtn);
   overlay.appendChild(box);
@@ -709,7 +712,7 @@ function startQuote(msgId) {
   if (!msg) return;
   var _qText = (msg.text || (msg.type === 'voice' ? '[语音]' : (msg.type === 'red_packet' ? '[红包]' : (msg.isSticker ? (msg.stickerEmoji || '[贴纸]') : '')))).substring(0, 60);
   _pendingQuote = {msgId: msgId, text: _qText, author: msg.role==='user'?(userProfile.name||'我'):getAgentName()};
-  showToast('已引用');
+  showToast(PI18n.t("bf155b9275853e"));
   renderQuoteBar();
 }
 function cancelQuote() { _pendingQuote = null; renderQuoteBar(); }
@@ -736,7 +739,7 @@ function renderQuoteBar() {
 function clearAll() {
   var agentName = getAgentName();
   var roomName = getRoomName();
-  if (!confirm('确定要清空「' + agentName + ' · ' + roomName + '」的聊天记录吗？\n\n⚠️ 仅清空当前房间的：\n- 聊天消息\n- AI 记忆\n- 心情值 / 好感度\n- ✅ 待办清单\n- 🎵 共享歌单\n- 📊 账单记录\n- 🎒 礼物背包\n\n📷 朋友圈 · 💰 钱包余额 · 👤 个人资料 都会保留\n📔 日记不受影响，需单独管理\n\n💡 其他房间和智能体的数据不受影响')) return;
+  if (!confirm(PI18n.t("376a9eb820d74e") + agentName + ' · ' + roomName + PI18n.t("7acdcb5dfdd08e"))) return;
   if(typeof pflushPendingParts==='function')pflushPendingParts();
   if(typeof _interruptSending==='function')_interruptSending();
   messages = [];
@@ -763,7 +766,7 @@ function clearAll() {
   saveData();
   renderMessages();
   toggleSettings();
-  showToast('「' + agentName + '」的聊天已清空 💚');
+  showToast('「' + agentName + PI18n.t("58e5331eec3825"));
 }
 
 // Click message to hide delete overlay

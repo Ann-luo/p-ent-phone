@@ -217,9 +217,9 @@ async function prReverseContent() {
   _prevAid = activeAgentId; _prevRid = activeRoomId; _prevApp = null;
   el.innerHTML = '<div class="pimm-wrap">' +
     '<div class="pimm-head"><span>🔍</span>' + pchkSelHTML('prev', _prevAid, _prevRid) +
-    '<span onclick="prevRegen()" title="让它更新手机（消耗一点 API）" style="margin-left:auto;cursor:pointer;font-size:18px">🔄</span></div>' +
-     '<div class="pimm-note">📱 这是它在这个话题里的<b>小手机</b>，密码是它创建时自己设的，想知道只能去聊天里问它，告不告诉看它心情，它还可能改密码。解锁后点开 App 自己翻；内容随话题进展更新，更新消耗一点 API。同位体各有一台，互不串话。</div>' +
-    '<div id="prevBody" class="pimm-scroll">⏳ 正在拿它的手机…</div></div>';
+    "<span onclick=\"prevRegen()\" title=\"让它更新手机（消耗一点 API）\" style=\"margin-left:auto;cursor:pointer;font-size:18px\" data-pi-title=\"814d6fe32ab70c\">🔄</span></div>" +
+     "<div class=\"pimm-note\"><!--pi:40184c1c08cda4-->📱 这是它在这个话题里的<!--/pi--><b><!--pi:6d1b7b1231e79e-->小手机<!--/pi--></b><!--pi:665cf1dafa4f68-->，密码是它创建时自己设的，想知道只能去聊天里问它，告不告诉看它心情，它还可能改密码。解锁后点开 App 自己翻；内容随话题进展更新，更新消耗一点 API。同位体各有一台，互不串话。<!--/pi--></div>" +
+    "<div id=\"prevBody\" class=\"pimm-scroll\"><!--pi:eff07093343130-->⏳ 正在拿它的手机…<!--/pi--></div></div>";
   var rsel = document.getElementById('prevRoom'); if (rsel) rsel.onchange = prevSwitch;
   await prevLoad();
 }
@@ -240,19 +240,19 @@ async function prevLoad() {
   try { phone = await idbGet(prevKey(aid, rid)); } catch (e) { readOk = false; }
   if (gen !== _prevGen) return;
   if (!readOk) {
-    body.innerHTML = '<div class="psms-typing">⚠️ 它的手机数据读取失败，已取消（不会覆盖原内容）。' +
-      '<button class="pent-btn" style="margin-left:8px" onclick="prevLoad()">重试</button></div>';
+    body.innerHTML = "<div class=\"psms-typing\"><!--pi:2d2ae433d9a58e-->⚠️ 它的手机数据读取失败，已取消（不会覆盖原内容）。<!--/pi-->" +
+      "<button class=\"pent-btn\" style=\"margin-left:8px\" onclick=\"prevLoad()\"><!--pi:b8784c8dd5636f-->重试<!--/pi--></button></div>";
     return;
   }
   if (phone != null && (typeof phone !== 'object' || Array.isArray(phone))) phone = null;
   var fp = await prevFingerprint(aid, rid);
   if (gen !== _prevGen) return;
   if (!phone) {
-    body.innerHTML = '<div class="psms-typing">📱 它第一次把手机递过来，正在整理…（消耗一点 API）</div>';
+    body.innerHTML = "<div class=\"psms-typing\"><!--pi:ab60a33e22c677-->📱 它第一次把手机递过来，正在整理…（消耗一点 API）<!--/pi--></div>";
     phone = await prevGenerate(aid, rid, null, fp);
     try { await idbPut(prevKey(aid, rid), prevStripForStore(phone)); } catch (e) {}
   } else if (prevNeedsUpdate(phone, fp)) {
-    body.innerHTML = '<div class="psms-typing">📱 你们又聊了不少，它手机里的内容更新了…（消耗一点 API）</div>';
+    body.innerHTML = "<div class=\"psms-typing\"><!--pi:ff8fbc52f98f97-->📱 你们又聊了不少，它手机里的内容更新了…（消耗一点 API）<!--/pi--></div>";
     phone = await prevGenerate(aid, rid, phone, fp);
     try { await idbPut(prevKey(aid, rid), prevStripForStore(phone)); } catch (e) {}
     if (gen === _prevGen) pchkLogAdd('reverse', aid, rid, '话题进展触发手机内容更新');
@@ -272,7 +272,7 @@ async function prevRegen() {
   var gen = ++_prevGen;
   _prevBusy = true;
   try {
-    body.innerHTML = '<div class="psms-typing">🔄 它把手机拿回去更新了一下…（消耗一点 API）</div>';
+    body.innerHTML = "<div class=\"psms-typing\"><!--pi:8655da81fc3319-->🔄 它把手机拿回去更新了一下…（消耗一点 API）<!--/pi--></div>";
     var base = (_prevAid === aid && _prevRid === rid) ? _prevPhone : null;
     var phone = await prevGenerate(aid, rid, base, await prevFingerprint(aid, rid));
     try { await idbPut(prevKey(aid, rid), prevStripForStore(phone)); } catch (e) {}
@@ -418,8 +418,8 @@ function prevRenderHome() {
   var ag = pchkAgentOf(_prevAid);
   var wallStyle = _prevPhone.wallpaperCustom ? ' style="background-image:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.18)),url(' + _prevPhone.wallpaperCustom + ');background-size:cover;background-position:center"' : '';
   var h = '<div class="pimm-phone prev-phone-themed"' + wallStyle + '><div class="pimm-phone-bar"><span>' +
-    new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) +
-    '</span><span>' + (typeof pavatarHTML==='function'?pavatarHTML((typeof pagentAvatar==='function'?pagentAvatar(ag.id):ag.avatar),'🤖',20):'🤖') + ' ' + pchkEsc(ag.name) + ' 的手机</span><span>📶 🔋</span></div>' +
+    new Date().toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' }) +
+    '</span><span>' + (typeof pavatarHTML==='function'?pavatarHTML((typeof pagentAvatar==='function'?pagentAvatar(ag.id):ag.avatar),'🤖',20):'🤖') + ' ' + pchkEsc(ag.name) + " <!--pi:84d5edc3c651d4-->的手机<!--/pi--></span><span>📶 🔋</span></div>" +
     '<div class="pimm-grid">';
   PREV_APPS.forEach(function (a) {
     var n = (Array.isArray(_prevPhone[a[0]]) ? _prevPhone[a[0]] : []).length;
@@ -427,13 +427,13 @@ function prevRenderHome() {
       '</span>' + a[2] + (n ? ' · ' + n : '') + '</div>';
   });
   h += '</div>';
-  h += '<div class="prev-theme-panel"><div>🎨 它选的主题：<b>' + PREV_THEME_NAMES[_prevPhone.uiTheme] + '</b></div>' +
+  h += "<div class=\"prev-theme-panel\"><div><!--pi:7373ffd0821a4d-->🎨 它选的主题：<!--/pi--><b>" + PREV_THEME_NAMES[_prevPhone.uiTheme] + '</b></div>' +
     '<div class="prev-theme-dots">' + PREV_THEMES.map(function(t){ return '<span class="prev-theme-dot' + (t===_prevPhone.uiTheme?' on':'') + '" data-t="'+t+'" title="'+PREV_THEME_NAMES[t]+'"></span>'; }).join('') + '</div>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px">' +
-    '<button class="pent-btn" onclick="prevAiPickTheme()">🎲 让它自己换主题</button>' +
-    '<button class="pent-btn" onclick="prevPickWallpaper()">🖼️ 你手动给它换壁纸</button>' +
-    (_prevPhone.wallpaperCustom ? '<button class="pent-btn" onclick="prevResetWallpaper()">🔄 恢复主题壁纸</button>' : '') +
-    '</div><div style="font-size:11px;opacity:.8;margin-top:6px">主题它自己选（聊天里也能让它换）；壁纸只能你手动换，它不从相册挑。</div></div>';
+    "<button class=\"pent-btn\" onclick=\"prevAiPickTheme()\"><!--pi:f73c077f806285-->🎲 让它自己换主题<!--/pi--></button>" +
+    "<button class=\"pent-btn\" onclick=\"prevPickWallpaper()\"><!--pi:5a515b5962d41d-->🖼️ 你手动给它换壁纸<!--/pi--></button>" +
+    (_prevPhone.wallpaperCustom ? "<button class=\"pent-btn\" onclick=\"prevResetWallpaper()\"><!--pi:5927dde90d4e2e-->🔄 恢复主题壁纸<!--/pi--></button>" : '') +
+    "</div><div style=\"font-size:11px;opacity:.8;margin-top:6px\"><!--pi:b8644342b6c8da-->主题它自己选（聊天里也能让它换）；壁纸只能你手动换，它不从相册挑。<!--/pi--></div></div>";
   if (Array.isArray(_prevPhone.threads) && _prevPhone.threads.length) {
     h += '<div style="text-align:center;margin-top:10px">' + _prevPhone.threads.map(function (t) {
       return '<span style="display:inline-block;margin:2px;padding:3px 10px;border-radius:999px;border:1px dashed var(--line);font-size:11px;color:var(--ink-soft)">🧵 ' +
@@ -441,13 +441,13 @@ function prevRenderHome() {
     }).join('') + '</div>';
   }
   var upd = _prevPhone.generatedAt
-    ? new Date(_prevPhone.generatedAt).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    ? new Date(_prevPhone.generatedAt).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
   var based = _prevPhone.fingerprint ? ' · 基于 ' + (_prevPhone.fingerprint.msgs || 0) + ' 条聊天' : '';
   h += '<div class="meta" style="text-align:center;margin-top:12px;font-size:11px;color:var(--ink-soft)">🏠 ' +
     pchkEsc(ag.name) + ' → 💬 ' + pchkEsc(pchkTopicName(_prevAid, _prevRid)) +
-    ' · 内容互通 · 随话题进展更新' + (upd ? ' · 更新于 ' + upd : '') + based +
-    ' · 🪞同位体聊天' + (prevCounterpartCfg().on ? '已开' : '已关（隔离）') + '</div></div>';
-  h += '<button class="pent-btn" style="width:100%;margin-top:10px" onclick="plifeRevStory()">🎭 它反查你（剧情二选一）</button>';
+    PI18n.t("e2476af3d803a5") + (upd ? PI18n.t("5ceb7518cf33c3") + upd : '') + based +
+    PI18n.t("f89f2b207eeca1") + (prevCounterpartCfg().on ? PI18n.t("05b5fed6fb0a36") : PI18n.t("ecee764ff974e5")) + '</div></div>';
+  h += "<button class=\"pent-btn\" style=\"width:100%;margin-top:10px\" onclick=\"plifeRevStory()\"><!--pi:15be78aad383cf-->🎭 它反查你（剧情二选一）<!--/pi--></button>";
   body.innerHTML = h + pchkLogHTML();
   // 进它桌面时按冷却偷图（开关关时模块内直接返回，关着只有模拟图）
   if (window.psteal && prevStealOn()) {

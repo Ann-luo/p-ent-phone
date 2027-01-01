@@ -68,7 +68,7 @@ function pdiaryCalendarHtml() {
   var daysInMonth = new Date(y, m + 1, 0).getDate();
   var monthTotal = 0, monthDays = 0;
   var cells = '';
-  ['日','一','二','三','四','五','六'].forEach(function (w) {
+  (PI18n.lang()==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六']).forEach(function (w) {
     cells += '<div style="text-align:center;font-size:12px;color:var(--ink-soft,#999);padding:4px 0">' + w + '</div>';
   });
   for (var p = 0; p < firstDay; p++) cells += '<div></div>';
@@ -82,18 +82,18 @@ function pdiaryCalendarHtml() {
       + (sel ? 'background:var(--accent,#07c160);color:#fff;font-weight:700;' : '')
       + (isToday && !sel ? 'box-shadow:inset 0 0 0 1.5px var(--accent,#07c160);font-weight:700;' : '')
       + '"><div style="font-size:15px;line-height:1.2">' + d + '</div>'
-      + (n ? '<div style="font-size:10px;line-height:1.2;' + (sel ? 'color:#fff' : 'color:var(--accent,#07c160)') + '">● ' + n + '篇</div>'
+      + (n ? '<div style="font-size:10px;line-height:1.2;' + (sel ? 'color:#fff' : 'color:var(--accent,#07c160)') + '">● ' + n + "<!--pi:4e7b9204a9a691-->篇<!--/pi--></div>"
            : '<div style="font-size:10px;line-height:1.2;color:transparent">·</div>')
       + '</div>';
   }
   return '<div style="margin:4px 12px 10px;background:var(--cream-card,#fff);border:1px solid var(--border-color,#eee);border-radius:16px;padding:10px 12px">'
     + '<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'
-    + '<span onclick="pdiaryCalNav(-1)" style="cursor:pointer;font-size:20px;min-width:32px;text-align:center" aria-label="上个月">‹</span>'
-    + '<span style="flex:1;text-align:center;font-weight:700">' + y + '年 ' + (m + 1) + '月</span>'
-    + '<span onclick="pdiaryCalToday()" style="cursor:pointer;font-size:13px;color:var(--accent,#07c160)">今天</span>'
-    + '<span onclick="pdiaryCalNav(1)" style="cursor:pointer;font-size:20px;min-width:32px;text-align:center" aria-label="下个月">›</span></div>'
+    + "<span onclick=\"pdiaryCalNav(-1)\" style=\"cursor:pointer;font-size:20px;min-width:32px;text-align:center\" aria-label=\"上个月\" data-pi-aria-label=\"f9e727223456b7\">‹</span>"
+    + '<span style="flex:1;text-align:center;font-weight:700">' + PI18n.date(new Date(y,m,1),{month:"long",year:"numeric"}) + "</span>"
+    + "<span onclick=\"pdiaryCalToday()\" style=\"cursor:pointer;font-size:13px;color:var(--accent,#07c160)\"><!--pi:d5f5a7a010731f-->今天<!--/pi--></span>"
+    + "<span onclick=\"pdiaryCalNav(1)\" style=\"cursor:pointer;font-size:20px;min-width:32px;text-align:center\" aria-label=\"下个月\" data-pi-aria-label=\"3e0b634699d4c9\">›</span></div>"
     + '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px">' + cells + '</div>'
-    + '<div style="font-size:12px;color:var(--ink-soft,#999);margin-top:6px">本月 ' + monthTotal + ' 篇 · 写了 ' + monthDays + ' 天' + (window._diaryDateFilter ? ' · 正在看 ' + window._diaryDateFilter + '（再点该日期看全部）' : ' · 点有标记的日期筛选下方日记') + '</div>'
+    + "<div style=\"font-size:12px;color:var(--ink-soft,#999);margin-top:6px\"><!--pi:0eeecd26f2ba61-->本月<!--/pi--> " + monthTotal + PI18n.t("b7e9c531c93fa6") + monthDays + PI18n.t("4ce3054e7c4d02") + (window._diaryDateFilter ? PI18n.t("d82353eac6bb62") + window._diaryDateFilter + PI18n.t("6a9859065e106d") : PI18n.t("793ecdca91a32f")) + '</div>'
     + '</div>';
 }
 
@@ -101,7 +101,7 @@ function renderDiaryPage() {
   const container = document.getElementById('diaryList');
   if (!container) return;
   var _dq = (window._diaryQuery || '').trim().toLowerCase();
-  var _dSearch = '<div style="padding:8px 12px"><input id="diarySearch" placeholder="🔍 搜日记…" value="' + pEscAll(window._diaryQuery || '') + '" oninput="window._diaryQuery=this.value;window._diaryShown=50;renderDiaryPage()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
+  var _dSearch = "<div style=\"padding:8px 12px\"><input id=\"diarySearch\" placeholder=\"🔍 搜日记…\" data-pi-placeholder=\"eec2cd7b1314ae\" value=\"" + pEscAll(window._diaryQuery || '') + '" oninput="window._diaryQuery=this.value;window._diaryShown=50;renderDiaryPage()" style="width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--border-color,#e8e8e8);border-radius:18px;font-size:14px;background:var(--cream-card,#fff);color:var(--ink,#333)"></div>';
   var _dFocus = document.activeElement && document.activeElement.id === 'diarySearch';
   var _dSel = _dFocus ? document.activeElement.selectionStart : null;
   var _view = pdiaryView();
@@ -109,18 +109,18 @@ function renderDiaryPage() {
     + [['list','📋 列表'],['calendar','📅 日历']].map(function (o) {
         var on = _view === o[0];
         return '<button onclick="pdiarySetView(\'' + o[0] + '\')" style="flex:1;padding:8px;border-radius:18px;border:1px solid var(--border-color,#e8e8e8);cursor:pointer;font-size:14px;'
-          + (on ? 'background:var(--accent,#07c160);color:#fff;font-weight:700' : 'background:var(--cream-card,#fff);color:var(--ink,#333)') + '">' + o[1] + '</button>';
+          + (on ? 'background:var(--accent,#07c160);color:#fff;font-weight:700' : 'background:var(--cream-card,#fff);color:var(--ink,#333)') + '">' + PI18n.s(o[1]) + '</button>';
       }).join('') + '</div>';
   var _dCal = _view === 'calendar' ? pdiaryCalendarHtml() : '';
   var _dHead = '<div id="diaryListHead" style="padding:2px 16px 6px;font-size:13px;color:var(--ink-soft,#999)">'
     + (window._diaryDateFilter
         ? '📅 ' + window._diaryDateFilter + ' 的日记 · <span onclick="pdiaryPickDate(\'' + window._diaryDateFilter + '\')" style="color:var(--accent,#07c160);cursor:pointer">看全部</span>'
-        : '全部日记（最新在前）') + '</div>';
+        : PI18n.t("6d2255ecf6f714")) + '</div>';
   if (!diaryEntries.length && !_dq) {
     container.innerHTML = `<div class="diary-empty">
       <div class="big-icon">📔</div>
-      <div class="empty-title">还没有日记</div>
-      <div class="empty-hint">${diaryConfig.enabled ? 'AI 会在聊天中自动写日记<br>你也可以点右上角手动写一篇' : '日记功能已关闭<br>在设置中开启后 AI 会自动写日记'}</div>
+      <div class="empty-title"><!--pi:e7a9c41d22ce8f-->还没有日记<!--/pi--></div>
+      <div class="empty-hint">${diaryConfig.enabled ? "<!--pi:241cffdf465f43-->AI 会在聊天中自动写日记<!--/pi--><br><!--pi:742abef968ac63-->你也可以点右上角手动写一篇<!--/pi-->" : "<!--pi:75ed82b76f6c49-->日记功能已关闭<!--/pi--><br><!--pi:fde38de7a0e283-->在设置中开启后 AI 会自动写日记<!--/pi-->"}</div>
     </div>`;
     container.innerHTML = _dToggle + _dCal + _dSearch + container.innerHTML;
     return;
@@ -131,20 +131,20 @@ function renderDiaryPage() {
   if (_dq) sorted = sorted.filter(function (e) { return String(e.content || '').toLowerCase().indexOf(_dq) !== -1; });
   if (window._diaryDateFilter) sorted = sorted.filter(function (e) { return pdiaryDateStr(e.timestamp) === window._diaryDateFilter; });
   var _shownD = Math.min(sorted.length, window._diaryShown || 50); // 分页渲染
-  container.innerHTML = _dToggle + _dCal + _dSearch + _dHead + (sorted.length ? '' : '<div style="text-align:center;padding:28px;color:#999;font-size:14px">' + (window._diaryDateFilter ? '这天还没有日记 📭' : '没搜到相关的日记 📭') + '</div>') + sorted.slice(0, _shownD).map(function(entry) {
+  container.innerHTML = _dToggle + _dCal + _dSearch + _dHead + (sorted.length ? '' : '<div style="text-align:center;padding:28px;color:#999;font-size:14px">' + (window._diaryDateFilter ? PI18n.t("7bfb30109bd5ac") : PI18n.t("79d070181cee44")) + '</div>') + sorted.slice(0, _shownD).map(function(entry) {
     var ts = Number(entry.timestamp);
-    var dateStr = isFinite(ts) ? new Date(ts).toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }) : '日期未知';
+    var dateStr = isFinite(ts) ? new Date(ts).toLocaleDateString(PI18n.lang(), { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' }) : '日期未知';
     var moodStr = entry.mood ? ' · 心情：' + pEscAll(entry.mood) : '';
     var content = String(entry.content || '');
     var isLong = content.length > 120;
     return '<div class="diary-card" id="diary_' + pEscAll(entry.id) + '">'
-      + '<button class="dc-delete" onclick="deleteDiary(' + pJsArg(entry.id) + ')" title="删除">🗑️</button>'
+      + '<button class="dc-delete" onclick="deleteDiary(' + pJsArg(entry.id) + ")\" title=\"删除\" data-pi-title=\"2f9daa828907b9\">🗑️</button>"
       + '<div class="dc-date">' + dateStr + moodStr + '</div>'
       + '<div class="dc-content' + (isLong ? ' clamped' : '') + '">' + pEscAll(content).replace(/\n/g,'<br>') + '</div>'
       + (isLong ? '<span class="dc-expand" onclick="toggleDiaryExpand(' + pJsArg(entry.id) + ')">展开全文 ›</span>' : '')
       + '</div>';
   }).join('') + (sorted.length > _shownD
-    ? '<button class="pent-btn" style="width:100%;margin:12px 0" onclick="window._diaryShown=(window._diaryShown||50)+50;renderDiaryPage()">加载更早的日记（还有 ' + (sorted.length - _shownD) + ' 篇）</button>' : '');
+    ? "<button class=\"pent-btn\" style=\"width:100%;margin:12px 0\" onclick=\"window._diaryShown=(window._diaryShown||50)+50;renderDiaryPage()\"><!--pi:9e7ac7282237e8-->加载更早的日记（还有<!--/pi--> " + (sorted.length - _shownD) + " <!--pi:6baa295e8045e4-->篇）<!--/pi--></button>" : '');
   if (_dFocus) { var _di = document.getElementById('diarySearch'); if (_di) { _di.focus(); try { _di.setSelectionRange(_dSel, _dSel); } catch (e) {} } }
 }
 
@@ -156,10 +156,10 @@ function toggleDiaryExpand(id) {
   if (!content || !expand) return;
   if (content.classList.contains('clamped')) {
     content.classList.remove('clamped');
-    expand.textContent = '收起 ‹';
+    expand.textContent = PI18n.t("f77aa7baddf3d6");
   } else {
     content.classList.add('clamped');
-    expand.textContent = '展开全文 ›';
+    expand.textContent = PI18n.t("ee6aa18ea9a749");
   }
 }
 
@@ -171,10 +171,10 @@ function deleteDiary(id) {
   saveData();
   invalidatePromptCache();
   renderDiaryPage();
-  if (typeof pUndoToast === 'function') pUndoToast('日记已删除', function () {
+  if (typeof pUndoToast === 'function') pUndoToast(PI18n.t("ded246f49ed3fb"), function () {
     diaryEntries.splice(Math.min(idx, diaryEntries.length), 0, removed);
-    saveData(); invalidatePromptCache(); renderDiaryPage(); showToast('已恢复 ✅');
-  }); else showToast('日记已删除');
+    saveData(); invalidatePromptCache(); renderDiaryPage(); showToast(PI18n.t("e43d9ea9b4e967"));
+  }); else showToast(PI18n.t("ded246f49ed3fb"));
 }
 
 function toggleDiaryAuto() {
@@ -238,7 +238,7 @@ function toggleTimelineCalendar(){
   var cal=document.getElementById('timelineCalendar');
   if(!cal)return;cal.classList.toggle('af-calendar-collapsed',_timelineCalendarCollapsed);
   var btn=cal.querySelector('#timelineCalendarToggle');
-  if(btn){btn.setAttribute('aria-expanded',String(!_timelineCalendarCollapsed));btn.textContent=_timelineCalendarCollapsed?'展开日历':'收起'}
+  if(btn){btn.setAttribute('aria-expanded',String(!_timelineCalendarCollapsed));btn.textContent=_timelineCalendarCollapsed?PI18n.t("db220ec5988844"):PI18n.t("afd4b783536b82")}
 }
 function renderTimelineCalendar(year, month) {
   var cal = document.getElementById('timelineCalendar');
@@ -256,15 +256,15 @@ function renderTimelineCalendar(year, month) {
     var d = new Date(messages[i].time);
     chatDates.add(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'));
   }
-  var weekDays = ['日','一','二','三','四','五','六'];
+  var weekDays = PI18n.lang()==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['日','一','二','三','四','五','六'];
   var labelDate = new Date(year, month, 1);
   var displayYear = labelDate.getFullYear();
   var displayMonth = labelDate.getMonth() + 1;
   var html = '<div class="tc-month-label">' +
-    '<button type="button" class="af-calendar-nav" onclick="renderTimelineCalendar(_timelineYear,_timelineMonth-1)" aria-label="上个月">‹</button>' +
-    '<div class="af-month-title"><b>'+displayYear+'年 '+displayMonth+'月</b><small>'+pEscAll(_timelineDate||'选择日期')+'</small></div>' +
-    '<button type="button" class="af-calendar-nav" onclick="renderTimelineCalendar(_timelineYear,_timelineMonth+1)" aria-label="下个月">›</button>' +
-    '<button type="button" id="timelineCalendarToggle" class="af-calendar-toggle" aria-expanded="'+(!_timelineCalendarCollapsed)+'" onclick="toggleTimelineCalendar()">'+(_timelineCalendarCollapsed?'展开日历':'收起')+'</button></div>';
+    "<button type=\"button\" class=\"af-calendar-nav\" onclick=\"renderTimelineCalendar(_timelineYear,_timelineMonth-1)\" aria-label=\"上个月\" data-pi-aria-label=\"f9e727223456b7\">‹</button>" +
+    '<div class="af-month-title"><b>'+PI18n.date(labelDate,{year:'numeric',month:'long'})+"</b><small>"+pEscAll(_timelineDate||'选择日期')+'</small></div>' +
+    "<button type=\"button\" class=\"af-calendar-nav\" onclick=\"renderTimelineCalendar(_timelineYear,_timelineMonth+1)\" aria-label=\"下个月\" data-pi-aria-label=\"3e0b634699d4c9\">›</button>" +
+    '<button type="button" id="timelineCalendarToggle" class="af-calendar-toggle" aria-expanded="'+(!_timelineCalendarCollapsed)+'" onclick="toggleTimelineCalendar()">'+(_timelineCalendarCollapsed?PI18n.t("db220ec5988844"):PI18n.t("afd4b783536b82"))+'</button></div>';
   for (var w = 0; w < 7; w++) { html += '<div class="tc-day-header">' + weekDays[w] + '</div>'; }
   var firstDay = new Date(year, month, 1).getDay();
   var daysInMonth = new Date(year, month + 1, 0).getDate();
@@ -305,14 +305,14 @@ function showTimelineDate(dateStr, force) {
   _timelineMsgs = messages.filter(function(msg) { return msg.time >= dayStart && msg.time < dayEnd; });
   var container = document.getElementById('timelineMsgs');
   if (!_timelineMsgs.length) {
-    container.innerHTML = '<div class="diary-empty"><div class="big-icon">📭</div><div class="empty-title">这天没有聊天记录</div></div>';
+    container.innerHTML = "<div class=\"diary-empty\"><div class=\"big-icon\">📭</div><div class=\"empty-title\"><!--pi:a2aea32af3761e-->这天没有聊天记录<!--/pi--></div></div>";
     return;
   }
   var _tShown = Math.min(_timelineMsgs.length, window._timelineShown || 300); // 一天聊几千条也不卡
-  container.innerHTML = '<div class="timeline-date-header">' + pEscAll(dateStr) + ' · ' + _timelineMsgs.length + ' 条消息</div>' +
+  container.innerHTML = '<div class="timeline-date-header">' + pEscAll(dateStr) + ' · ' + (PI18n.lang()==='en'?PI18n.number(_timelineMsgs.length)+' '+(_timelineMsgs.length===1?'message':'messages'):_timelineMsgs.length+' 条消息') + '</div>' +
     _timelineMsgs.slice(0, _tShown).map(function(m) { return renderTimelineMsgRow(m); }).join('') +
     (_timelineMsgs.length > _tShown
-      ? '<button class="pent-btn" style="width:100%;margin:12px 0" onclick="window._timelineShown=(window._timelineShown||300)+300;showTimelineDate(_timelineDate,true)">继续加载（还有 ' + (_timelineMsgs.length - _tShown) + ' 条）</button>' : '');
+      ? "<button class=\"pent-btn\" style=\"width:100%;margin:12px 0\" onclick=\"window._timelineShown=(window._timelineShown||300)+300;showTimelineDate(_timelineDate,true)\"><!--pi:7d8e203727f895-->继续加载（还有<!--/pi--> " + (_timelineMsgs.length - _tShown) + " <!--pi:34265e57698b1a-->条）<!--/pi--></button>" : '');
   container.scrollTop = 0;
 }
 
@@ -328,26 +328,26 @@ function renderTimelineMsgRow(m) {
 
 function toggleTimelineReplay() {
   if (_timelineReplayTimer) { stopTimelineReplay(); return; }
-  if (!_timelineDate) { showToast('请先在日历上选择一个日期 📅'); return; }
+  if (!_timelineDate) { showToast(PI18n.t("e0eff0cc97d918")); return; }
   // Always re-filter from messages to avoid stale _timelineMsgs
   var parts = _timelineDate.split('-');
   var y = parseInt(parts[0]), m = parseInt(parts[1])-1, d = parseInt(parts[2]);
   var dayStart = new Date(y, m, d).getTime();
   var dayEnd = new Date(y, m, d+1).getTime();
   _timelineMsgs = messages.filter(function(msg) { return msg.time >= dayStart && msg.time < dayEnd; });
-  if (!_timelineMsgs.length) { showToast('「' + _timelineDate + '」这天没有聊天记录 📭'); return; }
+  if (!_timelineMsgs.length) { showToast('「' + _timelineDate + PI18n.t("8f47707d63cde0")); return; }
   startTimelineReplay();
 }
 function startTimelineReplay() {
   _timelineReplayIdx = 0; _timelineReplaySpeed = 1;
   document.getElementById('timelineSpeedLabel').textContent = '1x';
   document.getElementById('timelineReplayBar').style.display = 'flex';
-  document.getElementById('timelineReplayBtn').textContent = '⏸ 停止';
-  document.getElementById('timelineMsgs').innerHTML = '<div class="timeline-date-header">' + pEscAll(_timelineDate) + ' · 回放中...</div>';
+  document.getElementById('timelineReplayBtn').textContent = PI18n.t("11d17ce1b9cc72");
+  document.getElementById('timelineMsgs').innerHTML = '<div class="timeline-date-header">' + pEscAll(_timelineDate) + " <!--pi:3c9b39ba5464cf-->· 回放中...<!--/pi--></div>";
   timelineReplayTick();
 }
 function timelineReplayTick() {
-  if (_timelineReplayIdx >= _timelineMsgs.length) { stopTimelineReplay(); showToast('回放结束 📅'); return; }
+  if (_timelineReplayIdx >= _timelineMsgs.length) { stopTimelineReplay(); showToast(PI18n.t("bd1f4e243df503")); return; }
   try {
     var m = _timelineMsgs[_timelineReplayIdx];
     var container = document.getElementById('timelineMsgs');
@@ -362,7 +362,7 @@ function timelineReplayTick() {
 function stopTimelineReplay(restore) {
   if (_timelineReplayTimer) { clearTimeout(_timelineReplayTimer); _timelineReplayTimer = null; }
   var bar = document.getElementById('timelineReplayBar'); if (bar) bar.style.display = 'none';
-  var btn = document.getElementById('timelineReplayBtn'); if (btn) btn.textContent = '▶️ 回放';
+  var btn = document.getElementById('timelineReplayBtn'); if (btn) btn.textContent = PI18n.t("387d0e6a6b361a");
   // restore=false 时不回调用 showTimelineDate，否则与它互相递归爆栈（回忆页旧 bug）
   if (restore !== false && _timelineDate) showTimelineDate(_timelineDate, true);
 }
@@ -378,7 +378,7 @@ function timelineReplaySlower() {
 }
 
 function exportDiary() {
-  if (!diaryEntries.length) { showToast('没有日记可导出 📭'); return; }
+  if (!diaryEntries.length) { showToast(PI18n.t("21b7f2a484c6aa")); return; }
   var agentName = getAgentName();
   var roomName = getRoomName();
   var data = {
@@ -406,7 +406,7 @@ function exportDiary() {
 }
 function importDiary(input) {
   var file = input.files && input.files[0]; if (!file) return;
-  if (file.size > 40 * 1024 * 1024) { showToast('文件过大（上限 40MB）❌'); input.value = ''; return; }
+  if (file.size > 40 * 1024 * 1024) { showToast(PI18n.t("6f0f8ce8789ed1")); input.value = ''; return; }
   var reader = new FileReader();
   reader.onload = function(e) {
     try {
@@ -443,28 +443,28 @@ function importDiary(input) {
       }
       saveData(); renderDiaryPage();
       if (typeof toggleSettings === 'function' && document.getElementById('diaryAutoToggle')) { /* 设置页开着时下次打开按新配置渲染 */ }
-      showToast('已导入 ' + newItems.length + ' 篇日记（共 ' + data.diaryEntries.length + ' 篇）' + _cfgNote + ' 📥');
-    } catch(err) { showToast('导入失败：格式不正确 ❌'); }
+      showToast(PI18n.t("2a9010137d7ba1") + newItems.length + PI18n.t("3d0a1f892a10ba") + data.diaryEntries.length + PI18n.t("8b05de3df7e2db") + _cfgNote + ' 📥');
+    } catch(err) { showToast(PI18n.t("4f9bfc339858b6")); }
   };
   reader.readAsText(file); input.value = '';
 }
 
 function writeDiaryNow() {
-  if (diaryWriting) { showToast('正在写日记，请稍候…'); return; }
-  if (messages.length < 4) { showToast('聊几句再写日记吧 📔'); return; }
+  if (diaryWriting) { showToast(PI18n.t("0a6242c377d15c")); return; }
+  if (messages.length < 4) { showToast(PI18n.t("0e1c8fc2d8d9cb")); return; }
   doWriteDiary();
 }
 
 async function doWriteDiary() {
   if (diaryWriting) return;
   var _prov = (typeof pgetActive === 'function') ? pgetActive() : null;
-  if (_prov ? (!_prov.baseUrl || !_prov.apiKey) : !apiKey) { showToast('请先在设置中配置渠道 🔑'); return; }
+  if (_prov ? (!_prov.baseUrl || !_prov.apiKey) : !apiKey) { showToast(PI18n.t("458f4b0d1560e9")); return; }
   var capAid = activeAgentId, capRid = activeRoomId; // async result must not cross topics
   _diaryLastAttempt = Date.now();
   diaryWriting = true;
   var btn = document.getElementById('writeDiaryBtn');
   if (btn) { btn.textContent = '...'; btn.style.opacity = '0.6'; }
-  showToast('AI 正在写日记… 📔');
+  showToast(PI18n.t("ff535b31e60913"));
 
   try {
     var agent = getCurrentAgent();
@@ -559,19 +559,19 @@ async function doWriteDiary() {
           await idbPut(rk, rd);
         } catch (e2) {}
       }
-      if (btn) { btn.textContent = '写日记'; btn.style.opacity = '1'; }
+      if (btn) { btn.textContent = PI18n.t("689c5a61d64bd9"); btn.style.opacity = '1'; }
       diaryWriting = false;
-      showToast('日记写好了 📔');
+      showToast(PI18n.t("05fd2fae5b67f0"));
     } else {
       throw new Error('Empty response');
     }
   } catch(e) {
     _diaryFailCount++;
     console.error('Diary write error:', e);
-    if (btn) { btn.textContent = '写日记'; btn.style.opacity = '1'; }
+    if (btn) { btn.textContent = PI18n.t("689c5a61d64bd9"); btn.style.opacity = '1'; }
     diaryWriting = false;
     if (e.name === 'AbortError') return;
-    showToast('日记写入失败，请检查 API Key');
+    showToast(PI18n.t("5461934ee56734"));
   }
 }
 

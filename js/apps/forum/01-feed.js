@@ -50,12 +50,12 @@ function pfLastActivity(p) {
 function pfIsEssence(p) { return !!(p.essence || (p.likes || 0) >= 3 || (p.replies || []).length >= 5); }
 function pfBadges(p) {
   var h = '';
-  if (p.pinned) h += '<span class="pf-badge pin">📌 置顶</span>';
-  if (pfIsEssence(p)) h += '<span class="pf-badge essence">💎 精华</span>';
+  if (p.pinned) h += "<span class=\"pf-badge pin\"><!--pi:080ee688822ef1-->📌 置顶<!--/pi--></span>";
+  if (pfIsEssence(p)) h += "<span class=\"pf-badge essence\"><!--pi:90089c442eed24-->💎 精华<!--/pi--></span>";
   var hot = pfHot(p);
-  if (hot >= 6) h += '<span class="pf-badge hot">🔥🔥 爆</span>';
-  else if (hot >= 3) h += '<span class="pf-badge hot">🔥 热帖</span>';
-  else if (Date.now() - (p.time || 0) < 3600000) h += '<span class="pf-badge new">🫧 新帖</span>';
+  if (hot >= 6) h += "<span class=\"pf-badge hot\"><!--pi:2bcb10e60ad4bb-->🔥🔥 爆<!--/pi--></span>";
+  else if (hot >= 3) h += "<span class=\"pf-badge hot\"><!--pi:149bf197c91eef-->🔥 热帖<!--/pi--></span>";
+  else if (Date.now() - (p.time || 0) < 3600000) h += "<span class=\"pf-badge new\"><!--pi:579a140d6e12d7-->🫧 新帖<!--/pi--></span>";
   return h;
 }
 function pfRelTime(t) {
@@ -63,7 +63,7 @@ function pfRelTime(t) {
   if (d < 60000) return '刚刚';
   if (d < 3600000) return Math.floor(d / 60000) + '分钟前';
   if (d < 86400000) return Math.floor(d / 3600000) + '小时前';
-  return new Date(t).toLocaleDateString('zh-CN');
+  return new Date(t).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
 }
 
 // ---- 数据层：规范化 + 串行写 ----
@@ -279,8 +279,8 @@ function pforumRender() {
   if (!el) return;
   if (_pforumView === 'boards') {
     el.style.overflowY = 'auto';
-    var h = '<div style="display:flex;align-items:center;padding:8px 12px;gap:6px;border-bottom:1px solid rgba(255,255,255,.08)"><span style="color:#fff;font-size:16px;font-weight:600;flex:1">💬 论坛</span><span data-pf-settings style="font-size:18px;cursor:pointer;opacity:.6">⚙</span></div>';
-    PUI.setHTML(el, h + '<div id="pfBoards"><div class="psms-typing">加载板块…</div></div><div style="height:60px"></div>', 'forum-boards');
+    var h = "<div style=\"display:flex;align-items:center;padding:8px 12px;gap:6px;border-bottom:1px solid rgba(255,255,255,.08)\"><span style=\"color:#fff;font-size:16px;font-weight:600;flex:1\"><!--pi:4e5bec5e9ea290-->💬 论坛<!--/pi--></span><span data-pf-settings style=\"font-size:18px;cursor:pointer;opacity:.6\">⚙</span></div>";
+    PUI.setHTML(el, h + "<div id=\"pfBoards\"><div class=\"psms-typing\"><!--pi:4f884ef208b4cd-->加载板块…<!--/pi--></div></div><div style=\"height:60px\"></div>", 'forum-boards');
     var gear = el.querySelector('[data-pf-settings]');
     if (gear) gear.onclick = pforumSettings;
     pforumGetPosts().then(function (posts) {
@@ -293,9 +293,9 @@ function pforumRender() {
         var last = bp.reduce(function (s, x) { return Math.max(s, pfLastActivity(x)); }, 0);
         bh += PUI.listItem({
           icon: '<span style="font-size:24px">' + b.icon + '</span>',
-          title: b.name + ' · ' + bp.length + '帖 · ' + replyTotal + '回复',
-          sub: b.desc + (hot ? ' · 热帖《' + hot.title + '》' : '')
-            + (last ? ' · ' + pfRelTime(last) + '活跃' : ''),
+          title: PI18n.s(b.name) + ' · ' + bp.length + PI18n.t("16d88a251e89d5") + replyTotal + PI18n.t("cf945e21ddefbb"),
+          sub: PI18n.s(b.desc) + (hot ? PI18n.t("025a706b45eab5") + hot.title + '》' : '')
+            + (last ? ' · ' + pfRelTime(last) + PI18n.t("e85e590b63fe54") : ''),
           onclick: "pforumOpenBoard('" + b.id + "')"
         });
       });
@@ -314,9 +314,9 @@ function pforumRender() {
           return _pfSort === 'hot' ? pfHot(b) - pfHot(a)
             : pfLastActivity(b) - pfLastActivity(a);
         });
-      var h = '<div style="display:flex;align-items:center;padding:8px 12px;gap:6px;border-bottom:1px solid rgba(255,255,255,.08)"><span data-pf-back style="cursor:pointer;font-size:22px">‹</span><span style="font-size:24px">' + bd.icon + '</span><span style="font-size:16px;color:#fff;font-weight:600;flex:1">' + pfEsc(bd.name) + '</span><span data-pf-new style="font-size:22px;cursor:pointer">➕</span></div>'
-        + '<div class="pf-tabs"><span class="pf-tab' + (_pfSort === 'hot' ? ' on' : '') + '" data-pf-sort="hot">🔥 热度</span><span class="pf-tab' + (_pfSort === 'new' ? ' on' : '') + '" data-pf-sort="new">🕐 最新活跃</span></div>';
-      if (!boardPosts.length) h += PUI.empty('💬', '还没有帖子', '点➕发第一个帖');
+      var h = '<div style="display:flex;align-items:center;padding:8px 12px;gap:6px;border-bottom:1px solid rgba(255,255,255,.08)"><span data-pf-back style="cursor:pointer;font-size:22px">‹</span><span style="font-size:24px">' + bd.icon + '</span><span style="font-size:16px;color:#fff;font-weight:600;flex:1">' + pfEsc(PI18n.s(bd.name)) + '</span><span data-pf-new style="font-size:22px;cursor:pointer">➕</span></div>'
+        + '<div class="pf-tabs"><span class="pf-tab' + (_pfSort === 'hot' ? ' on' : '') + '" data-pf-sort="hot">' + PI18n.t("af02b6b0903d80") + '</span><span class="pf-tab' + (_pfSort === 'new' ? ' on' : '') + '" data-pf-sort="new">' + PI18n.t("62d7f1d51675d3") + '</span></div>';
+      if (!boardPosts.length) h += PUI.empty('💬', PI18n.t("3d96803f674a86"), PI18n.t("d6d5b471dc1e76"));
       var total = boardPosts.length;
       boardPosts.slice(0, 60).forEach(function (p) {
         var lastR = (p.replies || [])[p.replies.length - 1];
@@ -330,12 +330,12 @@ function pforumRender() {
           + '<div style="font-size:12px;color:#888">' + pfEsc(p.authorName)
           + (p.roomName ? ' [' + pfEsc(p.roomName) + ']' : '')
           + ' · ' + pfRelTime(pfLastActivity(p))
-          + (lastR ? ' · ' + pfEsc(lastR.authorName) + '刚回复' : '')
+          + (lastR ? ' · ' + pfEsc(lastR.authorName) + PI18n.t("013bbcdc954181") : '')
           + ' · 💬' + (p.replies || []).length + ' · 👀' + (p.views || 0)
           + ' <span class="pf-like' + (p.liked ? ' on' : '') + '" data-pf-like="' + pfEsc(p.id) + '">'
           + (p.liked ? '❤️' : '🤍') + ' ' + (p.likes || 0) + '</span></div></div></div>';
       });
-      if (total > 60) h += '<div style="color:#888;text-align:center;padding:12px;font-size:12px">仅显示前 60 帖（共 ' + total + ' 帖）</div>';
+      if (total > 60) h += "<div style=\"color:#888;text-align:center;padding:12px;font-size:12px\"><!--pi:9d3599734418b4-->仅显示前 60 帖（共<!--/pi--> " + total + " <!--pi:bd2759442b15d6-->帖）<!--/pi--></div>";
       PUI.setHTML(el, h + '<div style="height:60px"></div>', 'forum-posts:' + boardAtRender + ':' + _pfSort);
       el.querySelector('[data-pf-back]').onclick = prForumContent;
       el.querySelector('[data-pf-new]').onclick = pforumNewPost;
@@ -375,12 +375,12 @@ function pforumRender() {
       nm.style.cssText = 'flex:1;min-width:0';
       nm.innerHTML = '<div style="font-size:15px;color:#fff">' + pfEsc(p.authorName)
         + (p.roomName ? ' <span style="font-size:11px;color:#888">[' + pfEsc(p.roomName) + ']</span>' : '')
-        + ' <span class="pf-floor">楼主</span></div>'
-        + '<div style="font-size:11px;color:#888">' + pfEsc(new Date(p.time).toLocaleString('zh-CN'))
+        + " <span class=\"pf-floor\"><!--pi:840f8447093acf-->" + PI18n.t("840f8447093acf") + "<!--/pi--></span></div>"
+        + '<div style="font-size:11px;color:#888">' + pfEsc(new Date(p.time).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN'))
         + ' · 👀' + (p.views || 0) + ' · 💬' + (p.replies || []).length + '</div>';
       var pinBtn = document.createElement('span');
       pinBtn.textContent = p.pinned ? '📌' : '📍';
-      pinBtn.title = p.pinned ? '取消置顶' : '置顶';
+      pinBtn.title = p.pinned ? PI18n.t("c92179b74af616") : PI18n.t("173f88d28ebfb1");
       pinBtn.style.cssText = 'cursor:pointer;font-size:16px;opacity:' + (p.pinned ? '1' : '.45');
       pinBtn.onclick = function () { pfTogglePin(p.id); };
       var likeBtn = document.createElement('span');
@@ -419,17 +419,17 @@ function pforumRender() {
             qFloor = qi >= 0 ? qi + 1 : null;   // 被引回复已删则只显示 @名字，不指错楼
           }
           var quote = r.replyTo
-            ? ' <span class="pf-quote">回复 ' + (qFloor ? '#' + qFloor + '楼 ' : '')
+            ? " <span class=\"pf-quote\"><!--pi:cf945e21ddefbb-->" + PI18n.t("cf945e21ddefbb") + "<!--/pi--> " + (qFloor ? '#' + qFloor + PI18n.t("70f7d1c844063f") : '')
               + '@' + pfEsc(r.replyToName || '') + '</span>' : '';
           row.innerHTML = pforumAvatarHTML(pfAvatarOf(r.authorId, r.authorAvatar), '🤖', 20)
             + '<div style="flex:1;min-width:0"><div style="font-size:13px;color:#aaa">'
-            + '<span class="pf-floor">#' + (j + 1) + '楼</span> ' + pfEsc(r.authorName)
+            + '<span class="pf-floor">#' + (j + 1) + "<!--pi:580f81d6c55c67-->" + PI18n.t("580f81d6c55c67") + "<!--/pi--></span> " + pfEsc(r.authorName)
             + (r.roomName ? ' [' + pfEsc(r.roomName) + ']' : '') + quote
             + ' · ' + pfEsc(pfRelTime(r.time)) + '</div>'
             + '<div style="color:var(--ink);font-size:14px;line-height:1.5">' + pfText(r.content) + '</div>'
             + '<div class="pf-reply-acts"><span class="pf-like' + (r.liked ? ' on' : '') + '" data-act="like">'
             + (r.liked ? '❤️' : '🤍') + ' ' + (r.likes || 0) + '</span>'
-            + '<span class="pf-act" data-act="reply">💬 回复</span></div></div>';
+            + "<span class=\"pf-act\" data-act=\"reply\"><!--pi:24d2f823a0b276-->💬 回复<!--/pi--></span></div></div>";
           row.querySelector('[data-act="like"]').onclick = function (ev) {
             ev.stopPropagation(); pfLikeReply(p.id, r.id);
           };
@@ -450,7 +450,7 @@ function pforumRender() {
         body.appendChild(rp);
       }
       if(_pfAIInFlight[p.id]){
-        var typing=document.createElement('div');typing.className='psms-typing';typing.textContent='🤖 智能体们正在赶来回复…';body.appendChild(typing);
+        var typing=document.createElement('div');typing.className='psms-typing';typing.textContent=PI18n.t("c65e9980b30dc7");body.appendChild(typing);
       }
       ctn.appendChild(body);
 
@@ -463,20 +463,20 @@ function pforumRender() {
       cancelBtn.onclick = function () {
         pfResetReply(); pfSaveDraft();
         var i2 = document.getElementById('pforumReplyInp');
-        if (i2) { i2.placeholder = '写回复...'; i2.focus(); }
+        if (i2) { i2.placeholder = PI18n.t("93e60f244879e1"); i2.focus(); }
         cancelBtn.style.display = 'none';
       };
       var inp = document.createElement('input');
       inp.id = 'pforumReplyInp';
       inp.value = draftText;
       inp.placeholder = _pfReplyTo
-        ? '回复 ' + (_pfReplyToFloor ? '#' + _pfReplyToFloor + '楼 ' : '') + '@' + _pfReplyToName
-        : '写回复...';
+        ? PI18n.t("3376176cc70d27") + (_pfReplyToFloor ? '#' + _pfReplyToFloor + PI18n.t("70f7d1c844063f") : '') + '@' + _pfReplyToName
+        : PI18n.t("93e60f244879e1");
       inp.style.cssText = 'flex:1;padding:8px;border-radius:8px;border:none;background:rgba(255,255,255,.08);color:#fff;font-size:14px;min-width:0';
       inp.oninput = pfSaveDraft;
       inp.onkeydown = function (e) { if (e.key === 'Enter') pforumReply(); };
       var btn = document.createElement('button');
-      btn.textContent = '回复'; btn.className = 'pent-btn'; btn.onclick = pforumReply;
+      btn.textContent = PI18n.t("cf945e21ddefbb"); btn.className = 'pent-btn'; btn.onclick = pforumReply;
       ft.appendChild(cancelBtn); ft.appendChild(inp); ft.appendChild(btn);
       ctn.appendChild(ft);
       if(samePost&&oldBody.isConnected&&oldInp){

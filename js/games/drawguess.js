@@ -32,10 +32,10 @@ function pgameDrawGuess() {
   var closed = false, score = 0, round = 0;
   var _dgUp = null;
   function close() { closed = true; if (_dgUp) document.removeEventListener('mouseup', _dgUp); ov.remove(); }
-  function btn(id, label, bg) { return '<button id="' + id + '" style="padding:10px 20px;margin:4px;border-radius:16px;border:none;background:' + (bg || '#007aff') + ';color:#fff;font-size:15px;cursor:pointer">' + label + '</button>'; }
+  function btn(id, label, bg) { return '<button id="' + id + '" style="padding:10px 20px;margin:4px;border-radius:16px;border:none;background:' + (bg || '#007aff') + ';color:#fff;font-size:15px;cursor:pointer">' + PI18n.s(label) + '</button>'; }
   function menu() {
-    ov.innerHTML = '<div style="color:#fff;font-size:26px;margin-bottom:6px">🎨 你画我猜</div>' +
-      '<div style="color:#aaa;font-size:14px;margin-bottom:18px">本地词库，不烧 API · 得分 ' + score + '</div>' +
+    ov.innerHTML = "<div style=\"color:#fff;font-size:26px;margin-bottom:6px\"><!--pi:733561dfa6b29c-->🎨 你画我猜<!--/pi--></div>" +
+      "<div style=\"color:#aaa;font-size:14px;margin-bottom:18px\"><!--pi:2f509ab5cc05bb-->本地词库，不烧 API · 得分<!--/pi--> " + score + '</div>' +
       btn('dgModeA', '🖼️ 它画，你猜', '#34c759') + btn('dgModeB', '✏️ 你画，它猜', '#e86a9a') +
       '<div>' + btn('dgClose', '关闭', '#555') + '</div>';
     ov.querySelector('#dgModeA').onclick = modeA;
@@ -49,12 +49,12 @@ function pgameDrawGuess() {
     while (opts.length < 4) { var o = PDRAW_WORDS[Math.floor(Math.random() * PDRAW_WORDS.length)]; if (opts.indexOf(o) < 0) opts.push(o); }
     opts.sort(function () { return Math.random() - .5; });
     var tries = 0, done = false;
-    ov.innerHTML = '<div style="color:#fff;font-size:22px">🖼️ 它画的这是啥？</div>' +
-      '<div style="color:#aaa;font-size:13px;margin:4px 0">第 ' + round + ' 轮 · 得分 ' + score + ' · 猜错给提示</div>' +
+    ov.innerHTML = "<div style=\"color:#fff;font-size:22px\"><!--pi:37c342c0c8b210-->🖼️ 它画的这是啥？<!--/pi--></div>" +
+      "<div style=\"color:#aaa;font-size:13px;margin:4px 0\"><!--pi:af50a0fe2a50a3-->第<!--/pi--> " + round + PI18n.t("96a69d19966ad7") + score + " <!--pi:291ca10618a67c-->· 猜错给提示<!--/pi--></div>" +
       '<canvas id="dgCanvas" width="280" height="280" style="background:#222;border-radius:18px;margin:10px 0"></canvas>' +
       '<div id="dgHint" style="color:#ff0;font-size:14px;min-height:20px"></div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:300px;margin-top:8px">' +
-      opts.map(function (o) { return '<button class="dg-opt" data-w="' + o.w + '" style="padding:12px;border-radius:14px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:17px;cursor:pointer">' + o.w + '</button>'; }).join('') + '</div>' +
+      opts.map(function (o) { return '<button class="dg-opt" data-w="' + o.w + '" style="padding:12px;border-radius:14px;border:none;background:rgba(255,255,255,.12);color:#fff;font-size:17px;cursor:pointer">' + PI18n.s(o.w) + '</button>'; }).join('') + '</div>' +
       '<div style="margin-top:10px">' + btn('dgMenu', '换模式', '#555') + btn('dgClose', '关闭', '#555') + '</div>';
     pdrawSketch(ov.querySelector('#dgCanvas').getContext('2d'), item.draw, 280);
     ov.querySelectorAll('.dg-opt').forEach(function (b) {
@@ -62,14 +62,14 @@ function pgameDrawGuess() {
         if (done || closed) return;
         if (b.getAttribute('data-w') === item.w) {
           done = true; var gain = Math.max(2, 10 - tries * 3); score += gain;
-          ov.querySelector('#dgHint').textContent = '🎉 猜对啦！是「' + item.w + '」+' + gain + ' 分';
+          ov.querySelector('#dgHint').textContent = PI18n.t("7942ec29a83317") + PI18n.s(item.w) + '” +' + gain + PI18n.t("b75a03ace74c22");
           b.style.background = '#34c759';
           if (typeof punlockAchievement === 'function') punlockAchievement('draw_guess');
           setTimeout(function () { if (!closed) modeA(); }, 1300);
         } else {
           tries++; b.style.opacity = '.35'; b.disabled = true;
-          ov.querySelector('#dgHint').textContent = tries >= 2 ? '💡 提示：' + item.hint + '（' + item.w.length + ' 个字）' : '❌ 不是这个，再想想';
-          if (tries >= 3) { done = true; ov.querySelector('#dgHint').textContent = '😏 答案是「' + item.w + '」，下一轮'; setTimeout(function () { if (!closed) modeA(); }, 1500); }
+          ov.querySelector('#dgHint').textContent = tries >= 2 ? PI18n.t("a6707ba72e0b07") + PI18n.s(item.hint) + '（' + PI18n.s(item.w).length + PI18n.t("68bf799735f7e2") : PI18n.t("1b67a4b08e152e");
+          if (tries >= 3) { done = true; ov.querySelector('#dgHint').textContent = PI18n.t("405d710dc26f35") + PI18n.s(item.w) + PI18n.t("0cf4024890fae0"); setTimeout(function () { if (!closed) modeA(); }, 1500); }
         }
       };
     });
@@ -80,8 +80,8 @@ function pgameDrawGuess() {
     round++;
     var choices = [];
     while (choices.length < 3) { var o = PDRAW_WORDS[Math.floor(Math.random() * PDRAW_WORDS.length)]; if (choices.indexOf(o) < 0) choices.push(o); }
-    ov.innerHTML = '<div style="color:#fff;font-size:22px">✏️ 选个词，画给它猜</div>' +
-      '<div style="color:#aaa;font-size:13px;margin:4px 0">第 ' + round + ' 轮 · 得分 ' + score + '</div>' +
+    ov.innerHTML = "<div style=\"color:#fff;font-size:22px\"><!--pi:1c8930744ec03e-->✏️ 选个词，画给它猜<!--/pi--></div>" +
+      "<div style=\"color:#aaa;font-size:13px;margin:4px 0\"><!--pi:af50a0fe2a50a3-->第<!--/pi--> " + round + PI18n.t("96a69d19966ad7") + score + '</div>' +
       '<div style="margin:10px 0">' + choices.map(function (o, i) { return btn('dgPick' + i, o.w, '#e86a9a'); }).join('') + '</div>' +
       '<div>' + btn('dgMenu', '换模式', '#555') + btn('dgClose', '关闭', '#555') + '</div>';
     choices.forEach(function (o, i) { ov.querySelector('#dgPick' + i).onclick = function () { drawRound(o); }; });
@@ -90,8 +90,8 @@ function pgameDrawGuess() {
   }
   function drawRound(item) {
     var strokes = 0, guesses = 0, done = false, drawing = false, last = null;
-    ov.innerHTML = '<div style="color:#fff;font-size:22px">✏️ 画「' + item.w + '」给它猜</div>' +
-      '<div id="dgSay" style="color:#ff0;font-size:14px;margin:6px 0;min-height:20px">它盯着画布：画吧画吧 👀</div>' +
+    ov.innerHTML = "<div style=\"color:#fff;font-size:22px\"><!--pi:01100c715f20c3-->✏️ 画「<!--/pi-->" + PI18n.s(item.w) + "<!--pi:1e0e2125ffccab-->」给它猜<!--/pi--></div>" +
+      "<div id=\"dgSay\" style=\"color:#ff0;font-size:14px;margin:6px 0;min-height:20px\"><!--pi:8fca062f4157e4-->它盯着画布：画吧画吧 👀<!--/pi--></div>" +
       '<canvas id="dgCanvas" width="300" height="300" style="background:#fff;border-radius:18px;touch-action:none"></canvas>' +
       '<div style="margin-top:10px">' + btn('dgGuess', '🤔 让它猜', '#34c759') + btn('dgClear', '🧽 清空', '#888') +
       btn('dgMenu', '换模式', '#555') + btn('dgClose', '关闭', '#555') + '</div>';
@@ -108,21 +108,21 @@ function pgameDrawGuess() {
     ov.querySelector('#dgClear').onclick = function () { ctx.clearRect(0, 0, 300, 300); strokes = 0; };
     ov.querySelector('#dgGuess').onclick = function () {
       if (done || closed) return;
-      if (!strokes) { ov.querySelector('#dgSay').textContent = '它：空白一片，我猜个寂寞 😶'; return; }
+      if (!strokes) { ov.querySelector('#dgSay').textContent = PI18n.t("36c88368f21d34"); return; }
       guesses++;
       // 画得越多、猜得越多，它越容易猜中（本地模拟识别）
       var chance = Math.min(.92, .18 + strokes * .09 + guesses * .16);
       if (Math.random() < chance) {
         done = true; var gain = Math.max(3, 12 - guesses * 2); score += gain;
-        ov.querySelector('#dgSay').textContent = '🎉 它猜中啦：「' + item.w + '」！+' + gain + ' 分';
+        ov.querySelector('#dgSay').textContent = PI18n.t("a290d16e7846f7") + PI18n.s(item.w) + (PI18n.lang()==="en"?"”! +":"」！+") + gain + PI18n.t("b75a03ace74c22");
         if (typeof punlockAchievement === 'function') punlockAchievement('draw_guess');
         if (typeof penhGameNote === 'function') penhGameNote('我们玩了你画我猜，她画「' + item.w + '」我猜中了');
         setTimeout(function () { if (!closed) modeB(); }, 1600);
       } else {
         var wrong = PDRAW_WORDS[Math.floor(Math.random() * PDRAW_WORDS.length)].w;
         if (wrong === item.w) wrong = '土豆';
-        ov.querySelector('#dgSay').textContent = '它挠头：是「' + wrong + '」吗？…不对？再画几笔 🖍️';
-        if (guesses >= 5) { done = true; ov.querySelector('#dgSay').textContent = '😵 它投降了，答案「' + item.w + '」它记住了'; setTimeout(function () { if (!closed) modeB(); }, 1600); }
+        ov.querySelector('#dgSay').textContent = PI18n.t("a581debbd70687") + PI18n.s(wrong) + PI18n.t("f20b3e3d2af29d");
+        if (guesses >= 5) { done = true; ov.querySelector('#dgSay').textContent = PI18n.t("3919d217264f5d") + PI18n.s(item.w) + PI18n.t("a1a373e64b7fec"); setTimeout(function () { if (!closed) modeB(); }, 1600); }
       }
     };
     ov.querySelector('#dgMenu').onclick = menu;

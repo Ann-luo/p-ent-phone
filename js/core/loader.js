@@ -129,7 +129,7 @@ function pentVueMount(page){
     if(window.PVuePages&&window.PVuePages.mount(page))return true;
   }catch(e){}
   try{PStore.ls.setRaw('pent_rescue_last_error','Vue 页面挂载失败：'+page)}catch(e){}
-  if(Date.now()-_pentRescueOpenedAt>3000){_pentRescueOpenedAt=Date.now();if(typeof pnotify==='function')pnotify({title:'页面打开失败',text:'旧版已下线，请进救急页导出备份或安全模式重启',icon:'🛟'});if(typeof pentOpenRescue==='function')pentOpenRescue();}
+  if(Date.now()-_pentRescueOpenedAt>3000){_pentRescueOpenedAt=Date.now();if(typeof pnotify==='function')pnotify({title:PI18n.t("a5f4e9966865f9"),text:PI18n.t("8635235d2fd343"),icon:'🛟'});if(typeof pentOpenRescue==='function')pentOpenRescue();}
   return false;
 }
 function pentVueMountPromise(page){

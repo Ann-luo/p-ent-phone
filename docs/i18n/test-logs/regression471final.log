@@ -1,0 +1,101 @@
+  ✓ 29 页注册表齐全且顺序稳定
+  ✓ 旧版开关接口已删除
+  ✓ 逐页挂载 memo
+  ✓ 页面无返回旧版入口 memo
+  ✓ 逐页挂载 calc
+  ✓ 页面无返回旧版入口 calc
+  ✓ 逐页挂载 dialer
+  ✓ 页面无返回旧版入口 dialer
+  ✓ 逐页挂载 guide
+  ✓ 页面无返回旧版入口 guide
+  ✓ 逐页挂载 weather
+  ✓ 页面无返回旧版入口 weather
+  ✓ 逐页挂载 maps
+  ✓ 页面无返回旧版入口 maps
+  ✓ 逐页挂载 clock
+  ✓ 页面无返回旧版入口 clock
+  ✓ 逐页挂载 calendar
+  ✓ 页面无返回旧版入口 calendar
+  ✓ 逐页挂载 settings
+  ✓ 页面无返回旧版入口 settings
+  ✓ 逐页挂载 store
+  ✓ 页面无返回旧版入口 store
+  ✓ 逐页挂载 memory
+  ✓ 页面无返回旧版入口 memory
+  ✓ 逐页挂载 worldbook
+  ✓ 页面无返回旧版入口 worldbook
+  ✓ 逐页挂载 desktop
+  ✓ 页面无返回旧版入口 desktop
+  ✓ 逐页挂载 lockscreen
+  ✓ 页面无返回旧版入口 lockscreen
+  ✓ 逐页挂载 photos
+  ✓ 页面无返回旧版入口 photos
+  ✓ 逐页挂载 files
+  ✓ 页面无返回旧版入口 files
+  ✓ 逐页挂载 music
+  ✓ 页面无返回旧版入口 music
+  ✓ 逐页挂载 notify
+  ✓ 页面无返回旧版入口 notify
+  ✓ 逐页挂载 games
+  ✓ 页面无返回旧版入口 games
+  ✓ 逐页挂载 messages
+  ✓ 页面无返回旧版入口 messages
+  ✓ 逐页挂载 forum
+  ✓ 页面无返回旧版入口 forum
+  ✓ 逐页挂载 check
+  ✓ 页面无返回旧版入口 check
+  ✓ 逐页挂载 reverse
+  ✓ 页面无返回旧版入口 reverse
+  ✓ 逐页挂载 cottage
+  ✓ 页面无返回旧版入口 cottage
+  ✓ 逐页挂载 pet
+  ✓ 页面无返回旧版入口 pet
+  ✓ 逐页挂载 surprise
+  ✓ 页面无返回旧版入口 surprise
+  ✓ 逐页挂载 group
+  ✓ 页面无返回旧版入口 group
+  ✓ 逐页挂载 cardshop
+  ✓ 页面无返回旧版入口 cardshop
+  ✓ 逐页挂载 chat
+  ✓ 页面无返回旧版入口 chat
+  ✓ 29 页轮挂后桌面/锁屏/聊天常驻不卸载、草稿不丢
+  ✓ 逐页挂载不改业务数据，旧配置键不生效
+  ✓ 旧配置全关也强制挂载新版
+  ✓ 聊天宿主卸载节点放回且草稿不丢（非旧版）
+  ✓ 聊天可重新挂载新版
+  ✓ 五主题运行时切换 moonlight
+  ✓ 五主题运行时切换 matcha
+  ✓ 五主题运行时切换 pixel
+  ✓ 五主题运行时切换 mist
+  ✓ 五主题运行时切换 cherry
+  ✓ 五主题桌面背景互不相同
+  ✓ 旧主题值/未知值归一化不白屏
+  ✓ 自定义壁纸不被切主题覆盖
+  ✓ 切主题刷新设置选中态并提示
+  ✓ 五主题 CSS 语义令牌齐全
+  ✓ 五锁状态表含整App/桌面/聊天/AI小手机/AI锁应用
+  ✓ 文件选择守卫开启时五锁后台部分跳过
+  ✓ 文件选择返回后短暂守卫防误锁
+  ✓ AI锁应用按话题状态可统一查询
+  ✓ 世界书不可锁、记忆宫殿不可卸载边界保留
+  ✓ 备份 v1 可迁移到 v3
+  ✓ 备份 v1 聊天/记忆按话题隔离不串
+  ✓ 备份 v1 导入剥 Key 与 AI小手机密码
+  ✓ 备份 v2 可迁移到 v3
+  ✓ 备份 v2 聊天/记忆按话题隔离不串
+  ✓ 备份 v2 导入剥 Key 与 AI小手机密码
+  ✓ 备份 v3 可迁移到 v3
+  ✓ 备份 v3 聊天/记忆按话题隔离不串
+  ✓ 备份 v3 导入剥 Key 与 AI小手机密码
+  ✓ v3 备份篡改校验和拒绝
+  ✓ 加密备份信封不露明文
+  ✓ 加密备份正确密码完整解密
+  ✓ 加密备份错密码拒绝且不覆盖
+  ✓ 救急页零外部依赖
+  ✓ 救急核心按钮 pentRescueBtnExport
+  ✓ 救急核心按钮 pentRescueBtnSafe
+  ✓ 救急核心按钮 pentRescueBtnRestart
+  ✓ 救急核心按钮 pentRescueBtnDiag
+  ✓ 救急安全模式且无旧版入口
+
+FULL-REGRESSION-10.10 99/99 OK

@@ -230,12 +230,12 @@
     try {
       var c = JSON.parse(PStore.ls.getRaw('pent_wx_ctx') || 'null');
       if (!c || !c.desc || Date.now() - (c.t || 0) > 6 * 3600000) return null;
-      var d = String(c.desc);
-      if (/雨|雷|阵雨|暴雨/.test(d)) return { kind: 'rain', label: '🌧️ ' + d };
-      if (/雪/.test(d)) return { kind: 'snow', label: '❄️ ' + d };
-      if (/阴|多云|雾|霾/.test(d)) return { kind: 'cloud', label: '☁️ ' + d };
-      if (/晴/.test(d)) return { kind: 'sun', label: '☀️ ' + d };
-      return { kind: 'cloud', label: '🌤️ ' + d };
+      var d = String(c.desc), label=typeof pwxDisplayDesc==="function"?pwxDisplayDesc(c):(PI18n.lang()==="en"&&c.descEn?c.descEn:PI18n.s(d));
+      if (/雨|雷|阵雨|暴雨/.test(d)) return { kind: 'rain', label: '🌧️ ' + label };
+      if (/雪/.test(d)) return { kind: 'snow', label: '❄️ ' + label };
+      if (/阴|多云|雾|霾/.test(d)) return { kind: 'cloud', label: '☁️ ' + label };
+      if (/晴/.test(d)) return { kind: 'sun', label: '☀️ ' + label };
+      return { kind: 'cloud', label: '🌤️ ' + label };
     } catch (e) { return null; }
   }
   function drawWxOutside(x0, y0, w, h, garden) {
@@ -341,7 +341,7 @@
       st.log.unshift({ t: Date.now(), text: '（后台·AI）' + String(text || '').trim().slice(0, 80) });
       st.log = st.log.slice(0, LOG_MAX);
       PStore.ls.setJSON(k, st);
-      if (typeof pnotify === 'function') pnotify({ title: '🏠 小屋后台活动', text: String(text || '').trim().slice(0, 60), icon: '🏠', sys: true, target: 'paCottage' });
+      if (typeof pnotify === 'function') pnotify({ title: PI18n.t("30a708a63032af"), text: String(text || '').trim().slice(0, 60), icon: '🏠', sys: true, target: 'paCottage' });
       if (S && k === (_loadedKey || key())) { S.log = st.log; var el = document.getElementById('pcotLog'); if (el && panel === 'log') el.innerHTML = logHTML(); }
     } catch (e) {}
   };
@@ -371,7 +371,7 @@
     }
     ctx.fillStyle = 'rgba(58,46,40,.75)';
     ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(f.label, x + w / 2, y + h + 12);
+    ctx.fillText(PI18n.s(f.label), x + w / 2, y + h + 12);
     ctx.restore();
   }
   function plotRect(i) { return { x: 24 + (i % 3) * 72, y: 128 + Math.floor(i / 3) * 58, w: 60, h: 44 }; }
@@ -392,7 +392,7 @@
       px(r.x + 3, r.y + 3, r.w - 6, 5, '#8f6339'); px(r.x + 3, r.y + 18, r.w - 6, 5, '#8f6339'); px(r.x + 3, r.y + 33, r.w - 6, 5, '#8f6339');
       if (!p) {
         ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('点我播种', r.x + r.w / 2, r.y + 26);
+        ctx.fillText(PI18n.s('点我播种'), r.x + r.w / 2, r.y + 26);
         continue;
       }
       var c = CROPS[p.crop] || CROPS[0], st = cropStage(p);
@@ -407,7 +407,7 @@
         }
       }
       ctx.fillStyle = 'rgba(58,46,40,.8)'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(c.name + (st === 3 ? '·可收获' : p.watered ? '·生长中' : '·点我浇水'), r.x + r.w / 2, r.y + r.h + 12);
+      ctx.fillText(PI18n.s(c.name) + PI18n.s(st === 3 ? '·可收获' : p.watered ? '·生长中' : '·点我浇水'), r.x + r.w / 2, r.y + r.h + 12);
     }
   }
   function drawPerson(p, look, name) {
@@ -545,12 +545,12 @@
     }
     var people = [];
     if (S.aiRoom === S.room) people.push({ p: ai, look: S.aiLook, name: aiName() });
-    people.push({ p: user, look: S.userLook, name: '你' });
+    people.push({ p: user, look: S.userLook, name: PI18n.s('你') });
     people.sort(function (a, b) { return a.p.y - b.p.y; });
     people.forEach(function (o) { drawPerson(o.p, o.look, o.name); });
     if (S.aiRoom !== S.room) {
       ctx.fillStyle = 'rgba(58,46,40,.75)'; ctx.font = '11px sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText(aiName() + '在' + roomOf(S.aiRoom).name, W - 8, 16);
+      ctx.fillText(aiName() + PI18n.s('在') + PI18n.s(roomOf(S.aiRoom).name), W - 8, 16);
     }
   }
   function moveToward(p, dt) {
@@ -631,7 +631,7 @@
         }, 1600);
       }
     } else if (Math.random() < 0.35 * fr.roam) {
-      logAdd(aiName() + '在' + roomOf(S.aiRoom).name + '活动');
+      logAdd(aiName() + PI18n.s('在') + PI18n.s(roomOf(S.aiRoom).name) + '活动');
     }
     if (Math.random() < fr.bubble && S.aiRoom === S.room) bubble(ai, statLine(ai) || AI_LINES[Math.floor(Math.random() * AI_LINES.length)]);
   }
@@ -757,8 +757,8 @@
 
   // ── 界面 ──
   function logHTML() {
-    if (!S.log.length) return '<div style="opacity:.65;font-size:13px;padding:8px">还没有日志，它在小屋里活动后会出现在这里。</div>';
-    return '<div style="font-size:12px;opacity:.7;padding:4px 8px">只显示并保留最近 ' + LOG_MAX + ' 条，旧的自动清掉防超额。</div>' + S.log.slice(0, LOG_MAX).map(function (e) {
+    if (!S.log.length) return "<div style=\"opacity:.65;font-size:13px;padding:8px\"><!--pi:9c4f6bd5e6892f-->还没有日志，它在小屋里活动后会出现在这里。<!--/pi--></div>";
+    return "<div style=\"font-size:12px;opacity:.7;padding:4px 8px\"><!--pi:b3603a5134a026-->只显示并保留最近<!--/pi--> " + LOG_MAX + " <!--pi:28232040100fb3-->条，旧的自动清掉防超额。<!--/pi--></div>" + S.log.slice(0, LOG_MAX).map(function (e) {
       var d = new Date(e.t);
       var ts = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
       return '<div style="font-size:13px;padding:6px 8px;border-bottom:1px solid var(--border-color,#ddd)"><span style="opacity:.6">' + ts + '</span> ' + esc(e.text) + '</div>';
@@ -767,29 +767,29 @@
   function lookRow(who, look) {
     function sel(field, opts, val) {
       return '<select onchange="pcotLook(\'' + who + '\',\'' + field + '\',this.value)" style="flex:1;min-width:0;padding:7px;border-radius:9px;border:1px solid var(--border-color,#ccc);background:var(--cream-tile,#fff);color:var(--ink,#333)">' +
-        opts.map(function (o, i) { return '<option value="' + i + '"' + (i === val ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
+        opts.map(function (o, i) { return '<option value="' + i + '"' + (i === val ? ' selected' : '') + '>' + PI18n.s(o) + '</option>'; }).join('') + '</select>';
     }
     function swatches(field, colors, val) {
       return '<div style="display:flex;gap:5px;flex-wrap:wrap;margin:5px 0">' + colors.map(function (c, i) {
         return '<span onclick="pcotLook(\'' + who + '\',\'' + field + '\',' + i + ')" style="width:24px;height:24px;border-radius:7px;background:' + c + ';cursor:pointer;border:2px solid ' + (i === val ? 'var(--ink,#333)' : 'rgba(0,0,0,.15)') + '"></span>';
       }).join('') + '</div>';
     }
-    return '<div style="font-weight:600;margin:8px 0 5px">' + (who === 'user' ? '🧑 你的小人' : '🤖 ' + esc(aiName()) + ' 的小人') + '</div>' +
+    return '<div style="font-weight:600;margin:8px 0 5px">' + (who === 'user' ? PI18n.t("b5b36b07fa1579") : '🤖 ' + esc(aiName()) + PI18n.t("301f7d2d27693c")) + '</div>' +
       '<div style="display:flex;gap:6px;margin-bottom:6px">' + sel('gender', GENDERS.map(function (g) { return '性别·' + g; }), look.gender || 0) + sel('acc', ACCS, look.acc || 0) + '</div>' +
       '<div style="display:flex;gap:6px">' + sel('hair', HAIRS, look.hair) + sel('face', FACES, look.face) + sel('cloth', CLOTHS, look.cloth) + '</div>' +
-      '<div style="font-size:12px;opacity:.75;margin-top:6px">性别可男可女可随便，发型衣服不锁死，怎么搭都行。</div>' +
-      '<div style="font-size:12px;opacity:.75;margin-top:6px">肤色</div>' + swatches('skinIdx', SKINS, look.skinIdx || 0) +
-      '<div style="font-size:12px;opacity:.75">发色</div>' + swatches('hairColor', HAIR_COLORS, look.hairColor) +
-      '<div style="font-size:12px;opacity:.75">衣服颜色</div>' + swatches('clothColor', COLORS, look.clothColor);
+      "<div style=\"font-size:12px;opacity:.75;margin-top:6px\"><!--pi:5299dad8df3159-->性别可男可女可随便，发型衣服不锁死，怎么搭都行。<!--/pi--></div>" +
+      "<div style=\"font-size:12px;opacity:.75;margin-top:6px\"><!--pi:c067474b7be5f9-->肤色<!--/pi--></div>" + swatches('skinIdx', SKINS, look.skinIdx || 0) +
+      "<div style=\"font-size:12px;opacity:.75\"><!--pi:557c2ff0af4086-->发色<!--/pi--></div>" + swatches('hairColor', HAIR_COLORS, look.hairColor) +
+      "<div style=\"font-size:12px;opacity:.75\"><!--pi:838ec0ba01bcf5-->衣服颜色<!--/pi--></div>" + swatches('clothColor', COLORS, look.clothColor);
   }
   function panelHTML() {
     if (panel === 'dress') {
-      return '<div style="padding:4px 2px"><div style="font-weight:600;margin:4px 0 6px">🎨 小屋风格</div>' +
+      return "<div style=\"padding:4px 2px\"><div style=\"font-weight:600;margin:4px 0 6px\"><!--pi:d4bc9b6edafeab-->🎨 小屋风格<!--/pi--></div>" +
         '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px">' + STYLES.map(function (st, i) {
           return '<button onclick="pcotStyle(' + i + ')" style="padding:7px 10px;border-radius:999px;border:1px solid var(--border-color,#ccc);cursor:pointer;font-size:12.5px;' +
-            ((S.style || 0) === i ? 'background:' + st.accent + ';color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">' + st.name + '</button>';
+            ((S.style || 0) === i ? 'background:' + st.accent + ';color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">' + PI18n.s(st.name) + '</button>';
         }).join('') + '</div>' + lookRow('user', S.userLook) + lookRow('ai', S.aiLook) +
-        '<button class="pent-btn" style="width:100%;margin-top:8px" onclick="pcotAiDress()">🤖 让' + esc(aiName()) + '自己换装</button></div>';
+        "<button class=\"pent-btn\" style=\"width:100%;margin-top:8px\" onclick=\"pcotAiDress()\"><!--pi:a707c9d93a79bc-->🤖 让<!--/pi-->" + esc(aiName()) + "<!--pi:151f43ae67f6b3-->自己换装<!--/pi--></button></div>";
     }
     if (panel === 'duo') return window.plife ? window.plife.duoHTML() : '';
     if (panel === 'log') return '<div id="pcotLog">' + logHTML() + '</div>';
@@ -797,32 +797,32 @@
       function sw(id, on, title, desc) {
         return '<label style="display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border-color,#ddd);border-radius:12px;margin-bottom:9px;cursor:pointer">' +
           '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="pcotSwitch(\'' + id + '\',this.checked)" style="width:20px;height:20px;margin-top:2px">' +
-          '<span><b>' + title + '</b><br><span style="font-size:12.5px;opacity:.78">' + desc + '</span></span></label>';
+          '<span><b>' + PI18n.s(title) + '</b><br><span style="font-size:12.5px;opacity:.78">' + PI18n.s(desc) + '</span></span></label>';
       }
       var cfg = aiCfgOf(S);
       function seg(field, opts, val) {
         return '<div style="display:flex;gap:5px;margin:5px 0 10px">' + opts.map(function (o) {
           return '<button onclick="pcotAiCfg(\'' + field + '\',\'' + o[0] + '\')" style="flex:1;padding:8px 2px;border-radius:10px;border:1px solid var(--border-color,#ccc);cursor:pointer;font-size:13px;' +
-            (val === o[0] ? 'background:var(--accent,#7ab648);color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">' + o[1] + '</button>';
+            (val === o[0] ? 'background:var(--accent,#7ab648);color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">' + PI18n.s(o[1]) + '</button>';
         }).join('') + '</div>';
       }
       function bsw(id, on, title, desc) {
         return '<label style="display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--border-color,#ddd);border-radius:12px;margin-bottom:8px;cursor:pointer">' +
           '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="pcotAiCfg(\'' + id + '\',this.checked)" style="width:19px;height:19px;margin-top:2px">' +
-          '<span><b>' + title + '</b><br><span style="font-size:12.5px;opacity:.78">' + desc + '</span></span></label>';
+          '<span><b>' + PI18n.s(title) + '</b><br><span style="font-size:12.5px;opacity:.78">' + PI18n.s(desc) + '</span></span></label>';
       }
       return '<div style="padding:4px 2px">' +
         sw('fgAI', S.fgAI, '进小屋时 AI 操控', '开启后在小屋里聊天会调用模型实时回复和动作，会消耗一点 API。关闭时本地规则陪聊，不烧 API。') +
         sw('bgAI', S.bgAI, '后台 AI 操控', '你不在小屋时也调用模型让它活动并写日志。⚠️ 会消耗 API，有点烧钱，默认关闭。关闭时后台按本地规则活动，不烧 API。') +
-        '<div style="font-weight:600;margin:12px 0 2px">🎚️ 行为频率</div>' +
-        '<div style="font-size:12.5px;opacity:.78">本地规则活动/说话/串门的节奏；后台 AI 操控开时，安静约 60 分钟调一次模型、适中 30 分钟、活泼 15 分钟（更烧钱）。</div>' +
+        "<div style=\"font-weight:600;margin:12px 0 2px\"><!--pi:f422c9ce91c271-->🎚️ 行为频率<!--/pi--></div>" +
+        "<div style=\"font-size:12.5px;opacity:.78\"><!--pi:96c3b3da901ad5-->本地规则活动/说话/串门的节奏；后台 AI 操控开时，安静约 60 分钟调一次模型、适中 30 分钟、活泼 15 分钟（更烧钱）。<!--/pi--></div>" +
         seg('freq', [['quiet', '😌 安静'], ['normal', '🙂 适中'], ['lively', '🐾 活泼']], cfg.freq) +
-        '<div style="font-weight:600;margin:4px 0 2px">🧭 活动范围</div>' +
+        "<div style=\"font-weight:600;margin:4px 0 2px\"><!--pi:8a9be6fad87536-->🧭 活动范围<!--/pi--></div>" +
         seg('scope', [['house', '🏠 全屋活动'], ['room', '🚪 只待当前房间']], cfg.scope) +
         bsw('visit', cfg.visit, '允许串门找你', '关掉后它不会主动挪到你所在的房间（你点动作/家具找它不受影响）。') +
         bsw('furn', cfg.furn, '允许使用家具', '关掉后它只溜达说话，不自己用沙发/床/灶台等家具。') +
         bsw('dress', cfg.dress, '允许自己换装', '关掉后它不会自己换衣服（你手动给它换不受影响）。') +
-        '<div style="font-size:12.5px;opacity:.78;line-height:1.6">小屋按 🏠房间 → 💬话题 隔离：每个话题一间小屋，同位体各住各的。聊天记录与主聊天是同一份。</div></div>';
+        "<div style=\"font-size:12.5px;opacity:.78;line-height:1.6\"><!--pi:1e7bc88bb3791a-->小屋按 🏠房间 → 💬话题 隔离：每个话题一间小屋，同位体各住各的。聊天记录与主聊天是同一份。<!--/pi--></div></div>";
     }
     return '';
   }
@@ -838,7 +838,7 @@
     if (!el) return;
     var harv = Object.keys(S.harvest || {}).map(function (k) {
       var c = CROPS.find(function (x) { return x.id === k; });
-      return c ? c.name + '×' + S.harvest[k] : '';
+      return c ? PI18n.s(c.name) + '×' + S.harvest[k] : '';
     }).filter(Boolean).join(' ');
     function bar(label, v, color) {
       return '<span style="display:inline-flex;align-items:center;gap:3px;font-size:11px">' + label +
@@ -847,21 +847,21 @@
     }
     function statRow(name, st) {
       return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:3px"><span style="font-size:11.5px;font-weight:600">' + name + '</span>' +
-        bar('⚡体力', st.energy, '#f0a13a') + bar('😊心情', st.mood, '#e56b9a') + bar('🍚饱腹', st.full, '#7ab648') + '</div>';
+        bar(PI18n.s('⚡体力'), st.energy, '#f0a13a') + bar(PI18n.s('😊心情'), st.mood, '#e56b9a') + bar(PI18n.s('🍚饱腹'), st.full, '#7ab648') + '</div>';
     }
-    el.innerHTML = '🏠 ' + roomOf(S.room).name + ' · ' + dayPhase().name + (wxKind() ? ' · ' + wxKind().label + '（窗外）' : '') + ' · ❤️亲密度 ' + (S.affinity || 0) + (harv ? ' · 🧺' + harv : '') +
-      statRow('你', S.stats.user) + statRow(esc(aiName()), S.stats.ai);
+    el.innerHTML = '🏠 ' + PI18n.s(roomOf(S.room).name) + ' · ' + PI18n.s(dayPhase().name) + (wxKind() ? ' · ' + wxKind().label + PI18n.s('（窗外）') : '') + ' · ❤️'+PI18n.s('亲密度')+' ' + (S.affinity || 0) + (harv ? ' · 🧺' + harv : '') +
+      statRow(PI18n.s('你'), S.stats.user) + statRow(esc(aiName()), S.stats.ai);
   }
   function seedRowHTML() {
     return CROPS.map(function (c, i) {
       return '<button onclick="pcotSeed(' + i + ')" style="flex:1;padding:7px 2px;border-radius:9px;border:1px solid var(--border-color,#ccc);cursor:pointer;font-size:12.5px;' +
-        (S.seed === i ? 'background:var(--accent,#7ab648);color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">🌱' + c.name + '</button>';
+        (S.seed === i ? 'background:var(--accent,#7ab648);color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">🌱' + PI18n.s(c.name) + '</button>';
     }).join('');
   }
   function roomTabsHTML() {
     return ROOMS.map(function (r) {
       return '<button onclick="pcotRoom(\'' + r.id + '\')" style="flex:1;padding:8px 2px;border-radius:10px;border:1px solid var(--border-color,#ccc);cursor:pointer;font-size:13px;' +
-        (S.room === r.id ? 'background:var(--accent,#7ab648);color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">' + r.name + '</button>';
+        (S.room === r.id ? 'background:var(--accent,#7ab648);color:#fff;font-weight:700' : 'background:var(--cream-tile,#fff);color:var(--ink,#333)') + '">' + PI18n.s(r.name) + '</button>';
     }).join('');
   }
 
@@ -879,22 +879,22 @@
         '<div id="pcotJoy" style="position:absolute;left:7px;bottom:7px;width:44px;height:44px;border-radius:9px;background:rgba(255,252,240,.13);border:2px solid rgba(255,255,255,.38);box-shadow:inset 0 0 0 2px rgba(90,60,30,.14),2px 2px 0 rgba(90,60,30,.16);image-rendering:pixelated;touch-action:none;opacity:.85;display:' + (S.joyHidden ? 'none' : 'block') + '">' +
           '<div style="position:absolute;left:50%;top:3px;width:4px;height:4px;margin-left:-2px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;top:50%;left:3px;width:4px;height:4px;margin-top:-2px;background:rgba(255,255,255,.5)"></div><div style="position:absolute;top:50%;right:3px;width:4px;height:4px;margin-top:-2px;background:rgba(255,255,255,.5)"></div>' +
           '<div id="pcotKnob" style="position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:5px;background:rgba(255,255,255,.42);border:2px solid rgba(255,255,255,.5);box-sizing:border-box;box-shadow:2px 2px 0 rgba(90,60,30,.18)"></div></div>' +
-        '<button id="pcotJoyBtn" onclick="pcotJoyToggle()" title="收起/展开摇杆" style="position:absolute;left:7px;bottom:' + (S.joyHidden ? '7' : '55') + 'px;width:26px;height:26px;border-radius:7px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,252,240,.28);cursor:pointer;font-size:12px;line-height:1;padding:0">' + (S.joyHidden ? '🎮' : '⌄') + '</button>' +
+        "<button id=\"pcotJoyBtn\" onclick=\"pcotJoyToggle()\" title=\"收起/展开摇杆\" data-pi-title=\"799fd51008894f\" style=\"position:absolute;left:7px;bottom:" + (S.joyHidden ? '7' : '55') + 'px;width:26px;height:26px;border-radius:7px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,252,240,.28);cursor:pointer;font-size:12px;line-height:1;padding:0">' + (S.joyHidden ? '🎮' : '⌄') + '</button>' +
       '</div>' +
-      '<div style="font-size:12px;opacity:.75;margin:7px 2px">小摇杆（可收起）或点地板移动 · 点家具互动' + (roomOf(S.room).garden ? ' · 点菜地播种/浇水/收获' : '') + ' · 对话同步主聊天</div>' +
+      "<div style=\"font-size:12px;opacity:.75;margin:7px 2px\"><!--pi:455022138043dd-->小摇杆（可收起）或点地板移动 · 点家具互动<!--/pi-->" + (roomOf(S.room).garden ? PI18n.t("04a70be1895f20") : '') + " <!--pi:9dcf6d7e0ec918-->· 对话同步主聊天<!--/pi--></div>" +
       '<div id="pcotSeedRow" style="display:' + (S.room === 'garden' ? 'flex' : 'none') + ';gap:5px;margin-bottom:8px">' + seedRowHTML() + '</div>' +
-      '<button id="pcotActBtn" class="pent-btn" style="width:100%;margin-bottom:8px" onclick="pcotActDrawer()">✨ 动作 ▸</button>' +
+      "<button id=\"pcotActBtn\" class=\"pent-btn\" style=\"width:100%;margin-bottom:8px\" onclick=\"pcotActDrawer()\"><!--pi:e58664e119117c-->✨ 动作 ▸<!--/pi--></button>" +
       '<div id="pcotActDrawer" style="display:none;grid-template-columns:repeat(4,1fr);gap:6px;margin:-2px 0 8px">' +
         [['gift', '🎁 送礼'], ['hug', '🤗 抱抱'], ['praise', '💬 夸夸'], ['hand', '✋ 牵手'],
          ['photo', '📸 合照'], ['rps', '🎲 猜拳'], ['snack', '🍪 喂食'], ['dance', '💃 跳舞']].map(function (a) {
-          return '<button class="pent-btn" style="padding:9px 2px;font-size:13px" onclick="pcotActPick(\'' + a[0] + '\')">' + a[1] + '</button>';
+          return '<button class="pent-btn" style="padding:9px 2px;font-size:13px" onclick="pcotActPick(\'' + a[0] + '\')">' + PI18n.s(a[1]) + '</button>';
         }).join('') + '</div>' +
       '<div style="display:flex;gap:6px;margin-bottom:10px">' +
-        '<input id="pcotInp" placeholder="在小屋里说话…（同步主聊天）" style="flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--border-color,#ccc);background:var(--cream-tile,#fff);color:var(--ink,#333);font-size:14px" onkeydown="if(event.key===\'Enter\')pcotSend()">' +
-        '<button class="pent-btn" onclick="pcotSend()">发送</button></div>' +
+        "<input id=\"pcotInp\" placeholder=\"在小屋里说话…（同步主聊天）\" style=\"flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--border-color,#ccc);background:var(--cream-tile,#fff);color:var(--ink,#333);font-size:14px\" onkeydown=\"if(event.key==='Enter')pcotSend()\" data-pi-placeholder=\"c0786ac9a7277c\">" +
+        "<button class=\"pent-btn\" onclick=\"pcotSend()\"><!--pi:edecf0ae6e5144-->发送<!--/pi--></button></div>" +
       '<div style="display:flex;gap:6px;margin-bottom:8px">' +
         [['dress', '👕 捏人换装'], ['duo', '🎲 双人游戏'], ['log', '📜 活动日志'], ['set', '⚙️ AI 操控开关']].map(function (t) {
-          return '<button class="pent-btn pcot-tab" data-p="' + t[0] + '" style="flex:1;opacity:.62" onclick="pcotPanel(\'' + t[0] + '\')">' + t[1] + '</button>';
+          return '<button class="pent-btn pcot-tab" data-p="' + t[0] + '" style="flex:1;opacity:.62" onclick="pcotPanel(\'' + t[0] + '\')">' + PI18n.s(t[1]) + '</button>';
         }).join('') + '</div>' +
       '<div id="pcotPanel"></div>';
     cv = document.getElementById('pcotCv'); ctx = cv.getContext('2d');
@@ -1007,12 +1007,12 @@
     if (!d) return;
     var open = d.style.display === 'none';
     d.style.display = open ? 'grid' : 'none';
-    if (b) b.textContent = open ? '✨ 动作 ▾' : '✨ 动作 ▸';
+    if (b) b.textContent = open ? PI18n.t("b674a68a090da4") : PI18n.t("e58664e119117c");
   };
   window.pcotActPick = function (kind) {
     var d = document.getElementById('pcotActDrawer'), b = document.getElementById('pcotActBtn');
     if (d) d.style.display = 'none';
-    if (b) b.textContent = '✨ 动作 ▸';
+    if (b) b.textContent = PI18n.t("e58664e119117c");
     interact(kind);
   };
   window.pcotAiDress = function () { aiDressUp(true); };
@@ -1050,8 +1050,8 @@
     S[id] = !!on; S.lastBg = Date.now(); save();
     logAdd((id === 'bgAI' ? '后台 AI 操控' : '进小屋 AI 操控') + (on ? '已开启（会消耗 API）' : '已关闭（本地规则）'));
     if (typeof pnotify === 'function') {
-      pnotify({ title: on ? '⚠️ AI 操控已开启' : '✅ 已切回本地规则',
-        text: on ? '会消耗一点 API' + (id === 'bgAI' ? '，后台有点烧钱' : '') : '不烧 API', icon: '🏠' });
+      pnotify({ title: on ? PI18n.t("1559a74ebad5d3") : PI18n.t("00c26ce902dd72"),
+        text: on ? PI18n.t("d3fe007fc1b192") + (id === 'bgAI' ? PI18n.t("ace19ba4c8031d") : '') : PI18n.t("1f4d0a61c3e35c"), icon: '🏠' });
     }
   };
   // 测试/调试入口

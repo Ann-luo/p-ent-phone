@@ -27,7 +27,7 @@ function psetTheme(name){
     _pdt.style.background=pTHEME_BG[name];
   }
   if(typeof prSettings==='function'){try{prSettings()}catch(e){}}
-  if(typeof pnotify==='function')pnotify({title:'🎨 主题已切换',text:pTHEME_NAMES[name],icon:'🎨'});
+  if(typeof pnotify==='function')pnotify({title:PI18n.t("adea897d37ce06"),text:PI18n.s(pTHEME_NAMES[name]),icon:'🎨'});
 }
 function papplyTheme(){
   var t=pCurrentTheme();

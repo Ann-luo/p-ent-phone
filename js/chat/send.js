@@ -46,7 +46,7 @@ function showGamePanel() {
     html += '<div style="font-weight:600;font-size:14px;margin:8px 0 4px;color:var(--wechat-green);">' + GAMES[c].cat + '</div>';
     for (var g = 0; g < GAMES[c].list.length; g++) {
       var gm = GAMES[c].list[g];
-      html += '<div onclick="startGame(\''+gm.id+'\',\''+gm.name+'\',\''+gm.cmd+'\');hideGamePanel();" style="padding:10px;margin:4px 0;border-radius:10px;background:var(--input-bg);cursor:pointer;display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">'+gm.name.slice(0,2)+'</span><div><div style="font-size:14px;font-weight:500;">'+gm.name+'</div><div style="font-size:11px;color:#999;">'+gm.desc+'</div></div></div>';
+      html += '<div onclick="startGame(\''+gm.id+'\',\''+gm.name+'\',\''+gm.cmd+'\');hideGamePanel();" style="padding:10px;margin:4px 0;border-radius:10px;background:var(--input-bg);cursor:pointer;display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">'+gm.name.slice(0,2)+'</span><div><div style="font-size:14px;font-weight:500;">'+PI18n.s(gm.name)+'</div><div style="font-size:11px;color:#999;">'+PI18n.s(gm.desc)+'</div></div></div>';
     }
   }
   document.getElementById('gameList').innerHTML = html;
@@ -65,7 +65,7 @@ function startGame(id, name, cmd) {
 function endGame() {
   _activeGame = null;
   document.getElementById('gameActiveBar').style.display = 'none';
-  showToast('游戏结束 👋');
+  showToast(PI18n.t("d3da09104c2062"));
 }
 var GAME_PROMPTS = {
   guess:   '我们来玩猜数字！我心里想了一个1-100之间的数字，你来猜。每轮你报一个数，我回复"大了""小了"或"对了！"。开始猜吧~',
@@ -187,11 +187,11 @@ function sendMsg(text,retryId,sticker) {
   var draft=input.value, msgText=retry?retry.text:(text||draft.trim());
   if (!msgText || isSending) return;
   if (typeof isDataReady === 'function' && !isDataReady()) {
-    showToast('数据还在加载，等一下再发 ⏳');
+    showToast(PI18n.t("353edab7d4b5ef"));
     return;
   }
 
-  if(typeof _saveGuard==='function'&&_saveGuard()){showToast('本地数据暂不可保存，消息仍在输入框，请重新进入话题后再试');return}
+  if(typeof _saveGuard==='function'&&_saveGuard()){showToast(PI18n.t("224e51c6eef7af"));return}
   // If a save failed and the original draft is still in the composer,
   // pressing Send again retries the same visible message, not a duplicate.
   if(!retry && !text){var last=messages[messages.length-1];if(last&&last.role==='user'&&last._replyError==='save'&&last.text===msgText)retry=last}
@@ -266,7 +266,7 @@ function sendMsg(text,retryId,sticker) {
       renderMessages(false);
       persistQuiet();
       if(typeof pmirrorCancel==='function')try{pmirrorCancel()}catch(e){}
-      showToast(pchatReplyErrorLabel(code)+'；原消息已保留，可点重试');
+      showToast(pchatReplyErrorLabel(code)+PI18n.t("11ac607c9fe0f0"));
     }else if(typeof mutateRoomData==='function'){
       mutateRoomData(topic.agentId,topic.roomId,function(data){applyFailure(data,code,partial)}).then(function(){
         if(sameRoom()&&typeof renderMessages==='function')renderMessages(false);
@@ -294,7 +294,7 @@ function sendMsg(text,retryId,sticker) {
     resetSendUI();
     pchatMarkUser(messages,userMsg.id,'save');renderMessages(false);
     // No model request has happened. Leave the original input text intact.
-    showToast('本地保存失败，原消息和草稿保留；请点重试');
+    showToast(PI18n.t("0b8f9b14c92093"));
   });
   function beginRequest(){
   _chatCancelPending=cancelThis;
@@ -383,7 +383,7 @@ function sendMsg(text,retryId,sticker) {
 
   callOpts = {
     topic: topic,
-    excludeIds: [userMsg.id, aiMsgId],
+    excludeIds: [userMsg.id, aiMsgId], mcpHistoryAnchor: userMsg.id,
     userTextRaw: msgText,
   };
 

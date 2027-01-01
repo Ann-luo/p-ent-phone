@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <title>聊天 🌙</title>
+<script src="js/i18n/catalog.js"></script>
+<script src="js/i18n/runtime.js"></script>
   <link rel="icon" type="image/png" href="assets/icon-192.png">
   <meta name="theme-color" content="#f6f3ec">
   <!-- ═══════════════════════════════════════════════════════════════ -->
@@ -70,11 +72,11 @@
     if(window.__pentBooted)return;
     var d=document.createElement('div');
     d.style.cssText='position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));z-index:2147483647;background:#101f42;color:#f7ecd2;border:1px solid #e8c87a;border-radius:16px;padding:16px;font-family:sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.5)';
-    d.innerHTML='<div style="font-size:16px;font-weight:700;margin-bottom:6px">🛟 小手机好像没启动起来</div><div style="font-size:13px;line-height:1.6;opacity:.85;margin-bottom:12px">别慌，数据一般还在。去救急页先导出备份（不带 Key），再安全模式重启或普通重启。</div>';
-    var b=document.createElement('button');b.textContent='打开救急页';
+    d.innerHTML="<div style=\"font-size:16px;font-weight:700;margin-bottom:6px\"><!--pi:8df9d13d23bf2c-->🛟 小手机好像没启动起来<!--/pi--></div><div style=\"font-size:13px;line-height:1.6;opacity:.85;margin-bottom:12px\"><!--pi:38b9d967452765-->别慌，数据一般还在。去救急页先导出备份（不带 Key），再安全模式重启或普通重启。<!--/pi--></div>";
+    var b=document.createElement('button');b.textContent=PI18n.t("522be6751a9695");
     b.style.cssText='display:block;width:100%;min-height:48px;border:none;border-radius:12px;background:#e8c87a;color:#2a1a52;font-size:16px;font-weight:700;cursor:pointer';
     b.onclick=function(){window.pentOpenRescue()};
-    var c=document.createElement('button');c.textContent='不用，我再等等';
+    var c=document.createElement('button');c.textContent=PI18n.t("abf3a0fd4c7954");
     c.style.cssText='display:block;width:100%;min-height:40px;margin-top:8px;border:1px solid rgba(255,255,255,.3);border-radius:12px;background:transparent;color:#f7ecd2;font-size:14px;cursor:pointer';
     c.onclick=function(){d.remove()};
     d.appendChild(b);d.appendChild(c);document.body.appendChild(d);
@@ -83,14 +85,14 @@
 </script>
 </head>
 <body>
-<div id="pentSplash" role="button" aria-label="轻触进入小手机">
+<div id="pentSplash" role="button" aria-label="轻触进入小手机" data-pi-aria-label="e5a967a1f70d2d">
   <div class="ps-date" id="psDate"></div>
-  <img class="ps-icon" src="assets/icon-512.png" alt="p-ent-phone 月亮星星图标">
+  <img class="ps-icon" src="assets/icon-512.png" alt="p-ent-phone 月亮星星图标" data-pi-alt="5b58a40e565808">
   <div class="ps-name">p-ent-phone</div>
-  <div class="ps-sub">小 手 机</div>
+  <div class="ps-sub"><!--pi:02393feea33c9d-->小 手 机<!--/pi--></div>
   <div class="ps-line"></div>
-  <div class="ps-home">欢 迎 回 家</div>
-  <div class="ps-tap">轻 触 进 入</div>
+  <div class="ps-home"><!--pi:09e6e25f73205e-->欢 迎 回 家<!--/pi--></div>
+  <div class="ps-tap"><!--pi:a2dee19cb3f9f6-->轻 触 进 入<!--/pi--></div>
 </div>
 <script>
 (function(){
@@ -138,30 +140,30 @@
     <div class="page active" id="pageChat">
       <!-- Header -->
       <div class="chat-header">
-        <button class="back" onclick="_pgoHome()" title="返回桌面" aria-label="返回桌面">‹</button>
+        <button class="back" onclick="_pgoHome()" title="返回桌面" data-pi-title="f75a93326a3c7e" aria-label="返回桌面" data-pi-aria-label="f75a93326a3c7e">‹</button>
         <div class="avatar" id="bresAvatar" onclick="handleAvatarClick()">
           🐍<span class="dot"></span>
         </div>
         <div class="info" onclick="showAgentList()">
-          <div class="name"><span id="chatHeaderName">AI助手</span> <span id="moodIcon" style="font-size:14px;">💕</span></div>
-          <div class="status" id="statusText">对方正在输入…</div>
+          <div class="name"><span id="chatHeaderName"><!--pi:7d6fc5d09826a8-->AI助手<!--/pi--></span> <span id="moodIcon" style="font-size:14px;">💕</span></div>
+          <div class="status" id="statusText"><!--pi:f3ce9942349ece-->对方正在输入…<!--/pi--></div>
         </div>
-        <button class="room-btn" id="roomBtn" onclick="showRoomList()" title="切换房间">📂</button>
-        <button class="search-btn" onclick="toggleSearch()" title="搜索消息">🔍</button>
+        <button class="room-btn" id="roomBtn" onclick="showRoomList()" title="切换房间" data-pi-title="45df2f09e3805f">📂</button>
+        <button class="search-btn" onclick="toggleSearch()" title="搜索消息" data-pi-title="675cdf65d059a7">🔍</button>
         <button class="menu-btn" onclick="toggleSettings()">⋯</button>
       </div>
 
-      <div class="chat-stage-strip" aria-label="聊天上下文">
-        <button type="button" onclick="showRoomList()"><span>话题</span><b>切换话题</b></button>
-        <button type="button" onclick="if(typeof pcherryOpenMemoryPanel==='function')pcherryOpenMemoryPanel();else toggleSearch()"><span>记忆</span><b>点看记忆</b></button>
-        <button type="button" onclick="toggleSettings()"><span>设置</span><b>聊天设置</b></button>
+      <div class="chat-stage-strip" aria-label="聊天上下文" data-pi-aria-label="bf5f7da85fee55">
+        <button type="button" onclick="showRoomList()"><span><!--pi:a2c81c5a9b9ded-->话题<!--/pi--></span><b><!--pi:4949df813855a0-->切换话题<!--/pi--></b></button>
+        <button type="button" onclick="if(typeof pcherryOpenMemoryPanel==='function')pcherryOpenMemoryPanel();else toggleSearch()"><span><!--pi:7a6335b379b9a1-->记忆<!--/pi--></span><b><!--pi:f46365acc5937b-->点看记忆<!--/pi--></b></button>
+        <button type="button" onclick="toggleSettings()"><span><!--pi:df3d58c7d84b85-->设置<!--/pi--></span><b><!--pi:1e06eb86f671e4-->聊天设置<!--/pi--></b></button>
       </div>
 
       <div class="af-chat-scene" aria-hidden="true"><span></span></div>
 
       <!-- Search Bar -->
       <div class="search-bar-wrap" id="searchBarWrap">
-        <input id="searchInput" type="text" placeholder="搜索聊天记录…" oninput="doSearch()" oncompositionend="doSearch(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch(true)}">
+        <input id="searchInput" type="text" placeholder="搜索聊天记录…" oninput="doSearch()" oncompositionend="doSearch(true)" onkeydown="if(event.key==='Enter'){event.preventDefault();doSearch(true)}" data-pi-placeholder="bdc92aa76ccf2f">
         <span class="search-nav" id="searchNav"></span>
         <button class="search-close" onclick="toggleSearch()">✕</button>
       </div>
@@ -203,29 +205,29 @@
       <div class="emoji-panel" id="emojiPanel">
         <div class="emoji-categories" id="emojiCats"></div>
         <div class="emoji-grid" id="emojiGrid"></div>
-        <div class="sticker-section-title">贴纸</div>
+        <div class="sticker-section-title"><!--pi:4152c4a079700f-->贴纸<!--/pi--></div>
         <div class="sticker-grid" id="stickerGrid"></div>
       </div>
 
       <!-- Quick Replies -->
       <div class="quick-replies" id="quickReplies"></div>
 
-      <div id="pmirrorBar" class="pmirror-bar" hidden role="button" aria-label="镜像输入框草稿，点按展开或收起，长按临时查看"><span class="pmirror-dot"></span><span id="pmirrorStatus" class="pmirror-status">打字中</span><span id="pmirrorText" class="pmirror-text"></span><span id="pmirrorHint" class="pmirror-hint">点按展开 · 长按偷看</span></div>
+      <div id="pmirrorBar" class="pmirror-bar" hidden role="button" aria-label="镜像输入框草稿，点按展开或收起，长按临时查看" data-pi-aria-label="1720172d648cbb"><span class="pmirror-dot"></span><span id="pmirrorStatus" class="pmirror-status"><!--pi:a398efc4b17ec6-->打字中<!--/pi--></span><span id="pmirrorText" class="pmirror-text"></span><span id="pmirrorHint" class="pmirror-hint"><!--pi:888e78b8a71bb3-->点按展开 · 长按偷看<!--/pi--></span></div>
       <div id="quoteBar" style="display:none;align-items:center;padding:6px 12px;background:#f5f5f5;font-size:12px;border-top:1px solid #e0e0e0;gap:8px;"></div>
       <!-- Input Area -->
       <div class="chat-input-area" id="inputArea">
-        <button class="plus-btn" onclick="togglePlusMenu()" aria-label="更多功能">➕</button>
-        <button class="emoji-btn" id="emojiToggle" onclick="toggleEmoji(event)" aria-label="表情">😊</button>
-        <textarea id="msgInput" rows="1" placeholder="说点什么…（回车换行，点右边发送）" autocomplete="off" maxlength="10000" enterkeyhint="enter" aria-label="消息输入框，长按空输入框切换语音"></textarea>
-        <button class="voice-hold-btn" id="voiceHoldBtn" type="button" hidden aria-label="按住说话，松开发送，上滑取消">🎤 按住 说话</button>
-        <button class="emoji-btn" id="voiceKbBtn" type="button" hidden onclick="exitVoiceMode()" aria-label="切回键盘输入" title="切回键盘">⌨️</button>
-        <button class="emoji-btn" id="penhMicBtn" onclick="penhMic()" title="语音转文字输入（设置里开启）" aria-label="语音转文字">🎙️</button>
-        <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="发送消息" title="发送">➤</button>
+        <button class="plus-btn" onclick="togglePlusMenu()" aria-label="更多功能" data-pi-aria-label="9c7a9fcee92fb1">➕</button>
+        <button class="emoji-btn" id="emojiToggle" onclick="toggleEmoji(event)" aria-label="表情" data-pi-aria-label="c762ed73d49bee">😊</button>
+        <textarea id="msgInput" rows="1" placeholder="说点什么…（回车换行，点右边发送）" autocomplete="off" maxlength="10000" enterkeyhint="enter" aria-label="消息输入框，长按空输入框切换语音" data-pi-placeholder="ea9e6169bc3f72" data-pi-aria-label="06269e3f301f1a"></textarea>
+        <button class="voice-hold-btn" id="voiceHoldBtn" type="button" hidden aria-label="按住说话，松开发送，上滑取消" data-pi-aria-label="0ac8ad605459c1"><!--pi:509612caf5fe09-->🎤 按住 说话<!--/pi--></button>
+        <button class="emoji-btn" id="voiceKbBtn" type="button" hidden onclick="exitVoiceMode()" aria-label="切回键盘输入" title="切回键盘" data-pi-aria-label="11235ddc6d1ae6" data-pi-title="2fde2fbc72e105">⌨️</button>
+        <button class="emoji-btn" id="penhMicBtn" onclick="penhMic()" title="语音转文字输入（设置里开启）" aria-label="语音转文字" data-pi-aria-label="efe6745d2554d5" data-pi-title="ac179654e0e87d">🎙️</button>
+        <button class="send-btn" id="sendBtn" onclick="sendMsg()" aria-label="发送消息" data-pi-aria-label="008814832cf702" title="发送" data-pi-title="edecf0ae6e5144">➤</button>
       </div>
       <div class="voice-rec-overlay" id="voiceRecOverlay" hidden aria-live="polite">
         <div class="voice-rec-icon">🎤</div>
         <div class="voice-rec-time" id="voiceRecTime">0″</div>
-        <div class="voice-rec-hint" id="voiceRecHint">松开 发送 · 上滑取消</div>
+        <div class="voice-rec-hint" id="voiceRecHint"><!--pi:efad59f80a8f6d-->松开 发送 · 上滑取消<!--/pi--></div>
       </div>
     </div>
 
@@ -233,17 +235,17 @@
     <div class="page" id="pageMoments">
       <div class="moments-header">
         <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2>朋友圈</h2>
-        <button class="cam-btn" onclick="exportMoments()" title="导出朋友圈">📤</button>
-        <button class="cam-btn" onclick="triggerFileInput('importMomentsInput')" title="导入朋友圈">📥</button>
+        <h2><!--pi:c08aacda14a19a-->朋友圈<!--/pi--></h2>
+        <button class="cam-btn" onclick="exportMoments()" title="导出朋友圈" data-pi-title="a303529464afe0">📤</button>
+        <button class="cam-btn" onclick="triggerFileInput('importMomentsInput')" title="导入朋友圈" data-pi-title="8a8e42ee390882">📥</button>
         <input type="file" id="importMomentsInput" class="file-input-hidden" accept="application/json,.json" onchange="importMoments(this)">
         <button class="cam-btn" onclick="showMomentsEditor()">📷</button>
       </div>
       <div class="moments-list" id="momentsList">
         <div class="moments-empty">
           <div class="big-icon">📝</div>
-          <div>还没有发朋友圈</div>
-          <div style="font-size:12px;margin-top:6px;">点右上角 📷 发布你的第一条朋友圈</div>
+          <div><!--pi:dc470d1df45cfb-->还没有发朋友圈<!--/pi--></div>
+          <div style="font-size:12px;margin-top:6px;"><!--pi:6738e75aafc023-->点右上角 📷 发布你的第一条朋友圈<!--/pi--></div>
         </div>
       </div>
     </div>
@@ -252,15 +254,15 @@
     <div class="page" id="pageTimeline">
       <div class="moments-header">
         <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2><span class="af-todo-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>回忆</h2>
-        <button class="cam-btn" onclick="toggleTimelineReplay()" id="timelineReplayBtn">▶ 回放</button>
+        <h2><span class="af-todo-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><!--pi:7f31c88abc8697-->回忆<!--/pi--></h2>
+        <button class="cam-btn" onclick="toggleTimelineReplay()" id="timelineReplayBtn"><!--pi:31553f8f6b274e-->▶ 回放<!--/pi--></button>
       </div>
       <div class="timeline-calendar" id="timelineCalendar"></div>
       <div class="timeline-msgs" id="timelineMsgs">
         <div class="diary-empty">
           <div class="big-icon">📅</div>
-          <div class="empty-title">选择一个日期</div>
-          <div class="empty-hint">点击日历上有标记的日期<br>查看那天的聊天记录</div>
+          <div class="empty-title"><!--pi:96e1622da9a90c-->选择一个日期<!--/pi--></div>
+          <div class="empty-hint"><!--pi:a9af9e6e3b5239-->点击日历上有标记的日期<!--/pi--><br><!--pi:15d7c36f3e9cd7-->查看那天的聊天记录<!--/pi--></div>
         </div>
       </div>
       <!-- Replay controls -->
@@ -268,7 +270,7 @@
         <button onclick="timelineReplaySlower()">⏪</button>
         <span id="timelineSpeedLabel">1×</span>
         <button onclick="timelineReplayFaster()">⏩</button>
-        <button onclick="stopTimelineReplay()" style="margin-left:8px;">⏹ 停止</button>
+        <button onclick="stopTimelineReplay()" style="margin-left:8px;"><!--pi:6405a3f9843c4b-->⏹ 停止<!--/pi--></button>
       </div>
     </div>
 
@@ -276,71 +278,71 @@
     <div class="page" id="pageProfile">
       <div class="profile-header">
         <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2>我</h2>
+        <h2><!--pi:b70bb4acc0484c-->我<!--/pi--></h2>
       </div>
       <div class="profile-content" id="profileContent">
         <div class="profile-card" onclick="showProfileEditor()">
           <div class="pc-avatar" id="pcAvatar">🙂</div>
           <div class="pc-info">
-            <div class="pc-name" id="pcName">我</div>
-            <div class="pc-sig" id="pcSig">点击编辑个性签名</div>
+            <div class="pc-name" id="pcName"><!--pi:b70bb4acc0484c-->我<!--/pi--></div>
+            <div class="pc-sig" id="pcSig"><!--pi:af7dad163f2001-->点击编辑个性签名<!--/pi--></div>
           </div>
           <span class="pc-arrow">›</span>
         </div>
         <div class="profile-menu" style="margin-top:10px;">
           <div class="pm-row" id="anniversaryRow">
             <span class="pmr-icon">💞</span>
-            <span class="pmr-label">相识</span>
-            <span class="pmr-value" id="anniversaryDisplay">今天</span>
+            <span class="pmr-label"><!--pi:320a6dd958c222-->相识<!--/pi--></span>
+            <span class="pmr-value" id="anniversaryDisplay"><!--pi:d5f5a7a010731f-->今天<!--/pi--></span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="switchPage('wallet')">
             <span class="pmr-icon">💰</span>
-            <span class="pmr-label">钱包</span>
+            <span class="pmr-label"><!--pi:268002cb016d01-->钱包<!--/pi--></span>
             <span class="pmr-value" id="balanceDisplay">¥1000</span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="switchPage('moments')">
             <span class="pmr-icon">📝</span>
-            <span class="pmr-label">朋友圈</span>
-            <span class="pmr-value" id="momentsCountDisplay">0 条</span>
+            <span class="pmr-label"><!--pi:c08aacda14a19a-->朋友圈<!--/pi--></span>
+            <span class="pmr-value" id="momentsCountDisplay"><!--pi:dce2940b63c1c7-->0 条<!--/pi--></span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="doCheckin()" id="checkinRow">
             <span class="pmr-icon">📅</span>
-            <span class="pmr-label">每日签到</span>
-            <span class="pmr-value" id="checkinStatus">签到领奖励</span>
+            <span class="pmr-label"><!--pi:11fc23c456cc6d-->每日签到<!--/pi--></span>
+            <span class="pmr-value" id="checkinStatus"><!--pi:80b65706ac1412-->签到领奖励<!--/pi--></span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="switchPage('todo')">
             <span class="pmr-icon">✅</span>
-            <span class="pmr-label">待办清单</span>
+            <span class="pmr-label"><!--pi:2b2cdd07792548-->待办清单<!--/pi--></span>
             <span class="pmr-value" id="todoMenuStats">0/0</span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="switchPage('playlist')">
             <span class="pmr-icon">🎵</span>
-            <span class="pmr-label">共享歌单</span>
-            <span class="pmr-value" id="playlistMenuStats">0 首</span>
+            <span class="pmr-label"><!--pi:9d8e9326863b4d-->共享歌单<!--/pi--></span>
+            <span class="pmr-value" id="playlistMenuStats"><!--pi:1358c1ccc1cc01-->0 首<!--/pi--></span>
             <span class="pmr-arrow">›</span>
           </div>
         </div>
         <div class="profile-menu" style="margin-top:10px;">
           <div class="pm-row" onclick="showStarredMessages()">
             <span class="pmr-icon">⭐</span>
-            <span class="pmr-label">我的收藏</span>
+            <span class="pmr-label"><!--pi:9385bfefca5882-->我的收藏<!--/pi--></span>
             <span class="pmr-value" id="starredCount"></span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="showYearReport()">
             <span class="pmr-icon">📊</span>
-            <span class="pmr-label">年度报告</span>
+            <span class="pmr-label"><!--pi:536dcd54ef1707-->年度报告<!--/pi--></span>
             <span class="pmr-value" id="yearReportSummary"></span>
             <span class="pmr-arrow">›</span>
           </div>
           <div class="pm-row" onclick="toggleSettings()">
             <span class="pmr-icon">⚙️</span>
-            <span class="pmr-label">设置</span>
+            <span class="pmr-label"><!--pi:df3d58c7d84b85-->设置<!--/pi--></span>
             <span class="pmr-arrow">›</span>
           </div>
         </div>
@@ -348,13 +350,13 @@
         <div class="profile-menu" style="margin-top:10px;">
           <div class="pm-row" onclick="showAchievements()">
             <span class="pmr-icon">🏅</span>
-            <span class="pmr-label">成就徽章</span>
+            <span class="pmr-label"><!--pi:82a68c627e9049-->成就徽章<!--/pi--></span>
             <span class="pmr-value" id="achievementSummary"></span>
             <span class="pmr-arrow">›</span>
           </div>
         </div>
         <div class="mood-calendar" id="moodCalendar">
-          <h4>📊 心情日历 · <span id="mcMonthLabel"></span></h4>
+          <h4><!--pi:52c4cd7afa4c40-->📊 心情日历 ·<!--/pi--> <span id="mcMonthLabel"></span></h4>
           <div class="mc-grid" id="mcGrid"></div>
         </div>
       </div>
@@ -364,17 +366,17 @@
     <div class="page" id="pageDiary">
       <div class="diary-header">
         <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2>📔 日记</h2>
-        <button class="diary-header-btn" onclick="exportDiary()" title="导出日记">📤</button>
-        <button class="diary-header-btn" onclick="triggerFileInput('importDiaryInput')" title="导入日记">📥</button>
+        <h2><!--pi:4d63350943abda-->📔 日记<!--/pi--></h2>
+        <button class="diary-header-btn" onclick="exportDiary()" title="导出日记" data-pi-title="b6a724dad8689c">📤</button>
+        <button class="diary-header-btn" onclick="triggerFileInput('importDiaryInput')" title="导入日记" data-pi-title="0e0aed8280c47b">📥</button>
         <input type="file" id="importDiaryInput" class="file-input-hidden" accept="application/json,.json" onchange="importDiary(this)">
-        <button class="diary-header-btn" onclick="writeDiaryNow()" id="writeDiaryBtn">写日记</button>
+        <button class="diary-header-btn" onclick="writeDiaryNow()" id="writeDiaryBtn"><!--pi:689c5a61d64bd9-->写日记<!--/pi--></button>
       </div>
       <div class="diary-list" id="diaryList">
         <div class="diary-empty">
           <div class="big-icon">📔</div>
-          <div class="empty-title">还没有日记</div>
-          <div class="empty-hint">AI 会在聊天中自动写日记<br>你也可以点右上角手动写一篇</div>
+          <div class="empty-title"><!--pi:e7a9c41d22ce8f-->还没有日记<!--/pi--></div>
+          <div class="empty-hint"><!--pi:241cffdf465f43-->AI 会在聊天中自动写日记<!--/pi--><br><!--pi:742abef968ac63-->你也可以点右上角手动写一篇<!--/pi--></div>
         </div>
       </div>
     </div>
@@ -383,10 +385,10 @@
     <div class="page" id="pageTodo">
       <div class="todo-header">
         <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2><span class="af-todo-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg></span>待办</h2>
-        <button class="todo-header-btn" onclick="clearDoneTodos()" title="清除已完成">🧹</button>
-        <button class="todo-header-btn" onclick="exportTodos()" title="导出">📤</button>
-        <button class="todo-header-btn" onclick="triggerFileInput('importTodoInput')" title="导入">📥</button>
+        <h2><span class="af-todo-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 12l3 3 5-6"/></svg></span><!--pi:52fdbbaeda4c94-->待办<!--/pi--></h2>
+        <button class="todo-header-btn" onclick="clearDoneTodos()" title="清除已完成" data-pi-title="349c4b7eb1f36c">🧹</button>
+        <button class="todo-header-btn" onclick="exportTodos()" title="导出" data-pi-title="76420433f22d1c">📤</button>
+        <button class="todo-header-btn" onclick="triggerFileInput('importTodoInput')" title="导入" data-pi-title="576d81bb0631b1">📥</button>
         <input type="file" id="importTodoInput" class="file-input-hidden" accept="application/json,.json" onchange="importTodos(this)">
       </div>
       <div class="todo-stats-bar" id="todoStatsBar">
@@ -396,14 +398,14 @@
         <span class="todo-stats-text" id="todoStatsText">0/0</span>
       </div>
       <div class="todo-add-wrap">
-        <input id="todoAddInput" type="text" placeholder="添加待办…" autocomplete="off" maxlength="200" onkeydown="if(event.key==='Enter')addTodo()"><label class="af-todo-date"><span>到期日（可选）</span><input id="todoDueInput" type="date" title="到期日（可选）" aria-label="到期日（可选）"></label>
-        <button onclick="addTodo()">添加</button>
+        <input id="todoAddInput" type="text" placeholder="添加待办…" autocomplete="off" maxlength="200" onkeydown="if(event.key==='Enter')addTodo()" data-pi-placeholder="58ef88286b5450"><label class="af-todo-date"><span><!--pi:5c2bc45f0e961e-->到期日（可选）<!--/pi--></span><input id="todoDueInput" type="date" title="到期日（可选）" aria-label="到期日（可选）" data-pi-title="5c2bc45f0e961e" data-pi-aria-label="5c2bc45f0e961e"></label>
+        <button onclick="addTodo()"><!--pi:7a8a11ead50742-->添加<!--/pi--></button>
       </div>
       <div class="todo-list" id="todoList">
         <div class="todo-empty">
           <div class="big-icon af-todo-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-          <div class="empty-title">还没有待办事项</div>
-          <div class="empty-hint">输入待办事项，按回车或点"添加"<br>AI 聊天时能看到你的待办清单</div>
+          <div class="empty-title"><!--pi:15be8bb3e804eb-->还没有待办事项<!--/pi--></div>
+          <div class="empty-hint">输入待办事项，按回车或点"添加"<br><!--pi:21e36950daff97-->AI 聊天时能看到你的待办清单<!--/pi--></div>
         </div>
       </div>
     </div>
@@ -411,31 +413,31 @@
     <!-- ===== PLAYLIST PAGE ===== -->
     <div class="page" id="pagePlaylist">
       <div class="playlist-header">
-        <span class="back-btn" role="button" aria-label="返回聊天" onclick="switchPage('chat')">‹</span>
-        <h2><span class="playlist-title-icon" aria-hidden="true">🎵</span><span>共享歌单</span></h2>
-        <button class="pl-header-btn" onclick="exportPlaylist()" title="导出歌单">📤</button>
-        <button class="pl-header-btn" onclick="triggerFileInput('importPlaylistInput')" title="导入歌单">📥</button>
+        <span class="back-btn" role="button" aria-label="返回聊天" onclick="switchPage('chat')" data-pi-aria-label="5b8ac6b1b52e6d">‹</span>
+        <h2><span class="playlist-title-icon" aria-hidden="true">🎵</span><span><!--pi:9d8e9326863b4d-->共享歌单<!--/pi--></span></h2>
+        <button class="pl-header-btn" onclick="exportPlaylist()" title="导出歌单" data-pi-title="2686c6f2ee6d9b">📤</button>
+        <button class="pl-header-btn" onclick="triggerFileInput('importPlaylistInput')" title="导入歌单" data-pi-title="83ea98e786c66c">📥</button>
         <input type="file" id="importPlaylistInput" class="file-input-hidden" accept="application/json,.json" onchange="importPlaylist(this)">
       </div>
       <div class="playlist-now-playing" id="playlistNowPlaying">
         <button class="pl-close-player" onclick="closePlaylistPlayer()">✕</button>
-        <iframe id="playlistIframe" src="about:blank" title="歌单播放器" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+        <iframe id="playlistIframe" src="about:blank" title="歌单播放器" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation allow-popups" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen data-pi-title="afa85bf7fe523a"></iframe>
       </div>
       <div class="playlist-add-wrap">
         <div class="playlist-add-row">
-          <input id="plUrlInput" class="pl-url" type="text" placeholder="粘贴链接（YouTube/B站/网易云/QQ音乐）…" autocomplete="off" oninput="detectPlatform()">
-          <button onclick="addPlaylistItem()">添加</button>
+          <input id="plUrlInput" class="pl-url" type="text" placeholder="粘贴链接（YouTube/B站/网易云/QQ音乐）…" autocomplete="off" oninput="detectPlatform()" data-pi-placeholder="9bbcdd8e7a5558">
+          <button onclick="addPlaylistItem()"><!--pi:7a8a11ead50742-->添加<!--/pi--></button>
         </div>
         <div class="playlist-add-row">
-          <input id="plTitleInput" type="text" placeholder="歌名 / 标题…" autocomplete="off" maxlength="200" onkeydown="if(event.key==='Enter')addPlaylistItem()">
+          <input id="plTitleInput" type="text" placeholder="歌名 / 标题…" autocomplete="off" maxlength="200" onkeydown="if(event.key==='Enter')addPlaylistItem()" data-pi-placeholder="77051c21ab8672">
         </div>
-        <span class="playlist-platform-hint" id="plPlatformHint">💡 支持：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎤酷狗<br><span style="font-size:10px;color:#bbb;">📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx</span></span>
+        <span class="playlist-platform-hint" id="plPlatformHint"><!--pi:a3bd8fe5f892ed-->💡 支持：▶️YouTube · 📺B站 · 🎶网易云 · 🎵QQ音乐 · 🎤酷狗<!--/pi--><br><span style="font-size:10px;color:#bbb;"><!--pi:69ba3531096612-->📋 格式：youtube.com/watch?v=xxx · bilibili.com/video/BVxxx · music.163.com/#/song?id=xxx · kugou.com/song/#hash=xxx<!--/pi--></span></span>
       </div>
       <div class="playlist-list" id="playlistList">
         <div class="playlist-empty">
           <div class="big-icon">🎵</div>
-          <div class="empty-title">还没有歌曲</div>
-          <div class="empty-hint">粘贴音乐链接 + 输入歌名<br>支持：YouTube · B站 · 网易云 · QQ音乐 · 酷狗<br>AI 聊天时能看到你的歌单</div>
+          <div class="empty-title"><!--pi:103aa878972baa-->还没有歌曲<!--/pi--></div>
+          <div class="empty-hint"><!--pi:d7fbb9bca54a4e-->粘贴音乐链接 + 输入歌名<!--/pi--><br><!--pi:9fb5c07b7fd6d2-->支持：YouTube · B站 · 网易云 · QQ音乐 · 酷狗<!--/pi--><br><!--pi:c2c1136372ea6b-->AI 聊天时能看到你的歌单<!--/pi--></div>
         </div>
       </div>
     </div>
@@ -444,16 +446,16 @@
     <div class="page" id="pageWallet">
       <div class="wallet-header">
         <span class="back-btn" onclick="switchPage('chat')">‹</span>
-        <h2>💰 钱包</h2>
+        <h2><!--pi:fbe73cf6f08189-->💰 钱包<!--/pi--></h2>
       </div>
       <div class="wallet-balance-card">
-        <div class="wbc-label">当前余额</div>
+        <div class="wbc-label"><!--pi:32cdac4f29d704-->当前余额<!--/pi--></div>
         <div class="wbc-amount" id="walletBalance">¥1000</div>
         <div class="wbc-sub" id="walletSub"></div>
       </div>
       <div class="wallet-sub-tabs">
-        <div class="wallet-sub-tab active" onclick="switchWalletTab('shop')">🛒 礼物商店</div>
-        <div class="wallet-sub-tab" onclick="switchWalletTab('bill')">📊 账单</div>
+        <div class="wallet-sub-tab active" onclick="switchWalletTab('shop')"><!--pi:e658d141851a62-->🛒 礼物商店<!--/pi--></div>
+        <div class="wallet-sub-tab" onclick="switchWalletTab('bill')"><!--pi:bf21381f2677cb-->📊 账单<!--/pi--></div>
       </div>
       <div class="wallet-content" id="walletContent"></div>
     </div>
@@ -463,36 +465,36 @@
   <nav class="tab-bar" id="tabBar">
     <div class="tab-item active" data-page="chat" onclick="switchPage('chat')">
       <span class="tab-icon">💬</span>
-      <span>微信</span>
+      <span><!--pi:81b430b6964351-->微信<!--/pi--></span>
     </div>
     <div class="tab-item" data-page="moments" onclick="switchPage('moments')">
       <span class="tab-icon">📷</span>
-      <span>朋友圈</span>
+      <span><!--pi:c08aacda14a19a-->朋友圈<!--/pi--></span>
       <span class="tab-badge" id="momentsBadge">•</span>
     </div>
     <div class="tab-item" data-page="diary" onclick="switchPage('diary')">
       <span class="tab-icon">📔</span>
-      <span>日记</span>
+      <span><!--pi:fee683550df02f-->日记<!--/pi--></span>
     </div>
     <div class="tab-item" data-page="timeline" onclick="switchPage('timeline')">
       <span class="tab-icon">📅</span>
-      <span>回忆</span>
+      <span><!--pi:7f31c88abc8697-->回忆<!--/pi--></span>
     </div>
     <div class="tab-item" data-page="todo" onclick="switchPage('todo')">
       <span class="tab-icon">✅</span>
-      <span>待办</span>
+      <span><!--pi:52fdbbaeda4c94-->待办<!--/pi--></span>
     </div>
     <div class="tab-item" data-page="playlist" onclick="switchPage('playlist')">
       <span class="tab-icon">🎵</span>
-      <span>歌单</span>
+      <span><!--pi:473e57b72072ac-->歌单<!--/pi--></span>
     </div>
     <div class="tab-item" data-page="wallet" onclick="switchPage('wallet')">
       <span class="tab-icon">💰</span>
-      <span>钱包</span>
+      <span><!--pi:268002cb016d01-->钱包<!--/pi--></span>
     </div>
     <div class="tab-item" data-page="profile" onclick="switchPage('profile')">
       <span class="tab-icon">👤</span>
-      <span>我</span>
+      <span><!--pi:b70bb4acc0484c-->我<!--/pi--></span>
     </div>
   </nav>
 
@@ -503,19 +505,19 @@
     <div class="ls-content" id="lsContent">
       <!-- Time -->
       <div class="ls-time" id="lsTime">12:00</div>
-      <div class="ls-date" id="lsDate">7月24日 周四</div>
+      <div class="ls-date" id="lsDate"><!--pi:1ce43225fce817-->7月24日 周四<!--/pi--></div>
       <div id="lsMotto" style="margin-top:10px;font-size:15px;color:rgba(255,255,255,.92);text-shadow:0 1px 8px rgba(0,0,0,.45);padding:0 24px;text-align:center;line-height:1.6"></div>
 
       <!-- Tap hint (before unlock attempt) -->
       <div class="ls-tap-hint" id="lsTapHint" onclick="showLockInput()">
         <div class="ls-tap-icon">🔓</div>
-        <span>点击解锁</span>
+        <span><!--pi:9511157b230145-->点击解锁<!--/pi--></span>
       </div>
-      <button type="button" onclick="event.stopPropagation();pentOpenRescue()" style="margin-top:18px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer">🛟 出问题了？救急页</button>
+      <button type="button" onclick="event.stopPropagation();pentOpenRescue()" style="margin-top:18px;padding:9px 20px;border:1px solid rgba(255,255,255,.35);border-radius:16px;background:rgba(0,0,0,.25);color:#fff;font-size:13px;cursor:pointer"><!--pi:9befd807c9d9cb-->🛟 出问题了？救急页<!--/pi--></button>
 
       <!-- PIN mode -->
       <div class="ls-pin-section" id="lsPinSection" style="display:none;">
-        <div class="ls-pin-label" id="lsPinLabel">输入密码</div>
+        <div class="ls-pin-label" id="lsPinLabel"><!--pi:7673702e6ff621-->输入密码<!--/pi--></div>
         <div class="ls-pin-dots" id="lsPinDots"></div>
         <div class="ls-keypad" id="lsKeypad"></div>
       </div>
@@ -523,8 +525,8 @@
       <!-- Q&A mode -->
       <div class="ls-qa-section" id="lsQASection" style="display:none;">
         <div class="ls-question" id="lsQuestion"></div>
-        <input class="ls-answer-input" id="lsAnswerInput" type="text" placeholder="输入答案…" autocomplete="off" onkeydown="if(event.key==='Enter')verifyLockAnswer()">
-        <button class="ls-answer-btn" onclick="verifyLockAnswer()">确认</button>
+        <input class="ls-answer-input" id="lsAnswerInput" type="text" placeholder="输入答案…" autocomplete="off" onkeydown="if(event.key==='Enter')verifyLockAnswer()" data-pi-placeholder="b6bff26b38350d">
+        <button class="ls-answer-btn" onclick="verifyLockAnswer()"><!--pi:36f33adaf09426-->确认<!--/pi--></button>
       </div>
 
       <!-- Error shake -->
@@ -532,9 +534,9 @@
 
       <!-- Reset hint (after multiple failures) -->
       <div class="ls-reset-hint" id="lsResetHint" style="display:none;">
-        忘记密码？<br>
-        <button onclick="forgotLockPassword()" style="margin-top:6px;padding:6px 16px;border:1px solid rgba(255,255,255,0.3);border-radius:14px;background:rgba(255,255,255,0.1);color:#fff;font-size:12px;cursor:pointer;">🔓 重置锁屏密码</button>
-        <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;">仅清除锁屏密码，聊天数据保留</div>
+        <!--pi:1d02d7f1c5c477-->忘记密码？<!--/pi--><br>
+        <button onclick="forgotLockPassword()" style="margin-top:6px;padding:6px 16px;border:1px solid rgba(255,255,255,0.3);border-radius:14px;background:rgba(255,255,255,0.1);color:#fff;font-size:12px;cursor:pointer;"><!--pi:27d5cc665fa34f-->🔓 重置锁屏密码<!--/pi--></button>
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:4px;"><!--pi:ab63d0251426d8-->仅清除锁屏密码，聊天数据保留<!--/pi--></div>
       </div>
     </div>
   </div>
@@ -545,31 +547,31 @@
   <div class="plus-menu" id="plusMenu">
     <div class="pm-item" onclick="showRedPacketEditor()">
       <span class="pm-icon">🧧</span>
-      <span>红包</span>
+      <span><!--pi:710d79db012659-->红包<!--/pi--></span>
     </div>
     <div class="pm-item" onclick="enterVoiceMode()">
       <span class="pm-icon">🎤</span>
-      <span>语音消息（按住说话）</span>
+      <span><!--pi:03919da99bbe54-->语音消息（按住说话）<!--/pi--></span>
     </div>
     <div class="pm-item" onclick="hidePlusMenu();pcallStart('voice')">
       <span class="pm-icon">📞</span>
-      <span>语音通话</span>
+      <span><!--pi:ac52b279351d06-->语音通话<!--/pi--></span>
     </div>
     <div class="pm-item" onclick="hidePlusMenu();pcallStart('video')">
       <span class="pm-icon">📹</span>
-      <span>视频通话</span>
+      <span><!--pi:613168135bf36c-->视频通话<!--/pi--></span>
     </div>
     <div class="pm-item" onclick="showScheduledMsgEditor()">
       <span class="pm-icon">⏰</span>
-      <span>定时消息</span>
+      <span><!--pi:582feae291691f-->定时消息<!--/pi--></span>
     </div>
     <div class="pm-item" onclick="hidePlusMenu();showGamePanel();">
       <span class="pm-icon">🎮</span>
-      <span>小游戏</span>
+      <span><!--pi:52afc06a6fdc90-->小游戏<!--/pi--></span>
     </div>
     <div class="pm-item" onclick="summarizeChat()">
       <span class="pm-icon">🤖</span>
-      <span>AI 摘要</span>
+      <span><!--pi:dd21e086996212-->AI 摘要<!--/pi--></span>
     </div>
   </div>
 
@@ -586,15 +588,15 @@
   <!-- Moments Post Editor -->
   <div class="moments-editor" id="momentsEditor">
     <div class="me-box" onclick="event.stopPropagation()">
-      <h3>📝 发朋友圈</h3>
-      <textarea id="momentsTextInput" placeholder="说点什么…" maxlength="300"></textarea>
+      <h3><!--pi:4064606ed817e5-->📝 发朋友圈<!--/pi--></h3>
+      <textarea id="momentsTextInput" placeholder="说点什么…" maxlength="300" data-pi-placeholder="72a70e767e8cd1"></textarea>
       <div style="margin:6px 0;position:relative;display:inline-block;">
-        <span style="font-size:13px;color:var(--wechat-green);pointer-events:none;">📷 添加图片</span>
+        <span style="font-size:13px;color:var(--wechat-green);pointer-events:none;"><!--pi:760fd7d5cb3c81-->📷 添加图片<!--/pi--></span>
         <input type="file" id="momentImgInput" accept="image/*" onchange="attachMomentImage(this)" style="position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;cursor:pointer;">
       </div>
       <div class="me-actions">
-        <button class="me-cancel" onclick="hideMomentsEditor()">取消</button>
-        <button class="me-send" onclick="publishUserMoment()">发表</button>
+        <button class="me-cancel" onclick="hideMomentsEditor()"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button>
+        <button class="me-send" onclick="publishUserMoment()"><!--pi:7e56509428cb9b-->发表<!--/pi--></button>
       </div>
     </div>
   </div>
@@ -602,24 +604,24 @@
   <!-- Profile Editor -->
   <div class="profile-editor" id="profileEditor">
     <div class="pe-box" onclick="event.stopPropagation()">
-      <h3>编辑个人资料</h3>
+      <h3><!--pi:3b0b2bb843e50d-->编辑个人资料<!--/pi--></h3>
       <div class="pe-avatar-row">
         <div class="pea-preview" id="peaPreview">🙂</div>
-        <span class="pea-btn" onclick="triggerFileInput('userAvatarInput')">更换头像</span>
-        <span style="font-size:13px;color:#999;cursor:pointer;margin-left:4px;" onclick="clearAvatar('user')">恢复默认</span>
+        <span class="pea-btn" onclick="triggerFileInput('userAvatarInput')"><!--pi:42ece898483ffc-->更换头像<!--/pi--></span>
+        <span style="font-size:13px;color:#999;cursor:pointer;margin-left:4px;" onclick="clearAvatar('user')"><!--pi:ba2e93e73037c7-->恢复默认<!--/pi--></span>
         <input type="file" id="userAvatarInput" class="file-input-hidden" accept="image/*" onchange="uploadAvatar('user', this)">
       </div>
       <div class="pe-field">
-        <label>昵称</label>
+        <label><!--pi:7a1e2b964b6722-->昵称<!--/pi--></label>
         <input id="peNameInput" maxlength="20">
       </div>
       <div class="pe-field">
-        <label>个性签名</label>
+        <label><!--pi:cfc6a3ef056725-->个性签名<!--/pi--></label>
         <textarea id="peSigInput" maxlength="100"></textarea>
       </div>
       <div class="pe-actions">
-        <button class="pe-save" onclick="saveProfile()">保存</button>
-        <button class="pe-cancel" onclick="hideProfileEditor()">取消</button>
+        <button class="pe-save" onclick="saveProfile()"><!--pi:a3030bf8f16dc6-->保存<!--/pi--></button>
+        <button class="pe-cancel" onclick="hideProfileEditor()"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button>
       </div>
     </div>
   </div>
@@ -627,18 +629,18 @@
   <!-- Red Packet Editor -->
   <div class="rp-editor" id="rpEditor">
     <div class="rpe-box" onclick="event.stopPropagation()">
-      <h3>🧧 发红包</h3>
-      <div class="rpe-sub">发一个红包</div>
+      <h3><!--pi:837cd4fab3baa9-->🧧 发红包<!--/pi--></h3>
+      <div class="rpe-sub"><!--pi:4238a19d17c7db-->发一个红包<!--/pi--></div>
       <div class="rpe-amount">
         <span>¥</span>
         <input id="rpAmount" type="number" min="1" max="99999" placeholder="1">
       </div>
       <div class="rpe-blessing">
-        <input id="rpBlessing" type="text" placeholder="恭喜发财，大吉大利" maxlength="40">
+        <input id="rpBlessing" type="text" placeholder="恭喜发财，大吉大利" maxlength="40" data-pi-placeholder="4e9ae509a0bcf2">
       </div>
       <div class="rpe-actions">
-        <button class="rpe-send" onclick="sendRedPacket()">塞进红包</button>
-        <button class="rpe-cancel" onclick="hideRedPacketEditor()">取消</button>
+        <button class="rpe-send" onclick="sendRedPacket()"><!--pi:c32abdcad3b06f-->塞进红包<!--/pi--></button>
+        <button class="rpe-cancel" onclick="hideRedPacketEditor()"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button>
       </div>
     </div>
   </div>
@@ -648,12 +650,12 @@
     <div class="rpo-box" id="rpoBox">
       <div class="rpo-env" id="rpoEnv" onclick="doOpenRedPacket()">
         <div class="rpo-icon">🧧</div>
-        <div class="rpo-label">恭喜发财</div>
+        <div class="rpo-label"><!--pi:5570fa70c31f39-->恭喜发财<!--/pi--></div>
       </div>
       <div class="rpo-result" id="rpoResult">
         <div class="rpo-amount" id="rpoAmount">¥0</div>
         <div class="rpo-bless" id="rpoBless"></div>
-        <button class="rpo-close-btn" onclick="closeRedPacketAnim()">收下</button>
+        <button class="rpo-close-btn" onclick="closeRedPacketAnim()"><!--pi:52251aeea31ab7-->收下<!--/pi--></button>
       </div>
     </div>
   </div>
@@ -661,19 +663,19 @@
   <!-- Scheduled Message Editor -->
   <div class="rp-editor" id="scheduledEditor">
     <div class="rpe-box" onclick="event.stopPropagation()">
-      <h3>⏰ 定时消息</h3>
-      <div class="rpe-sub">将在指定时间给你发消息</div>
+      <h3><!--pi:24c02613927297-->⏰ 定时消息<!--/pi--></h3>
+      <div class="rpe-sub"><!--pi:1cc3faa4a5f9ce-->将在指定时间给你发消息<!--/pi--></div>
       <div class="field" style="margin:12px 0;">
-        <label style="font-size:13px;color:var(--text-secondary);">时间</label>
+        <label style="font-size:13px;color:var(--text-secondary);"><!--pi:8b6ff498515bcc-->时间<!--/pi--></label>
         <input id="scheduledTime" type="time" style="width:100%;padding:10px;border:1px solid #e8e8e8;border-radius:8px;font-size:15px;text-align:center;">
       </div>
       <div class="field">
-        <label style="font-size:13px;color:var(--text-secondary);">消息内容（让智能体说什么）</label>
-        <input id="scheduledText" type="text" placeholder="宝贝该起床啦 🌞" maxlength="100" style="width:100%;padding:10px;border:1px solid #e8e8e8;border-radius:8px;font-size:14px;text-align:center;">
+        <label style="font-size:13px;color:var(--text-secondary);"><!--pi:3a95fa6eaf91b8-->消息内容（让智能体说什么）<!--/pi--></label>
+        <input id="scheduledText" type="text" placeholder="宝贝该起床啦 🌞" maxlength="100" style="width:100%;padding:10px;border:1px solid #e8e8e8;border-radius:8px;font-size:14px;text-align:center;" data-pi-placeholder="e8ba38522b90b4">
       </div>
       <div class="rpe-actions">
-        <button class="rpe-send" onclick="addScheduledMsg()" style="background:var(--wechat-green);">添加</button>
-        <button class="rpe-cancel" onclick="hideScheduledMsgEditor()">取消</button>
+        <button class="rpe-send" onclick="addScheduledMsg()" style="background:var(--wechat-green);"><!--pi:7a8a11ead50742-->添加<!--/pi--></button>
+        <button class="rpe-cancel" onclick="hideScheduledMsgEditor()"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button>
       </div>
       <div id="scheduledList" style="margin-top:12px;"></div>
     </div>
@@ -688,63 +690,63 @@
   <div class="settings-overlay" id="settingsOverlay">
     <div class="settings-sheet" onclick="event.stopPropagation()">
       <div class="handle"></div>
-      <h3>⚙️ 设置</h3>
+      <h3><!--pi:6cebf2b41be8eb-->⚙️ 设置<!--/pi--></h3>
 
       <!-- 🤖 Agent Management -->
       <div class="field" style="margin-bottom:6px;">
-        <label style="font-weight:600;font-size:14px;">🤖 智能体管理</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:3dc297044a3149-->🤖 智能体管理<!--/pi--></label>
       </div>
       <div id="agentSelector" style="background:#f7f7f7;border-radius:10px;padding:10px 14px;margin-bottom:6px;display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="showAgentList()">
         <span id="agentSelectorAvatar" style="font-size:24px;">🐍</span>
-        <span id="agentSelectorName" style="flex:1;font-weight:600;">AI助手</span>
+        <span id="agentSelectorName" style="flex:1;font-weight:600;"><!--pi:7d6fc5d09826a8-->AI助手<!--/pi--></span>
         <span style="color:#ccc;font-size:14px;">›</span>
       </div>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <button onclick="showAgentEditor()" style="flex:1;padding:8px;border:1px dashed #ccc;border-radius:8px;background:none;font-size:13px;cursor:pointer;">+ 新建智能体</button>
-        <button onclick="editCurrentAgent()" style="padding:8px 14px;border:1px solid #e8e8e8;border-radius:8px;background:#fafafa;font-size:13px;cursor:pointer;">✏️ 编辑当前</button>
+        <button onclick="showAgentEditor()" style="flex:1;padding:8px;border:1px dashed #ccc;border-radius:8px;background:none;font-size:13px;cursor:pointer;"><!--pi:62891e2534c623-->+ 新建智能体<!--/pi--></button>
+        <button onclick="editCurrentAgent()" style="padding:8px 14px;border:1px solid #e8e8e8;border-radius:8px;background:#fafafa;font-size:13px;cursor:pointer;"><!--pi:ee5e0dc4df7b88-->✏️ 编辑当前<!--/pi--></button>
       </div>
 
       <div class="divider"></div>
 
-<div class="field" style="text-align:center;padding:8px 0"><span onclick="toggleSettings();pcloseApp();setTimeout(function(){popenApp('paSettings');PLazy.loadApp('paSettings').then(function(){prModelManager()})},100)" style="color:#4da3ff;font-size:13px;cursor:pointer">🤖 管理 AI 模型与 API Key →</span></div>
+<div class="field" style="text-align:center;padding:8px 0"><span onclick="toggleSettings();pcloseApp();setTimeout(function(){popenApp('paSettings');PLazy.loadApp('paSettings').then(function(){prModelManager()})},100)" style="color:#4da3ff;font-size:13px;cursor:pointer"><!--pi:7b1cc68f4fe20a-->🤖 管理 AI 模型与 API Key →<!--/pi--></span></div>
       <div class="field">
-        <label>🧠 额外人设补充 <span style="font-size:11px;color:#999;">（对当前智能体人设做微调）</span></label>
-        <textarea id="personaInput" placeholder="比如：语气更温柔一点、多说鼓励的话…"></textarea>
+        <label><!--pi:b252574956ba81-->🧠 额外人设补充<!--/pi--> <span style="font-size:11px;color:#999;"><!--pi:1e2f0b52719061-->（对当前智能体人设做微调）<!--/pi--></span></label>
+        <textarea id="personaInput" placeholder="比如：语气更温柔一点、多说鼓励的话…" data-pi-placeholder="f552be249bb527"></textarea>
       </div>
 
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">🖼️ 头像设置</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:3b3338eb9c26bb-->🖼️ 头像设置<!--/pi--></label>
       </div>
       <div class="field-row">
-        <label id="agentAvatarLabel">头像</label>
+        <label id="agentAvatarLabel"><!--pi:3ea2d23c902cfa-->头像<!--/pi--></label>
         <div style="display:flex;align-items:center;gap:8px;">
           <div id="bresAvatarPreview" style="width:40px;height:40px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:20px;overflow:hidden;flex-shrink:0;"></div>
-          <span style="font-size:13px;color:var(--wechat-green);cursor:pointer;" onclick="triggerFileInput('bresAvatarInput')">更换</span>
-          <span style="font-size:13px;color:#999;cursor:pointer;margin-left:4px;" onclick="clearAvatar('bres')">恢复默认</span>
+          <span style="font-size:13px;color:var(--wechat-green);cursor:pointer;" onclick="triggerFileInput('bresAvatarInput')"><!--pi:916afcd85322d7-->更换<!--/pi--></span>
+          <span style="font-size:13px;color:#999;cursor:pointer;margin-left:4px;" onclick="clearAvatar('bres')"><!--pi:ba2e93e73037c7-->恢复默认<!--/pi--></span>
           <input type="file" id="bresAvatarInput" class="file-input-hidden" accept="image/*" onchange="uploadAvatar('bres', this)">
         </div>
       </div>
 
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">📷 朋友圈设置</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:484729b4458ff6-->📷 朋友圈设置<!--/pi--></label>
       </div>
       <div class="field-row">
-        <label>自动发布朋友圈</label>
+        <label><!--pi:0ed30ce29c8bab-->自动发布朋友圈<!--/pi--></label>
         <div class="toggle" id="autoMomentsToggle" onclick="toggleAutoMoments()">
           <div class="knob"></div>
         </div>
       </div>
       <div class="field-row" id="intervalRow">
-        <label>发布间隔（分钟）</label>
+        <label><!--pi:dd5e97f7342f40-->发布间隔（分钟）<!--/pi--></label>
         <div>
           <input class="interval-input" id="intervalInput" type="number" min="5" max="480" value="30">
-          <span style="font-size:13px;color:#999;"> 分钟</span>
+          <span style="font-size:13px;color:#999;"> <!--pi:bd957bc497aa1a-->分钟<!--/pi--></span>
         </div>
       </div>
       <div class="field-row">
-        <label id="agentProactiveLabel">主动发消息<br><span style="font-size:11px;color:#999">默认关 · 开启会消耗一点 API</span></label>
+        <label id="agentProactiveLabel"><!--pi:da5da204ae715a-->主动发消息<!--/pi--><br><span style="font-size:11px;color:#999"><!--pi:c7e38c83b05ff4-->默认关 · 开启会消耗一点 API<!--/pi--></span></label>
         <div class="toggle" id="proactiveToggle" onclick="toggleProactive()">
           <div class="knob"></div>
         </div>
@@ -758,42 +760,42 @@
 
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">📔 AI 日记</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:3035f03a23ab27-->📔 AI 日记<!--/pi--></label>
       </div>
       <div class="field-row">
-        <label>自动写日记</label>
+        <label><!--pi:6d8558c51d7406-->自动写日记<!--/pi--></label>
         <div class="toggle" id="diaryAutoToggle" onclick="toggleDiaryAuto()">
           <div class="knob"></div>
         </div>
       </div>
       <div class="field-row" id="diaryFreqRow">
-        <label>日记频率</label>
+        <label><!--pi:b1675d975c0944-->日记频率<!--/pi--></label>
         <select id="diaryFreqSelect" style="padding:6px 10px;border:1px solid #e8e8e8;border-radius:6px;font-size:13px;background:#fafafa;outline:none;">
-          <option value="low">低（约 30-40 轮/篇）</option>
-          <option value="medium" selected>中（约 20-30 轮/篇）</option>
-          <option value="high">高（约 10-15 轮/篇）</option>
+          <option value="low"><!--pi:8d5f8f34256aa1-->低（约 30-40 轮/篇）<!--/pi--></option>
+          <option value="medium" selected><!--pi:8e196a98870742-->中（约 20-30 轮/篇）<!--/pi--></option>
+          <option value="high"><!--pi:edda35fedf796f-->高（约 10-15 轮/篇）<!--/pi--></option>
         </select>
       </div>
       <div class="field-row">
-        <label>自动清理 (> <input id="diaryCleanDays" type="number" min="7" max="90" value="30" style="width:44px;border:1px solid #e8e8e8;border-radius:4px;padding:2px 4px;font-size:12px;text-align:center;"> 天)</label>
+        <label>自动清理 (> <input id="diaryCleanDays" type="number" min="7" max="90" value="30" style="width:44px;border:1px solid #e8e8e8;border-radius:4px;padding:2px 4px;font-size:12px;text-align:center;"> <!--pi:6ef2fddf314682-->天)<!--/pi--></label>
         <div class="toggle" id="diaryAutoCleanToggle" onclick="toggleDiaryAutoClean()">
           <div class="knob"></div>
         </div>
       </div>
 
       <div class="field-row">
-        <label>🏷️ 自动提取话题标签</label>
+        <label><!--pi:a38e6060316b0e-->🏷️ 自动提取话题标签<!--/pi--></label>
         <div class="toggle" id="topicTagsToggle" onclick="toggleTopicTags()">
           <div class="knob"></div>
         </div>
       </div>
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">🌡️ 模型参数</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:b156a7fe9650c1-->🌡️ 模型参数<!--/pi--></label>
       </div>
       <div class="field" style="margin-bottom:6px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label style="font-size:13px;">Temperature <span style="color:#999;">(创造力)</span></label>
+          <label style="font-size:13px;">Temperature <span style="color:#999;"><!--pi:b00fb24d9c76e4-->(创造力)<!--/pi--></span></label>
           <span style="font-size:13px;font-weight:600;color:var(--wechat-green);" id="tempValDisplay">0.92</span>
         </div>
         <input type="range" id="tempSlider" min="0" max="2" step="0.05" value="0.92"
@@ -802,7 +804,7 @@
       </div>
       <div class="field" style="margin-bottom:4px;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <label style="font-size:13px;">Top P <span style="color:#999;">(核采样)</span></label>
+          <label style="font-size:13px;">Top P <span style="color:#999;"><!--pi:efbfcbf3f2eb55-->(核采样)<!--/pi--></span></label>
           <span style="font-size:13px;font-weight:600;color:var(--wechat-green);" id="topPValDisplay">1.0</span>
         </div>
         <input type="range" id="topPSlider" min="0" max="1" step="0.05" value="1.0"
@@ -810,122 +812,122 @@
                oninput="document.getElementById('topPValDisplay').textContent=this.value">
       </div>
       <div style="font-size:11px;color:#bbb;margin-bottom:4px;">
-        Temperature 越低越保守·稳定，越高越有创意·随机。Top P 控制候选词范围。调整后所有 AI 回复都会生效。
+        <!--pi:750989179d7691-->Temperature 越低越保守·稳定，越高越有创意·随机。Top P 控制候选词范围。调整后所有 AI 回复都会生效。<!--/pi-->
       </div>
 
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">🔐 锁屏安全</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:d5ab54877c957d-->🔐 锁屏安全<!--/pi--></label>
       </div>
       <div class="field-row">
-        <label>开启锁屏密码</label>
+        <label><!--pi:6bb204979335f2-->开启锁屏密码<!--/pi--></label>
         <div class="toggle" id="lockEnableToggle" onclick="toggleLockEnable()">
           <div class="knob"></div>
         </div>
       </div>
       <div id="lockSettingsSection" style="display:none;">
         <div class="field-row">
-          <label>密码类型</label>
+          <label><!--pi:922ae96c4d711d-->密码类型<!--/pi--></label>
           <select id="lockModeSelect" style="padding:6px 10px;border:1px solid #e8e8e8;border-radius:6px;font-size:13px;background:#fafafa;outline:none;" onchange="switchLockMode()">
-            <option value="pin">数字密码 (PIN)</option>
-            <option value="qa">问题-答案</option>
+            <option value="pin"><!--pi:9127412eb76679-->数字密码 (PIN)<!--/pi--></option>
+            <option value="qa"><!--pi:5b90f8836018b5-->问题-答案<!--/pi--></option>
           </select>
         </div>
         <div id="lockPinSection">
           <div class="field">
-            <label>设置密码 <span style="font-size:11px;color:#999;">(4-6位数字)</span></label>
-            <input id="lockPinInput" type="password" maxlength="6" placeholder="输入4-6位数字密码" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+            <label><!--pi:0139e54b988761-->设置密码<!--/pi--> <span style="font-size:11px;color:#999;"><!--pi:775333da158327-->(4-6位数字)<!--/pi--></span></label>
+            <input id="lockPinInput" type="password" maxlength="6" placeholder="输入4-6位数字密码" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;" oninput="this.value=this.value.replace(/[^0-9]/g,'')" data-pi-placeholder="07f02776c76767">
           </div>
         </div>
         <div id="lockQASection" style="display:none;">
           <div class="field">
-            <label>问题 <span style="font-size:11px;color:#999;">(比如：我最喜欢的颜色？)</span></label>
-            <input id="lockQuestionInput" placeholder="设置一个只有你知道答案的问题" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;">
+            <label><!--pi:33a8618cb6710e-->问题<!--/pi--> <span style="font-size:11px;color:#999;"><!--pi:dc08589b7cd153-->(比如：我最喜欢的颜色？)<!--/pi--></span></label>
+            <input id="lockQuestionInput" placeholder="设置一个只有你知道答案的问题" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;" data-pi-placeholder="7a8b2617c040ec">
           </div>
           <div class="field">
-            <label>答案 <span style="font-size:11px;color:#999;">(不区分大小写)</span></label>
-            <input id="lockAnswerInput" placeholder="问题的答案" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;">
+            <label><!--pi:ce820ae814b908-->答案<!--/pi--> <span style="font-size:11px;color:#999;"><!--pi:7b0435ffd3fb90-->(不区分大小写)<!--/pi--></span></label>
+            <input id="lockAnswerInput" placeholder="问题的答案" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;" data-pi-placeholder="2293c84efa8030">
           </div>
         </div>
         <div class="field-row">
-          <label>自动锁定</label>
+          <label><!--pi:5fb85b18193117-->自动锁定<!--/pi--></label>
           <select id="lockAutoMinutes" style="padding:6px 10px;border:1px solid #e8e8e8;border-radius:6px;font-size:13px;background:#fafafa;outline:none;">
-            <option value="1">1 分钟后</option>
-            <option value="5" selected>5 分钟后</option>
-            <option value="15">15 分钟后</option>
-            <option value="30">30 分钟后</option>
-            <option value="0">从不自动锁定</option>
+            <option value="1"><!--pi:33cc9353b3795e-->1 分钟后<!--/pi--></option>
+            <option value="5" selected><!--pi:30ad2f3b4c4a1e-->5 分钟后<!--/pi--></option>
+            <option value="15"><!--pi:fbb65435fae070-->15 分钟后<!--/pi--></option>
+            <option value="30"><!--pi:688df3d96162bf-->30 分钟后<!--/pi--></option>
+            <option value="0"><!--pi:500483e712667f-->从不自动锁定<!--/pi--></option>
           </select>
         </div>
         <div class="field-row">
-          <label>🖼️ 锁屏壁纸</label>
-          <span style="font-size:13px;color:var(--wechat-green);cursor:pointer;" onclick="triggerFileInput('lockBgInput')">选择图片</span>
+          <label><!--pi:184f17b5304560-->🖼️ 锁屏壁纸<!--/pi--></label>
+          <span style="font-size:13px;color:var(--wechat-green);cursor:pointer;" onclick="triggerFileInput('lockBgInput')"><!--pi:9ad12a1ab4f6b5-->选择图片<!--/pi--></span>
           <input type="file" id="lockBgInput" class="file-input-hidden" accept="image/*" onchange="setLockWallpaper(this)">
-          <span id="clearLockBg" style="font-size:13px;color:#999;cursor:pointer;display:none;margin-left:4px;" onclick="clearLockWallpaper()">恢复默认</span>
+          <span id="clearLockBg" style="font-size:13px;color:#999;cursor:pointer;display:none;margin-left:4px;" onclick="clearLockWallpaper()"><!--pi:ba2e93e73037c7-->恢复默认<!--/pi--></span>
         </div>
         <div style="margin-top:8px;">
-          <button onclick="if(lockNow())toggleSettings();" style="width:100%;padding:10px;border:1px solid #e8e8e8;border-radius:10px;background:#fafafa;font-size:14px;cursor:pointer;">🔒 立即锁定（测试）</button>
+          <button onclick="if(lockNow())toggleSettings();" style="width:100%;padding:10px;border:1px solid #e8e8e8;border-radius:10px;background:#fafafa;font-size:14px;cursor:pointer;"><!--pi:711ff69ee2d825-->🔒 立即锁定（测试）<!--/pi--></button>
         </div>
       </div>
 
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">🎨 外观</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:4fe387ca66821d-->🎨 外观<!--/pi--></label>
       </div>
       <div class="field-row">
-        <label>🌙 深色模式</label>
+        <label><!--pi:94714cb6be53d7-->🌙 深色模式<!--/pi--></label>
         <div class="toggle" id="darkModeToggle" onclick="toggleDarkMode()">
           <div class="knob"></div>
         </div>
       </div>
       <div class="field-row">
-        <label>🖼️ 聊天背景</label>
-        <span style="font-size:13px;color:var(--wechat-green);cursor:pointer;" onclick="triggerFileInput('chatBgInput')">选择图片</span>
+        <label><!--pi:31e7514161c25e-->🖼️ 聊天背景<!--/pi--></label>
+        <span style="font-size:13px;color:var(--wechat-green);cursor:pointer;" onclick="triggerFileInput('chatBgInput')"><!--pi:9ad12a1ab4f6b5-->选择图片<!--/pi--></span>
         <input type="file" id="chatBgInput" class="file-input-hidden" accept="image/*" onchange="setChatBackground(this)">
-        <span id="clearChatBg" style="font-size:13px;color:#999;cursor:pointer;display:none;margin-left:4px;" onclick="clearChatBackground()">恢复默认</span>
+        <span id="clearChatBg" style="font-size:13px;color:#999;cursor:pointer;display:none;margin-left:4px;" onclick="clearChatBackground()"><!--pi:ba2e93e73037c7-->恢复默认<!--/pi--></span>
       </div>
 
       <div class="divider"></div>
       <div class="field">
-        <label>💖 好感等级 Lv.<span id="affDisplay">1</span> &nbsp;·&nbsp; 😊 心情 <span id="moodDisplay">55</span>%</label>
+        <label><!--pi:7e86a26c0c6efd-->💖 好感等级 Lv.<!--/pi--><span id="affDisplay">1</span> <!--pi:60df8fa241011c-->&nbsp;·&nbsp; 😊 心情<!--/pi--> <span id="moodDisplay">55</span>%</label>
       </div>
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">⚡ 快捷回复 <span style="font-size:11px;color:#999;">(用逗号分隔)</span></label>
-        <input id="quickRepliesInput" placeholder="嗯嗯, 哈哈, 想你了, 在干嘛, 晚安" style="width:100%;padding:8px 10px;border:1px solid #e8e8e8;border-radius:8px;font-size:13px;">
+        <label style="font-weight:600;font-size:14px;"><!--pi:d040a3d417b9e5-->⚡ 快捷回复<!--/pi--> <span style="font-size:11px;color:#999;"><!--pi:4b1dd40f1f1647-->(用逗号分隔)<!--/pi--></span></label>
+        <input id="quickRepliesInput" placeholder="嗯嗯, 哈哈, 想你了, 在干嘛, 晚安" style="width:100%;padding:8px 10px;border:1px solid #e8e8e8;border-radius:8px;font-size:13px;" data-pi-placeholder="42b905dc9a42e0">
       </div>
 
       <div class="divider"></div>
       <div class="field">
-        <label style="font-weight:600;font-size:14px;">📖 核心档案 (<span id="memCountDisplay">0</span> 条 · 与记忆宫殿打通)</label>
+        <label style="font-weight:600;font-size:14px;"><!--pi:6e2729bf8f5738-->📖 核心档案 (<!--/pi--><span id="memCountDisplay">0</span> <!--pi:132880e9e90fed-->条 · 与记忆宫殿打通)<!--/pi--></label>
       </div>
       <div class="field-row">
-        <label>自动清理旧档案 (至少保留90天，宫殿长期保留)</label>
+        <label><!--pi:44165269af7764-->自动清理旧档案 (至少保留90天，宫殿长期保留)<!--/pi--></label>
         <div class="toggle" id="memAutoCleanToggle" onclick="toggleMemAutoClean()">
           <div class="knob"></div>
         </div>
       </div>
       <div id="memoryList"></div>
       <div style="display:flex;gap:6px;margin-top:8px;">
-        <button class="secondary" onclick="exportMemoriesAndConfig()" style="flex:1;font-size:12px;">📤 导出记忆+配置</button>
-        <button class="secondary" onclick="triggerFileInput('importMemConfigInput')" style="flex:1;font-size:12px;">📥 导入记忆+配置</button>
+        <button class="secondary" onclick="exportMemoriesAndConfig()" style="flex:1;font-size:12px;"><!--pi:383dc1e188ef57-->📤 导出记忆+配置<!--/pi--></button>
+        <button class="secondary" onclick="triggerFileInput('importMemConfigInput')" style="flex:1;font-size:12px;"><!--pi:88975a3ec8b0a1-->📥 导入记忆+配置<!--/pi--></button>
         <input type="file" id="importMemConfigInput" class="file-input-hidden" accept="application/json,.json" onchange="importMemoriesAndConfig(this)">
       </div>
 
       <div class="divider"></div>
       <div class="btn-row">
-        <button class="primary" onclick="saveSettings()">保存</button>
-        <button class="secondary" onclick="exportChat()">📤 导出聊天</button>
-        <button class="secondary" onclick="triggerFileInput('importChatInput')">📥 导入聊天</button>
+        <button class="primary" onclick="saveSettings()"><!--pi:a3030bf8f16dc6-->保存<!--/pi--></button>
+        <button class="secondary" onclick="exportChat()"><!--pi:a5912550cc2f5d-->📤 导出聊天<!--/pi--></button>
+        <button class="secondary" onclick="triggerFileInput('importChatInput')"><!--pi:a032664336794f-->📥 导入聊天<!--/pi--></button>
         <input type="file" id="importChatInput" class="file-input-hidden" accept="application/json,.json" onchange="importChat(this)">
       </div>
       <div class="btn-row" style="margin-top:6px;">
-        <button class="secondary" onclick="exportAsImage()">📸 导出长图</button>
-        <button class="secondary" onclick="exportSummary()">📝 导出摘要</button>
-        <button class="danger" onclick="clearAll()">🗑️ 清空聊天</button>
+        <button class="secondary" onclick="exportAsImage()"><!--pi:43c033a4ab1358-->📸 导出长图<!--/pi--></button>
+        <button class="secondary" onclick="exportSummary()"><!--pi:290f41559ae90d-->📝 导出摘要<!--/pi--></button>
+        <button class="danger" onclick="clearAll()"><!--pi:904a727b5515ba-->🗑️ 清空聊天<!--/pi--></button>
       </div>
       <div style="text-align:center;margin-top:12px;font-size:11px;color:#bbb;">
-        长按消息可删除 · 记忆自动保存在本地
+        <!--pi:4d933e7db38f4f-->长按消息可删除 · 记忆自动保存在本地<!--/pi-->
       </div>
     </div>
   </div>
@@ -934,7 +936,7 @@
   <div class="settings-overlay" id="agentListOverlay">
     <div class="settings-sheet" onclick="event.stopPropagation()">
       <div class="handle"></div>
-      <h3>🤖 选择智能体</h3>
+      <h3><!--pi:0186b03032a007-->🤖 选择智能体<!--/pi--></h3>
       <div id="agentListItems" style="max-height:300px;overflow-y:auto;"></div>
     </div>
   </div>
@@ -943,11 +945,11 @@
   <div class="settings-overlay" id="roomListOverlay" onclick="hideRoomList()">
     <div class="settings-sheet" onclick="event.stopPropagation()">
       <div class="handle"></div>
-      <h3>📂 房间列表 <span style="font-size:12px;color:#999;">（平行宇宙）</span></h3>
+      <h3><!--pi:601a33d196b877-->📂 房间列表<!--/pi--> <span style="font-size:12px;color:#999;"><!--pi:748523a45db772-->（平行宇宙）<!--/pi--></span></h3>
       <div id="roomListItems" style="max-height:260px;overflow-y:auto;"></div>
       <div style="display:flex;gap:6px;margin-top:10px;">
-        <input id="newRoomName" type="text" placeholder="新房间名…" maxlength="12" style="flex:1;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:14px;background:#fafafa;outline:none;">
-        <button onclick="createRoom(document.getElementById('newRoomName').value);document.getElementById('newRoomName').value='';" style="padding:10px 16px;background:var(--wechat-green);color:#fff;border:none;border-radius:10px;font-size:14px;cursor:pointer;white-space:nowrap;">+ 创建</button>
+        <input id="newRoomName" type="text" placeholder="新房间名…" maxlength="12" style="flex:1;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:14px;background:#fafafa;outline:none;" data-pi-placeholder="f6c47e376ef115">
+        <button onclick="createRoom(document.getElementById('newRoomName').value);document.getElementById('newRoomName').value='';" style="padding:10px 16px;background:var(--wechat-green);color:#fff;border:none;border-radius:10px;font-size:14px;cursor:pointer;white-space:nowrap;"><!--pi:c8719bad2c619b-->+ 创建<!--/pi--></button>
       </div>
     </div>
   </div>
@@ -956,28 +958,28 @@
   <div class="settings-overlay" id="agentEditorOverlay">
     <div class="settings-sheet" onclick="event.stopPropagation()">
       <div class="handle"></div>
-      <h3 id="agentEditorTitle">✨ 新建智能体</h3>
+      <h3 id="agentEditorTitle"><!--pi:d91948636dbc73-->✨ 新建智能体<!--/pi--></h3>
       <div class="field">
-        <label>名字</label>
-        <input id="agentNameInput" placeholder="给智能体起个名字…" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;">
+        <label><!--pi:6773310492a96f-->名字<!--/pi--></label>
+        <input id="agentNameInput" placeholder="给智能体起个名字…" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;" data-pi-placeholder="8fac7f3396a036">
       </div>
       <div class="field">
-        <label>头像 (Emoji)</label>
+        <label><!--pi:ff335c3d0f5b26-->头像 (Emoji)<!--/pi--></label>
         <input id="agentAvatarInput" placeholder="🤖" style="width:100%;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:15px;background:#fafafa;outline:none;">
       </div>
       <div class="field">
-        <label>人设模板 (完整的人设背景、性格、对话规则)</label>
+        <label><!--pi:e2efac25628e7f-->人设模板 (完整的人设背景、性格、对话规则)<!--/pi--></label>
         <textarea id="agentPersonaInput" placeholder="你叫XXX，是一个…
 
 你的性格：…
 
 对话规则：
 - 回复简短自然，像真人聊天
-- …" style="width:100%;height:200px;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:13px;background:#fafafa;outline:none;resize:vertical;font-family:inherit;"></textarea>
+- …" style="width:100%;height:200px;padding:10px 12px;border:1px solid #e8e8e8;border-radius:10px;font-size:13px;background:#fafafa;outline:none;resize:vertical;font-family:inherit;" data-pi-placeholder="054daaa9022f67"></textarea>
       </div>
       <div class="btn-row">
-        <button class="primary" onclick="saveAgentFromEditor()">保存</button>
-        <button class="secondary" onclick="hideAgentEditor()">取消</button>
+        <button class="primary" onclick="saveAgentFromEditor()"><!--pi:a3030bf8f16dc6-->保存<!--/pi--></button>
+        <button class="secondary" onclick="hideAgentEditor()"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button>
       </div>
     </div>
   </div>
@@ -1029,58 +1031,58 @@
 <!-- ===== GAME PANEL ===== -->
 <div class="settings-overlay" id="gamePanel" onclick="hideGamePanel()">
   <div class="settings-sheet" onclick="event.stopPropagation()" style="max-height:80vh;overflow-y:auto;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="margin:0;">🎮 小游戏</h3><span onclick="hideGamePanel()" style="font-size:22px;cursor:pointer;opacity:.5;">✕</span></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="margin:0;"><!--pi:bc01d2ea2915d7-->🎮 小游戏<!--/pi--></h3><span onclick="hideGamePanel()" style="font-size:22px;cursor:pointer;opacity:.5;">✕</span></div>
     <div id="gameList"></div>
-    <button onclick="hideGamePanel()" style="width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#f0f0f0;font-size:14px;cursor:pointer;">关闭</button>
+    <button onclick="hideGamePanel()" style="width:100%;margin-top:12px;padding:10px;border:none;border-radius:10px;background:#f0f0f0;font-size:14px;cursor:pointer;"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button>
   </div>
 </div>
 <div id="gameActiveBar" style="display:none;position:fixed;bottom:110px;left:50%;transform:translateX(-50%);z-index:100;background:#07c160;color:#fff;padding:6px 16px;border-radius:20px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap;">
   <span id="gameActiveName"></span>
-  <button onclick="endGame()" style="margin-left:8px;background:rgba(255,255,255,.3);border:none;color:#fff;border-radius:10px;padding:2px 10px;font-size:11px;cursor:pointer;">结束</button>
+  <button onclick="endGame()" style="margin-left:8px;background:rgba(255,255,255,.3);border:none;color:#fff;border-radius:10px;padding:2px 10px;font-size:11px;cursor:pointer;"><!--pi:c7b24e7997e96e-->结束<!--/pi--></button>
 </div>
 <!-- ===== IMAGE CROP OVERLAY ===== -->
 <div class="crop-overlay" id="cropOverlay">
   <div class="crop-container" id="cropContainer">
     <img class="crop-image" id="cropImage" src="" alt="">
   </div>
-  <div class="crop-hint">🖐 拖拽移动 · 双指缩放</div>
+  <div class="crop-hint"><!--pi:8889e870fe8785-->🖐 拖拽移动 · 双指缩放<!--/pi--></div>
   <div class="crop-actions">
-    <button class="crop-btn cancel" onclick="cancelCrop()">取消</button>
-    <button class="crop-btn confirm" onclick="confirmCrop()">确定</button>
+    <button class="crop-btn cancel" onclick="cancelCrop()"><!--pi:2cd0f3be8738a8-->取消<!--/pi--></button>
+    <button class="crop-btn confirm" onclick="confirmCrop()"><!--pi:fac2a67ad87807-->确定<!--/pi--></button>
   </div>
 </div>
 
-<div class="pent-nb" id="pnb"><span id="pnbavatar"></span><b id="pnbtitle"></b><div style="font-size:12px;color:#aaa" id="pnbtext"></div><button id="pnbquick" class="pent-btn" style="display:none;margin-top:8px;padding:6px 12px">回一句</button></div>
-<div class="pent-nc" id="pnc" onclick="if(event.target===this)phideNC()"><div class="pnc-head"><span>通知中心</span><div><span onclick="pclearNotifs()" style="cursor:pointer;font-size:12px;color:#007aff;margin-right:12px">清除全部</span><span onclick="phideNC()" style="cursor:pointer;font-size:22px;opacity:.5">✕</span></div></div><div class="pnc-list" id="pnclist"></div><div style="text-align:center;padding:16px;color:#007aff;cursor:pointer;font-size:15px" onclick="phideNC()">关闭</div></div>
-<div class="pent-app" id="paPhotos"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">相册</span></div><div class="pa-body" id="paPhotosB"></div></div>
-<div class="pent-app" id="paFiles"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">文件</span></div><div class="pa-body" id="paFilesB"></div></div>
-<div class="pent-app" id="paMusic"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">音乐</span></div><div class="pa-body" id="paMusicB"></div></div>
-<div class="pent-app" id="paNotify"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">通知</span></div><div class="pa-body" id="paNotifyB"></div></div>
-<div class="pent-app" id="paMemo"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">备忘录</span></div><div class="pa-body" id="paMemoB"></div></div>
-<div class="pent-app" id="paCalendar"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">日历</span></div><div class="pa-body" id="paCalB"></div></div>
-<div class="pent-app" id="paClock"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">时钟</span></div><div class="pa-body" id="paClockB"></div></div>
-<div class="pent-app" id="paCalc"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">计算器</span></div><div class="pa-body" id="paCalcB"></div></div>
-<div class="pent-app" id="paWeather"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">天气</span></div><div class="pa-body" id="paWeatherB"></div></div>
-<div class="pent-app" id="paCheck"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">查手机</span></div><div class="pa-body" id="paCheckB"></div></div>
-<div class="pent-app" id="paReverse"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">AI 的小手机</span></div><div class="pa-body" id="paReverseB"></div></div>
-<div class="pent-app" id="paForum"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">论坛</span></div><div class="pa-body" id="paForumB"></div></div>
-<div class="pent-app" id="paSettings"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">设置</span></div><div class="pa-body" id="paSettingsB"></div></div>
-<div class="pent-app" id="paStore"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">商店</span></div><div class="pa-body" id="paStoreB"></div></div>
-<div class="pent-app" id="paDialer"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">电话</span></div><div class="pa-body" id="paDialerB"></div></div>
-<div class="pent-app" id="paGames"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">小游戏</span></div><div class="pa-body" id="paGamesB"></div></div>
-<div class="pent-app" id="paMessages"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">短信</span></div><div class="pa-body" id="paMessagesB"></div></div>
-<div class="pent-app" id="paMaps"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">地图</span></div><div class="pa-body" id="paMapsB"></div></div>
-<div class="pent-app" id="paCottage"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">小屋</span></div><div class="pa-body" id="paCottageB"></div></div>
-<div class="pent-app" id="paPet"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">宠物</span></div><div class="pa-body" id="paPetB"></div></div>
-<div class="pent-app" id="paGroup"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">群聊</span></div><div class="pa-body" id="paGroupB"></div></div>
-<div class="pent-app" id="paSurprise"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">惊喜</span></div><div class="pa-body" id="paSurpriseB"></div></div>
-<div class="pent-app" id="paCustom"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">自定义工坊</span></div><div class="pa-body" id="paCustomB"></div></div>
-<div class="pent-app" id="paCardShop"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">角色卡商店</span></div><div class="pa-body" id="paCardShopB"></div></div>
-<div class="pent-app" id="paGuide"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">新手小本本</span></div><div class="pa-body" id="paGuideB"></div></div>
-<div class="pent-app" id="paWorldbook"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">世界书</span></div><div class="pa-body" id="paWorldbookB"></div></div>
-<div class="pent-app" id="paMcp"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">MCP 工具</span></div><div class="pa-body" id="paMcpB"></div></div>
-<div class="pent-app" id="paMemory"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title">记忆宫殿</span></div><div class="pa-body" id="paMemoryB"></div></div>
+<div class="pent-nb" id="pnb"><span id="pnbavatar"></span><b id="pnbtitle"></b><div style="font-size:12px;color:#aaa" id="pnbtext"></div><button id="pnbquick" class="pent-btn" style="display:none;margin-top:8px;padding:6px 12px"><!--pi:d175c61832ad7b-->回一句<!--/pi--></button></div>
+<div class="pent-nc" id="pnc" onclick="if(event.target===this)phideNC()"><div class="pnc-head"><span><!--pi:b41f4fa6f5efb2-->通知中心<!--/pi--></span><div><span onclick="pclearNotifs()" style="cursor:pointer;font-size:12px;color:#007aff;margin-right:12px"><!--pi:55f1033fab6998-->清除全部<!--/pi--></span><span onclick="phideNC()" style="cursor:pointer;font-size:22px;opacity:.5">✕</span></div></div><div class="pnc-list" id="pnclist"></div><div style="text-align:center;padding:16px;color:#007aff;cursor:pointer;font-size:15px" onclick="phideNC()"><!--pi:3fd47edce45b36-->关闭<!--/pi--></div></div>
+<div class="pent-app" id="paPhotos"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:38793c1c1c2343-->相册<!--/pi--></span></div><div class="pa-body" id="paPhotosB"></div></div>
+<div class="pent-app" id="paFiles"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:39932f24fe11a6-->文件<!--/pi--></span></div><div class="pa-body" id="paFilesB"></div></div>
+<div class="pent-app" id="paMusic"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:db951421249344-->音乐<!--/pi--></span></div><div class="pa-body" id="paMusicB"></div></div>
+<div class="pent-app" id="paNotify"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:4b6ded8a7f1813-->通知<!--/pi--></span></div><div class="pa-body" id="paNotifyB"></div></div>
+<div class="pent-app" id="paMemo"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:890e0d58781d3d-->备忘录<!--/pi--></span></div><div class="pa-body" id="paMemoB"></div></div>
+<div class="pent-app" id="paCalendar"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:a00f295cfbb0b1-->日历<!--/pi--></span></div><div class="pa-body" id="paCalB"></div></div>
+<div class="pent-app" id="paClock"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:0f58fd2a2e0f4f-->时钟<!--/pi--></span></div><div class="pa-body" id="paClockB"></div></div>
+<div class="pent-app" id="paCalc"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:1283ddbf69566f-->计算器<!--/pi--></span></div><div class="pa-body" id="paCalcB"></div></div>
+<div class="pent-app" id="paWeather"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:4d947325473f5b-->天气<!--/pi--></span></div><div class="pa-body" id="paWeatherB"></div></div>
+<div class="pent-app" id="paCheck"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:e0b15368d9a3c2-->查手机<!--/pi--></span></div><div class="pa-body" id="paCheckB"></div></div>
+<div class="pent-app" id="paReverse"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:51a6643dc8a4ac-->AI 的小手机<!--/pi--></span></div><div class="pa-body" id="paReverseB"></div></div>
+<div class="pent-app" id="paForum"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:909f281e0537b0-->论坛<!--/pi--></span></div><div class="pa-body" id="paForumB"></div></div>
+<div class="pent-app" id="paSettings"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:df3d58c7d84b85-->设置<!--/pi--></span></div><div class="pa-body" id="paSettingsB"></div></div>
+<div class="pent-app" id="paStore"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:61f96c6aac6a07-->商店<!--/pi--></span></div><div class="pa-body" id="paStoreB"></div></div>
+<div class="pent-app" id="paDialer"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:bf8b5d378f010e-->电话<!--/pi--></span></div><div class="pa-body" id="paDialerB"></div></div>
+<div class="pent-app" id="paGames"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:52afc06a6fdc90-->小游戏<!--/pi--></span></div><div class="pa-body" id="paGamesB"></div></div>
+<div class="pent-app" id="paMessages"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:81a4ceb741a8b9-->短信<!--/pi--></span></div><div class="pa-body" id="paMessagesB"></div></div>
+<div class="pent-app" id="paMaps"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:41ab2e0ecbec66-->地图<!--/pi--></span></div><div class="pa-body" id="paMapsB"></div></div>
+<div class="pent-app" id="paCottage"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:b794646b467d87-->小屋<!--/pi--></span></div><div class="pa-body" id="paCottageB"></div></div>
+<div class="pent-app" id="paPet"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:82a3a5f0982219-->宠物<!--/pi--></span></div><div class="pa-body" id="paPetB"></div></div>
+<div class="pent-app" id="paGroup"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:35b49ee58a4a0e-->群聊<!--/pi--></span></div><div class="pa-body" id="paGroupB"></div></div>
+<div class="pent-app" id="paSurprise"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:0eacd29905ac3e-->惊喜<!--/pi--></span></div><div class="pa-body" id="paSurpriseB"></div></div>
+<div class="pent-app" id="paCustom"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:69191ee93f6c1f-->自定义工坊<!--/pi--></span></div><div class="pa-body" id="paCustomB"></div></div>
+<div class="pent-app" id="paCardShop"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:3bb31d6ac3a5b8-->角色卡商店<!--/pi--></span></div><div class="pa-body" id="paCardShopB"></div></div>
+<div class="pent-app" id="paGuide"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:d8493bb75045be-->新手小本本<!--/pi--></span></div><div class="pa-body" id="paGuideB"></div></div>
+<div class="pent-app" id="paWorldbook"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:ca14f5d8409a82-->世界书<!--/pi--></span></div><div class="pa-body" id="paWorldbookB"></div></div>
+<div class="pent-app" id="paMcp"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:7d7f9135913436-->MCP 工具<!--/pi--></span></div><div class="pa-body" id="paMcpB"></div></div>
+<div class="pent-app" id="paMemory"><div class="pa-head"><span class="pa-back" onclick="pcloseApp()">‹</span><span class="pa-title"><!--pi:4e7fb344d10027-->记忆宫殿<!--/pi--></span></div><div class="pa-body" id="paMemoryB"></div></div>
 
-<div class="pnavbar" id="pnavbar"><button onclick="pcloseApp()" title="返回">▷</button><button onclick="_pgoHome()" title="桌面">○</button><button onclick="pshowNC()" title="通知">▢</button></div>
+<div class="pnavbar" id="pnavbar"><button onclick="pcloseApp()" title="返回" data-pi-title="572cf45ba43634">▷</button><button onclick="_pgoHome()" title="桌面" data-pi-title="f48d334495f6e4">○</button><button onclick="pshowNC()" title="通知" data-pi-title="4b6ded8a7f1813">▢</button></div>
 </body>
 </html>

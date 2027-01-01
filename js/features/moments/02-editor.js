@@ -143,7 +143,7 @@ function autoInteractMoments() {
     console.error('autoInteractMoments error:', err.message);
     // Only show toast on first error, then every 5 failures
     if (_interactErrorCount === 1 || _interactErrorCount % 5 === 0) {
-      showToast('朋友圈互动失败：' + (err.message || '网络错误') + '（已失败' + _interactErrorCount + '次）');
+      showToast(PI18n.t("b47733b1a5e763") + (err.message || PI18n.t("88c035ff99b670")) + PI18n.t("5f4c76c4418a01") + _interactErrorCount + PI18n.t("2ee6b69fc2b576"));
     }
   });
 
@@ -287,7 +287,7 @@ function checkProactiveMessage() {
     if (msgTag === 'morning') msgCountMorning = 1;
     if (msgTag === 'night') msgCountNight = 1;
     setMood(moodValue + 3);
-    if (typeof pnotify === 'function') pnotify({ title: '💬 ' + getAgentName() + ' 主动找你', text: reply.slice(0, 60), icon: '💬', sys: true, target: 'phone' });
+    if (typeof pnotify === 'function') pnotify({ title: '💬 ' + getAgentName() + PI18n.t("52236c628eb2a5"), text: reply.slice(0, 60), icon: '💬', sys: true, target: 'phone' });
     if (typeof pmemNote === 'function') pmemNote(pmemCurrentConv(), '我主动给她发了消息：' + reply.slice(0, 60), 4);
   }).catch(function () { /* silent: 下个间隔再试 */ });
 }
@@ -343,7 +343,7 @@ function maybeAISendRedPacket() {
     });
     saveData();
     renderMessages(false);
-    if (typeof pnotify === 'function') pnotify({ title: '🧧 ' + agentName + ' 给你发了红包', text: blessing, icon: '🧧', sys: true, target: 'phone' });
+    if (typeof pnotify === 'function') pnotify({ title: '🧧 ' + agentName + PI18n.t("e589c7c43a989f"), text: blessing, icon: '🧧', sys: true, target: 'phone' });
   })
   .catch(function() {
     if (capAid4 !== activeAgentId || capRid4 !== activeRoomId) return;
@@ -375,7 +375,7 @@ function maybeAIClaimRedPacket() {
     saveData();
     renderMessages(false);
     const thanks = ['谢谢你的红包 🧧💕', '收到啦，真是个惊喜 ✨', '你的心意我收到了 💚', '谢谢你 🥰'];
-    showToast(getAgentName() + '已领取你的红包 · ' + thanks[Math.floor(Math.random() * thanks.length)]);
+    showToast(getAgentName() + PI18n.t("9773ba96a56e8b") + thanks[Math.floor(Math.random() * thanks.length)]);
     if (typeof pmemNote === 'function') pmemNote(pmemCurrentConv(), '她给我发了红包（¥' + msg.redPacketData.amount + '），我领了', 4);
     break; // Only claim one per tick
   }
@@ -411,7 +411,7 @@ function doNudge() {
     ? [agentName + '抬起头看向你 😊', agentName + '轻声说：我在呢', agentName + '对你微微点头 💚']
     : [agentName + '从沉思中回过神…', agentName + '的眼神有些疲惫，但还是温柔地看向你', agentName + '淡淡地笑了笑'];
   const msg = nudges[Math.floor(Math.random() * nudges.length)];
-  showToast('你拍了拍' + agentName + ' · ' + msg);
+  showToast(PI18n.t("58823a2c06d03a") + agentName + ' · ' + msg);
 }
 
 // Message reaction system

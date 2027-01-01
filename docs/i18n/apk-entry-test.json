@@ -1,0 +1,10 @@
+{
+  "results": {
+    "boot": true,
+    "english_settings": true,
+    "switch_zh": true,
+    "switch_en": true,
+    "rescue_standalone": true
+  },
+  "errors": []
+}

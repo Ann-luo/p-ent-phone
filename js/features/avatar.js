@@ -8,13 +8,13 @@ var pendingMomentImage = null;
 function attachMomentImage(input) {
   var file = input.files && input.files[0];
   if (!file) return;
-  if (file.size > 10 * 1024 * 1024) { showToast('图片不能超过 10MB'); input.value = ''; return; }
-  showToast('正在处理图片…');
+  if (file.size > 10 * 1024 * 1024) { showToast(PI18n.t("85789f717583f4")); input.value = ''; return; }
+  showToast(PI18n.t("b8c940d64e2d75"));
   var reader = new FileReader();
   reader.onload = function(e) {
     var img = new Image();
     img.onload = function() {
-      if (!img.width || !img.height) { showToast('图片加载失败 ❌'); return; }
+      if (!img.width || !img.height) { showToast(PI18n.t("4cb589acffe00d")); return; }
       var canvas = document.createElement('canvas');
       var maxW = 400;
       var scale = Math.min(1, maxW / img.width);
@@ -43,10 +43,10 @@ function attachMomentImage(input) {
       preview.appendChild(pimg); preview.appendChild(pdel);
       preview.style.display = 'inline-block';
     };
-    img.onerror = function() { showToast('图片加载失败 ❌'); };
+    img.onerror = function() { showToast(PI18n.t("4cb589acffe00d")); };
     img.src = e.target.result;
   };
-  reader.onerror = function() { showToast('文件读取失败 ❌'); };
+  reader.onerror = function() { showToast(PI18n.t("75cf3d3529f9b7")); };
   reader.readAsDataURL(file);
   input.value = '';
 }
@@ -88,10 +88,10 @@ function updateChatHeader() {
   var agent = getCurrentAgent();
   var nameEl = document.getElementById('chatHeaderName');
   var rn = getRoomName();
-  if (nameEl) nameEl.textContent = (agent.name || 'AI助手') + (rn !== '日常' ? ' · ' + rn : '');
-  document.title = (agent.name || 'AI助手') + (rn !== '日常' ? ' · ' + rn : '');
+  if (nameEl) nameEl.textContent = (agent.name || PI18n.t("7d6fc5d09826a8")) + (rn !== '日常' ? ' · ' + rn : '');
+  document.title = (agent.name || PI18n.t("7d6fc5d09826a8")) + (rn !== '日常' ? ' · ' + rn : '');
   var roomBtn = document.getElementById('roomBtn');
-  if (roomBtn) roomBtn.title = '当前房间：' + rn + ' — 点击切换';
+  if (roomBtn && !roomBtn.dataset.cherryOrig) roomBtn.title = PI18n.t("7b3a95594af256") + rn + PI18n.t("3372bcf2b20424");
 }
 
 function _avatarImgHTML(src, alt) {
@@ -107,7 +107,7 @@ function updateAvatars() {
     var imgHtml = _avatarImgHTML(bresProfile.avatar, agentName) || _avatarImgHTML(agentAvatar, agentName);
     // Non-image avatar is plain text (emoji), never raw HTML.
     bresEl.innerHTML = (imgHtml || pEscAll(String(agentAvatar).slice(0, 8))) + '<span class="dot"></span>';
-    bresEl.title = '单击切换智能体 · 双击拍一拍 ' + agentName;
+    bresEl.title = PI18n.t("9d2e21c563caa7") + agentName;
     bresEl.style.cursor = 'pointer';
   }
   try {
@@ -149,7 +149,7 @@ function showImageCropper(dataUrl, config, callback) {
 
   _cropLoaded = false;
   img.onload = function() {
-    if (!img.naturalWidth || !img.naturalHeight) { overlay.classList.remove('show'); showToast('图片加载失败，请重试 ❌'); return; }
+    if (!img.naturalWidth || !img.naturalHeight) { overlay.classList.remove('show'); showToast(PI18n.t("81b79dc49d41ef")); return; }
     _cropLoaded = true;
     _cropState.imgW = img.naturalWidth;
     _cropState.imgH = img.naturalHeight;
@@ -162,7 +162,7 @@ function showImageCropper(dataUrl, config, callback) {
   img.onerror = function() {
     _cropLoaded = false;
     overlay.classList.remove('show');
-    showToast('图片加载失败，请重试 ❌');
+    showToast(PI18n.t("81b79dc49d41ef"));
   };
   img.src = dataUrl;
   overlay.classList.add('show');
@@ -258,7 +258,7 @@ function cropWheel(e) {
 }
 
 function confirmCrop() {
-  if (!_cropLoaded) { showToast('图片还没加载好，稍等一下'); return; }
+  if (!_cropLoaded) { showToast(PI18n.t("f3c74c8d598da9")); return; }
   var container = document.getElementById('cropContainer');
   var size = parseInt(container.style.width);
   var img = document.getElementById('cropImage');
@@ -316,20 +316,20 @@ function compressAndSaveAvatar(target, dataUrl) {
     saveData();
     updateAvatars();
     renderMoments();
-    showToast('头像已更新 ✅');
+    showToast(PI18n.t("ab59f7e21a1fa1"));
   };
-  img.onerror = function() { showToast('图片加载失败，请重试 ❌'); };
+  img.onerror = function() { showToast(PI18n.t("81b79dc49d41ef")); };
   img.src = dataUrl;
 }
 
 function uploadAvatar(target, input) {
   var file = input.files && input.files[0];
   if (!file) return;
-  if (file.size > 10 * 1024 * 1024) { showToast('图片不能超过 10MB'); input.value = ''; return; }
-  if (file.type && file.type.indexOf('image/') !== 0) { showToast('请选择图片文件'); input.value = ''; return; }
+  if (file.size > 10 * 1024 * 1024) { showToast(PI18n.t("85789f717583f4")); input.value = ''; return; }
+  if (file.type && file.type.indexOf('image/') !== 0) { showToast(PI18n.t("35fc560913c0d4")); input.value = ''; return; }
   var reader = new FileReader();
   reader.onload = function(e) { compressAndSaveAvatar(target, e.target.result); };
-  reader.onerror = function() { showToast('图片读取失败 ❌'); };
+  reader.onerror = function() { showToast(PI18n.t("fbbc786e8f5959")); };
   reader.readAsDataURL(file);
   input.value = '';
 }
@@ -339,7 +339,7 @@ function uploadAvatar(target, input) {
 
 // ── App import: read file from path ─────────────────────────────────
 function clearAvatar(target) {
-  if (!confirm('恢复默认头像？')) return;
+  if (!confirm(PI18n.t("17de6efe7207a5"))) return;
   if (target === 'user') {
     userProfile.avatar = '';
     var preview = document.getElementById('peaPreview');
@@ -350,7 +350,7 @@ function clearAvatar(target) {
   saveData();
   updateAvatars();
   renderMoments();
-  showToast('头像已恢复默认 ✅');
+  showToast(PI18n.t("e46b0f87f1864d"));
 }
 
 function triggerFileInput(id) {

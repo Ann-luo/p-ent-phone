@@ -188,8 +188,14 @@
   }
 
   // ── 版本更新提示 ───────────────────────────────────────────────
-  var VERSION = '4.6.9';
+  var VERSION = '4.7.5';
   var CHANGELOG = {
+    '4.7.5': ['MCP 服务器编辑区、权限区和整组工具可独立收起。'],
+    '4.7.4': ['MCP 调用结果历史、配置导入导出、清晰展开收起与存储上限。'],
+    '4.7.3': ['MCP 工具开关可读性与持久化修复，工具说明折叠，调用状态中英双语，五主题选框对比度修复。'],
+    '4.7.2': ['深层界面国际化修正：群聊、MCP、论坛、九款游戏、天气旧缓存、小屋画布和个人页。'],
+    '4.7.1': ['中英文界面二次审校：补齐动态文案、日期、预设、表单和导航。'],
+    '4.7.0': ['中英文离线界面及独立回复语言选项，旧数据保留原文。'],
     '4.6.9': ['API 出错不吞用户消息：先确认本地存储再请求模型，修复空占位删除造成分页错位，显式失败状态/手动重试同一条消息，取消与进程恢复保留用户记录；无自动重复请求'],
     '4.6.8': ['修复 AI 回复期间聊天界面偶发抖动：输入状态不再挤压聊天区、流式文字按帧合并、避免重复日期栏及抢滚动；短信/群聊/打字通话/论坛/朋友圈同步保持阅读位置与输入焦点'],
     '4.6.7': ['修复 APK 键盘收起后聊天消息滚动位置漂移，主聊天/短信/群聊/打字通话/论坛等统一锚点；最新消息跟随、历史阅读和短信草稿保持；朋友圈评论、小屋输入适配键盘'],
@@ -318,7 +324,7 @@
       (extraButtons || []).map(function (b) {
         return '<button class="pent-btn" id="' + b.id + '" style="width:100%;margin-top:14px">' + esc(b.label) + '</button>';
       }).join('') +
-      '<button class="pent-btn" id="pentUpdateOk" style="width:100%;margin-top:10px">知道啦</button></div>';
+      "<button class=\"pent-btn\" id=\"pentUpdateOk\" style=\"width:100%;margin-top:10px\"><!--pi:6f38a78a4ee693-->知道啦<!--/pi--></button></div>";
     // 只认按钮关闭：开机弹窗若能点外面关，用户解锁/点设置的点击会把它误关成闪弹
     wrap.querySelector('#pentUpdateOk').onclick = function () {
       wrap.remove();
@@ -335,9 +341,9 @@
     var items = (CHANGELOG[VERSION] || []).map(function (s) {
       return '<div style="margin:6px 0">· ' + esc(s) + '</div>';
     }).join('');
-    showModal('🎉 更新到 v' + VERSION + ' 啦',
+    showModal(PI18n.t("d2b96117be434c") + VERSION + PI18n.t("492e275cb74a71"),
       items + '<div style="margin-top:8px;color:var(--ink-soft,#888);font-size:12.5px">' +
-      '看心情维护，不保证更新；数据全本地，覆盖安装不丢。</div>', onDismiss);
+      "<!--pi:e32a8b67babe2e-->看心情维护，不保证更新；数据全本地，覆盖安装不丢。<!--/pi--></div>", onDismiss);
   }
   // 更新后首次打开弹日志；全新安装只记版本不弹
   var _hadDataAtLoad = false;
@@ -400,38 +406,38 @@
     var cancelBtn = _dlWrap.querySelector('#pentUpdateCancel');
     if (state !== 'downloading' && cancelBtn) cancelBtn.style.display = 'none';
     if (state === 'need-permission' && txt)
-      txt.textContent = msg + '（已为你打开系统设置，允许后回来再点「下载并安装」）';
+      txt.textContent = msg + PI18n.t("f6aab72144871d");
   }
   function startDownload(asset, tag) {
     var b = nativeBridge();
     if (!b || !b.n.downloadUpdate) {
-      showModal('⬆️ 无法应用内更新',
-        '<div>当前环境没有原生安装桥（网页版/旧壳）。去 GitHub 搜 p-ent-phone，在 Releases 自取安装包覆盖安装，数据不丢。</div>');
+      showModal(PI18n.t("2b5f60b0a17660"),
+        "<div><!--pi:52e59871bc254d-->当前环境没有原生安装桥（网页版/旧壳）。去 GitHub 搜 p-ent-phone，在 Releases 自取安装包覆盖安装，数据不丢。<!--/pi--></div>");
       return;
     }
     if (isTestBuild()) {
-      showModal('🧪 测试版不走正式更新源',
-        '<div>这是测试版（包名带 .test），和正式版共存、数据隔离。正式 Release 的安装包包名不同，装了会变成另一个 App，所以这里不下载。</div>' +
-        '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">测试版继续手动覆盖安装；正式版点「检查更新」即可应用内更新。</div>');
+      showModal(PI18n.t("3b627de998e38d"),
+        "<div><!--pi:6198abc1738e4b-->这是测试版（包名带 .test），和正式版共存、数据隔离。正式 Release 的安装包包名不同，装了会变成另一个 App，所以这里不下载。<!--/pi--></div>" +
+        "<div style=\"margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px\"><!--pi:9c296c6630a0c9-->测试版继续手动覆盖安装；正式版点「检查更新」即可应用内更新。<!--/pi--></div>");
       return;
     }
     // 先引导安装未知应用权限，免得下完才发现装不了
     var canInstall = true;
     try { canInstall = !b.n.canInstallPackages || b.n.canInstallPackages(b.token); } catch (e) {}
     if (!canInstall) {
-      showModal('🔐 先允许安装未知应用',
-        '<div>应用内更新需要系统允许本应用安装安装包。点下面按钮去系统设置打开「允许安装未知应用」，回来再点一次「下载并安装」。</div>',
+      showModal(PI18n.t("b882424f776d8f"),
+        "<div><!--pi:7aed3fb179ddab-->应用内更新需要系统允许本应用安装安装包。点下面按钮去系统设置打开「允许安装未知应用」，回来再点一次「下载并安装」。<!--/pi--></div>",
         null,
         [{ id: 'pentUpdatePerm', label: '去系统设置允许', fn: function () {
           try { b.n.openInstallSettings(b.token); } catch (e) {}
         } }]);
       return;
     }
-    _dlWrap = showModal('⬆️ 正在更新到 v' + tag,
+    _dlWrap = showModal(PI18n.t("c957793c931303") + tag,
       '<div style="height:10px;border-radius:6px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0">' +
       '<div id="pentUpdateBar" style="height:100%;width:0%;background:var(--accent,#7a9e5f);transition:width .2s"></div></div>' +
-      '<div id="pentUpdateMsg">正在下载更新包…</div>' +
-      '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">下载后会校验包名与版本，再跳系统安装；同签名覆盖，数据不丢。</div>',
+      "<div id=\"pentUpdateMsg\"><!--pi:f580b01098cbc0-->正在下载更新包…<!--/pi--></div>" +
+      "<div style=\"margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px\"><!--pi:ab108092c0d7ab-->下载后会校验包名与版本，再跳系统安装；同签名覆盖，数据不丢。<!--/pi--></div>",
       null,
       [{ id: 'pentUpdateCancel', label: '取消下载', fn: function () {
         try { b.n.cancelUpdate(b.token); } catch (e) {}
@@ -446,14 +452,14 @@
     if (!c.online && !manual) return null;
     if (!manual && Date.now() - (c.lastCheck || 0) < 24 * 3600000) return null;
     if (_checking) {
-      if (manual) showModal('🔎 正在检查更新', '<div>已经在查 GitHub Release 了，稍等一下…</div>');
+      if (manual) showModal(PI18n.t("5f0be49203469f"), "<div><!--pi:ee15a42e0366b2-->已经在查 GitHub Release 了，稍等一下…<!--/pi--></div>");
       return null;
     }
     _checking = true;
     // 手动检查必须有可见反馈：toast 在 .phone 内 z-index 60，会被设置页
     // .pent-app(z-index 77777) 整页盖住，看起来像按了没反应。故手动走弹窗。
-    if (manual) showModal('🔎 正在检查更新',
-      '<div>正在查 GitHub Release 最新版…（当前 v' + VERSION + '）</div>');
+    if (manual) showModal(PI18n.t("5f0be49203469f"),
+      "<div><!--pi:543a04e06965e0-->正在查 GitHub Release 最新版…（当前 v<!--/pi-->" + VERSION + '）</div>');
     try {
       var _ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       var _timer = _ctrl ? setTimeout(function () { _ctrl.abort(); }, 10000) : null;
@@ -473,29 +479,29 @@
         var asset = pickApkAsset(j.assets);
         var sizeTxt = asset && asset.size
           ? '（' + esc(asset.name) + '，约 ' + (asset.size / 1048576).toFixed(1) + ' MB）' : '';
-        var body = '<div>当前 v' + VERSION + '，GitHub 上有新版 v' + esc(tag) + '。' + sizeTxt + '</div>';
+        var body = "<div><!--pi:d499c507298434-->当前 v<!--/pi-->" + VERSION + PI18n.t("7ba08b5fc35fae") + esc(tag) + '。' + sizeTxt + '</div>';
         if (isTestBuild()) {
-          body += '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">🧪 这是测试版（包名带 .test），不走正式更新源：正式包装了会变成另一个 App。测试版继续手动覆盖安装。</div>';
-          showModal('🔔 有新版 v' + tag, body);
+          body += "<div style=\"margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px\"><!--pi:589ffe8268595e-->🧪 这是测试版（包名带 .test），不走正式更新源：正式包装了会变成另一个 App。测试版继续手动覆盖安装。<!--/pi--></div>";
+          showModal(PI18n.t("ab4b2eb8ba56cf") + tag, body);
         } else if (asset) {
-          body += '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">点「下载并安装」：下载有进度，校验包名/版本后跳系统安装，同签名覆盖数据不丢。首次需允许本应用「安装未知应用」。</div>';
-          showModal('🔔 有新版 v' + tag, body, null,
+          body += "<div style=\"margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px\"><!--pi:86adc46cdbdc4c-->点「下载并安装」：下载有进度，校验包名/版本后跳系统安装，同签名覆盖数据不丢。首次需允许本应用「安装未知应用」。<!--/pi--></div>";
+          showModal(PI18n.t("ab4b2eb8ba56cf") + tag, body, null,
             [{ id: 'pentUpdateGo', label: '⬆️ 下载并安装 v' + tag, fn: function () { startDownload(asset, tag); } }]);
         } else {
-          body += '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">这个 Release 没挂正式 APK 安装包，去 GitHub 搜 p-ent-phone 在 Releases 里自取，覆盖安装数据不丢。</div>';
-          showModal('🔔 有新版 v' + tag, body);
+          body += "<div style=\"margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px\"><!--pi:65392505715f5a-->这个 Release 没挂正式 APK 安装包，去 GitHub 搜 p-ent-phone 在 Releases 里自取，覆盖安装数据不丢。<!--/pi--></div>";
+          showModal(PI18n.t("ab4b2eb8ba56cf") + tag, body);
         }
         return { update: true, tag: tag, asset: asset };
       }
-      if (manual) showModal('✅ 已是最新版',
-        '<div>当前 v' + VERSION + '，GitHub Release 最新也是 v' + esc(tag) + '，不用更新。</div>');
+      if (manual) showModal(PI18n.t("765935076273e1"),
+        "<div><!--pi:d499c507298434-->当前 v<!--/pi-->" + VERSION + PI18n.t("0dc2938196f899") + esc(tag) + "<!--pi:25c320df081edd-->，不用更新。<!--/pi--></div>");
       return { update: false, tag: tag };
     } catch (e) {
       var reason = (e && e.name === 'AbortError') ? '查 GitHub 超时（10 秒），网络太慢或被墙'
         : (e && e.message) ? e.message : '网络不通';
-      if (manual) showModal('⚠️ 检查更新失败',
+      if (manual) showModal(PI18n.t("78e75301d44ff4"),
         '<div>' + esc(reason) + '。</div>' +
-        '<div style="margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px">确认网络/代理能通 GitHub 后再点一次；也可以去 GitHub 搜 p-ent-phone 在 Releases 手动自取。</div>');
+        "<div style=\"margin-top:6px;color:var(--ink-soft,#888);font-size:12.5px\"><!--pi:046e2ea44d1d35-->确认网络/代理能通 GitHub 后再点一次；也可以去 GitHub 搜 p-ent-phone 在 Releases 手动自取。<!--/pi--></div>");
       return { update: false, error: reason };
     } finally { _checking = false; }
   }
@@ -518,7 +524,7 @@
   window.pstealToggle = function (on, opts) {
     setCfg(on);
     if (typeof showToast === 'function')
-      showToast(on ? '🫣 已允许它偷图（全本地，不上传）' : '🔒 已关：它不再偷图，相册里只有模拟图');
+      showToast(on ? PI18n.t("a973a268f90d35") : PI18n.t("a37f91c0b41635"));
     if (on && !(opts && opts.skipSteal) && typeof activeAgentId !== 'undefined' && typeof activeRoomId !== 'undefined') {
       stealFromAlbum(activeAgentId, activeRoomId, true).catch(function () {});
     }
@@ -526,7 +532,7 @@
   window.pupdateToggle = function (on) {
     setUpdateCfg({ online: !!on });
     if (typeof showToast === 'function')
-      showToast(on ? '🔔 已开联网查新版（查 GitHub Releases）' : '🔕 已关联网查新版');
+      showToast(on ? PI18n.t("55f67216fe6957") : PI18n.t("2477c42bc53770"));
     if (on) checkOnline(true);
   };
 })();

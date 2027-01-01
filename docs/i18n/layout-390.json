@@ -1,0 +1,1955 @@
+{
+  "cases": [
+    [
+      "matcha",
+      "pdt",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": [
+          "Change the diagram."
+        ]
+      }
+    ],
+    [
+      "matcha",
+      "phone",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paPhotos",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paFiles",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paMusic",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paNotify",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paMemo",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paCalendar",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paClock",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paCalc",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paWeather",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paCheck",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paReverse",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paForum",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paSettings",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paStore",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paDialer",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paGames",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paMessages",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paMaps",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paCottage",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paPet",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paGroup",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paSurprise",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paCustom",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paCardShop",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paGuide",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paWorldbook",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paMcp",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "matcha",
+      "paMemory",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "pdt",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": [
+          "Change the diagram."
+        ]
+      }
+    ],
+    [
+      "moonlight",
+      "phone",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paPhotos",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paFiles",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paMusic",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paNotify",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paMemo",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paCalendar",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paClock",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paCalc",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paWeather",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paCheck",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paReverse",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paForum",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paSettings",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paStore",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paDialer",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paGames",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paMessages",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paMaps",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paCottage",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paPet",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paGroup",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paSurprise",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paCustom",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paCardShop",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paGuide",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paWorldbook",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paMcp",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "moonlight",
+      "paMemory",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "pdt",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": [
+          "Change the diagram."
+        ]
+      }
+    ],
+    [
+      "mist",
+      "phone",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paPhotos",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paFiles",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paMusic",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paNotify",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paMemo",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paCalendar",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paClock",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paCalc",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paWeather",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paCheck",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paReverse",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paForum",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paSettings",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paStore",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paDialer",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paGames",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paMessages",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paMaps",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paCottage",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paPet",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paGroup",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paSurprise",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paCustom",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paCardShop",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paGuide",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paWorldbook",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paMcp",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "mist",
+      "paMemory",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "pdt",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": [
+          "Change the diagram."
+        ]
+      }
+    ],
+    [
+      "pixel",
+      "phone",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paPhotos",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paFiles",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paMusic",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paNotify",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paMemo",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paCalendar",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paClock",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paCalc",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paWeather",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paCheck",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paReverse",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paForum",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paSettings",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paStore",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paDialer",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paGames",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paMessages",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paMaps",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paCottage",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paPet",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paGroup",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paSurprise",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paCustom",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paCardShop",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paGuide",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paWorldbook",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paMcp",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "pixel",
+      "paMemory",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "pdt",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": [
+          "Change the diagram."
+        ]
+      }
+    ],
+    [
+      "cherry",
+      "phone",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": [
+          "Memory0 items · Tap to view",
+          "SettingsChat settings"
+        ]
+      }
+    ],
+    [
+      "cherry",
+      "paPhotos",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paFiles",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paMusic",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paNotify",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paMemo",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paCalendar",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paClock",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paCalc",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paWeather",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paCheck",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paReverse",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paForum",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paSettings",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paStore",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paDialer",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paGames",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paMessages",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paMaps",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paCottage",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paPet",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paGroup",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paSurprise",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paCustom",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paCardShop",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paGuide",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paWorldbook",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paMcp",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ],
+    [
+      "cherry",
+      "paMemory",
+      true,
+      {
+        "width": 390,
+        "scroll": 390,
+        "height": 844,
+        "overflow": []
+      }
+    ]
+  ],
+  "errors": [],
+  "residual": {
+    "pdt": [
+      "1月1日",
+      "顺序",
+      "未完成 0 / 共 0",
+      "1月1day",
+      "Week五"
+    ],
+    "phone": [
+      "AI助手 💕",
+      "日常",
+      "嗯嗯",
+      "哈哈",
+      "想你了",
+      "在干嘛",
+      "晚安"
+    ],
+    "paPhotos": [],
+    "paFiles": [
+      "🎬视频(mp4/webm/mov/mkv) 📕PDF"
+    ],
+    "paMusic": [
+      "AI助手 陪听 · 本地点评不烧 API • Default level",
+      "关",
+      "默认关=本地点评不烧 API；开=按人设生成，每次点评少量 token，失败自动降级本地",
+      "关",
+      "When it opens AI助手 陪你听，本地点评不烧 API 🎶"
+    ],
+    "paNotify": [
+      "全部 2",
+      "消息",
+      "互动",
+      "系统 1",
+      "其他 1",
+      "🎨 主题已切换",
+      "🍵 抹茶奶盖",
+      "其他",
+      "💾 该备份啦",
+      "还没导出过备份，去设置 → 数据备份导出一份，换机/重装不丢数据",
+      "系统"
+    ],
+    "paMemo": [],
+    "paCalendar": [
+      "日",
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "📅 2027year1month1Day 周五"
+    ],
+    "paClock": [
+      "时钟",
+      "秒表",
+      "倒计时",
+      "闹钟"
+    ],
+    "paCalc": [],
+    "paWeather": [
+      "多云 :: Minimum 15°",
+      "明天",
+      "后天",
+      "大后天"
+    ],
+    "paCheck": [
+      "🏠 🤖 AI助手",
+      "💬 日常",
+      "相册",
+      "日记",
+      "朋友圈",
+      "聊天",
+      "短信",
+      "备忘录",
+      "论坛",
+      "记忆"
+    ],
+    "paReverse": [
+      "🏠 🤖 AI助手",
+      "💬 日常"
+    ],
+    "paForum": [
+      "闲聊 · 0Post. 0Reply",
+      "灌水聊天，随便聊",
+      "AI吐槽 · 0Post. 0Reply",
+      "吐槽AI、分享prompt",
+      "数码 · 0Post. 0Reply",
+      "手机电脑，电子讨论",
+      "游戏 · 0Post. 0Reply",
+      "游戏攻略、心得",
+      "美食 · 0Post. 0Reply",
+      "吃吃喝喝，美食分享",
+      "日记 · 0Post. 0Reply",
+      "心情记录，个人树洞"
+    ],
+    "paSettings": [
+      "简体中文",
+      "简体中文",
+      "🔐 导出时可设密码加密备份（留空=普通备份，旧版也能导；密码忘了打不开、找不回来）。备份不含任何 API Key，换手机导入后重新填 Key。安卓版 Key 存在系统密钥库里、不明文落盘；HTML/浏览器版没有密钥库，Key 存浏览器本地，别在公用电脑填。",
+      "系统自带（免费，设备不支持会提示）",
+      "自填 API（OpenAI 兼容格式）",
+      "系统自带（免费，设备不支持会提示）",
+      "自填 API（OpenAI 兼容格式）",
+      "Default switch. Local scores are given when API is closed/ not filled (keywords + importance + emotion + decay, free).开了并填好下面的 embedding 接口后，找记忆会多一层语义理解（说法不同也能想起来），⚠️ 按你的渠道计费：每条消息约 1 次小调用，The new memory is built in batches; Token hard budget also holds. Only the original memory is sent to yourself, and the vector is stored only on the server.",
+      "系统通知",
+      "主动消息/闹钟/后台活动弹安卓系统通知，锁屏可见，点通知进 App 对应位置。安卓 13+ 需要先授权。（当前非安卓环境）",
+      "Current topic:AI助手 · 日常. The application lock isLet AI lock it.: You decide to give it no privileges and to tick which applications it can lock;聊天/设置/通知/相机等系统应用默认不可锁。每个话题独立，换话题分别开。界限：同时最多锁 5 You can at any time unlock or deactivate permission (all at once).",
+      "关闭时它锁不了任何应用，已锁的会全部释放",
+      "聊天",
+      "短信",
+      "电话",
+      "相机",
+      "相册",
+      "文件",
+      "音乐",
+      "备忘录",
+      "通知",
+      "日历",
+      "时钟",
+      "计算器",
+      "天气",
+      "地图",
+      "商店",
+      "设置",
+      "记忆宫殿",
+      "小屋",
+      "宠物",
+      "惊喜",
+      "群聊",
+      "角色卡商店",
+      "世界书",
+      "MCP 工具",
+      "新手小本本",
+      "五子棋",
+      "猜数字",
+      "猜拳",
+      "21点",
+      "贪吃蛇",
+      "扫雷",
+      "你画我猜",
+      "飞行棋",
+      "查手机",
+      "AI小手机",
+      "论坛",
+      "It can uninstall the ticking application during the dialogue (only icons, no data, shops and here can be reloaded).系统应用、商店、The memory palace cannot be unloaded.; huts can. Desktops are global. Unmounting is effective for all topics. Boundaries are shared with locks: cooling, avoidance of duplication, single reply caps.",
+      "关闭时它卸不了任何应用（已卸载的不自动装回）",
+      "聊天",
+      "短信",
+      "电话",
+      "相机",
+      "相册",
+      "文件",
+      "音乐",
+      "备忘录",
+      "通知",
+      "日历",
+      "时钟",
+      "计算器",
+      "天气",
+      "地图",
+      "商店",
+      "设置",
+      "记忆宫殿",
+      "小屋",
+      "宠物",
+      "惊喜",
+      "群聊",
+      "角色卡商店",
+      "世界书",
+      "MCP 工具",
+      "新手小本本",
+      "五子棋",
+      "猜数字",
+      "猜拳",
+      "21点",
+      "贪吃蛇",
+      "扫雷",
+      "你画我猜",
+      "飞行棋",
+      "查手机",
+      "AI小手机",
+      "论坛",
+      "先在下面设密码和安全问题，再开启",
+      "数字 PIN（4-6 位）",
+      "图案（3x3 至少 4 点）",
+      "文字密码（至少 4 位）",
+      "备份自动提醒",
+      "超过设定天数没导出备份就提醒一次（一天最多一次）。上次备份：从未",
+      "0 = 不限。设了就是硬上限：超限直接停掉烧 API 的调用并提示，不会偷偷继续花钱。Token 为本地粗估（约字数÷2）。今日已用 1 次 / 约 604 token；本月 1 次 / 约 604 Token. The long dialogue automatically compresses the context (retains the most recent + intermediate summary).",
+      "每处带多少上下文你说了算：调大它记得多但更烧 token，调小省钱。条数填 0 = 不带该处上下文。括号里是默认值，改完即时生效。"
+    ],
+    "paStore": [],
+    "paDialer": [],
+    "paGames": [
+      "滑动合并数字，凑出2048",
+      "五子棋",
+      "15路棋盘，对战AI",
+      "猜数字",
+      "1-100之间猜",
+      "石头剪刀布",
+      "三局两胜vs AI",
+      "21点",
+      "经典扑克",
+      "贪吃蛇",
+      "控制蛇吃食物，越长越快",
+      "扫雷",
+      "避开地雷，翻开所有格子",
+      "你画我猜",
+      "它画你猜 / 你画它猜，本地词库",
+      "飞行棋",
+      "简版赛道，撞机送回起点"
+    ],
+    "paMessages": [],
+    "paMaps": [],
+    "paCottage": [
+      "🏠 客厅 · 夜晚 · ❤️亲密度 0",
+      "你",
+      "⚡体力",
+      "😊心情",
+      "🍚饱腹",
+      "AI助手",
+      "⚡体力",
+      "😊心情",
+      "🍚饱腹",
+      "客厅",
+      "卧室",
+      "厨房",
+      "浴室",
+      "厕所",
+      "小花园",
+      "👕 捏人换装",
+      "🎲 双人游戏",
+      "📜 活动日志",
+      "AI 操控开关"
+    ],
+    "paPet": [
+      "You and...AI助手Together, we're isolated: the other one. Feeding the bends will grow and getting tired of hunger will get sick."
+    ],
+    "paGroup": [],
+    "paSurprise": [
+      "写歌",
+      "头像",
+      "节日",
+      "通话",
+      "📔 偷看",
+      "Xinjiang Surplus 0/50 首（每话题上限 50 首，满了新歌会挤掉最旧的，舍不得先导出）"
+    ],
+    "paCustom": [
+      "_Other Organiser 0 个、自定义 App 0 . The custom entry is defaulted on the application store, not on the system; local content is always available, AI generates manual points to burn API, without running a custom code."
+    ],
+    "paCardShop": [
+      "林晚晴 温柔姐姐 · 666 Words",
+      "会照顾人，也会认真听你把话说完。",
+      "陆小满 毒舌损友 · 608 Words",
+      "嘴上不饶人，关键时刻第一个到。",
+      "顾清寒 清冷学长 · 616 Words",
+      "话不多，但每句都落在点子上。",
+      "沈听澜 深夜电台 · 560 Words",
+      "夜里陪你说话的人，声音比台灯还稳。",
+      "周既明 靠谱邻居 · 568 Words",
+      "东西坏了找他，心情坏了也能找。",
+      "现代都市 6 条 · 528 Words",
+      "地铁、便利店、夜市和下班路上的人间烟火。",
+      "校园时光 6 条 · 504 Words",
+      "图书馆、食堂、操场晚风和没说出口的话。",
+      "奇幻王国 6 条 · 536 Words",
+      "王国、魔法、冒险者公会与古老传说。",
+      "海边小镇 6 条 · 519 Words",
+      "海风、渔港、旧灯塔和慢下来的日子。"
+    ],
+    "paGuide": [],
+    "paWorldbook": [
+      "导出当前角色卡",
+      "导出 PNG 卡",
+      "Current role:AI助手 • Export will bring the world book that it has loaded with. Importing characters will automatically create new roles and switch pasts to start with new topics.",
+      "「角色」= 这个角色全部话题都加载；「本话题」= 只在当前话题加载，并覆盖角色设置（取消勾选本话题的全部 = 本话题不加载）。",
+      "还没有世界书。导入角色卡自带的世界书、单独的世界书 JSON，或点下面新建一本自己写。",
+      "新建世界书",
+      "Trigger rule: Permanent entries are always included; keyword entries are recent 20 条聊天里命中才带（次要关键词填了也要命中）；同轮注入上限约 6000 Words, small sequences. World books only talk about the main subject."
+    ],
+    "paMcp": [],
+    "paMemory": [
+      "0 条记忆",
+      "🏠 AI助手",
+      "日常 0"
+    ]
+  }
+}

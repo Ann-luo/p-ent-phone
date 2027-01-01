@@ -1,0 +1,1 @@
+declare const PI18n: { t(id: string, vars?: Record<string,unknown>): string; date(value:Date, options?: Intl.DateTimeFormatOptions): string; lang(): string; s(text: string): string; appLabel(id: string, text: string): string };

@@ -20,11 +20,11 @@ function toggleEmoji(ev) {
 // ====================================================================
 async function summarizeChat() {
   hidePlusMenu();
-  if (!apiKey) { showToast('请先设置 API Key 🔑'); return; }
-  if (messages.length < 5) { showToast('再聊几句才能总结哦~'); return; }
+  if (!apiKey) { showToast(PI18n.t("1f3d826c1cc642")); return; }
+  if (messages.length < 5) { showToast(PI18n.t("fd744c7605c6b5")); return; }
   var agentName = getAgentName();
   var _sumTopic = (typeof currentTopic === 'function') ? currentTopic() : null;
-  showToast(agentName + '正在回顾对话… 🤔');
+  showToast(agentName + PI18n.t("8f25eb0984f224"));
   const recent = messages.slice(-40).filter(function(m) {
     return m.type !== 'gift_sent' && m.type !== 'gift_received' && !m.offline &&
       !m.excludeFromContext && ((m.text || '').trim() || m.type === 'voice' || m.type === 'red_packet');
@@ -67,7 +67,7 @@ async function summarizeChat() {
         });
       }
     }
-  } catch(e) { showToast('摘要获取失败，请重试'); }
+  } catch(e) { showToast(PI18n.t("0d9c0a29d10914")); }
 }
 
 
@@ -99,17 +99,17 @@ function ptodoEmptyHTML(filter, count) {
     : filter === 'open' ? (count ? ['未完成的都做完啦','可以休息一下，也可以添加新的待办。','star'] : ['没有未完成的待办','添加一条待办，就能在这里管理进度。','clock'])
     : ['还没有待办事项','添加待办后，可按完成状态筛选。','note'];
   var icon=typeof PUI!=='undefined'&&PUI.icon?PUI.icon(copy[2],{cls:'af-todo-empty-icon'}):'✧';
-  return '<div class="todo-empty af-todo-empty"><div class="big-icon" aria-hidden="true">'+icon+'</div><div class="empty-title">'+copy[0]+'</div><div class="empty-hint">'+copy[1]+'</div></div>';
+  return '<div class="todo-empty af-todo-empty"><div class="big-icon" aria-hidden="true">'+icon+'</div><div class="empty-title">' +PI18n.s(copy[0])+'</div><div class="empty-hint">' +PI18n.s(copy[1])+'</div></div>';
 }
 function renderTodoPage() {
   var list = document.getElementById('todoList');
   if (!list) return;
   var _tf = window._todoFilter || 'all';
-  var _chips = '<div class="af-todo-filters" role="group" aria-label="待办筛选">'
+  var _chips = "<div class=\"af-todo-filters\" role=\"group\" aria-label=\"待办筛选\" data-pi-aria-label=\"d7a7a50db3a88d\">"
     + [['all','全部'],['open','未完成'],['done','已完成']].map(function (o) {
         var on = _tf === o[0];
         var count=o[0]==='all'?todos.length:todos.filter(function(t){return o[0]==='done'?!!t.done:!t.done}).length;
-        return '<button type="button" aria-pressed="' + on + '" onclick="ptodoSetFilter(\'' + o[0] + '\')">' + o[1] + '<small>' + count + '</small></button>';
+        return '<button type="button" aria-pressed="' + on + '" onclick="ptodoSetFilter(\'' + o[0] + '\')">' + PI18n.s(o[1]) + '<small>' + count + '</small></button>';
       }).join('') + '</div>';
   if (!todos.length) {
     list.innerHTML = _chips + ptodoEmptyHTML(_tf,0);
@@ -125,13 +125,13 @@ function renderTodoPage() {
         var _over = t.due < _todayStr, _isToday = t.due === _todayStr;
         _due = '<span style="font-size:11px;padding:1px 7px;border-radius:10px;white-space:nowrap;'
           + (_over ? 'background:#ffe3e3;color:#d33' : _isToday ? 'background:#fff0d6;color:#c77d00' : 'background:#eef4ff;color:#576b95')
-          + '">' + (_over ? '⚠️ 已过期 ' : _isToday ? '📅 今天 ' : '📅 ') + escapeHtml(t.due.slice(5)) + '</span>';
+          + '">' + (_over ? PI18n.t("1c0d19a02a5c58") : _isToday ? PI18n.t("497603f8f5cf96") : '📅 ') + escapeHtml(t.due.slice(5)) + '</span>';
       }
       html += '<div class="todo-item' + (t.done ? ' done' : '') + '" data-todo-id="' + escapeHtml(String(t.id == null ? '' : t.id)) + '">'
         + '<div class="todo-check' + (t.done ? ' checked' : '') + '" data-todo-act="toggle"></div>'
-        + '<span class="todo-text" data-todo-act="edit" title="点文字编辑" style="flex:1;cursor:pointer">' + escapeHtml(t.text) + '</span>'
+        + "<span class=\"todo-text\" data-todo-act=\"edit\" title=\"点文字编辑\" style=\"flex:1;cursor:pointer\" data-pi-title=\"52e2b66ff99a7a\">" + escapeHtml(t.text) + '</span>'
         + _due
-        + '<span data-todo-act="priority" title="星标优先" style="cursor:pointer;padding:2px;opacity:' + (t.priority ? '1' : '.3') + '">⭐</span>'
+        + "<span data-todo-act=\"priority\" title=\"星标优先\" data-pi-title=\"2b3ddc53e9452e\" style=\"cursor:pointer;padding:2px;opacity:" + (t.priority ? '1' : '.3') + '">⭐</span>'
         + '<span class="todo-source" title="' + (t.source === 'ai' ? 'AI 添加' : '手动添加') + '">' + (t.source === 'ai' ? '🤖' : '👤') + '</span>'
         + '<button class="todo-delete" data-todo-act="delete">✕</button>'
         + '</div>';
@@ -164,7 +164,7 @@ function updateTodoStats() {
   if (text) {
     var _now = new Date(); var _ts = _now.getFullYear() + '-' + String(_now.getMonth()+1).padStart(2,'0') + '-' + String(_now.getDate()).padStart(2,'0');
     var _over = todos.filter(function (t) { return !t.done && t.due && t.due < _ts; }).length;
-    text.textContent = done + '/' + total + (done === total && total > 0 ? ' 🎉' : '') + (_over ? ' · ⚠️过期' + _over : '');
+    text.textContent = done + '/' + total + (done === total && total > 0 ? ' 🎉' : '') + (_over ? PI18n.t("ea8ccfed99d566") + _over : '');
   }
 }
 
@@ -173,7 +173,7 @@ function addTodo(text, opts) {
   var input = document.getElementById('todoAddInput');
   var todoText = (text || (input ? input.value.trim() : '')).trim().slice(0, 200);
   if (!todoText) return null;
-  if (todos.length >= 1000) { showToast('待办太多了（上限 1000 条），先清一清 📋'); return null; }
+  if (todos.length >= 1000) { showToast(PI18n.t("3d4c9701367643")); return null; }
   var _dueEl = document.getElementById('todoDueInput');
   var _due = (!text && _dueEl && /^\d{4}-\d{2}-\d{2}$/.test(_dueEl.value)) ? _dueEl.value : '';
   if (input) input.value = '';
@@ -181,7 +181,7 @@ function addTodo(text, opts) {
   // Check duplicate
   for (var i = 0; i < todos.length; i++) {
     if (todos[i].text.toLowerCase() === todoText.toLowerCase() && !todos[i].done) {
-      if (!opts.silent) showToast('这条待办已存在 📋');
+      if (!opts.silent) showToast(PI18n.t("a82fdca745c1d3"));
       return todos[i];
     }
   }
@@ -198,7 +198,7 @@ function addTodo(text, opts) {
   saveData();
   renderTodoPage();
   if (text && !opts.silent) {
-    showToast('AI 已添加待办：' + todoText + ' ✅');
+    showToast(PI18n.t("9f2959ededc67d") + todoText + ' ✅');
   }
   return todos[0];
 }
@@ -230,7 +230,7 @@ function toggleTodo(todoId) {
   // Check if all done
   var allDone = todos.length > 0 && todos.every(function(t) { return t.done; });
   if (allDone) {
-    setTimeout(function() { showToast('全部完成！太棒了 🎉'); }, 300);
+    setTimeout(function() { showToast(PI18n.t("2db8742e48e8a7")); }, 300);
     if (typeof pmemNote === 'function') pmemNote(pmemCurrentConv(), '她把待办清单全部完成了', 4);
   }
 }
@@ -244,15 +244,15 @@ function ptodoTogglePriority(todoId) {
 function ptodoEdit(todoId) {
   var t = todos.find(function (x) { return x.id === todoId; });
   if (!t) return;
-  var nt = prompt('编辑待办（到期日格式可写在末尾，如 2026-12-31）', t.text + (t.due ? ' ' + t.due : ''));
+  var nt = prompt(PI18n.t("81671ed5e0c69a"), t.text + (t.due ? ' ' + t.due : ''));
   if (nt == null) return;
   nt = nt.trim();
-  if (!nt) { showToast('内容不能为空'); return; }
+  if (!nt) { showToast(PI18n.t("6e453aa6e57a07")); return; }
   var m = nt.match(/\s(\d{4}-\d{2}-\d{2})$/);
   if (m) { t.due = m[1]; nt = nt.slice(0, m.index).trim(); }
-  if (!nt) { showToast('内容不能为空'); return; }
+  if (!nt) { showToast(PI18n.t("6e453aa6e57a07")); return; }
   t.text = nt.slice(0, 200);
-  saveData(); renderTodoPage(); showToast('已更新 ✅');
+  saveData(); renderTodoPage(); showToast(PI18n.t("cf52a8b88efdc6"));
 }
 window.ptodoTogglePriority = ptodoTogglePriority; window.ptodoEdit = ptodoEdit;
 function deleteTodo(todoId) {
@@ -262,35 +262,35 @@ function deleteTodo(todoId) {
   todos.splice(idx, 1);
   saveData();
   renderTodoPage();
-  if (typeof pUndoToast === 'function') pUndoToast('已删除待办', function () {
+  if (typeof pUndoToast === 'function') pUndoToast(PI18n.t("7ea98484a6a0ed"), function () {
     todos.splice(Math.min(idx, todos.length), 0, removed);
-    saveData(); renderTodoPage(); showToast('已恢复 ✅');
+    saveData(); renderTodoPage(); showToast(PI18n.t("e43d9ea9b4e967"));
   });
 }
 
 function clearDoneTodos() {
   var removed = todos.filter(function(t) { return t.done; });
-  if (!removed.length) { showToast('没有已完成的待办'); return; }
+  if (!removed.length) { showToast(PI18n.t("75689a06d1fc5f")); return; }
   todos = todos.filter(function(t) { return !t.done; });
   saveData();
   renderTodoPage();
-  if (typeof pUndoToast === 'function') pUndoToast('已清除 ' + removed.length + ' 条已完成', function () {
+  if (typeof pUndoToast === 'function') pUndoToast(PI18n.t("6a31904e490091") + removed.length + PI18n.t("2a052cf3ddae34"), function () {
     todos = todos.concat(removed);
-    saveData(); renderTodoPage(); showToast('已恢复 ✅');
-  }); else showToast('已清除 ✅');
+    saveData(); renderTodoPage(); showToast(PI18n.t("e43d9ea9b4e967"));
+  }); else showToast(PI18n.t("4b56efdccecfe8"));
 }
 
 function exportTodos() {
-  if (!todos.length) { showToast('没有待办事项可导出'); return; }
+  if (!todos.length) { showToast(PI18n.t("51b4a88f0ff393")); return; }
   var data = { exportTime: new Date().toISOString(), version: 1, roomId: activeRoomId, agentId: activeAgentId, todos: todos };
   var json = JSON.stringify(data, null, 2);
   saveFileToDevice('待办清单_' + new Date().toISOString().slice(0,10) + '.json', json, 'application/json;charset=utf-8');
 }
 function importTodos(input) {
   var file = input.files && input.files[0]; if (!file) return;
-  if (file.size > 2 * 1024 * 1024) { showToast('导入失败：文件过大（上限 2MB）❌'); input.value = ''; return; }
+  if (file.size > 2 * 1024 * 1024) { showToast(PI18n.t("bc818255c7455f")); input.value = ''; return; }
   var reader = new FileReader();
-  reader.onerror = function() { showToast('导入失败：文件无法读取 ❌'); };
+  reader.onerror = function() { showToast(PI18n.t("d43ac1c2d5ea6e")); };
   reader.onload = function(e) {
     try {
       var data = JSON.parse(e.target.result);
@@ -317,8 +317,8 @@ function importTodos(input) {
       var newItems = clean.filter(function(t) { return !existIds.has(t.id); });
       todos = todos.concat(newItems).slice(0, 1000);
       saveData(); renderTodoPage();
-      showToast('已导入 ' + newItems.length + ' 条待办（共 ' + clean.length + ' 条有效）📥');
-    } catch(err) { showToast('导入失败：格式不正确 ❌'); }
+      showToast(PI18n.t("2a9010137d7ba1") + newItems.length + PI18n.t("221847635c9c2a") + clean.length + PI18n.t("cb9590a7cb0d93"));
+    } catch(err) { showToast(PI18n.t("4f9bfc339858b6")); }
   };
   reader.readAsText(file); input.value = '';
 }
@@ -368,11 +368,11 @@ function parseWalletMarkers(text) {
 // topic 给定时（在途回复）：副作用落回原话题——余额是角色级、账单是房间级，
 // 用户已切到别的角色/房间时绝不能动当前全局 balance/transactions。
 async function executeWalletMarkers(fine, transfer, topic) {
-  var today = new Date().toLocaleDateString('zh-CN');
+  var today = new Date().toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
   var here = !topic || (topic.agentId === activeAgentId && topic.roomId === activeRoomId);
   if (here) {
-    var todayFines = transactions.filter(function(t) { return t.type === 'fine' && new Date(t.time).toLocaleDateString('zh-CN') === today; }).length;
-    var todayTransfers = transactions.filter(function(t) { return t.type === 'transfer_in' && new Date(t.time).toLocaleDateString('zh-CN') === today; }).length;
+    var todayFines = transactions.filter(function(t) { return t.type === 'fine' && new Date(t.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === today; }).length;
+    var todayTransfers = transactions.filter(function(t) { return t.type === 'transfer_in' && new Date(t.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === today; }).length;
     if (fine && todayFines > 0) fine = null;
     if (transfer && todayTransfers > 0) transfer = null;
     if (!fine && !transfer) return;
@@ -400,8 +400,8 @@ async function executeWalletMarkers(fine, transfer, topic) {
     await mutateRoomData(topic.agentId, topic.roomId, function (data) {
       var txns = data ? (Array.isArray(data.transactions) ? data.transactions : (data.transactions = [])) : transactions;
       var f = fine, tr = transfer;
-      if (f && txns.some(function (t) { return t.type === 'fine' && new Date(t.time).toLocaleDateString('zh-CN') === today; })) f = null;
-      if (tr && txns.some(function (t) { return t.type === 'transfer_in' && new Date(t.time).toLocaleDateString('zh-CN') === today; })) tr = null;
+      if (f && txns.some(function (t) { return t.type === 'fine' && new Date(t.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === today; })) f = null;
+      if (tr && txns.some(function (t) { return t.type === 'transfer_in' && new Date(t.time).toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN') === today; })) tr = null;
       if (f) applied.push({ type: 'fine', amount: -f.amount, desc: name + '罚款：' + f.reason });
       if (tr) applied.push({ type: 'transfer_in', amount: tr.amount, desc: name + '转账：' + tr.reason });
       // 余额稍后单独落盘，账单先占位（balance 字段随后修正不了也只是展示值）
@@ -425,7 +425,7 @@ async function executeWalletMarkers(fine, transfer, topic) {
 async function executeGiftMarker(giftId, topic) {
   var gift = GIFT_CATALOG.find(function(g) { return g.id === giftId; });
   if (!gift) return;
-  var today = new Date().toLocaleDateString('zh-CN');
+  var today = new Date().toLocaleDateString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN');
   var here = !topic || (topic.agentId === activeAgentId && topic.roomId === activeRoomId);
   var cardMsg = {
     id: 'gift_recv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),

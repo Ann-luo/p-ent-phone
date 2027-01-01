@@ -150,7 +150,8 @@
     }
     if (old._pmoodTier !== t.name) { old._pmoodTier = t.name; // 档位没变不重绘
       old.style.background = 'linear-gradient(180deg,' + t.tint + ',transparent 55%)';
-      old.title = t.icon + ' ' + t.name; }
+      }
+    old.title = t.icon + ' ' + PI18n.s(t.name);
   }
 
   // ── 3. 双人小游戏：猜拳 + 五子棋（9×9 本地算法），输了贴纸条 ──────
@@ -323,9 +324,9 @@
   function renderApp(app, aid, rid, phone) {
     var d = load(aid, rid);
     if (app === 'dreams') {
-      var h = '<div class="pimm-item">🌙 它夜里做梦，梦里串着这个话题的记忆；早上打开 App 它会讲给你听。本地生成免费，点「让它重写」调模型烧一点 API。</div>' +
-        '<button class="pent-btn" style="width:100%;margin:8px 0" onclick="plifeDreamGen()">🌙 让它现在做个梦（本地）</button>' +
-        '<button class="pent-btn" style="width:100%;margin:0 0 8px" onclick="plifeDreamAI()">✨ 让它用模型重写梦境（烧一点 API）</button>';
+      var h = "<div class=\"pimm-item\"><!--pi:166c23debfd708-->🌙 它夜里做梦，梦里串着这个话题的记忆；早上打开 App 它会讲给你听。本地生成免费，点「让它重写」调模型烧一点 API。<!--/pi--></div>" +
+        "<button class=\"pent-btn\" style=\"width:100%;margin:8px 0\" onclick=\"plifeDreamGen()\"><!--pi:c9faa2e5061c2b-->🌙 让它现在做个梦（本地）<!--/pi--></button>" +
+        "<button class=\"pent-btn\" style=\"width:100%;margin:0 0 8px\" onclick=\"plifeDreamAI()\"><!--pi:ccdf0fd8096eb3-->✨ 让它用模型重写梦境（烧一点 API）<!--/pi--></button>";
       if (!d.dreams.length) h += itemHTML('还没有梦', '等它睡一觉，或者点上面让它现在做一个。', '');
       d.dreams.slice().reverse().forEach(function (x) {
         h += itemHTML('🌙 ' + x.date + ' 的梦', x.text, x.source === 'ai' ? '模型写的梦' : '本地梦境');
@@ -333,21 +334,21 @@
       return h;
     }
     if (app === 'capsule') {
-      var h2 = '<div class="pimm-item">💌 <b>时光胶囊</b>：你和它各写一封信封进胶囊，约定日期到了才能打开，未到期谁都不许偷看。胶囊进全量备份，换机不丢。</div>' +
-        '<div class="pimm-item"><input id="plifeCapTitle" placeholder="胶囊标题，如：一年后的我们" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px;box-sizing:border-box">' +
-        '<textarea id="plifeCapLetter" rows="4" placeholder="写给未来的信…" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px;box-sizing:border-box"></textarea>' +
-        '<label style="font-size:13px">打开日期 <input type="date" id="plifeCapDate" style="padding:8px;border-radius:8px;border:1px solid var(--line)"></label>' +
-        '<button class="pent-btn" style="width:100%;margin-top:10px" onclick="plifeCapsuleCreate()">💌 封存胶囊（它也会写一封）</button></div>';
+      var h2 = "<div class=\"pimm-item\">💌 <b><!--pi:ecaa32216c6697-->时光胶囊<!--/pi--></b><!--pi:6191e4760ef465-->：你和它各写一封信封进胶囊，约定日期到了才能打开，未到期谁都不许偷看。胶囊进全量备份，换机不丢。<!--/pi--></div>" +
+        "<div class=\"pimm-item\"><input id=\"plifeCapTitle\" placeholder=\"胶囊标题，如：一年后的我们\" style=\"width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px;box-sizing:border-box\" data-pi-placeholder=\"20ab5a652e5145\">" +
+        "<textarea id=\"plifeCapLetter\" rows=\"4\" placeholder=\"写给未来的信…\" style=\"width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);margin-bottom:8px;box-sizing:border-box\" data-pi-placeholder=\"4ddfcadfc0a25e\"></textarea>" +
+        "<label style=\"font-size:13px\"><!--pi:79ee5419424b94-->打开日期<!--/pi--> <input type=\"date\" id=\"plifeCapDate\" style=\"padding:8px;border-radius:8px;border:1px solid var(--line)\"></label>" +
+        "<button class=\"pent-btn\" style=\"width:100%;margin-top:10px\" onclick=\"plifeCapsuleCreate()\"><!--pi:956219d92db9bf-->💌 封存胶囊（它也会写一封）<!--/pi--></button></div>";
       d.capsules.slice().reverse().forEach(function (c) {
         var due = dayStr() >= c.openDate;
         h2 += '<div class="pimm-item"><div style="font-weight:600">💌 ' + esc(c.title) + '</div>' +
-          '<div class="meta">封存于 ' + dayStr(c.createdAt) + ' · ' + c.openDate + ' 打开' +
-          (c.openedAt ? ' · 已打开' : due ? ' · 到日子啦' : ' · 还没到期') + '</div>' +
+          "<div class=\"meta\"><!--pi:4a3f45d793420f-->封存于<!--/pi--> " + dayStr(c.createdAt) + ' · ' + c.openDate + PI18n.t("f04db8b4d81328") +
+          (c.openedAt ? PI18n.t("78de48caca8c6c") : due ? PI18n.t("5c02dba2833b45") : PI18n.t("dd9610040e6b6e")) + '</div>' +
           (c.openedAt
-            ? '<div style="white-space:pre-wrap;margin:6px 0"><b>你的信：</b>\n' + esc(c.userLetter) +
-              '\n\n<b>它的信：</b>\n' + esc(c.aiLetter) + '</div>'
+            ? "<div style=\"white-space:pre-wrap;margin:6px 0\"><b><!--pi:475396719284d4-->你的信：<!--/pi--></b>\n" + esc(c.userLetter) +
+              "\n\n<b><!--pi:6e6b95f4479eed-->它的信：<!--/pi--></b>\n" + esc(c.aiLetter) + '</div>'
             : '<button class="pent-btn" style="margin-top:8px" onclick="plifeCapsuleOpen(\'' + esc(c.id) + '\')">' +
-              (due ? '🎉 打开胶囊' : '🔒 还没到期（点了也打不开）') + '</button>') + '</div>';
+              (due ? PI18n.t("92df4b393f6306") : PI18n.t("adfa59d2a4ef37")) + '</button>') + '</div>';
       });
       return h2;
     }
@@ -355,24 +356,24 @@
       _shopItems = (phone && Array.isArray(phone.shopping)) ? phone.shopping : [];
       var h3 = '<div class="pimm-item" style="text-align:center"><div style="font-size:40px">🐷</div>' +
         '<div style="font-size:22px;font-weight:800">¥' + d.piggy.balance.toFixed(2) + '</div>' +
-        '<div class="meta">它的小金库，攒着给你买购物清单里的东西</div>' +
+        "<div class=\"meta\"><!--pi:0d0adefed88e55-->它的小金库，攒着给你买购物清单里的东西<!--/pi--></div>" +
         '<div style="display:flex;gap:6px;margin-top:10px">' +
         [5, 10, 20].map(function (n) {
           return '<button class="pent-btn" style="flex:1" onclick="plifePiggyAdd(' + n + ')">存 ¥' + n + '</button>';
         }).join('') + '</div></div>';
       if (_shopItems.length) {
-        h3 += '<div class="pimm-item"><b>🛒 购物清单（攒够就能买下送你）</b></div>';
+        h3 += "<div class=\"pimm-item\"><b><!--pi:1bac0ebf09ec65-->🛒 购物清单（攒够就能买下送你）<!--/pi--></b></div>";
         _shopItems.forEach(function (x, i) {
           var price = isFinite(+x.price) ? +x.price : null;
           h3 += '<div class="pimm-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px">' +
             '<span>' + esc(x.emoji || '🛍️') + ' ' + esc(x.name || x.title || '商品') +
             (price != null ? ' <b style="color:#e64545">¥' + price.toFixed(2) + '</b>' : '') + '</span>' +
-            (x.bought ? '<span>🎁 已买下</span>'
+            (x.bought ? "<span><!--pi:2c4f22ff2ca44b-->🎁 已买下<!--/pi--></span>"
               : '<button class="pent-btn" onclick="plifePiggyBuy(' + i + ')">买下送你</button>') + '</div>';
         });
       }
       if (d.piggy.ledger.length) {
-        h3 += '<div class="pimm-item"><b>📒 账本</b></div>';
+        h3 += "<div class=\"pimm-item\"><b><!--pi:067639344fbcf5-->📒 账本<!--/pi--></b></div>";
         d.piggy.ledger.slice().reverse().slice(0, 20).forEach(function (e) {
           h3 += itemHTML((e.amount >= 0 ? '+' : '') + '¥' + (+e.amount).toFixed(2) + ' · ' + e.why,
             '', '余额 ¥' + (+e.balance).toFixed(2) + ' · ' + dayStr(e.time));
@@ -394,8 +395,8 @@
   };
   window.plifeDreamAI = async function () {
     var c = cur();
-    if (typeof pchatCompletion !== 'function') { toast('⚠️ 先配模型渠道'); return; }
-    toast('🌙 它在做梦…（烧一点 API）');
+    if (typeof pchatCompletion !== 'function') { toast(PI18n.t("87bf713e58f365")); return; }
+    toast(PI18n.t("7861bacf41e453"));
     try {
       var mem = memSnippets(c.aid, c.rid).join('；');
       var r = await pchatCompletion([{ role: 'system', content: '你昨晚做了一个梦，梦里串着这些记忆：' + mem },
@@ -406,7 +407,7 @@
       d.dreams.push({ id: 'dream_' + Date.now().toString(36), date: dayStr(),
         text: text.slice(0, 600), time: Date.now(), told: true, source: 'ai' });
       save(c.aid, c.rid, d); unlock('dream_first'); rerender('dreams');
-    } catch (e) { toast('⚠️ 梦没做成，渠道或网络问题'); }
+    } catch (e) { toast(PI18n.t("a886dda710a44b")); }
   };
   window.plifeCapsuleCreate = function () {
     var c = cur();
@@ -414,12 +415,12 @@
       title: (document.getElementById('plifeCapTitle') || {}).value,
       userLetter: (document.getElementById('plifeCapLetter') || {}).value,
       openDate: (document.getElementById('plifeCapDate') || {}).value });
-    toast(r.ok ? '💌 胶囊封存好啦，它也写了一封' : '⚠️ ' + r.err);
+    toast(r.ok ? PI18n.t("a2dcf8bff275a4") : '⚠️ ' + r.err);
     if (r.ok) rerender('capsule');
   };
   window.plifeCapsuleOpen = function (id) {
     var c = cur(), r = openCapsule(c.aid, c.rid, id);
-    toast(r.ok ? '🎉 胶囊打开啦' : '🔒 ' + r.err);
+    toast(r.ok ? PI18n.t("34df2662fa1508") : '🔒 ' + r.err);
     if (r.ok) rerender('capsule');
   };
   window.plifePiggyAdd = function (n) {
@@ -432,7 +433,7 @@
     if (!r.ok) { toast('🐷 ' + r.err); return; }
     item.bought = true;
     if (typeof prevSavePhone === 'function') prevSavePhone();
-    toast('🎁 它买下「' + (item.name || item.title || '礼物') + '」送你啦');
+    toast(PI18n.t("05e95112a98c63") + (item.name || item.title || PI18n.t("bd2214d95e800c")) + PI18n.t("d6e7fde5f63c8c"));
     postToTopic(c.aid, c.rid, '🎁 我攒够小金库啦，把「' + (item.name || item.title || '礼物') +
       '」买下来送你！不许拒绝。').catch(function () {});
     rerender('piggy');
@@ -451,18 +452,18 @@
         'background:var(--cream-tile);border-radius:6px;font-size:15px;cursor:pointer;padding:0">' +
         (v === 1 ? '⚫' : v === 2 ? '⚪' : '') + '</button>';
     }).join('');
-    return '<div style="padding:4px 2px"><div style="font-weight:600;margin:4px 0">🎲 双人小游戏（本地算法，不烧 API）</div>' +
-      '<div style="font-size:12.5px;opacity:.8;margin-bottom:8px">战绩：你赢 ' + d.duo.wins + ' · 它赢 ' +
-      d.duo.losses + ' · 平 ' + d.duo.draws + '。输了贴纸条 🩹</div>' +
+    return "<div style=\"padding:4px 2px\"><div style=\"font-weight:600;margin:4px 0\"><!--pi:a59a5bdc76330a-->🎲 双人小游戏（本地算法，不烧 API）<!--/pi--></div>" +
+      "<div style=\"font-size:12.5px;opacity:.8;margin-bottom:8px\"><!--pi:4533590a95c3b0-->战绩：你赢<!--/pi--> " + d.duo.wins + PI18n.t("3a43373c10a830") +
+      d.duo.losses + PI18n.t("e9d89d52762675") + d.duo.draws + "<!--pi:b2c9c74e5fda51-->。输了贴纸条 🩹<!--/pi--></div>" +
       '<div style="display:flex;gap:6px;margin-bottom:10px">' +
       RPS.map(function (n, i) {
         return '<button class="pent-btn" style="flex:1" onclick="plifeDuoRps(' + i + ')">' + n + '</button>';
       }).join('') + '</div>' +
-      '<div style="font-weight:600;margin:6px 0">⚫ 五子棋（你先手，⚫你 ⚪它）</div>' +
+      "<div style=\"font-weight:600;margin:6px 0\"><!--pi:9aef93faf881a1-->⚫ 五子棋（你先手，⚫你 ⚪它）<!--/pi--></div>" +
       '<div style="display:grid;grid-template-columns:repeat(9,1fr);gap:3px;max-width:340px;margin:0 auto">' + cells + '</div>' +
       (_duo.msg ? '<div style="text-align:center;margin:8px 0;font-weight:600">' + esc(_duo.msg) + '</div>' : '') +
-      '<button class="pent-btn" style="width:100%;margin-top:8px" onclick="plifeDuoReset()">🔄 重开一局五子棋</button>' +
-      (d.duo.notes.length ? '<div style="margin-top:10px"><b>🩹 纸条墙</b>' +
+      "<button class=\"pent-btn\" style=\"width:100%;margin-top:8px\" onclick=\"plifeDuoReset()\"><!--pi:32f579e7031192-->🔄 重开一局五子棋<!--/pi--></button>" +
+      (d.duo.notes.length ? "<div style=\"margin-top:10px\"><b><!--pi:ec05d4cb75244a-->🩹 纸条墙<!--/pi--></b>" +
         d.duo.notes.slice().reverse().slice(0, 5).map(function (n) {
           return '<div style="font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)">' +
             esc(n.text) + '</div>';
@@ -505,7 +506,7 @@
     var ev = REV_STORY[Math.floor(Math.random() * REV_STORY.length)];
     body.innerHTML = '<div class="pimm-head" style="border:none;padding:4px 2px">' +
       '<span onclick="prevRenderHome()" style="cursor:pointer;font-size:22px">‹</span>' +
-      '<span style="font-size:16px;font-weight:600">🎭 它反查你</span></div>' +
+      "<span style=\"font-size:16px;font-weight:600\"><!--pi:1819631e6a60b8-->🎭 它反查你<!--/pi--></span></div>" +
       '<div class="pimm-item"><b>' + esc(ev.title) + '</b><div style="margin:6px 0">' + esc(ev.text) + '</div>' +
       '<div style="display:flex;gap:8px;margin-top:8px">' +
       ev.choices.map(function (ch, i) {
@@ -517,12 +518,12 @@
     var c = cur(), out = revStoryChoose(c.aid, c.rid, evId, idx);
     var el = document.getElementById('plifeRevOutcome');
     if (el && out) el.innerHTML = '<div style="margin-top:10px">🎭 ' + esc(out) + '</div>' +
-      '<button class="pent-btn" style="width:100%;margin-top:10px" onclick="prevRenderHome()">回它桌面</button>';
+      "<button class=\"pent-btn\" style=\"width:100%;margin-top:10px\" onclick=\"prevRenderHome()\"><!--pi:ae5d088da83543-->回它桌面<!--/pi--></button>";
   };
   window.plifeMoodWxToggle = function (on) {
     lsSet('pent_moodwx_cfg', { on: !!on });
     applyMoodWeather();
-    toast(on ? '🌈 情绪天气已开：桌面随它心情变色' : '🌤️ 情绪天气已关');
+    toast(on ? PI18n.t("364d4fe45a672d") : PI18n.t("3edc9a10b63a1f"));
   };
 
   // 开机：早上讲梦 + 情绪天气轮询（纯本地）

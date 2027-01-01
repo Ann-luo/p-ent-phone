@@ -7,26 +7,26 @@ function prevStealSectionHTML() {
   var fresh = stolen.filter(function (x) { return x && !x.discovered; });
   var h = '<div class="pimm-item"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">' +
     '<input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="prevStealToggle(this.checked)" style="width:20px;height:20px;margin-top:2px">' +
-    '<span><b>🫣 允许它偷图：' + (on ? '已开启' : '已关闭（只有模拟图）') + '</b><br>' +
-    '<span style="font-size:12.5px;opacity:.8">默认关。开启后它会从你的小手机相册偷偷存几张到这里，聊天时也可能偷偷截图收藏。全本地不上传，按话题隔离，最多存 30 张。</span></span></label>' +
-    (stolen.length ? '<button class="pent-btn" style="margin-top:8px" onclick="prevClearStolen()">🧹 清除全部偷图（' + stolen.length + ' 张）</button>' : '') +
+    "<span><b><!--pi:fb0492eb8cc2b7-->🫣 允许它偷图：<!--/pi-->" + (on ? PI18n.t("8a4ef3e48e4e8a") : PI18n.t("ec82ea81b6b8af")) + '</b><br>' +
+    "<span style=\"font-size:12.5px;opacity:.8\"><!--pi:4a37801d697a7c-->默认关。开启后它会从你的小手机相册偷偷存几张到这里，聊天时也可能偷偷截图收藏。全本地不上传，按话题隔离，最多存 30 张。<!--/pi--></span></span></label>" +
+    (stolen.length ? "<button class=\"pent-btn\" style=\"margin-top:8px\" onclick=\"prevClearStolen()\"><!--pi:8a09813449f114-->🧹 清除全部偷图（<!--/pi-->" + stolen.length + " <!--pi:ac9a4f342be4b8-->张）<!--/pi--></button>" : '') +
     '</div>';
   if (on && fresh.length) {
-    h += '<div class="pimm-item" style="border:1px dashed var(--accent)"><b>🫣 抓包现场！</b><div>' +
-      '它偷偷存了 ' + fresh.length + ' 张被你翻到了。它心虚地缩了缩：「……就、就存了几张好看的嘛，别删好不好🥺」</div></div>';
+    h += "<div class=\"pimm-item\" style=\"border:1px dashed var(--accent)\"><b><!--pi:08b757d0d8668a-->🫣 抓包现场！<!--/pi--></b><div>" +
+      PI18n.t("a56d9f42c3cc1a") + fresh.length + " <!--pi:4136d2041dead5-->张被你翻到了。它心虚地缩了缩：「……就、就存了几张好看的嘛，别删好不好🥺」<!--/pi--></div></div>";
   }
   stolen.slice().reverse().forEach(function (x) {
     if (!x || typeof x !== 'object') return;
-    var t = x.time ? new Date(x.time).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    var t = x.time ? new Date(x.time).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
     h += '<div class="pimm-item"><div style="font-weight:600">' + pchkEsc(x.title || '偷存的') +
-      (x.discovered ? '' : ' <span style="color:var(--accent)">· 新抓包</span>') + '</div>';
+      (x.discovered ? '' : " <span style=\"color:var(--accent)\"><!--pi:8d12a1f0fd9959-->· 新抓包<!--/pi--></span>") + '</div>';
     if (x.kind === 'album' && typeof x.img === 'string' && x.img.indexOf('data:image') === 0)
       h += '<img src="' + pchkEsc(x.img) + '" style="width:100%;border-radius:12px;margin:6px 0;display:block">';
     if (x.kind === 'screenshot')
       h += '<div style="background:var(--cream-tile);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0">📸「' +
         pchkEsc(x.text || '') + '」</div>';
     if (x.note) h += '<div>' + pchkEsc(x.note) + '</div>';
-    h += '<div class="meta">' + t + ' · 偷存留痕</div></div>';
+    h += '<div class="meta">' + t + " <!--pi:231f2a6d55fb01-->· 偷存留痕<!--/pi--></div></div>";
   });
   return h;
 }
@@ -55,7 +55,7 @@ async function prevStealToggle(on) {
   prevOpenApp('photos');
 }
 async function prevClearStolen() {
-  if (!confirm('清除它在这个话题偷存的全部图？')) return;
+  if (!confirm(PI18n.t("b5e658e08d8361"))) return;
   if (window.psteal) { try { await window.psteal.clearStolen(_prevAid, _prevRid); } catch (e) {} }
   if (_prevPhone) _prevPhone.stolenPhotos = [];
   prevToast('🧹 偷图已清除');
@@ -80,13 +80,13 @@ function prevShopHTML(items) {
       '<span style="font-size:12px;opacity:.75">×' + qty + '</span></div>' +
       '<div style="margin-top:6px"><span style="font-size:11px;padding:2px 8px;border-radius:999px;' +
       (gift ? 'background:#ffe3ec;color:#c2185b' : 'background:var(--cream-tile);border:1px solid var(--line)') + '">' +
-      (gift ? '🎁 想送你的' : '🛒 购物车') + '</span></div></div>';
+      (gift ? PI18n.t("59d3c82b4238bd") : PI18n.t("c2daeeebe62288")) + '</span></div></div>';
   });
   h += '</div>';
   h += '<div class="pimm-item" style="display:flex;justify-content:space-between;align-items:center">' +
-    '<span>🛒 购物车合计（' + items.length + ' 件 · 🎁想送你的 ' + giftN + ' 件）</span>' +
+    "<span><!--pi:a8802b77abdda2-->🛒 购物车合计（<!--/pi-->" + items.length + PI18n.t("74b572f7aac863") + giftN + " <!--pi:98b4c196e911e8-->件）<!--/pi--></span>" +
     '<b style="color:#e64545">¥' + total.toFixed(2) + '</b></div>' +
-    '<div class="meta" style="text-align:center">它攒着还没下单，等个好日子 🎁</div>';
+    "<div class=\"meta\" style=\"text-align:center\"><!--pi:37b86d33f95ec0-->它攒着还没下单，等个好日子 🎁<!--/pi--></div>";
   return h;
 }
 function prevOpenApp(app) {
@@ -107,12 +107,12 @@ function prevOpenApp(app) {
   var h = '<div class="pimm-head" style="border:none;padding:4px 2px"><span onclick="prevRenderHome()" style="cursor:pointer;font-size:22px">‹</span>' +
     '<span style="font-size:16px;font-weight:600">' + def[1] + ' ' + def[2] + '</span></div>';
   if (app === 'photos') h += prevStealSectionHTML();
-  if (app === 'complaints') h += '<div class="pimm-item" style="border:1px dashed var(--accent)">🤫 它偷偷吐槽的小角落，写的时候以为你看不见。翻到了别生气。</div>';
+  if (app === 'complaints') h += "<div class=\"pimm-item\" style=\"border:1px dashed var(--accent)\"><!--pi:9ff42e54f87c41-->🤫 它偷偷吐槽的小角落，写的时候以为你看不见。翻到了别生气。<!--/pi--></div>";
   if (app === 'shopping' && items.length) { body.innerHTML = h + prevShopHTML(items); pchkLogAdd('reverse', _prevAid, _prevRid, '翻了它的购物清单'); return; }
-  if (!items.length && app !== 'photos') h += '<div class="pimm-item">空空如也。</div>';
+  if (!items.length && app !== 'photos') h += "<div class=\"pimm-item\"><!--pi:a5b4858ca57373-->空空如也。<!--/pi--></div>";
   items.forEach(function (x) {
     if (!x || typeof x !== 'object') return;
-    var t = x.time ? new Date(x.time).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+    var t = x.time ? new Date(x.time).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
     h += '<div class="pimm-item">';
     if (x.title) h += '<div style="font-weight:600">' + pchkEsc(x.title) + '</div>';
     if (x.q) h += '<div>🔎 ' + pchkEsc(x.q) + '</div>';
@@ -202,21 +202,20 @@ function prevRenderLock(msg) {
     ? Math.ceil((lock.lockoutUntil - Date.now()) / 1000) : 0;
   body.innerHTML =
     '<div class="paiphone-lock" style="background:' + (_prevPhone.wallpaperCustom ? 'linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.32)),url(' + _prevPhone.wallpaperCustom + ') center/cover' : PREV_WALLS[PREV_THEMES.indexOf(_prevPhone.uiTheme) >= 0 ? PREV_THEMES.indexOf(_prevPhone.uiTheme) : (_prevPhone.wallpaper || 0) % PREV_WALLS.length]) + '">' +
-    '<div class="paiphone-lock-time">' + now.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
-    '<div class="paiphone-lock-date">' + (now.getMonth() + 1) + '月' + now.getDate() + '日 星期' +
-      '日一二三四五六'[now.getDay()] + '</div>' +
+    '<div class="paiphone-lock-time">' + now.toLocaleTimeString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { hour: '2-digit', minute: '2-digit' }) + '</div>' +
+    '<div class="paiphone-lock-date">' + PI18n.date(now,{month:'long',day:'numeric',weekday:'long'}) + '</div>' +
     '<div class="paiphone-lock-who">' + (typeof pavatarHTML==='function'?pavatarHTML((typeof pagentAvatar==='function'?pagentAvatar(ag.id):ag.avatar),'🤖',28):'🤖') + ' ' + pchkEsc(ag.name) +
-      ' 的小手机 · 💬' + pchkEsc(pchkTopicName(_prevAid, _prevRid)) + '</div>' +
-    '<div class="paiphone-lock-note">🔐 密码是它创建时自己设的' +
-      (lock.revealed ? '，它在聊天里告诉过你（它也可能已经改了）' : '，想知道只能去聊天里问它') + '</div>' +
+      PI18n.t("614700a0688732") + pchkEsc(pchkTopicName(_prevAid, _prevRid)) + '</div>' +
+    "<div class=\"paiphone-lock-note\"><!--pi:2beb27dcf47ffb-->🔐 密码是它创建时自己设的<!--/pi-->" +
+      (lock.revealed ? PI18n.t("83dc8f1c9cf9d2") : PI18n.t("df577ff308f73b")) + '</div>' +
     (msg ? '<div class="paiphone-lock-msg">' + pchkEsc(msg) + '</div>' : '') +
-    (lockout ? '<div class="paiphone-lock-msg">⏳ 输错太多次，' + lockout + ' 秒后再试（它在旁边偷笑）</div>' : '') +
+    (lockout ? "<div class=\"paiphone-lock-msg\"><!--pi:386b0c54673360-->⏳ 输错太多次，<!--/pi-->" + lockout + " <!--pi:b7ee174ded15f7-->秒后再试（它在旁边偷笑）<!--/pi--></div>" : '') +
     '<div class="paiphone-dots">' + dots + '</div>' +
     '<div class="paiphone-keys">' + keys + '</div>' +
     '<div class="paiphone-lock-btns">' +
-    '<button class="pent-btn" onclick="prevGoAskInChat()">💬 去聊天里问它密码</button>' +
-    '<button class="pent-btn" onclick="prevForceReset()">🔧 强制重置</button></div>' +
-    '<div class="paiphone-lock-foot">问密码只能在聊天里问，告不告诉看它心情，它还可能悄悄改密码。强制重置会留痕，它会知道。</div></div>' +
+    "<button class=\"pent-btn\" onclick=\"prevGoAskInChat()\"><!--pi:9a295e303d9873-->💬 去聊天里问它密码<!--/pi--></button>" +
+    "<button class=\"pent-btn\" onclick=\"prevForceReset()\"><!--pi:99bec5d3a705bc-->🔧 强制重置<!--/pi--></button></div>" +
+    "<div class=\"paiphone-lock-foot\"><!--pi:0499ab83ef882a-->问密码只能在聊天里问，告不告诉看它心情，它还可能悄悄改密码。强制重置会留痕，它会知道。<!--/pi--></div></div>" +
     pchkLogHTML();
 }
 function prevLockNow() {
@@ -300,7 +299,7 @@ async function prevPinKey(k) {
 function prevAskPin() { prevGoAskInChat(); }
 async function prevForceReset() {
   if (!_prevPhone) return;
-  if (!confirm('强制重置它的小手机密码？\n\n重置会留痕，它会知道你动过它的手机。')) return;
+  if (!confirm(PI18n.t("55767bd1209b41"))) return;
   var rec = window.paiphone
     ? window.paiphone.changePin(_prevAid, _prevRid, null, 'user-force', true)
     : null;
@@ -321,29 +320,29 @@ async function prevRenderCounterpart() {
   var topics = prevCounterpartTopics(_prevAid);
   var h = '<div class="pimm-head" style="border:none;padding:4px 2px">' +
     '<span onclick="prevRenderHome()" style="cursor:pointer;font-size:22px">‹</span>' +
-    '<span style="font-size:16px;font-weight:600">🪞 同位体群聊</span></div>' +
+    "<span style=\"font-size:16px;font-weight:600\"><!--pi:9d7594afafd034-->🪞 同位体群聊<!--/pi--></span></div>" +
     '<div class="pimm-item"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer">' +
     '<input type="checkbox" ' + (cfg.on ? 'checked' : '') + ' onchange="prevCounterpartToggle(this.checked)" style="width:20px;height:20px;margin-top:2px">' +
-    '<span><b>允许同位体跨话题聊天：' + (cfg.on ? '已开启 🟢' : '已关闭 🔴（隔离中）') + '</b><br>' +
-    '<span style="font-size:12.5px;opacity:.8">默认关：各话题平行世界、互不串话、不读彼此数据。' +
-    '你开启后，🏠' + pchkEsc(ag.name) + ' 的 ' + topics.length + ' 个话题同位体才能在群里聊；关掉立刻恢复隔离。</span></span></label></div>';
+    "<span><b><!--pi:ea523f7c2b22ed-->允许同位体跨话题聊天：<!--/pi-->" + (cfg.on ? PI18n.t("89eabbf9616a08") : PI18n.t("e0ae13a8638f4d")) + '</b><br>' +
+    "<span style=\"font-size:12.5px;opacity:.8\"><!--pi:92abea794ceb25-->默认关：各话题平行世界、互不串话、不读彼此数据。<!--/pi-->" +
+    PI18n.t("9f9c9272311039") + pchkEsc(ag.name) + PI18n.t("00c911729bb785") + topics.length + " <!--pi:647a30bab9b385-->个话题同位体才能在群里聊；关掉立刻恢复隔离。<!--/pi--></span></span></label></div>";
   if (!cfg.on) {
-    h += '<div class="pimm-item">🔒 开关关着，他们互相不知道彼此说了什么。想看他们聊就打开上面的开关。</div>';
+    h += "<div class=\"pimm-item\"><!--pi:1cdc22879f0323-->🔒 开关关着，他们互相不知道彼此说了什么。想看他们聊就打开上面的开关。<!--/pi--></div>";
     body.innerHTML = h; return;
   }
   var msgs = [];
   try { msgs = await idbGet('pent_counterpart_' + _prevAid); } catch (e) {}
   if (!Array.isArray(msgs)) msgs = [];
   h += '<div id="prevCpMsgs">';
-  if (!msgs.length) h += '<div class="pimm-item">群里还静悄悄的，点下面让他们聊一聊。</div>';
+  if (!msgs.length) h += "<div class=\"pimm-item\"><!--pi:e763f562dfe3f3-->群里还静悄悄的，点下面让他们聊一聊。<!--/pi--></div>";
   msgs.slice(-30).forEach(function (m) {
     h += '<div class="pimm-item"><b>🪞 ' + pchkEsc(m.who) + '</b><div>' + pchkEsc(m.text) + '</div>' +
-      '<div class="meta">' + (m.time ? new Date(m.time).toLocaleString('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '') + '</div></div>';
+      '<div class="meta">' + (m.time ? new Date(m.time).toLocaleString(typeof PI18n!=='undefined'?PI18n.lang():'zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '') + '</div></div>';
   });
   h += '</div><div style="display:flex;gap:8px;margin-top:10px">' +
-    '<button class="pent-btn" style="flex:1" onclick="prevCounterpartChat(false)">💬 让他们聊聊（本地·免费）</button>' +
-    '<button class="pent-btn" style="flex:1" onclick="prevCounterpartChat(true)">🤖 用模型聊（烧一点 API）</button></div>' +
-    '<div style="font-size:11px;color:var(--ink-soft);margin-top:6px">防刷：每分钟最多聊一轮。模型只知道话题名，不读各话题私密内容。</div>';
+    "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"prevCounterpartChat(false)\"><!--pi:9191d15495f4d0-->💬 让他们聊聊（本地·免费）<!--/pi--></button>" +
+    "<button class=\"pent-btn\" style=\"flex:1\" onclick=\"prevCounterpartChat(true)\"><!--pi:4268b3040c5a96-->🤖 用模型聊（烧一点 API）<!--/pi--></button></div>" +
+    "<div style=\"font-size:11px;color:var(--ink-soft);margin-top:6px\"><!--pi:31cd02a6e6e621-->防刷：每分钟最多聊一轮。模型只知道话题名，不读各话题私密内容。<!--/pi--></div>";
   body.innerHTML = h;
 }
 function prevCounterpartToggle(on) {

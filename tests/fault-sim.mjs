@@ -1,3 +1,4 @@
+import i18nHarness from "./i18n-harness.cjs";
 // 知白故障模拟三场景（假数据，不用真 Key）：
 // 1 Vue 主界面彻底加载失败，独立救急页仍打开并能导出
 // 2 救急备份导出后完整恢复（校验和迁移 + 写入全新存储，逐项对账）
@@ -16,7 +17,7 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
 {
   const dom = new JSDOM('<!DOCTYPE html><body><div id="pdt"></div><div id="pls"></div><div id="paMemoB"></div></body>',
     { url: 'https://localhost/', runScripts: 'dangerously' });
-  const { window } = dom;
+  const { window } = dom; i18nHarness.bind(window);
   let threw = false;
   try { window.eval('throw new Error("bundle corrupted")'); } catch { threw = true; }
   ok(threw && !window.PVuePages, '场景1 Vue主界面加载失败（无PVuePages）');
@@ -29,7 +30,8 @@ const tick = () => new Promise((r) => setTimeout(r, 30));
   let saved = null;
   w2.PentNative = { saveTextFile: (t, name, mime, txt) => { saved = { name, txt }; return true; } };
   // 救急脚本在 jsdom 解析时已运行（localStorage 当时为空），重跑一次刷新状态
-  w2.eval(rescue.match(/<script>([\s\S]*)<\/script>/)[1]);
+  w2.PI18n.setLanguage('zh-CN');
+  w2.eval([...rescue.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1]);
   ok(w2.document.getElementById('pentRescueStatus').textContent.includes('数据还在'), '场景1 救急页打开且读到数据');
   w2.document.getElementById('pentRescueBtnExport').click();
   await new Promise((r) => setTimeout(r, 100));
@@ -73,7 +75,7 @@ let exported = null;
   } };
   let saved = null;
   w.PentNative = { saveTextFile: (t, name, mime, txt) => { saved = txt; return true; } };
-  w.eval(rescue.match(/<script>([\s\S]*)<\/script>/)[1]);
+  w.eval([...rescue.matchAll(/<script>([\s\S]*?)<\/script>/g)].at(-1)[1]);
   w.document.getElementById('pentRescueBtnExport').click();
   await new Promise((r) => setTimeout(r, 150));
   ok(!!saved, '场景2 救急备份导出成功');
@@ -105,7 +107,7 @@ let exported = null;
 {
   const dom = new JSDOM('<!DOCTYPE html><body><div id="pdt"></div><div id="pls"></div><div id="paMemoB"></div><div id="paStoreB"></div><div id="paSettingsB"></div><div id="paMemoryB"></div><div id="paWorldbookB"></div><div id="paPhotosB"></div><div id="paFilesB"></div><div id="paMusicB"></div><div id="paNotifyB"></div><div id="paGamesB"></div><div id="paMessagesB"></div><div id="paForumB"></div><div id="paCheckB"></div><div id="paReverseB"></div><div id="paCottageB"></div><div id="paPetB"></div><div id="paSurpriseB"></div><div id="paGroupB"></div><div id="paCardShopB"></div><div id="paCalcB"></div><div id="paDialerB"></div><div id="paGuideB"></div><div id="paWeatherB"></div><div id="paMapsB"></div><div id="paClockB"></div><div id="paCalB"></div><div class="page active" id="pageChat"><div id="messages"><div>旧消息</div></div><textarea id="msgInput">草稿</textarea></div></body>',
     { url: 'https://localhost/', runScripts: 'dangerously' });
-  const { window } = dom;
+  const { window } = dom; i18nHarness.bind(window);
   const mem = {
     pent_memos: JSON.stringify([{ t: '反复切换备忘', d: 1 }]),
     pent_removed: JSON.stringify(['paMemo']),
@@ -158,7 +160,7 @@ let exported = null;
     '<div id="messages"><div class="msg">旧消息</div></div>' +
     '<div class="chat-input-area"><textarea id="msgInput"></textarea><button id="sendBtn">发送</button></div>' +
     '</div><div id="paMemoB"></div></body>', { url: 'https://localhost/', runScripts: 'dangerously' });
-  const { window } = dom;
+  const { window } = dom; i18nHarness.bind(window);
   const mem = { pent_vue_pilot_cfg: JSON.stringify({}) };
   window.PStore = { ls: {
     getRaw: (k) => (k in mem ? mem[k] : null), setRaw: (k, v) => { mem[k] = String(v); return true; },

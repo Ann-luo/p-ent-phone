@@ -64,7 +64,7 @@ function toggleSettings() {
 }
 
 function exportChat() {
-  if (!messages.length) { showToast('没有聊天记录可导出'); return; }
+  if (!messages.length) { showToast(PI18n.t("8b86f315927c56")); return; }
   var agentName = getAgentName();
   var roomName = getRoomName();
   var data = {
@@ -104,9 +104,9 @@ function importChat(input) {
       invalidatePromptCache();
       saveData(); renderMessages();
       var roomInfo = data.roomName ? ' → 「' + data.roomName + '」' : '';
-      showToast('已导入 ' + newMsgs.length + ' 条消息（共 ' + count + ' 条，跳过 ' + (count - newMsgs.length) + ' 条重复）' + roomInfo + ' 📥');
+      showToast(PI18n.t("2a9010137d7ba1") + newMsgs.length + PI18n.t("99a2c2cf148cc2") + count + PI18n.t("f4e551a98c8505") + (count - newMsgs.length) + PI18n.t("fa4292252e4cc8") + roomInfo + ' 📥');
     } catch (err) {
-      showToast('导入失败：文件格式不正确 ❌');
+      showToast(PI18n.t("5e60fed0211988"));
     }
   };
   reader.readAsText(file);
@@ -117,16 +117,16 @@ function importChat(input) {
 //  Per-agent Memory + Config Export/Import
 // ====================================================================
 function exportSummary() {
-  if (!messages.length) { showToast('没有聊天记录可摘要'); return; }
-  if (!apiKey) { showToast('请先设置 API Key 🔑'); return; }
-  showToast('AI 正在生成摘要…');
+  if (!messages.length) { showToast(PI18n.t("94c14c9af6d98c")); return; }
+  if (!apiKey) { showToast(PI18n.t("1f3d826c1cc642")); return; }
+  showToast(PI18n.t("25823294a6b9e6"));
   var recent = messages.slice(-30).map(function(m) { return (m.role==='user'?(userProfile.name||'我'):getAgentName())+'：'+(m.text||''); }).join('\n');
   callDeepSeek('请用3-5句话总结以下对话的要点，用中文：\n\n' + recent).then(function(reply) {
     if (reply) {
       var text = '📝 对话摘要\n' + new Date().toLocaleDateString('zh-CN') + '\n' + '─'.repeat(20) + '\n' + reply + '\n' + '─'.repeat(20);
       saveFileToDevice('对话摘要_' + new Date().toISOString().slice(0,10) + '.txt', text, 'text/plain;charset=utf-8');
-    } else { showToast('生成失败，请重试'); }
-  }).catch(function() { showToast('生成失败'); });
+    } else { showToast(PI18n.t("82970688146ab9")); }
+  }).catch(function() { showToast(PI18n.t("470f92db3d64db")); });
 }
 
 function getYearStats() {
@@ -150,7 +150,7 @@ function showYearReport() {
   overlay.onclick = function(e) { if (e.target === overlay) overlay.remove(); };
   var box = document.createElement('div');
   box.style.cssText = 'background:#fff;border-radius:16px;padding:24px;max-width:360px;width:90%;text-align:center;';
-  box.innerHTML = '<b style="font-size:18px;">📊 ' + getRoomName() + ' · 年度报告</b><div style="margin:16px 0;line-height:2;font-size:14px;text-align:left;">💬 总消息：<b>' + s.totalMsgs + '</b> 条（我 ' + s.userMsgs + ' · AI ' + s.aiMsgs + '）<br>📅 从 <b>' + s.firstDate + '</b> 开始<br>🕐 最晚聊到：<b>' + s.lastTime + '</b><br>🎁 送出礼物：<b>' + s.sentGifts + '</b> 次（暴击 ' + s.bonuses + '）<br>🧧 收红包 <b>' + s.redIn + '</b> · 发红包 <b>' + s.redOut + '</b></div><div style="font-size:12px;color:#999;margin-bottom:12px;">以上为「' + getRoomName() + '」房间数据</div><button onclick="this.closest(\'div[style]\').parentElement.remove()" style="width:100%;padding:10px;border-radius:10px;border:none;background:#07c160;color:#fff;font-size:14px;cursor:pointer;">关闭</button>';
+  box.innerHTML = '<b style="font-size:18px;">📊 ' + getRoomName() + " <!--pi:0fc2f7fbce4bfc-->· 年度报告<!--/pi--></b><div style=\"margin:16px 0;line-height:2;font-size:14px;text-align:left;\"><!--pi:206cd63d16f31d-->💬 总消息：<!--/pi--><b>" + s.totalMsgs + "</b> <!--pi:dbbf18d6d9b7f2-->条（我<!--/pi--> " + s.userMsgs + ' · AI ' + s.aiMsgs + "）<br><!--pi:1721a33e720f2f-->📅 从<!--/pi--> <b>" + s.firstDate + "</b> <!--pi:d2bb025a2e51c4-->开始<!--/pi--><br><!--pi:e63e44548bbe7b-->🕐 最晚聊到：<!--/pi--><b>" + s.lastTime + "</b><br><!--pi:5fee2b8d0df32d-->🎁 送出礼物：<!--/pi--><b>" + s.sentGifts + "</b> <!--pi:8b43be22ebb955-->次（暴击<!--/pi--> " + s.bonuses + "）<br><!--pi:7e8a2c43014de7-->🧧 收红包<!--/pi--> <b>" + s.redIn + "</b> <!--pi:8ae241ffe10021-->· 发红包<!--/pi--> <b>" + s.redOut + "</b></div><div style=\"font-size:12px;color:#999;margin-bottom:12px;\"><!--pi:8b0e3339eb52a9-->以上为「<!--/pi-->" + getRoomName() + "<!--pi:4df8c76c61d9f8-->」房间数据<!--/pi--></div><button onclick=\"this.closest('div[style]').parentElement.remove()\" style=\"width:100%;padding:10px;border-radius:10px;border:none;background:#07c160;color:#fff;font-size:14px;cursor:pointer;\"><!--pi:3fd47edce45b36-->关闭<!--/pi--></button>";
   overlay.appendChild(box);
   document.body.appendChild(overlay);
 }
@@ -159,10 +159,14 @@ function renderTopicTags() {
   if (!container) return;
   if (!topicTags.length) { container.innerHTML = ''; return; }
   var maxCount = Math.max.apply(null, topicTags.map(function(t){return t.count;}));
-  container.innerHTML = topicTags.map(function(t){
-    var size = 12 + Math.round((t.count/maxCount)*10);
-    return '<span style="font-size:'+size+'px;background:var(--input-bg);padding:4px 10px;border-radius:14px;cursor:pointer;margin:2px;" onclick="topicTagClick(\''+t.tag+'\')" title="点击搜索">#'+t.tag+'<sup>'+t.count+'</sup></span>';
-  }).join('');
+  container.replaceChildren();
+  topicTags.forEach(function(t){
+    var tag=String(t.tag||''), size=12+Math.round((t.count/maxCount)*10);
+    var el=document.createElement('span');el.style.cssText='font-size:'+size+'px;background:var(--input-bg);padding:4px 10px;border-radius:14px;cursor:pointer;margin:2px';
+    el.title=PI18n.t("c1354a02d91a9f");el.addEventListener('click',function(){topicTagClick(tag)});
+    el.textContent='#'+(['玩耍','天气','时间','打闹','梦境','美食','闲聊','拌嘴'].includes(tag)?PI18n.s(tag):tag);
+    var n=document.createElement('sup');n.textContent=String(t.count);el.appendChild(n);container.appendChild(el);
+  });
 }
 function topicTagClick(tag) {
   document.getElementById('searchInput').value = tag;
@@ -189,7 +193,7 @@ function toggleTopicTags() {
 
 function exportMemoriesAndConfig() {
   if (!memoryStore.length && !diaryEntries.length) {
-    showToast('没有记忆或日记可导出 📭'); return;
+    showToast(PI18n.t("2096c3608f05f3")); return;
   }
   var agentName = getAgentName();
   var roomName = getRoomName();
@@ -298,9 +302,9 @@ function importMemoriesAndConfig(input) {
       renderMemoryList();
       renderMoodCalendar();
       renderAchievementSummary();
-      showToast('已导入：' + imported.mems + '条记忆 + ' + imported.diary + '篇日记 + ' + imported.other + '项配置 📥');
+      showToast(PI18n.t("0e9b556da1b4e6") + imported.mems + PI18n.t("b38f25ba67b79c") + imported.diary + PI18n.t("3f4507e7339306") + imported.other + PI18n.t("a3ef274ffdfd68"));
     } catch (err) {
-      showToast('导入失败：文件格式不正确 ❌');
+      showToast(PI18n.t("5e60fed0211988"));
     }
   };
   reader.readAsText(file);
@@ -318,7 +322,7 @@ function toggleProactive() {
   proactiveConfig.enabled = !proactiveConfig.enabled;
   document.getElementById('proactiveToggle').classList.toggle('on', proactiveConfig.enabled);
   if (proactiveConfig.enabled) {
-    if (typeof showToast === 'function') showToast('💬 主动消息已开启，会消耗一点 API');
+    if (typeof showToast === 'function') showToast(PI18n.t("1d50cb97665892"));
     proactiveConfig.lastProactiveTime = 0;
     msgCountMorning = 0;
     msgCountNight = 0;
@@ -365,7 +369,7 @@ function saveSettings() {
       }
       if (typeof _lsMigrate === 'function') _lsMigrate();
       if (!lockConfig.pinHash || (lockConfig.pinLen || 0) < 4) {
-        showToast('请设置 4-6 位数字密码 🔐');
+        showToast(PI18n.t("995aeac8dc258a"));
         return;
       }
       // 找回问题（可选但强烈建议：忘记 PIN 时答对才能重置）
@@ -379,7 +383,7 @@ function saveSettings() {
       if (ansVal) { lockConfig.answerHash = hashPassword(ansVal.toLowerCase()); lockConfig.answer = ''; }
       if (typeof _lsMigrate === 'function') _lsMigrate();
       if (!lockConfig.question || !lockConfig.answerHash) {
-        showToast('请设置问题和答案 🔐');
+        showToast(PI18n.t("488c4b2f92e6e7"));
         return;
       }
     }
@@ -400,7 +404,7 @@ function saveSettings() {
   if (lockConfig.enabled && !lockActive) {
     startLockTimer();
   }
-  showToast('已保存 ✅');
+  showToast(PI18n.t("2401bd8a4e2492"));
 }
 
 function toggleAutoMoments() {
@@ -418,7 +422,7 @@ function toggleAutoMoments() {
 function renderMemoryList() {
   const container = document.getElementById('memoryList');
   if (!memoryStore.length) {
-    container.innerHTML = '<div style="color:#999;font-size:13px;padding:8px 0;">还没有记忆…跟她聊聊天吧 💕</div>';
+    container.innerHTML = "<div style=\"color:#999;font-size:13px;padding:8px 0;\"><!--pi:da6e057ac48b4a-->还没有记忆…跟她聊聊天吧 💕<!--/pi--></div>";
     return;
   }
   container.innerHTML = memoryStore.slice(-100).map(m => // 只渲染最近 100 条防卡，全量在宫殿

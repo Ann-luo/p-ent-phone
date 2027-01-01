@@ -236,8 +236,8 @@ function switchRoom(roomId) {
     _dataReady = true;
     try { await idbPut('active_room_' + activeAgentId, activeRoomId); } catch (e) {}
     _afterTopicLoad();
-    if (ok) showToast('已切换到「' + getRoomName() + '」📂');
-    else showToast('「' + getRoomName() + '」读取失败，已暂停保存防覆盖 ⚠️');
+    if (ok) showToast(PI18n.t("355f8b2b9036c4") + getRoomName() + '」📂');
+    else showToast('「' + getRoomName() + PI18n.t("387edafc1e8441"));
     return ok;
   });
 }
@@ -251,11 +251,11 @@ function getRoomName() {
 }
 
 function createRoom(name) {
-  if (!name || !name.trim()) { showToast('请输入房间名称'); return Promise.resolve(null); }
+  if (!name || !name.trim()) { showToast(PI18n.t("036f642fa9c08b")); return Promise.resolve(null); }
   name = name.trim();
   var rl = rooms[activeAgentId] || [];
   for (var i = 0; i < rl.length; i++) {
-    if (rl[i].name === name) { showToast('房间名已存在'); return Promise.resolve(null); }
+    if (rl[i].name === name) { showToast(PI18n.t("6a6b2c236733f7")); return Promise.resolve(null); }
   }
   var newRoom = {
     id: 'room_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
@@ -267,7 +267,7 @@ function createRoom(name) {
   try { if (window.paiphone) window.paiphone.ensure(activeAgentId, newRoom.id); } catch (e) {}
   return idbPut('rooms_' + activeAgentId, rl).then(function () {
     try { PStore.ls.setRaw('rooms_' + activeAgentId, JSON.stringify(rl)); } catch (e) {}
-    showToast('已创建房间「' + name + '」✅');
+    showToast(PI18n.t("b05f1de2ec84ed") + name + '」✅');
     return switchRoom(newRoom.id).then(function () { return newRoom; });
   }).catch(function (e) {
     rooms[activeAgentId] = rl.filter(function (r) { return r.id !== newRoom.id; });
@@ -280,11 +280,11 @@ function createRoom(name) {
 function deleteRoom(roomId) {
   var agentId = activeAgentId;
   var rl = rooms[agentId] || [];
-  if (rl.length <= 1) { showToast('至少保留一个房间'); return Promise.resolve(false); }
-  if (roomId === 'default') { showToast('默认房间不能删除'); return Promise.resolve(false); }
+  if (rl.length <= 1) { showToast(PI18n.t("3575b69a87b31a")); return Promise.resolve(false); }
+  if (roomId === 'default') { showToast(PI18n.t("2611b6814989be")); return Promise.resolve(false); }
   var targetName = roomId;
   for (var i = 0; i < rl.length; i++) { if (rl[i].id === roomId) { targetName = rl[i].name; break; } }
-  if (!confirm('删除房间「' + targetName + '」？\n\n房间内的聊天记录、长期记忆、短信、日记将被永久删除。')) {
+  if (!confirm(PI18n.t("5042b65bb323c3") + targetName + PI18n.t("6c0697d2ead75e"))) {
     return Promise.resolve(false);
   }
   var gen = ++_topicGen;
@@ -303,9 +303,9 @@ function deleteRoom(roomId) {
       _dataReady = true;
       try { await idbPut('active_room_' + agentId, activeRoomId); } catch (e) {}
       _afterTopicLoad();
-      if (!ok) showToast('切换到的房间读取失败，已暂停保存防覆盖 ⚠️');
+      if (!ok) showToast(PI18n.t("85895fb2780f57"));
     }
-    showToast('房间「' + targetName + '」已删除 🗑️');
+    showToast(PI18n.t("5eabb3cc3494fe") + targetName + PI18n.t("1f2bcf2a22ad0c"));
     return true;
   }).catch(function (e) { _saveFailedToast(e); return false; });
 }
@@ -323,7 +323,7 @@ function renameRoom(roomId, newName) {
   return idbPut('rooms_' + activeAgentId, rl).then(function () {
     try { PStore.ls.setRaw('rooms_' + activeAgentId, JSON.stringify(rl)); } catch (e) {}
     updateChatHeader();
-    showToast('房间已重命名 ✅');
+    showToast(PI18n.t("1cbd94a8725ad3"));
     return true;
   }).catch(function (e) { _saveFailedToast(e); return false; });
 }
@@ -354,8 +354,8 @@ function switchAgent(newAgentId) {
     var searchBar = document.getElementById('searchBarWrap');
     if (searchBar) searchBar.classList.remove('show');
     _afterTopicLoad();
-    if (ok) showToast('已切换到 ' + getAgentName() + ' ✅');
-    else showToast(getAgentName() + ' 数据读取失败，已暂停保存防覆盖 ⚠️');
+    if (ok) showToast(PI18n.t("543b8d1935f064") + getAgentName() + ' ✅');
+    else showToast(getAgentName() + PI18n.t("10c8f552467282"));
     return ok;
   });
 }
@@ -439,9 +439,9 @@ function deleteAgent(id) {
       try { PStore.ls.setRaw(ACTIVE_AGENT_KEY, activeAgentId); } catch (e) {}
       try { await idbPut('active_agent', activeAgentId); } catch (e) {}
       _afterTopicLoad();
-      if (!ok) showToast('数据读取失败，已暂停保存防覆盖 ⚠️');
+      if (!ok) showToast(PI18n.t("02cc00ad768d31"));
     }
-    showToast('智能体「' + name + '」已删除 🗑️');
+    showToast(PI18n.t("0d57611710beaa") + name + PI18n.t("1f2bcf2a22ad0c"));
     return true;
   }).catch(function (e) { _saveFailedToast(e); return false; });
 }

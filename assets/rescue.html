@@ -19,25 +19,157 @@
   .pent-rescue #pentRescueMsg{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.7;background:rgba(0,0,0,.25);border-radius:12px;padding:12px;min-height:44px}
   .pent-rescue #pentRescueStatus{font-size:13px;line-height:1.8;color:rgba(247,236,210,.9)}
 </style>
+<!-- BEGIN RESCUE I18N -->
+<script>
+window.PENT_I18N_CATALOG={"entries":{"555068ca10fa47":{"zh":"🛟 小手机救急页","en":"🛟 Emergency recovery"},"256018ac801639":{"zh":"这一页是独立的，不依赖小手机主界面。主界面打不开、卡死、白屏时，先在这里把备份导出来，再安全模式重启或普通重启。导出不带任何 API Key。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进这里。","en":"This recovery screen works independently of the main app. If the app will not open, freezes, or shows a blank screen, export a backup before restarting normally or in safe mode. Backups exclude API keys. To open recovery in the standalone HTML, append #rescue to the file URL."},"466329d113cfdd":{"zh":"正在看数据还在不在…","en":"Checking whether local data is available…"},"0615c82c9c78cb":{"zh":"💾 一键导出救急备份（不带 Key）","en":"💾 Export emergency backup (no API keys)"},"6dcc0c03aedef3":{"zh":"🧯 安全模式重启（停用动画与开场）","en":"🧯 Restart in safe mode (no animations or intro)"},"6b0d166f0224a9":{"zh":"🔄 重启小手机（回到主界面）","en":"🔄 Restart the app"},"2a6bfa8e8fb47b":{"zh":"📋 复制诊断信息（不含聊天内容和 Key）","en":"📋 Copy diagnostics (no chats or API keys)"},"311e3aef64ea88":{"zh":"✕ 关闭救急页（回到小手机）","en":"✕ Close recovery"},"bb803ffd5cf626":{"zh":"旧版页面已下线，不能再切回。安全模式只停用动画与开场，数据同一份不丢；之后再进救急页可退出安全模式。普通重启只是重新打开主界面，不删数据。","en":"The legacy interface has been retired. Safe mode disables animations and the intro without deleting your data; return here to exit safe mode. A normal restart simply reopens the app without deleting data."},"fb943c2f25dc8b":{"zh":"准备好了。先点「一键导出救急备份」最稳妥。","en":"Ready. Export an emergency backup first to keep your data safe."},"ce05187d6c6ceb":{"zh":"本地数据：","en":"Local data: "},"d4a07ad16db56c":{"zh":" 项，约 ","en":" entries, about "},"e92850299d64bf":{"zh":"（数据还在）","en":" (data available)"},"5bc62abba15086":{"zh":"（没读到数据：可能还没用过，或浏览器把数据隔开了）","en":" (No data found. This may be a fresh install or the browser may be using isolated storage.)"},"8a284366522ec8":{"zh":"\n上次主界面报错：","en":"\nLast startup error: "},"4324079d7b5fea":{"zh":"\n安全模式：","en":"\nSafe mode: "},"8a4ef3e48e4e8a":{"zh":"已开启","en":"Enabled"},"3cffa9757b693b":{"zh":"未开启","en":"Disabled"},"6ee7e73f7bc95c":{"zh":"✅ 退出安全模式并重启","en":"✅ Exit safe mode and restart"}},"appLabels":{}};
+</script>
+<script>
+/* Offline i18n runtime. Only source-marked presentation text is translated.
+   No scan/rewrite of chat messages, user input, custom apps, prompts or data. */
+(function(g){
+  'use strict';
+  if(g.PI18n)return;
+  var resources=g.PENT_I18N_CATALOG||{entries:{},appLabels:{}};
+  var entries=resources.entries||{},labels=resources.appLabels||{},bySource=Object.create(null);Object.keys(entries).forEach(function(id){bySource[entries[id].zh]=id;});
+  var UI='pent_ui_language_v1',REPLY='pent_reply_language_v1',missing=new Set();
+  var language='zh-CN',reply='auto',observer=null;
+  function get(k){try{return g.localStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{g.localStorage.setItem(k,v);return true}catch(e){return false}}
+  function supported(x){return x==='zh-CN'||x==='en';}
+  function oldInstall(){
+    try{
+      for(var i=0;i<g.localStorage.length;i++){
+        var k=g.localStorage.key(i);
+        if(k!==UI&&k!==REPLY&&/^(pent_|bles_|agent_|rooms_|bres_)/.test(k))return true;
+      }
+    }catch(e){}
+    return false;
+  }
+  var stored=get(UI);
+  if(supported(stored))language=stored;
+  else{
+    language=oldInstall()?'zh-CN':(/^zh(?:-|$)/i.test((g.navigator&&g.navigator.language)||'zh-CN')?'zh-CN':'en');
+    put(UI,language);
+  }
+  var r=get(REPLY);if(r==='en'||r==='zh-CN')reply=r;
+  function t(id,vars){
+    var entry=entries[id],text;
+    if(!entry){missing.add(id);return id;}
+    text=language==='en'?(entry.en||entry.zh):entry.zh;
+    if(language==='en'&&!entry.en)missing.add(id);
+    if(vars)text=text.replace(/\{([A-Za-z0-9_]+)\}/g,function(_,k){return Object.prototype.hasOwnProperty.call(vars,k)?String(vars[k]):_;});
+    return text;
+  }
+  function sourceText(s){return typeof s==='string'&&bySource[s]?t(bySource[s]):s;}
+  function sourceIn(s,l){var id=typeof s==='string'&&bySource[s],e=id&&entries[id];return e?(l==='en'?(e.en||e.zh):e.zh):s;}
+  function number(n,opts){try{return new Intl.NumberFormat(language,opts).format(n)}catch(e){return String(n)}}
+  function date(d,opts){try{return new Intl.DateTimeFormat(language,opts).format(d instanceof Date?d:new Date(d))}catch(e){return ''}}
+  function plural(n,one,other,vars){var k='other';try{k=new Intl.PluralRules(language).select(n)}catch(e){}return t(k==='one'?one:other,Object.assign({count:n},vars||{}));}
+  function appLabel(id,original){return labels[id]?t(labels[id]):original}
+  function translateAttr(el){
+    if(!el||el.nodeType!==1)return;
+    ['placeholder','title','aria-label','alt'].forEach(function(n){
+      var id=el.getAttribute('data-pi-'+n);
+      if(id&&entries[id]){
+        var value=t(id);if(el.getAttribute(n)!==value)el.setAttribute(n,value);
+      }
+    });
+  }
+  function localizeComment(c){
+    if(!c||c.nodeType!==8||c.data.indexOf('pi:')!==0)return;
+    var id=c.data.slice(3),entry=entries[id],n=c.nextSibling;
+    if(!entry||!n||n.nodeType!==3||!n.nextSibling||n.nextSibling.nodeType!==8||n.nextSibling.data!=='/pi')return;
+    // A source marker can never claim a user-created node without the exact original/current catalog text.
+    if(n.data!==entry.zh&&n.data!==entry.en)return;
+    var val=t(id);if(n.data!==val)n.data=val;
+  }
+  function scan(root){
+    if(!root||!g.document)return;
+    if(root.nodeType===8){localizeComment(root);return}
+    if(root.nodeType===1)translateAttr(root);
+    if([1,9,11].indexOf(root.nodeType)<0)return;
+    try{
+      var nodes=root.querySelectorAll('[data-pi-placeholder],[data-pi-title],[data-pi-aria-label],[data-pi-alt]');
+      for(var i=0;i<nodes.length;i++)translateAttr(nodes[i]);
+      var walker=g.document.createTreeWalker(root,128,null);
+      var node;while((node=walker.nextNode()))localizeComment(node);
+    }catch(e){}
+  }
+  function syncNative(){try{if(g.PentNative&&g.__pentBridgeToken&&g.PentNative.setUiLanguage)g.PentNative.setUiLanguage(g.__pentBridgeToken,language)}catch(e){}}
+  function apply(){
+    if(!g.document)return;
+    g.document.documentElement.lang=language==='en'?'en':'zh-CN';
+    g.document.title=language==='en'?'p-ent-phone | Virtual Phone':'聊天 🌙';
+    scan(g.document);syncNative();
+  }
+  function setLanguage(v){
+    if(!supported(v))return false;
+    language=v;var saved=put(UI,v);apply();
+    try{g.dispatchEvent(new CustomEvent('pent:languagechange',{detail:{language:v}}));}catch(e){}
+    return saved;
+  }
+  function setReplyLanguage(v){
+    if(v!=='auto'&&!supported(v))return false;
+    reply=v;var saved=put(REPLY,v);
+    if(typeof g.invalidatePromptCache==='function')g.invalidatePromptCache();
+    return saved;
+  }
+  // Add instruction only to an outgoing model request, not persisted messages.
+  // Preserve protocols, JSON, control tokens, names and original user data.
+  function withReplyInstruction(msgs){
+    if(reply==='auto'||!Array.isArray(msgs))return msgs;
+    var line=reply==='en'?
+      'For natural-language conversation and generated prose, reply in English unless the user explicitly requests a different language. Preserve required JSON schemas, tags, identifiers, character names, quoted text, and command syntax exactly.':
+      '自然语言对话与生成内容请使用简体中文，除非用户明确要求另一种语言。保留规定的 JSON 结构、标记、标识符、角色名、引用原文和指令语法。';
+    var out=msgs.slice(),ix=out.findIndex(function(m){return m&&m.role==='system'&&typeof m.content==='string';});
+    if(ix>=0){out[ix]=Object.assign({},out[ix],{content:out[ix].content+'\n\n'+line});}
+    else out.unshift({role:'system',content:line});
+    return out;
+  }
+  function start(){
+    if(!g.document)return;
+    apply();
+    if(!observer&&g.MutationObserver){
+      observer=new MutationObserver(function(records){
+        for(var i=0;i<records.length;i++){
+          if(records[i].type==="attributes"){translateAttr(records[i].target);continue;}
+          var a=records[i].addedNodes;
+          for(var j=0;j<a.length;j++)scan(a[j]);
+        }
+      });
+      observer.observe(g.document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["placeholder","title","aria-label","alt"]});
+    }
+  }
+  g.PI18n={t:t,s:sourceText,sourceIn:sourceIn,number:number,date:date,plural:plural,appLabel:appLabel,scan:scan,apply:apply,
+    lang:function(){return language},replyLang:function(){return reply},setLanguage:setLanguage,
+    setReplyLanguage:setReplyLanguage,withReplyInstruction:withReplyInstruction,
+    missing:function(){return Array.from(missing)},has:function(id){return !!entries[id]}};
+  if(g.document){
+    start();g.document.addEventListener('DOMContentLoaded',start);g.addEventListener('load',function(){setTimeout(syncNative,250);setTimeout(syncNative,1200);});
+  }
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<!-- END RESCUE I18N -->
 </head>
 <body class="pent-rescue">
-<h1>🛟 小手机救急页</h1>
-<div class="sub">这一页是独立的，不依赖小手机主界面。主界面打不开、卡死、白屏时，先在这里把备份导出来，再安全模式重启或普通重启。导出不带任何 API Key。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进这里。</div>
+<h1><!--pi:555068ca10fa47-->🛟 小手机救急页<!--/pi--></h1>
+<div class="sub"><!--pi:256018ac801639-->这一页是独立的，不依赖小手机主界面。主界面打不开、卡死、白屏时，先在这里把备份导出来，再安全模式重启或普通重启。导出不带任何 API Key。单文件 HTML 版在文件名后加 #rescue 打开，也能直接进这里。<!--/pi--></div>
 
 <div class="card">
-  <div id="pentRescueStatus">正在看数据还在不在…</div>
+  <div id="pentRescueStatus"><!--pi:466329d113cfdd-->正在看数据还在不在…<!--/pi--></div>
 </div>
 
 <div class="card">
-  <button id="pentRescueBtnExport">💾 一键导出救急备份（不带 Key）</button>
-  <button id="pentRescueBtnSafe" class="ghost">🧯 安全模式重启（停用动画与开场）</button>
-  <button id="pentRescueBtnRestart" class="ghost">🔄 重启小手机（回到主界面）</button>
-  <button id="pentRescueBtnDiag" class="ghost">📋 复制诊断信息（不含聊天内容和 Key）</button>
-  <button id="pentRescueBtnClose" class="ghost" style="display:none">✕ 关闭救急页（回到小手机）</button>
-  <div class="note">旧版页面已下线，不能再切回。安全模式只停用动画与开场，数据同一份不丢；之后再进救急页可退出安全模式。普通重启只是重新打开主界面，不删数据。</div>
+  <button id="pentRescueBtnExport"><!--pi:0615c82c9c78cb-->💾 一键导出救急备份（不带 Key）<!--/pi--></button>
+  <button id="pentRescueBtnSafe" class="ghost"><!--pi:6dcc0c03aedef3-->🧯 安全模式重启（停用动画与开场）<!--/pi--></button>
+  <button id="pentRescueBtnRestart" class="ghost"><!--pi:6b0d166f0224a9-->🔄 重启小手机（回到主界面）<!--/pi--></button>
+  <button id="pentRescueBtnDiag" class="ghost"><!--pi:2a6bfa8e8fb47b-->📋 复制诊断信息（不含聊天内容和 Key）<!--/pi--></button>
+  <button id="pentRescueBtnClose" class="ghost" style="display:none"><!--pi:311e3aef64ea88-->✕ 关闭救急页（回到小手机）<!--/pi--></button>
+  <div class="note"><!--pi:bb803ffd5cf626-->旧版页面已下线，不能再切回。安全模式只停用动画与开场，数据同一份不丢；之后再进救急页可退出安全模式。普通重启只是重新打开主界面，不删数据。<!--/pi--></div>
 </div>
 
-<div id="pentRescueMsg">准备好了。先点「一键导出救急备份」最稳妥。</div>
+<div id="pentRescueMsg"><!--pi:fb943c2f25dc8b-->准备好了。先点「一键导出救急备份」最稳妥。<!--/pi--></div>
 
 <script>
 (function(){
@@ -50,16 +182,17 @@
   function lsKeys(){ var ks=[]; try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(k) ks.push(k); } }catch(e){} return ks; }
   function isDataKey(k){ return /^(pent_|bles_|agent_|rooms_)/.test(k); }
   function refreshStatus(){
+    var captions={pentRescueBtnExport:"0615c82c9c78cb",pentRescueBtnRestart:"6b0d166f0224a9",pentRescueBtnDiag:"2a6bfa8e8fb47b",pentRescueBtnClose:"311e3aef64ea88"};Object.keys(captions).forEach(function(k){var el=document.getElementById(k);if(el)el.textContent=PI18n.t(captions[k]);});
     var ks=lsKeys().filter(isDataKey), bytes=0;
     ks.forEach(function(k){ try{ bytes+=(localStorage.getItem(k)||'').length; }catch(e){} });
     var err=''; try{ err=localStorage.getItem('pent_rescue_last_error')||''; }catch(e){}
-    statusEl.textContent='本地数据：'+ks.length+' 项，约 '+(bytes/1024).toFixed(0)+' KB'
-      +(ks.length?'（数据还在）':'（没读到数据：可能还没用过，或浏览器把数据隔开了）')
-      +(err?'\n上次主界面报错：'+err.slice(0,200):'');
+    statusEl.textContent=PI18n.t("ce05187d6c6ceb")+ks.length+PI18n.t("d4a07ad16db56c")+(bytes/1024).toFixed(0)+' KB'
+      +(ks.length?PI18n.t("e92850299d64bf"):PI18n.t("5bc62abba15086"))
+      +(err?PI18n.t("8a284366522ec8")+err.slice(0,200):'');
     var safe=false; try{safe=localStorage.getItem('pent_safe_mode')==='1'}catch(e){}
-    statusEl.textContent+='\n安全模式：'+(safe?'已开启':'未开启');
+    statusEl.textContent+=PI18n.t("4324079d7b5fea")+(safe?PI18n.t("8a4ef3e48e4e8a"):PI18n.t("3cffa9757b693b"));
     var safeBtn=document.getElementById('pentRescueBtnSafe');
-    if(safeBtn)safeBtn.textContent=safe?'✅ 退出安全模式并重启':'🧯 安全模式重启（停用动画与开场）';
+    if(safeBtn)safeBtn.textContent=safe?PI18n.t("6ee7e73f7bc95c"):PI18n.t("6dcc0c03aedef3");
     statusEl.style.whiteSpace='pre-wrap';
   }
   // 深剥密钥：任何层级的 apiKey/ttsKey/sttKey/key(仅配置类)/headers 一律清空
@@ -144,7 +277,7 @@
       lsKeys().forEach(function(k){
         if(!isDataKey(k)) return;
         if(k==='pent_vue_pilot_cfg'||k==='pent_safe_mode') return;
-        if(k.indexOf('pent_aiphone_lock_')===0) return;
+        if(k.indexOf('pent_aiphone_lock_')===0||k==='pent_mcp_history_v1') return;
         if(k.indexOf('pent_memvec_')===0&&k!=='pent_memvec_cfg') return;
         if(k==='pent_wp'||k==='pent_ls_wp') return;
         var v=null; try{ v=localStorage.getItem(k); }catch(e){}

@@ -1,0 +1,429 @@
+{
+  "cases": [
+    {
+      "case": "pixel zh-CN default compact",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN edit independent",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN tools independent",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN description still folds",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "pixel zh-CN scope independent",
+      "ok": true
+    },
+    {
+      "case": "pixel en default compact",
+      "ok": true
+    },
+    {
+      "case": "pixel en edit independent",
+      "ok": true
+    },
+    {
+      "case": "pixel en close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "pixel en tools independent",
+      "ok": true
+    },
+    {
+      "case": "pixel en description still folds",
+      "ok": true
+    },
+    {
+      "case": "pixel en toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "pixel en entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "pixel en scope independent",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN default compact",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN edit independent",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN tools independent",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN description still folds",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "moonlight zh-CN scope independent",
+      "ok": true
+    },
+    {
+      "case": "moonlight en default compact",
+      "ok": true
+    },
+    {
+      "case": "moonlight en edit independent",
+      "ok": true
+    },
+    {
+      "case": "moonlight en close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "moonlight en tools independent",
+      "ok": true
+    },
+    {
+      "case": "moonlight en description still folds",
+      "ok": true
+    },
+    {
+      "case": "moonlight en toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "moonlight en entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "moonlight en scope independent",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN default compact",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN edit independent",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN tools independent",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN description still folds",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "matcha zh-CN scope independent",
+      "ok": true
+    },
+    {
+      "case": "matcha en default compact",
+      "ok": true
+    },
+    {
+      "case": "matcha en edit independent",
+      "ok": true
+    },
+    {
+      "case": "matcha en close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "matcha en tools independent",
+      "ok": true
+    },
+    {
+      "case": "matcha en description still folds",
+      "ok": true
+    },
+    {
+      "case": "matcha en toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "matcha en entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "matcha en scope independent",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN default compact",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN edit independent",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN tools independent",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN description still folds",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "mist zh-CN scope independent",
+      "ok": true
+    },
+    {
+      "case": "mist en default compact",
+      "ok": true
+    },
+    {
+      "case": "mist en edit independent",
+      "ok": true
+    },
+    {
+      "case": "mist en close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "mist en tools independent",
+      "ok": true
+    },
+    {
+      "case": "mist en description still folds",
+      "ok": true
+    },
+    {
+      "case": "mist en toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "mist en entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "mist en scope independent",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN default compact",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN edit independent",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN tools independent",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN description still folds",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "cherry zh-CN scope independent",
+      "ok": true
+    },
+    {
+      "case": "cherry en default compact",
+      "ok": true
+    },
+    {
+      "case": "cherry en edit independent",
+      "ok": true
+    },
+    {
+      "case": "cherry en close editor from bottom",
+      "ok": true
+    },
+    {
+      "case": "cherry en tools independent",
+      "ok": true
+    },
+    {
+      "case": "cherry en description still folds",
+      "ok": true
+    },
+    {
+      "case": "cherry en toggle still persisted",
+      "ok": true
+    },
+    {
+      "case": "cherry en entire tool list closed",
+      "ok": true
+    },
+    {
+      "case": "cherry en scope independent",
+      "ok": true
+    },
+    {
+      "case": "60 tool list scroll bounded",
+      "ok": true
+    },
+    {
+      "case": "60 tool group closes with one tap",
+      "ok": true
+    },
+    {
+      "case": "unsaved editor survives opening separate tools",
+      "ok": true
+    },
+    {
+      "case": "cancel discard retains draft",
+      "ok": true
+    },
+    {
+      "case": "confirm discard closes only editor",
+      "ok": true
+    },
+    {
+      "case": "reopen defaults compact and preserved tool state",
+      "ok": true
+    },
+    {
+      "case": "320 pixel zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 pixel en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 moonlight zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 moonlight en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 matcha zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 matcha en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 mist zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 mist en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 cherry zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "320 cherry en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 pixel zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 pixel en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 moonlight zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 moonlight en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 matcha zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 matcha en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 mist zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 mist en centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 cherry zh-CN centered and chat direction",
+      "ok": true
+    },
+    {
+      "case": "430 cherry en centered and chat direction",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

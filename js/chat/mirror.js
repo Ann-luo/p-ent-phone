@@ -29,9 +29,9 @@
     if (!bar || !text || !st) return;
     var mutate=function(){bar.hidden = !_active;
     bar.classList.toggle('expanded', _expanded);
-    text.textContent = _last || '它正在想怎么回…';
-    st.textContent = status || '打字中';
-    if (hint) hint.textContent = (_viewed ? '已查看 · ' : '') + (_expanded ? '点按收起' : '点按展开 · 长按偷看');};
+    text.textContent = _last || PI18n.t("240e83c9d70dff");
+    st.textContent = status || PI18n.t("a398efc4b17ec6");
+    if (hint) hint.textContent = (_viewed ? PI18n.t("64d3ba9446262c") : '') + (_expanded ? PI18n.t("c89b190371c47b") : PI18n.t("888e78b8a71bb3"));};
     if(typeof pchatMutate==='function')pchatMutate(mutate);else mutate();
   }
   function start() {
